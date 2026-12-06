@@ -5,7 +5,8 @@
       "url": [
         "/index.html",
         "/posts/bitnami-helm-chart-contribute.html",
-        "/about.html"
+        "/about.html",
+        "/series/eks-from-scratch.html"
       ],
       "numberOfRuns": 3,
       "settings": {

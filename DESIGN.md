@@ -139,6 +139,14 @@ comstering.github.io 디자인 시스템 (v1.4, Phase 2 반영). UI를 만들거
   - `tags`: 글 수 상위 10개, `#tag` + 글 수(11px).
   - 배치: **1024px 이상** 오른쪽 열(`sticky`, 헤더 아래 32px, 블록 사이 48px, 열 위쪽 여백 56px). **1024px 미만**은 **글 목록 아래**에 위쪽 `line` 구분선과 함께 두고 블록 사이 40px. 모바일 첫 화면을 글로 채우려는 의도된 결정이다.
 
+### 시리즈 (PRD-005, 디자인 38번)
+- **시리즈 페이지 `/series/[slug]`:** 읽기 폭(사이드바 없음). 경로 `~ / series / <slug>` → h1 시리즈 제목 → 소개(`series.yaml`의 `description`, 없으면 줄을 그리지 않는다) → 메타 줄(`N편 · 첫 글 날짜 → 마지막 글 날짜 · 1편부터 읽기 →`) → 편 목록(`ol.ep-list`) → `// other series`.
+- **편 목록:** 시리즈 순서(1편 → N편, 날짜 내림차순 아님). 왼쪽 번호 `01`~(mono, 장식 `aria-hidden`, 행 hover에서 accent), 행 전체가 제목 링크의 `::before`로 눌린다. 제목 링크 안에 `N편.` 접두를 `sr-only`로 둔다. 태그는 뺀다.
+- **`/series` 목록:** 마지막 글이 최신인 시리즈가 위. 행은 slug · 편수 · 기간 → 제목 → 소개.
+- **들어가는 길:** 글 목록 메타 `series eks 3/5`(`.meta-link`), 홈 사이드바 시리즈 이름과 `all series →`(`.side-all`), 글 상세 시리즈 박스 `시리즈 전체 보기`.
+- **`.meta-link`:** 행 전체를 덮는 제목 링크 오버레이보다 위(`position: relative; z-index: 1`), 터치 영역 44px(`padding-block: 14px; margin-block: -14px`), 평소 mute, hover accent + 밑줄, 포커스 링.
+- **SEO:** 모든 시리즈 페이지를 색인한다(`noindex`·sitemap 제외 없음, 작성자 결정 D2).
+
 ### 헤더 검색 팔레트
 - **버튼:** 헤더 `search ⌘K`(높이 36px, `line-strong` 테두리, hover `accent`). 768px 미만은 아이콘만(36px, 터치 영역은 `::after`로 46px). 접근 가능한 이름 `검색 (search)`(보이는 글자 `search`를 이름에 포함), `aria-keyshortcuts="Meta+K Control+K"`.
 - **여는 법:** `⌘K`/`Ctrl+K`, `/`(입력란 밖에서). 열면 입력란 포커스와 포커스 트랩, 닫으면 열기 전 위치로 복귀(단축키로 열었으면 본문).

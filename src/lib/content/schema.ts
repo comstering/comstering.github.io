@@ -57,6 +57,8 @@ export const seriesRegistrySchema = z.record(
     // 360px 글 목록 메타 줄에 들어가도록 8자 이하 (디자인 12번 E8)
     label: z.string().min(1).max(8, "label은 8자 이하여야 합니다"),
     title: z.string().min(1),
+    // 시리즈 페이지의 소개 한 줄(선택, 작성자가 씀). 없으면 소개 줄을 그리지 않는다(PRD-005 4.2)
+    description: z.string().min(1).max(160, "description은 160자 이하여야 합니다").optional(),
   }),
 );
 export type SeriesRegistry = z.infer<typeof seriesRegistrySchema>;

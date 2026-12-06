@@ -184,6 +184,78 @@ export const getRelatedPosts = (id: string): PostMetadata[] => {
   );
 };
 
+// 시리즈 페이지·목록용(디자인 38번). 글이 1편 이상 있는 시리즈만 다룬다.
+export interface SeriesSummary {
+  slug: string;
+  label: string;
+  title: string;
+  /** 작성자가 쓴 소개 한 줄(없을 수 있음) */
+  description?: string;
+  count: number;
+  /** 가장 이른 글·가장 늦은 글 날짜 */
+  firstDate: string;
+  lastDate: string;
+  /** 시리즈 순서상 1편 */
+  firstPostId: string;
+}
+
+export interface SeriesPageData extends SeriesSummary {
+  /** seriesOrder 순서(1편 → N편) */
+  posts: PostMetadata[];
+}
+
+const buildSeries = (slug: string): SeriesPageData | null => {
+  const entry = loadSeriesRegistry()[slug];
+  if (!entry) return null;
+  const posts = loadPostSources()
+    .filter((source) => source.data.series === slug)
+    .sort((a, b) => (a.data.seriesOrder ?? 0) - (b.data.seriesOrder ?? 0))
+    .map((source) => toMetadata(source));
+  if (posts.length === 0) return null;
+  const dates = posts.map((post) => post.date).sort();
+  return {
+    slug,
+    label: entry.label,
+    title: entry.title,
+    description: entry.description,
+    count: posts.length,
+    firstDate: dates[0],
+    lastDate: dates[dates.length - 1],
+    firstPostId: posts[0].id,
+    posts,
+  };
+};
+
+export const getSeriesPage = (slug: string): SeriesPageData | null =>
+  buildSeries(slug);
+
+// 마지막 글이 최신인 시리즈가 위(같으면 slug 순)
+export const getSeriesList = (): SeriesSummary[] =>
+  Object.keys(loadSeriesRegistry())
+    .map((slug) => buildSeries(slug))
+    .filter((series): series is SeriesPageData => series !== null)
+    .map(
+      (series): SeriesSummary => ({
+        slug: series.slug,
+        label: series.label,
+        title: series.title,
+        description: series.description,
+        count: series.count,
+        firstDate: series.firstDate,
+        lastDate: series.lastDate,
+        firstPostId: series.firstPostId,
+      }),
+    )
+    .sort((a, b) =>
+      a.lastDate !== b.lastDate
+        ? a.lastDate < b.lastDate
+          ? 1
+          : -1
+        : a.slug < b.slug
+          ? -1
+          : 1,
+    );
+
 export interface SeriesInfo {
   slug: string;
   label: string;

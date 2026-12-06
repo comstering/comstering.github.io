@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useId, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import type { SeriesInfo } from "@/lib/posts";
 import { cn } from "@/lib/cn";
 
@@ -52,6 +52,12 @@ export const SeriesBox = ({ series }: { series: SeriesInfo }) => {
           </li>
         ))}
       </ol>
+      <div className="series__all">
+        <Link href={`/series/${series.slug}`} className="link-arrow--mute">
+          시리즈 전체 보기
+          <ArrowRight aria-hidden size={14} />
+        </Link>
+      </div>
     </section>
   );
 };

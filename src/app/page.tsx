@@ -38,16 +38,12 @@ const Home = () => {
 
   const registry = loadSeriesRegistry();
   const series = Object.entries(registry)
-    .map(([slug, { title }]) => {
-      const members = posts
-        .filter((post) => post.series === slug)
-        .sort((a, b) => (a.seriesOrder ?? 0) - (b.seriesOrder ?? 0));
-      return { slug, title, count: members.length, firstPostId: members[0]?.id };
-    })
-    .filter(
-      (item): item is typeof item & { firstPostId: string } =>
-        item.count > 0 && !!item.firstPostId,
-    );
+    .map(([slug, { title }]) => ({
+      slug,
+      title,
+      count: posts.filter((post) => post.series === slug).length,
+    }))
+    .filter((item) => item.count > 0);
 
   // 태그: 글 수 상위 10개, 같으면 이름순
   const tagCounts = new Map<string, number>();
