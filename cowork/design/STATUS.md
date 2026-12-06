@@ -42,7 +42,7 @@ node cowork/design/tools/measure-about-first.mjs                # About 첫 화�
 
 ## 다음 작업 (위에서부터)
 
-0. **(진행 중, 12-06) Phase 3 디자인 요청 D-16~D-19(PRD-005 8장).** 작성자 결정: **D2 = 모든 페이지를 검색엔진에 노출**(`noindex`·sitemap 제외 없음, 1편 태그 페이지도 포함). **D1(시리즈 페이지)은 시안을 보고 결정하기로 함** → 시안 `site/series.html`(eks, 소개 있음)·`site/series-cilium.html`(소개 없음)과 홈 사이드바·글 상세 시리즈 박스 링크를 만들어 작성자에게 보여 줬다(생성기 `tools/build-series-mockup.py`, 실제 Chrome·Playwright 360/1280 확인, 가로 넘침 0). 다음: D1 답을 받으면 D-19를 확정하고, D-16(태그 목록·상세)·D-17·D-18을 이어서 만든 뒤 답변 문서 38번 + `DESIGN.md` 반영안을 PR로 넘긴다.
+0. **(진행 중, 12-06) Phase 3 디자인 요청 D-16~D-19(PRD-005 8장).** 작성자 결정: **D2 = 모든 페이지를 검색엔진에 노출**(`noindex`·sitemap 제외 없음, 1편 태그 페이지도 포함). **D1(시리즈 페이지)은 시안을 보고 결정하기로 함** → 시안 `site/series.html`(eks, 소개 있음)·`site/series-cilium.html`(소개 없음)과 홈 사이드바·글 상세 시리즈 박스 링크를 만들어 작성자에게 보여 줬다(생성기 `tools/build-series-mockup.py`, 실제 Chrome·Playwright 360/1280 확인, 가로 넘침 0). **12-06 추가(작성자 요청): 글 메타 `series eks 3/5`를 시리즈 페이지 링크로**(터치 44px, 홈·태그·글 상세·404 시안) **+ `/series` 목록 페이지**(`site/series-index.html`, 마지막 글이 최신인 시리즈가 위, 홈 사이드바 `all series →`, 시리즈 페이지 경로 `series` 링크). 실제 Chrome에서 메타 링크 클릭 → 시리즈 페이지 이동 확인. 검색 팔레트 시리즈 그룹·헤더 `series` 메뉴는 넣지 않음(제안, 미확정). 다음: D1 답을 받으면 D-19를 확정하고, D-16(태그 목록·상세)·D-17·D-18을 이어서 만든 뒤 답변 문서 38번 + `DESIGN.md` 반영안을 PR로 넘긴다.
 1. **(보류) 그 밖의 Phase 3 요청을 기다린다.** 요청이 오면 `CONTEXT.md` 4장의 확정 결정을 먼저 확인한다.
 2. 개발이 화면이 바뀌는 PR을 올리면 `yarn build` → `tools/review-impl.mjs` → 실제 Chrome으로 검토한다.
 3. 시안용 `site/og/*.png`(16개, 약 0.7MB)는 대표만 남기고 정리할 수 있다(급하지 않음).

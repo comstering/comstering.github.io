@@ -65,7 +65,7 @@ def main_html(cfg):
     return f"""<main id="main">
 <div class="read">
   <header class="page-head">
-    <nav class="path" aria-label="현재 위치"><a href="index.html">~</a><span class="path__sep">/</span><a href="index.html">series</a><span class="path__sep">/</span><span aria-current="page">{cfg["slug"]}</span></nav>
+    <nav class="path" aria-label="현재 위치"><a href="index.html">~</a><span class="path__sep">/</span><a href="series-index.html">series</a><span class="path__sep">/</span><span aria-current="page">{cfg["slug"]}</span></nav>
     <h1 class="page-head__title">{cfg["title"]}</h1>{lead}
     <p class="series-meta"><span>{n}편</span><span><time datetime="{first}">{first}</time> → <time datetime="{last}">{last}</time></span><a class="link-arrow" href="post.html">1편부터 읽기</a></p>
   </header>
@@ -105,4 +105,59 @@ if "series__all" not in post:
         1,
     )
 post_p.write_text(post, encoding="utf-8")
-print("patched index.html, post.html")
+
+
+# 시리즈 목록 페이지(/series): 마지막 글이 최신인 시리즈가 위
+def list_html():
+    rows = []
+    for fname, cfg in sorted(SERIES.items(), key=lambda kv: kv[1]["eps"][-1][0], reverse=True):
+        eps = cfg["eps"]
+        desc = f'\n    <p class="post-item__desc">{cfg["lead"]}</p>' if cfg["lead"] else ""
+        rows.append(
+            '<li class="post-item">\n  <div>\n'
+            f'    <p class="post-item__meta"><span class="cat">{cfg["slug"]}</span><span>{len(eps)}편</span><span><time datetime="{eps[0][0]}">{eps[0][0]}</time> → <time datetime="{eps[-1][0]}">{eps[-1][0]}</time></span></p>\n'
+            f'    <h2 class="post-item__title"><a href="{fname}">{cfg["title"]}</a></h2>{desc}\n'
+            "  </div>\n</li>"
+        )
+    total = sum(len(c["eps"]) for c in SERIES.values())
+    body = "\n".join(rows)
+    return f"""<main id="main">
+<div class="read">
+  <header class="page-head">
+    <nav class="path" aria-label="현재 위치"><a href="index.html">~</a><span class="path__sep">/</span><span aria-current="page">series</span></nav>
+    <h1 class="page-head__title">series</h1>
+    <p class="page-head__lead">{len(SERIES)}개의 시리즈 · 글 {total}편. 순서대로 읽도록 묶은 글입니다.</p>
+  </header>
+  <ul class="series-index">
+{body}
+  </ul>
+</div>
+</main>"""
+
+
+html = re.sub(r"<main id=\"main\">.*?</main>", lambda m: list_html(), tag, flags=re.S)
+html = re.sub(r"<title>.*?</title>", "<title>series · Comstering</title>", html, count=1)
+html = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="시리즈 목록">', html, count=1)
+(SITE / "series-index.html").write_text(html, encoding="utf-8")
+print("wrote series-index.html")
+
+# 홈 사이드바: 시리즈 블록 아래에 전체 보기 링크
+idx = idx_p.read_text(encoding="utf-8")
+if "all series" not in idx:
+    marker = '</div>\n      </section>\n      <section class="section-block">\n        <h2 class="sec-head"><span class="sec-head__label">tags</span>'
+    link = '</div>\n        <p class="side-all"><a class="link-arrow link-arrow--mute" href="series-index.html">all series</a></p>\n      </section>\n      <section class="section-block">\n        <h2 class="sec-head"><span class="sec-head__label">tags</span>'
+    idx = idx.replace(marker, link, 1)
+    idx_p.write_text(idx, encoding="utf-8")
+
+# 글 메타의 `series eks 3/5`를 시리즈 페이지 링크로(홈·태그·글 상세·404)
+HREF = {"eks": "series.html", "cilium": "series-cilium.html"}
+for name in ("index.html", "tag.html", "post.html", "404.html"):
+    fp = SITE / name
+    t = fp.read_text(encoding="utf-8")
+    t = re.sub(
+        r"<span>(series (eks|cilium) \d+/\d+)</span>",
+        lambda m: f'<span><a class="meta-link" href="{HREF[m.group(2)]}">{m.group(1)}</a></span>',
+        t,
+    )
+    fp.write_text(t, encoding="utf-8")
+print("patched index.html, post.html, tag.html, 404.html")
