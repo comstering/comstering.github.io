@@ -25,6 +25,7 @@
 | [archive/README.md](./archive/README.md) | **보관 폴더 안내.** 요약본 3개, 원문이 남은 12·19·21·25·31·32·36번, 삭제한 번호의 위치와 복구 방법 |
 | `tools/check-site.mjs` | 시안 8개 화면(index·post·tag·about·projects·project·tags·404) × PC·모바일 검사 스크립트 |
 | `tools/build-series-mockup.py` | 시리즈 페이지 시안(`site/series*.html`) 생성기와 홈·글 상세·태그 시안의 시리즈 링크 패치(38번) |
+| `tools/build-tags-mockup.py` | 태그 목록·상세·1편 태그 시안, 홈 사이드바 태그, 팔레트 인덱스(글+태그), 태그 OG 카드 생성기(39번) |
 | `tools/review-impl.mjs` | 구현(`out/`)과 시안 대조 측정(36번) |
 | `tools/build-favicon-final.mjs` | 확정 파비콘(`favicon/final/`)의 `favicon.ico`(16·32·48)·`apple-icon.png`(180)를 소스 SVG에서 생성(35번) |
 | `tools/measure-about-first.mjs` | About 첫 화면 요소 위치(360×640, 1280×720)와 인쇄(A4) 쪽수 측정(31번) |
@@ -34,6 +35,7 @@
 | `site/*.html` | **최종 화면 시안 9종**: home, post, projects, project, about, tags, tag, 404, og. 그 밖에 `phase1-compare.html`(Phase 1 비교), `og-render.html`(OG 렌더용 단독 페이지)과 생성 결과 `og/*.png` |
 | `system/` | 시안이 공유하는 `tokens.css` · `base.css` · `components.css` · `app.js` · `giscus-{dark,light}.css` |
 | [38-series-page-design.md](./38-series-page-design.md) | **디자인 답변(PRD-005 D-19, D1·D2): 시리즈 페이지·`/series` 목록 시안.** 작성자 결정: 시리즈 페이지 넣음(글 메타 시리즈 링크·목록 페이지 포함), **모든 페이지 검색엔진 노출**. 구성·컴포넌트 규칙·개발 인수. D-16~D-18은 후속 |
+| [39-tags-design.md](./39-tags-design.md) | **디자인 답변(PRD-005 D-16·D-17·D-18): 태그 목록·상세, 태그 링크, 팔레트 태그 그룹 시안.** `/tags` 글 수 묶음, 1편 태그 같게, 관련 태그 최대 5, 태그 OG, 사이드바·글 끝 태그 링크 44px, 팔레트 `tags` 그룹(별칭 보조 줄·초성). 시안 `site/tags.html`·`tag.html`·`tag-single.html` |
 | [04-design-system.md](./04-design-system.md) | 디자인 시스템 명세 (v1.3 + v1.4 D5) (DESIGN.md 반영 후보) |
 
 ### 보는 방법
