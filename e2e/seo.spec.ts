@@ -39,10 +39,15 @@ test("About: ProfilePage > Person(alumniOf·hasCredential, worksFor 없음)", as
   expect(person.sameAs.length).toBeGreaterThanOrEqual(2);
   expect(person.alumniOf[0]).toMatchObject({ "@type": "CollegeOrUniversity" });
   expect(person.hasCredential.length).toBeGreaterThanOrEqual(1);
-  expect(person.hasCredential[0]).toMatchObject({
-    "@type": "EducationalOccupationalCredential",
-    recognizedBy: { "@type": "Organization", name: "HashiCorp" },
-  });
+  expect(person.hasCredential).toContainEqual(
+    expect.objectContaining({
+      "@type": "EducationalOccupationalCredential",
+      recognizedBy: {
+        "@type": "Organization",
+        name: "Amazon Web Services Training and Certification",
+      },
+    }),
+  );
   expect(person).not.toHaveProperty("worksFor");
 });
 

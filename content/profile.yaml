@@ -72,11 +72,11 @@ education:
 certifications:
   - name: "AWS Certified Solutions Architect – Associate"
     issuer: Amazon Web Services Training and Certification
-    date: 2026-12-04
+    date: 2026-12
     verifyUrl: https://www.credly.com/badges/111a6dbb-98b6-4651-9562-0a3a03e3e9fd/public_url
   - name: "HashiCorp Certified: Terraform Associate (004)"
     issuer: IBM Professional Certification
-    date: 2026-04-27
+    date: 2026-04
     verifyUrl: https://www.credly.com/badges/476460b7-b5dc-4918-804e-ea3a169435d2/public_url
   - name: 정보처리기사 (Engineer Information Processing)
     issuer: HRDK
