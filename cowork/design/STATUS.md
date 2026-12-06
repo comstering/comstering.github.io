@@ -36,13 +36,13 @@ node cowork/design/tools/measure-about-first.mjs                # About 첫 화�
 | 항목 | 상태 |
 |---|---|
 | Phase 0·1·2 | **종료·보관.** 요약 [phase0](./archive/phase0-summary.md), [phase1](./archive/phase1-summary.md), [phase2](./archive/phase2-summary.md). 삭제한 번호는 [archive/README.md](./archive/README.md) |
-| Phase 3 | 기획이 PRD를 쓴 뒤 시작. 디자인 요청이 오면 18~37번 방식으로 `NN-주제.md`(다음 번호 **38**)로 답한다 |
+| Phase 3 | 기획이 PRD를 쓴 뒤 시작. 디자인 요청이 오면 18~37번 방식으로 `NN-주제.md`(다음 번호 **40**)로 답한다 |
 | 열린 질문 | 디자인 쪽 없음 |
 | 지금 막힌 것 | 없음 |
 
 ## 다음 작업 (위에서부터)
 
-0. **(진행 중, 12-06) Phase 3 디자인 요청 D-16~D-19(PRD-005 8장).** **D-19 답변 완료([38번](./38-series-page-design.md), PR로 넘김).** 작성자 결정: **D1 시리즈 페이지를 넣는다**(글 메타 `series eks 3/5`를 시리즈 페이지 링크로, `/series` 목록 페이지 포함), **D2 모든 페이지를 검색엔진에 노출**(`noindex`·sitemap 제외 없음). 시안 `site/series.html`·`series-cilium.html`·`series-index.html`(생성기 `tools/build-series-mockup.py`), 홈 사이드바 `all series →`·글 상세 시리즈 박스 링크. 실제 Chrome·Playwright 360/1280 확인, 가로 넘침 0. 검색 팔레트 시리즈 그룹·헤더 `series` 메뉴는 넣지 않음. 기획이 PRD-005 5.1·PR-26(`noindex`)과 범위(`/series` 목록)를 고칠 차례. **다음: D-16(태그 목록·상세)·D-17(태그 링크 모양)·D-18(팔레트 태그 그룹)을 이어서 만든다(다음 문서 번호 39).**
+0. **(진행 중, 12-06) Phase 3 디자인 요청 D-16~D-19(PRD-005 8장).** **D-19 답변 완료([38번](./38-series-page-design.md), PR로 넘김).** 작성자 결정: **D1 시리즈 페이지를 넣는다**(글 메타 `series eks 3/5`를 시리즈 페이지 링크로, `/series` 목록 페이지 포함), **D2 모든 페이지를 검색엔진에 노출**(`noindex`·sitemap 제외 없음). 시안 `site/series.html`·`series-cilium.html`·`series-index.html`(생성기 `tools/build-series-mockup.py`), 홈 사이드바 `all series →`·글 상세 시리즈 박스 링크. 실제 Chrome·Playwright 360/1280 확인, 가로 넘침 0. 검색 팔레트 시리즈 그룹·헤더 `series` 메뉴는 넣지 않음. 기획이 PRD-005 5.1·PR-26(`noindex`)과 범위(`/series` 목록)를 고칠 차례. **D-16·D-17·D-18 답변 완료([39번](./39-tags-design.md), PR로 넘김):** `/tags` 글 수 묶음, 1편 태그 같게, 관련 태그 최대 5, 태그 OG, 태그 링크 44px, 팔레트 `tags` 그룹(별칭 보조 줄·초성). 시안 `site/tags.html`·`tag.html`·`tag-single.html`(생성기 `tools/build-tags-mockup.py`). Playwright 360/1280·실제 Chrome 확인. 모바일 실기기·라이트 테마·스크린 리더는 못 했다. **다음: 기획·개발 피드백 대기(D-16~D-19 모두 답함).**
 1. **(보류) 그 밖의 Phase 3 요청을 기다린다.** 요청이 오면 `CONTEXT.md` 4장의 확정 결정을 먼저 확인한다.
 2. 개발이 화면이 바뀌는 PR을 올리면 `yarn build` → `tools/review-impl.mjs` → 실제 Chrome으로 검토한다.
 3. 시안용 `site/og/*.png`(16개, 약 0.7MB)는 대표만 남기고 정리할 수 있다(급하지 않음).

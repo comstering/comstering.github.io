@@ -149,10 +149,10 @@
      검색 대상은 글(제목·설명·태그·카테고리·소제목). 인덱스는 처음 열 때 불러온다(실제 구현: dynamic import + /search-index.json) */
   var base = document.body.getAttribute("data-base") || "";
   var appSrc = document.currentScript && document.currentScript.src;
-  var INDEX = null;
+  var INDEX = null, TAGS = null;
   var loadIndex = function (cb) {
     if (INDEX) return cb();
-    var done = function () { INDEX = window.SEARCH_INDEX || []; cb(); };
+    var done = function () { INDEX = window.SEARCH_INDEX || []; TAGS = window.SEARCH_TAGS || []; cb(); };
     if (window.SEARCH_INDEX) return done();
     var el = document.createElement("script"); el.src = new URL("search-index.js", appSrc).href; el.onload = done; el.onerror = done; document.head.appendChild(el);
   };
@@ -171,26 +171,51 @@
       for (var k = 0; k < x.h.length; k++) if (x.h[k].toLowerCase().indexOf(q) > -1) return { s: 100, hit: x.h[k] };
       return null;
     };
+    var CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+    var chosung = function (s) { return s.split("").map(function (ch) { var c = ch.charCodeAt(0) - 44032; return c >= 0 && c <= 11171 ? CHO.charAt(Math.floor(c / 588)) : ch; }).join(""); };
+    var isJamo = function (s) { return /^[ㄱ-ㅎ]+$/.test(s); };
+    /* 태그(D-18): 이름 > 별칭 순으로 맞춘다. 한글 별칭은 초성(ㅋㅍㅌ)으로도 맞는다.
+       별칭으로 맞으면 보조 줄에 `별칭 → 정규 태그`를 보인다. 태그는 글 위에 최대 3개 */
+    var rankTag = function (t, q) {
+      var n = t.n.toLowerCase(), i = n.indexOf(q);
+      if (i === 0) return { s: n === q ? 400 : 300, alias: null };
+      if (i > 0) return { s: 250, alias: null };
+      for (var k = 0; k < t.a.length; k++) {
+        var a = t.a[k];
+        if (a.toLowerCase().indexOf(q) > -1 || (isJamo(q) && chosung(a).indexOf(q) > -1)) return { s: 200, alias: a };
+      }
+      return null;
+    };
     var render = function () {
       var q = input.value.trim().toLowerCase();
-      var list = INDEX || [];
-      if (!q) { items = list.slice().sort(function (a, b) { return a.d < b.d ? 1 : -1; }).slice(0, 5).map(function (x) { return { x: x, hit: null }; }); }
+      var list = INDEX || [], tagItems = [], tagTotal = 0, postItems;
+      if (!q) { postItems = list.slice().sort(function (a, b) { return a.d < b.d ? 1 : -1; }).slice(0, 5).map(function (x) { return { x: x, hit: null }; }); }
       else {
-        items = list.map(function (x) { var r = rank(x, q); return r && { x: x, hit: r.hit, s: r.s }; }).filter(Boolean)
+        var matched = (TAGS || []).map(function (t) { var r = rankTag(t, q); return r && { tag: t, alias: r.alias, s: r.s }; }).filter(Boolean)
+          .sort(function (a, b) { return b.s - a.s || b.tag.c - a.tag.c; });
+        tagTotal = matched.length; tagItems = matched.slice(0, 3);
+        postItems = list.map(function (x) { var r = rank(x, q); return r && { x: x, hit: r.hit, s: r.s }; }).filter(Boolean)
           .sort(function (a, b) { return b.s - a.s || (a.x.d < b.x.d ? 1 : -1); });
       }
+      items = tagItems.concat(postItems);
       sel = 0;
       if (!items.length) {
-        results.innerHTML = "<div class='palette__empty'>‘" + esc(input.value) + "’에 대한 글이 없습니다.<br><span class='mono' style='font-size:12px'>제목, 태그, 소제목으로 찾습니다. 다른 키워드나 영문 표기로 검색해 보세요.</span></div>";
+        results.innerHTML = "<div class='palette__empty'>‘" + esc(input.value) + "’에 대한 글이나 태그가 없습니다.<br><span class='mono' style='font-size:12px'>제목, 태그, 소제목으로 찾습니다. 한글 이름(카펜터)이나 초성(ㅋㅍㅌ)으로도 찾을 수 있습니다.</span></div>";
         input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); status.textContent = "검색 결과 없음"; return;
       }
-      var html = "<div class='palette__group' role='presentation'>" + (q ? "posts " + items.length : "recent") + "</div>";
-      items.forEach(function (it, i) {
-        var x = it.x;
+      var html = "";
+      if (tagItems.length) html += "<div class='palette__group' role='presentation'>tags " + tagTotal + "</div>";
+      tagItems.forEach(function (it, i) {
+        var t = it.tag;
+        html += "<a class='palette__item palette__item--tag' role='option' id='pi-" + i + "' href='" + base + "tag.html' aria-selected='" + (i === 0) + "'><span class='palette__item-main'><span class='palette__item-title'>#" + hl(t.n, q) + "</span>" + (it.alias ? "<span class='palette__item-sub'>" + hl(it.alias, q) + " → " + esc(t.n) + "</span>" : "") + "</span><span class='palette__item-meta'>" + t.c + "편</span></a>";
+      });
+      if (postItems.length) html += "<div class='palette__group' role='presentation'>" + (q ? "posts " + postItems.length : "recent") + "</div>";
+      postItems.forEach(function (it, j) {
+        var x = it.x, i = tagItems.length + j;
         html += "<a class='palette__item' role='option' id='pi-" + i + "' href='" + base + x.u + "' aria-selected='" + (i === 0) + "'><span class='palette__item-main'><span class='palette__item-title'>" + hl(x.t, q) + "</span>" + (it.hit ? "<span class='palette__item-sub'># " + hl(it.hit, q) + "</span>" : "") + "</span><span class='palette__item-meta'>" + esc(x.d) + " · " + esc(x.c.join(", ")) + "</span></a>";
       });
       results.innerHTML = html; input.setAttribute("aria-expanded", "true"); input.setAttribute("aria-activedescendant", "pi-0");
-      status.textContent = q ? "글 " + items.length + "개" : "최근 글 " + items.length + "편";
+      status.textContent = q ? (tagTotal ? "태그 " + tagTotal + "개, " : "") + "글 " + postItems.length + "개" : "최근 글 " + postItems.length + "편";
     };
     var move = function (d) {
       if (!items.length) return;

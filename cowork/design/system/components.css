@@ -721,3 +721,26 @@ dialog.lightbox::backdrop { background: var(--overlay); }
 .post-item__meta .meta-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-sm); }
 .series-index { list-style: none; padding: 0; margin-top: var(--s-8); border-top: 1px solid var(--line); }
 .side-all { margin-top: var(--s-3); }
+
+/* ==========================================================================
+   Phase 3 — 태그 (D-16·D-17·D-18, 디자인 39번)
+   ========================================================================== */
+.tag-groups { margin-top: var(--s-8); }
+.tag-group { margin-top: var(--s-8); }
+.tag-group:first-child { margin-top: 0; }
+.tag-group__head { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: var(--s-2); border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: var(--text-meta); font-weight: 600; color: var(--fg); }
+.tag-group__n { font-weight: 400; color: var(--mute); }
+.tag-links { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); margin-top: var(--s-1); font-family: var(--font-mono); font-size: var(--text-meta); }
+.tag-links a { display: inline-flex; align-items: center; min-height: var(--tap); color: var(--fg); transition: color var(--dur) var(--ease); }
+.tag-links a:hover { color: var(--accent); }
+.tag-posts { margin-top: var(--s-8); border-top: 1px solid var(--line); }
+.related-tags { margin-top: var(--s-12); }
+.tag-back { margin-top: var(--s-10); }
+.link-arrow--back::after { display: none; }
+.link-arrow--back::before { content: "←"; transition: transform var(--dur) var(--ease); }
+.link-arrow--back:hover::before { transform: translateX(-3px); }
+/* D-17: 사이드바·관련 태그 링크와 글 끝 #tag의 터치 영역 44px */
+.side-tags a { display: inline-flex; align-items: center; min-height: var(--tap); padding-block: 0; }
+.post-foot .tag { min-height: var(--tap); }
+/* D-18: 팔레트 태그 행 */
+.palette__item--tag .palette__item-title { font-family: var(--font-mono); font-weight: 500; }
