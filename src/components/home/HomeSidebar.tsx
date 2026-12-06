@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { TagButton } from "./TagButton";
 
@@ -10,8 +11,6 @@ export interface SidebarSeries {
   slug: string;
   title: string;
   count: number;
-  /** 시리즈 첫 글 */
-  firstPostId: string;
 }
 export interface SidebarTag {
   name: string;
@@ -52,12 +51,18 @@ export const HomeSidebar = ({ popular, series, tags }: HomeSidebarProps) => (
             <li key={item.slug} className="feat-row">
               <span className="feat-row__year">{item.count}편</span>
               <span className="feat-row__title">
-                <Link href={`/posts/${item.firstPostId}`}>{item.slug}</Link>
+                <Link href={`/series/${item.slug}`}>{item.slug}</Link>
               </span>
               <span className="feat-row__metric">{item.title}</span>
             </li>
           ))}
         </ul>
+        <p className="side-all">
+          <Link href="/series" className="link-arrow--mute">
+            all series
+            <ArrowRight aria-hidden size={14} />
+          </Link>
+        </p>
       </section>
     )}
 

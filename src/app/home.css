@@ -126,56 +126,6 @@
   font-weight: 500;
   line-height: 1.5;
 }
-.feat-list {
-  margin-top: 8px;
-  border-top: 1px solid var(--line);
-}
-.feat-row {
-  position: relative;
-  display: grid;
-  grid-template-columns: 44px 1fr;
-  gap: 2px 16px;
-  align-items: baseline;
-  padding-block: 16px;
-  border-bottom: 1px solid var(--line);
-}
-.feat-row__year {
-  font-family: var(--font-mono);
-  font-size: var(--text-cap);
-  color: var(--mute);
-}
-.feat-row__title {
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  transition: color var(--dur) var(--ease);
-}
-.feat-row__title a {
-  display: block;
-  margin-block: -10px;
-  padding-block: 10px;
-}
-.feat-row__title a::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-.feat-row__metric {
-  grid-column: 2;
-  font-family: var(--font-mono);
-  font-size: var(--text-meta);
-  color: var(--mute);
-}
-.feat-row:hover .feat-row__title {
-  color: var(--accent);
-}
-.feat-row:has(a:focus-visible) {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: var(--radius-sm);
-}
-.feat-row a:focus-visible {
-  outline: none;
-}
 .side-tags {
   display: flex;
   flex-wrap: wrap;

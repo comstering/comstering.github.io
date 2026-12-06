@@ -14,6 +14,7 @@ type PostListItemProps = {
     | "categories"
     | "tags"
     | "draft"
+    | "series"
     | "seriesOrder"
     | "seriesLabel"
     | "seriesTotal"
@@ -29,6 +30,7 @@ export const PostListItem = ({ post, compact = false }: PostListItemProps) => {
     categories,
     tags,
     draft,
+    series,
     seriesOrder,
     seriesLabel,
     seriesTotal,
@@ -46,11 +48,17 @@ export const PostListItem = ({ post, compact = false }: PostListItemProps) => {
       <p className="flex flex-wrap gap-x-3 font-mono text-xs text-mute">
         <time dateTime={date}>{date}</time>
         <span className="text-fg">{categories.join(", ")}</span>
-        {seriesLabel && (
-          <span>
-            series {seriesLabel} {seriesOrder}/{seriesTotal}
-          </span>
-        )}
+        {seriesLabel &&
+          (series ? (
+            // 시리즈 페이지로 가는 링크. 행 전체를 덮는 제목 링크보다 위에 둔다(.meta-link)
+            <Link href={`/series/${series}`} className="meta-link">
+              series {seriesLabel} {seriesOrder}/{seriesTotal}
+            </Link>
+          ) : (
+            <span>
+              series {seriesLabel} {seriesOrder}/{seriesTotal}
+            </span>
+          ))}
         {draft && <span className="text-warn">draft</span>}
       </p>
       <h3

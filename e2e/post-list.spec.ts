@@ -15,8 +15,11 @@ test("홈 목록: 링크 이름은 제목뿐이고 행 어디를 눌러도 글�
     await expect(link, `행 ${i} 링크`).toHaveCount(1);
     const title = (await row.locator("h3").textContent())?.trim();
     expect((await link.textContent())?.trim()).toBe(title);
-    // 행 안에 다른 링크는 없다(태그·설명은 링크가 아니다)
-    await expect(row.locator("a")).toHaveCount(1);
+    // 행 안의 다른 링크는 시리즈 메타(`series eks 3/5` → /series/<slug>)뿐이다(태그·설명은 링크가 아니다)
+    const others = row.locator("a:not(h3 a)");
+    const hasSeries = (await row.locator("p").first().textContent())?.includes("series ");
+    await expect(others, `행 ${i} 추가 링크`).toHaveCount(hasSeries ? 1 : 0);
+    if (hasSeries) await expect(others).toHaveAttribute("href", /^\/series\/[a-z0-9-]+$/);
   }
 
   // 설명 글자를 눌러도 이동한다(::before가 행 전체를 덮는다)
@@ -48,7 +51,7 @@ test("관련 글 목록도 링크 이름이 제목뿐이다", async ({ page }) =
   await expect(rows).toHaveCount(3);
   for (let i = 0; i < 3; i += 1) {
     const title = (await rows.nth(i).locator("h3").textContent())?.trim();
-    await expect(rows.nth(i).locator("a")).toHaveText(title!);
+    await expect(rows.nth(i).locator("h3 a")).toHaveText(title!);
   }
 });
 
