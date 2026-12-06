@@ -5,9 +5,11 @@ title: comstering.github.io 전체 기획서 (마스터 PRD)
 status: active
 owner: comstering
 created: 2026-10-27
-updated: 2026-11-08
-related: [PRD-005]
+updated: 2026-12-06
+related: [PRD-005, PRD-006]
 changelog:
+  - 2026-12-06 AdSense 재도입을 Phase 3와 분리해 PRD-006(draft)으로 기획. F-SE-09를 보류에서 별도 기획으로 이동
+  - 2026-12-06 PRD-005 approved: 시리즈 페이지 F-SR-05 확정(`/series` 목록 포함), 태그·시리즈 페이지 모두 색인
   - 2026-11-08 v2.3 Phase 2 내용을 archive/phase-2_summary.md로 요약 보관하고 본문에서 정리(PRD-004 원문 삭제). 4.1 Phase 2 기능표 제거, 현재 상태·IA·로드맵 갱신
   - 2026-11-08 v2.2 Phase 2 완료. Phase 3 기획 PRD-005(review) 작성. 커스텀 도메인 결정(github.io 유지), 영문 About 보류로 이동, 시리즈 페이지 F-SR-05 신설, 4.4 수용 기준을 PRD-005로 넘김
   - 2026-11-08 6.2의 홈 문구 인용을 "실행해 본 것만 기록합니다"로 정정(PRD-004 changelog)
@@ -67,7 +69,7 @@ changelog:
 | 항목 | 상태 |
 | --- | --- |
 | 완료 | Phase 0 안정화, Phase 1 읽기 경험, Phase 2 포트폴리오(2026-11-08). 상세는 archive 요약본 |
-| 진행 중 | Phase 3 탐색([PRD-005](./005_discovery_search-and-tags.md), review). 작성자 결정 2건(D1 시리즈 페이지, D2 1편 태그 색인) 대기 |
+| 진행 중 | Phase 3 탐색([PRD-005](./005_discovery_search-and-tags.md), approved 2026-12-06). 디자인 D-16~D-18 시안 대기, D-19(시리즈) 완료 |
 | 스택 | Next.js 16 App Router 정적 export, React 19, Tailwind v4, GitHub Pages, GitHub Actions(CI 품질 게이트 + 자동 배포) |
 | 페이지 | 홈(`/`), 글 상세(`/posts/[id]`), About(`/about`, `/resume.pdf`), 404, `/rss.xml`, `/sitemap.xml`, `/search-index.json` |
 | 알려진 예외 | 없음(About 성능 예외는 Phase 2에서 해제) |
@@ -83,7 +85,7 @@ flowchart TD
     about["About<br/>/about"]
     resume["resume.pdf<br/>About 인쇄본"]
     tags["태그 (Phase 3)<br/>/tags · /tags/[tag]"]
-    series["시리즈 (Phase 3, D1)<br/>/series/[slug]"]
+    series["시리즈 (Phase 3)<br/>/series · /series/[slug]"]
     home --> post & tags & series
     post --> tags & series
     header(("헤더 about")) --> about
@@ -114,7 +116,7 @@ Phase 0~2에서 끝난 기능(F-GL-01~04, F-HM-01~04·06, F-PO-01~12, F-SE-01~08
 | F-SR-04 | 태그 페이지 | `/tags`(글 수), `/tags/[tag]`. 별칭은 검색에서만 쓰고 별칭 URL은 만들지 않음 | P0 |
 | F-SR-01 (보완) | 태그 링크 연결 | 홈 사이드바·글 상세 태그 → 태그 페이지, 검색 팔레트에 태그 결과 그룹 | P0 |
 | F-SR-03 | 한글 검색 | 별칭 사전(`tags.yaml`에 한글 별칭), 초성 검색, 띄어쓰기·하이픈 정규화 | P1 |
-| F-SR-05 | 시리즈 페이지 (신규, 2026-11-08) | `/series/[slug]`: 시리즈 제목·소개·편 목록. 작성자 결정 대기(PRD-005 D1) | P1 |
+| F-SR-05 | 시리즈 페이지 (신규) | `/series` 목록, `/series/[slug]`, 글 메타 시리즈 링크. 작성자 결정으로 넣음(2026-12-06) | P1 |
 | F-HM-05 | 페이지네이션 | 글 30편 초과 시 도입. 지금 14편이라 Phase 3에서는 하지 않음 | P2 |
 
 ### 4.3 보류
@@ -125,7 +127,7 @@ Phase 0~2에서 끝난 기능(F-GL-01~04, F-HM-01~04·06, F-PO-01~12, F-SE-01~08
 | F-PJ-03 | 프로젝트 상세 | About 설명·불릿과 대부분 같음 |
 | F-PO-09 (보완) | 글 → 경력 연결(`relatedProject`) | 폐기(2026-11-02). About과 블로그는 서로 링크하지 않음 |
 | F-AB-05 | 영문 About | `/en/about` + 영문 PDF. 작성자 "나중에 결정"(2026-11-08). 다시 볼 조건: 해외 채용 지원 계획이 생길 때 |
-| F-SE-09 | AdSense | 지금은 제거. 재도입 조건: 글 상세 본문 하단 1곳만, 광고 포함 상태에서 5.1 차단선 유지, 홈·About에는 노출 안 함. `ads.txt`·계정은 유지 |
+| F-SE-09 | AdSense | 보류 해제 → [PRD-006](./006_platform_adsense.md)(draft, Phase 3와 별도). 글 상세 하단 수동 광고 1개, `/privacy` 동반 |
 
 ### 4.4 Phase 3 수용 기준
 
@@ -242,7 +244,7 @@ flowchart LR
 | 글 끝 반응(Giscus reactions 활용) | 독자 피드백 | 하 |
 | 뉴스레터(Buttondown 등 무료) | 재방문 채널. 구독 수요 확인 후 | 중 |
 | Mermaid 다이어그램 본문 지원(빌드 타임 SVG) | 아키텍처 글 가독성. 글에 필요할 때만 | 중 |
-| AdSense 재도입 검토 | 4.3 F-SE-09 조건 | 하 |
+| AdSense 재도입 | PRD-006으로 기획 중 | 중 |
 
 ## 8. 리스크·열린 결정
 
