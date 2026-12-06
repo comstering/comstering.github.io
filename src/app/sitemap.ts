@@ -1,4 +1,4 @@
-import { getSeriesList, getSortedPostsData } from "@/lib/posts";
+import { getSeriesList, getSortedPostsData, getTagList } from "@/lib/posts";
 import { ABOUT_LAST_MODIFIED, SITE_URL } from "@/lib/site";
 import type { MetadataRoute } from "next";
 
@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getSortedPostsData().filter((post) => !post.draft);
   const modified = (post: (typeof posts)[number]) => post.date;
   const seriesList = getSeriesList();
+  const tagList = getTagList();
 
   // 빌드 시각을 쓰지 않는다: 같은 콘텐츠면 같은 sitemap이 나온다.
   const latest = posts.reduce(
@@ -39,6 +40,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
           },
         ]
       : []),
+    // 태그도 모두 색인한다(D2): 1편뿐인 태그 페이지도 sitemap에 넣는다. 수정일은 그 태그 최신 글 날짜
+    ...(tagList.length > 0
+      ? [
+          {
+            url: `${SITE_URL}/tags`,
+            lastModified: latest,
+            changeFrequency: "monthly" as const,
+            priority: 0.6,
+          },
+        ]
+      : []),
+    ...tagList.map((tag) => ({
+      url: `${SITE_URL}/tags/${tag.name}`,
+      lastModified: posts.find((post) => post.tags.includes(tag.name))?.date ?? latest,
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
+    })),
     ...seriesList.map((series) => ({
       url: `${SITE_URL}/series/${series.slug}`,
       lastModified: series.lastDate,

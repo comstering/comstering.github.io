@@ -3,6 +3,7 @@ import {
   frontmatterSchema,
   seriesRegistrySchema,
 } from "../src/lib/content/schema";
+import { checkTagRegistry } from "../src/lib/content/registry";
 
 // 브라우저 없이 frontmatter 규칙만 검사한다(PRD-003 PR-9 수용 기준 3).
 const valid = {
@@ -46,6 +47,18 @@ test("categories는 1~2개, 중복 금지", () => {
     "중복",
   );
   expect(messages({ ...valid, categories: ["devops"] }).length).toBeGreaterThan(0);
+});
+
+test("tags.yaml: URL에 못 쓰는 태그 이름, 중복·충돌 별칭은 빌드 실패(PRD-005 4.3)", () => {
+  expect(checkTagRegistry({ kubernetes: ["k8s"], "custom-networking": ["custom networking"], iac: ["IaC"] })).toEqual([]);
+  // 대문자·공백·점은 URL에 그대로 못 쓴다
+  expect(checkTagRegistry({ Kubernetes: [] }).join()).toContain("소문자 영문·숫자·하이픈");
+  expect(checkTagRegistry({ "next js": [] }).join()).toContain("소문자 영문·숫자·하이픈");
+  expect(checkTagRegistry({ "next.js": [] }).length).toBe(1);
+  // 같은 별칭이 두 정규 태그에
+  expect(checkTagRegistry({ kubernetes: ["k8s"], karpenter: ["K8S"] }).join()).toContain("동시에");
+  // 별칭이 다른 정규 태그 이름과 같다
+  expect(checkTagRegistry({ eks: [], kubernetes: ["eks"] }).join()).toContain("다른 정규 태그");
 });
 
 test("series label은 8자 이하", () => {

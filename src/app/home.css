@@ -126,25 +126,3 @@
   font-weight: 500;
   line-height: 1.5;
 }
-.side-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 12px;
-  margin-top: 8px;
-  font-family: var(--font-mono);
-  font-size: var(--text-meta);
-}
-.side-tags button {
-  min-height: var(--tap);
-  padding-block: 10px;
-  color: var(--mute);
-  cursor: pointer;
-  transition: color var(--dur) var(--ease);
-}
-.side-tags button:hover {
-  color: var(--accent);
-}
-.side-tags small {
-  margin-left: 3px;
-  font-size: 11px;
-}
