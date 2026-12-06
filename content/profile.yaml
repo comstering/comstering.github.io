@@ -15,15 +15,44 @@ intro:
   - 안정적인 시스템 운영을 위한 아키텍처를 고민하며, 다양한 직군과의 원활하게 소통하기 위해 기술적 지식을 넘어 도메인 전반을 이해하려고 노력합니다. 최선의 해결책을 찾기 위해 기록하고 공유하며 팀과 함께 성장하는 문화를 지향합니다.
 skills:
   - group: platform
-    items: [Kubernetes, EKS, Karpenter, Helm, Docker, Kubernetes Operator, Istio, Cilium, Hubble, Kiali]
+    items:
+      [
+        Kubernetes,
+        EKS,
+        Karpenter,
+        Helm,
+        Docker,
+        Kubernetes Operator,
+        Istio,
+        Cilium,
+        Hubble,
+        Kiali,
+      ]
   - group: cloud · iac
     items: [AWS, Cloudflare, Terraform]
   - group: ci/cd · workflow
     items: [GitHub Actions (ARC), Argo Workflows, Argo CD, GitOps, Temporal]
   - group: data · messaging
-    items: [Kafka, Kafka Connect, Debezium, Schema Registry, MongoDB, PostgreSQL, MySQL]
+    items:
+      [
+        Kafka,
+        Kafka Connect,
+        Debezium,
+        Schema Registry,
+        MongoDB,
+        PostgreSQL,
+        MySQL,
+      ]
   - group: auth · security
-    items: [Keycloak, Okta, OAuth 2.0 / OIDC, JWT, OAuth2 Proxy, External Secrets Operator]
+    items:
+      [
+        Keycloak,
+        Okta,
+        OAuth 2.0 / OIDC,
+        JWT,
+        OAuth2 Proxy,
+        External Secrets Operator,
+      ]
   - group: backend
     items: [Kotlin, Spring Boot]
   - group: observability
@@ -41,8 +70,12 @@ education:
       - Software Engineering
       - Security
 certifications:
+  - name: "AWS Certified Solutions Architect – Associate"
+    issuer: Amazon Web Services Training and Certification
+    date: 2026-12
+    verifyUrl: https://www.credly.com/badges/111a6dbb-98b6-4651-9562-0a3a03e3e9fd/public_url
   - name: "HashiCorp Certified: Terraform Associate (004)"
-    issuer: HashiCorp
+    issuer: IBM Professional Certification
     date: 2026-04
     verifyUrl: https://www.credly.com/badges/476460b7-b5dc-4918-804e-ea3a169435d2/public_url
   - name: 정보처리기사 (Engineer Information Processing)
