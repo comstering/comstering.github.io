@@ -1,6 +1,6 @@
 ---
 title: "AWS Certified Solutions Architect – Associate 자격증 취득 후기"
-description: "AWS 5년, DevOps 2년 반 경력으로 이틀, 4시간 공부해 SAA에 한 번에 합격했다. 실무 경험이 시험에서 어디까지 통했는지와 응시 과정을 정리한다."
+description: "SAA 시험으로 AWS 지식을 점검하고 결과를 정리한다"
 date: "2026-12-05"
 categories: [infra]
 tags: [aws, solutions-architect, associate, certification]
