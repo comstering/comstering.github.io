@@ -256,6 +256,73 @@ export const getSeriesList = (): SeriesSummary[] =>
           : 1,
     );
 
+// 태그 페이지용(PRD-005 5.1·5.2, 디자인 39번). 글 수는 draft를 뺀 공개 글 기준이다.
+export interface TagSummary {
+  name: string;
+  /** 이 태그가 달린 공개 글 수 */
+  count: number;
+}
+
+export interface TagPageData extends TagSummary {
+  /** 최신순 */
+  posts: PostMetadata[];
+  /** 같은 글에 함께 쓰인 횟수 순, 최대 5개(count는 그 태그의 전체 글 수) */
+  related: TagSummary[];
+}
+
+const RELATED_LIMIT = 5;
+
+const publishedPosts = (): PostMetadata[] =>
+  getSortedPostsData().filter((post) => !post.draft);
+
+// 공개 글이 1편 이상인 태그. 글 수 내림차순, 같으면 이름순
+export const getTagList = (): TagSummary[] => {
+  const counts = new Map<string, number>();
+  for (const post of publishedPosts()) {
+    for (const tag of post.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+  }
+  return Array.from(counts, ([name, count]) => ({ name, count })).sort(
+    (a, b) => b.count - a.count || (a.name < b.name ? -1 : 1),
+  );
+};
+
+// 글 수가 같은 태그끼리 묶는다(많은 순). 묶음 안은 이름순
+export const getTagGroups = (): { count: number; tags: TagSummary[] }[] => {
+  const groups = new Map<number, TagSummary[]>();
+  for (const tag of getTagList()) {
+    groups.set(tag.count, [...(groups.get(tag.count) ?? []), tag]);
+  }
+  return Array.from(groups, ([count, tags]) => ({ count, tags })).sort(
+    (a, b) => b.count - a.count,
+  );
+};
+
+export const getTagPage = (name: string): TagPageData | null => {
+  const posts = publishedPosts().filter((post) => post.tags.includes(name));
+  if (posts.length === 0) return null;
+
+  const totals = new Map(getTagList().map((tag) => [tag.name, tag.count]));
+  const together = new Map<string, number>();
+  for (const post of posts) {
+    for (const tag of post.tags) {
+      if (tag !== name) together.set(tag, (together.get(tag) ?? 0) + 1);
+    }
+  }
+  const related = Array.from(together, ([tag, times]) => ({
+    name: tag,
+    count: totals.get(tag) ?? 0,
+    times,
+  }))
+    .sort(
+      (a, b) =>
+        b.times - a.times || b.count - a.count || (a.name < b.name ? -1 : 1),
+    )
+    .slice(0, RELATED_LIMIT)
+    .map(({ name: tag, count }) => ({ name: tag, count }));
+
+  return { name, count: posts.length, posts, related };
+};
+
 export interface SeriesInfo {
   slug: string;
   label: string;

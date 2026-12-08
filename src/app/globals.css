@@ -497,6 +497,40 @@ body {
   outline: none;
 }
 
+/* 태그 링크 모음(홈 사이드바, 태그 상세의 관련 태그 공용) */
+.side-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+}
+.side-tags button {
+  min-height: var(--tap);
+  padding-block: 10px;
+  color: var(--mute);
+  cursor: pointer;
+  transition: color var(--dur) var(--ease);
+}
+.side-tags button:hover {
+  color: var(--accent);
+}
+.side-tags a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--mute);
+  transition: color var(--dur) var(--ease);
+}
+.side-tags a:hover {
+  color: var(--accent);
+}
+.side-tags small {
+  margin-left: 3px;
+  font-size: 11px;
+}
+
 /* 글 상단 바: 목차(sticky/inline) + 시리즈 박스 (시안 components.css .toc / .series / .post-tools) */
 .num {
   font-variant-numeric: tabular-nums;

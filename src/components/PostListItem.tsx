@@ -5,6 +5,8 @@ import { cn } from "@/lib/cn";
 type PostListItemProps = {
   /** 태그를 숨기는 간결한 목록 (404 등) */
   compact?: boolean;
+  /** 태그를 4개로 줄이지 않고 모두 보인다(태그 상세: 지금 보는 태그가 항상 보여야 한다) */
+  allTags?: boolean;
   post: Pick<
     PostMetadata,
     | "id"
@@ -21,7 +23,11 @@ type PostListItemProps = {
   >;
 };
 
-export const PostListItem = ({ post, compact = false }: PostListItemProps) => {
+export const PostListItem = ({
+  post,
+  compact = false,
+  allTags = false,
+}: PostListItemProps) => {
   const {
     id,
     title,
@@ -84,7 +90,7 @@ export const PostListItem = ({ post, compact = false }: PostListItemProps) => {
       </p>
       {!compact && tags?.length > 0 && (
         <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs text-mute">
-          {tags.slice(0, 4).map((tag) => (
+          {(allTags ? tags : tags.slice(0, 4)).map((tag) => (
             <li key={tag}>#{tag}</li>
           ))}
         </ul>

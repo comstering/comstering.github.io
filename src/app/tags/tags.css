@@ -1,0 +1,54 @@
+/* 태그 목록·상세 (디자인 39번, 시안 components.css "Phase 3 — 태그") */
+
+.tag-groups {
+  margin-top: 32px;
+}
+.tag-group {
+  margin-top: 32px;
+}
+.tag-group:first-child {
+  margin-top: 0;
+}
+.tag-group__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  font-weight: 600;
+}
+.tag-group__n {
+  color: var(--mute);
+  font-weight: 400;
+}
+.tag-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+}
+.tag-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--fg);
+  transition: color var(--dur) var(--ease);
+}
+.tag-links a:hover {
+  color: var(--accent);
+}
+
+.tag-posts {
+  margin-top: 32px;
+}
+.related-tags {
+  margin-top: 48px;
+}
+.tag-back {
+  margin-top: 40px;
+}

@@ -147,6 +147,12 @@ comstering.github.io 디자인 시스템 (v1.4, Phase 2 반영). UI를 만들거
 - **`.meta-link`:** 행 전체를 덮는 제목 링크 오버레이보다 위(`position: relative; z-index: 1`), 터치 영역 44px(`padding-block: 14px; margin-block: -14px`), 평소 mute, hover accent + 밑줄, 포커스 링.
 - **SEO:** 모든 시리즈 페이지를 색인한다(`noindex`·sitemap 제외 없음, 작성자 결정 D2).
 
+### 태그 (PRD-005, 디자인 39번)
+- **`/tags`:** 읽기 폭(사이드바 없음). h1 `tags`, 리드 `글 N편 · 태그 M개. 글이 많은 태그부터 보여 줍니다.` 글 수 묶음(`8편` … `1편`, 많은 순)을 `<section>`+`h2`로 나누고, 묶음 제목 오른쪽에 그 묶음의 태그 수(`10 tags`). 묶음 안은 이름순, 링크 `#태그`(mono, 행 높이 44px, `.tag-links a`). **1편 태그도 다른 태그와 같게 보인다**(흐리게 하면 대비가 AA 아래).
+- **`/tags/[tag]`:** 경로 `~ / tags / <태그>`, h1 `#<태그>`(`#`만 mute), 리드 `N개의 글`, 글 목록은 홈과 같은 항목(사이드바 없음, **태그는 줄이지 않고 모두 보인다**). 6편 이상이고 연도가 둘 이상이면 연도 머리, 목록 `h2`는 `sr-only`. 아래 `related tags`(같은 글에 함께 쓰인 횟수 순 최대 5개, `#eks 6`처럼 그 태그의 전체 글 수, 없으면 블록 생략)와 `← all tags`.
+- **글 수는 draft를 뺀 공개 글 기준.** 모든 태그 페이지를 색인한다(`noindex`·sitemap 제외 없음, D2). OG는 `renderOg`: 제목 `#태그`, 위 오른쪽 `tags`, 아래 줄 `tag · N posts · 함께 쓰인 태그 3개`. `/tags`는 `N tags · M posts`.
+- **`tags.yaml` 검증(빌드 실패):** 태그 이름은 소문자 영문·숫자·하이픈만(URL), 같은 별칭을 두 태그에, 별칭이 다른 정규 태그 이름과 같은 경우.
+
 ### 헤더 검색 팔레트
 - **버튼:** 헤더 `search ⌘K`(높이 36px, `line-strong` 테두리, hover `accent`). 768px 미만은 아이콘만(36px, 터치 영역은 `::after`로 46px). 접근 가능한 이름 `검색 (search)`(보이는 글자 `search`를 이름에 포함), `aria-keyshortcuts="Meta+K Control+K"`.
 - **여는 법:** `⌘K`/`Ctrl+K`, `/`(입력란 밖에서). 열면 입력란 포커스와 포커스 트랩, 닫으면 열기 전 위치로 복귀(단축키로 열었으면 본문).

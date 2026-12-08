@@ -1,6 +1,6 @@
 // `yarn build` 산출물(out/) 검사. 하나라도 어긋나면 비정상 종료한다.
 //   1) 모든 글 HTML의 og:image 경로가 out/ 안에 실제로 존재
-//   2) rss.xml / sitemap.xml 이 올바른 XML이고, 항목 수가 발행된 글 수(+시리즈 페이지)와 일치(search-index.json도 글 수·모양·크기)
+//   2) rss.xml / sitemap.xml 이 올바른 XML이고, 항목 수가 발행된 글 수(+시리즈·태그 페이지)와 일치(search-index.json도 글 수·모양·크기)
 //   3) 산출물에 adsbygoogle 문자열이 없음 (AdSense 제거 유지)
 //   4) 빌드 CSS에 무효가 된 font 단축 속성이 없음 (`font:400 var(--x),var(--y)`)
 //   5) 글 본문 이미지가 모두 변환본(/_img)이고 파일이 있으며 200KB 이하, width·height 지정 (G1-5)
@@ -100,13 +100,28 @@ const seriesFiles = fs.existsSync(seriesDir)
   : [];
 const seriesUrls = seriesFiles.length > 0 ? seriesFiles.length + 1 : 0;
 
+// 태그 페이지(PRD-005 D2): /tags 목록과 /tags/<태그> 모두 색인한다. 1편뿐인 태그도 `noindex` 없이 sitemap에 넣는다
+const tagsDir = path.join(OUT, "tags");
+const tagFiles = fs.existsSync(tagsDir)
+  ? fs.readdirSync(tagsDir).filter((file) => file.endsWith(".html"))
+  : [];
+const tagUrls = tagFiles.length > 0 ? tagFiles.length + 1 : 0;
+
 checkXml("sitemap.xml", (xml) => {
   const urls = countMatches(xml, /<url>/g);
   // 홈 + About + 글 + (시리즈 목록 + 시리즈 페이지)
-  if (urls !== postFiles.length + 2 + seriesUrls) {
+  if (urls !== postFiles.length + 2 + seriesUrls + tagUrls) {
     fail(
-      `sitemap.xml: URL ${urls}개, 글 ${postFiles.length}개 + 홈·About 2개 + 시리즈 ${seriesUrls}개로 일치해야 합니다`,
+      `sitemap.xml: URL ${urls}개, 글 ${postFiles.length}개 + 홈·About 2개 + 시리즈 ${seriesUrls}개 + 태그 ${tagUrls}개로 일치해야 합니다`,
     );
+  }
+  for (const file of tagFiles) {
+    const tag = file.replace(/\.html$/, "");
+    if (!xml.includes(`${SITE_URL}/tags/${tag}<`)) fail(`sitemap.xml: /tags/${tag}가 없습니다`);
+    if (!fs.existsSync(path.join(OUT, "tags", tag, "og.png"))) fail(`tags/${tag}: og.png가 없습니다`);
+    if (/<meta name="robots" content="[^"]*noindex/.test(read("tags", file))) {
+      fail(`tags/${file}: noindex가 있습니다(모든 태그 페이지를 색인합니다, PRD-005 D2)`);
+    }
   }
   for (const file of seriesFiles) {
     const slug = file.replace(/\.html$/, "");

@@ -6,7 +6,9 @@
         "/index.html",
         "/posts/bitnami-helm-chart-contribute.html",
         "/about.html",
-        "/series/eks-from-scratch.html"
+        "/series/eks-from-scratch.html",
+        "/tags.html",
+        "/tags/kubernetes.html"
       ],
       "numberOfRuns": 3,
       "settings": {
