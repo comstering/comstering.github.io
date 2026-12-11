@@ -136,3 +136,18 @@ test("없는 태그는 404다", async ({ request }) => {
   const response = await request.get("/tags/no-such-tag");
   expect(response.status()).toBe(404);
 });
+
+// PR-27(디자인 39번 D-17): 글 끝 #tag는 태그 페이지 링크(44px). 목록 항목의 #tag는 링크가 아니다.
+test("글 상세 끝 태그는 /tags/<태그> 링크이고 높이가 44px 이상이다", async ({ page }) => {
+  await page.goto("/");
+  const first = (await page.locator("a[href^='/posts/']").first().getAttribute("href"))!;
+  await page.goto(first);
+  const links = page.locator("ul.post-tags a");
+  const n = await links.count();
+  expect(n).toBeGreaterThan(0);
+  const text = (await links.first().textContent())!;
+  await expect(links.first()).toHaveAttribute("href", `/tags/${text.slice(1)}`);
+  expect((await links.first().boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  await links.first().click();
+  await expect(page.locator("h1")).toHaveText(text);
+});

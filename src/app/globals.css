@@ -506,16 +506,6 @@ body {
   font-family: var(--font-mono);
   font-size: var(--text-meta);
 }
-.side-tags button {
-  min-height: var(--tap);
-  padding-block: 10px;
-  color: var(--mute);
-  cursor: pointer;
-  transition: color var(--dur) var(--ease);
-}
-.side-tags button:hover {
-  color: var(--accent);
-}
 .side-tags a {
   display: inline-flex;
   align-items: center;
@@ -529,6 +519,25 @@ body {
 .side-tags small {
   margin-left: 3px;
   font-size: 11px;
+}
+
+/* 글 끝 태그 링크(디자인 39번 D-17: 높이 44px, hover accent, 글자 13px) */
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+}
+.post-tags a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--mute);
+  transition: color var(--dur) var(--ease);
+}
+.post-tags a:hover {
+  color: var(--accent);
 }
 
 /* 글 상단 바: 목차(sticky/inline) + 시리즈 박스 (시안 components.css .toc / .series / .post-tools) */

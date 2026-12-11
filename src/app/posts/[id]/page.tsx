@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import GiscusComments from "@/components/GiscusComment";
 import { PostContent } from "@/components/PostContent";
 import { PostToc } from "@/components/PostToc";
@@ -116,10 +117,10 @@ const PostPage = async ({ params }: { params: Promise<{ id: string }> }) => {
 
       <footer className="mt-16 space-y-12">
         {post.tags.length > 0 && (
-          <ul className="flex flex-wrap gap-x-3 font-mono text-cap text-mute">
+          <ul className="post-tags">
             {post.tags.map((tag) => (
-              <li key={tag} className="inline-flex min-h-8 items-center">
-                #{tag}
+              <li key={tag}>
+                <Link href={`/tags/${tag}`}>#{tag}</Link>
               </li>
             ))}
           </ul>

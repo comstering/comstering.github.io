@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SectionHead } from "@/components/ui/SectionHead";
-import { TagButton } from "./TagButton";
 
 export interface SidebarPopular {
   id: string;
@@ -72,10 +71,19 @@ export const HomeSidebar = ({ popular, series, tags }: HomeSidebarProps) => (
         <ul className="side-tags">
           {tags.map((tag) => (
             <li key={tag.name}>
-              <TagButton name={tag.name} count={tag.count} />
+              <Link href={`/tags/${tag.name}`}>
+                #{tag.name}
+                <small>{tag.count}</small>
+              </Link>
             </li>
           ))}
         </ul>
+        <p className="side-all">
+          <Link href="/tags" className="link-arrow--mute">
+            all tags
+            <ArrowRight aria-hidden size={14} />
+          </Link>
+        </p>
       </section>
     )}
   </div>

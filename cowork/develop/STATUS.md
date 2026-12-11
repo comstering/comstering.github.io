@@ -1,6 +1,6 @@
 # 개발 진행 현황
 
-_최종 갱신: 2026-11-08 · 기준 커밋 `23b6d23`(main, #76 머지) · Phase 2 개발 완료·보관_
+_최종 갱신: 2026-12-11 · 기준 커밋 `23b6d23`(main, #76 머지) · Phase 2 개발 완료·보관_
 
 이 문서는 **지금 진행 중인 Phase의 상태와 다음 작업**만 담는다. 끝난 Phase는 [archive](./archive/README.md)에 요약돼 있다(Phase 0 안정화, Phase 1 읽기 경험, Phase 2 포트폴리오).
 
@@ -11,7 +11,7 @@ _최종 갱신: 2026-11-08 · 기준 커밋 `23b6d23`(main, #76 머지) · Phase
 | Phase 0 안정화 (PRD-002) | 완료. [요약](./archive/phase0-summary.md) |
 | Phase 1 읽기 경험 (PRD-003) | 완료. [요약](./archive/phase1-summary.md) |
 | Phase 2 포트폴리오 (PRD-004) | **개발 완료(PR-18~25, #60~#76).** [요약](./archive/phase2-summary.md). 게이트 G2-2~G2-8 통과, **G2-1(5초 테스트)은 작성자 몫으로 대기** |
-| Phase 3 탐색·확장 (PRD-005, `approved`) | **진행 중.** PR-29(시리즈) ✅ #85. **PR-26(태그 목록·상세) PR 오픈(브랜치 `feat/pr-26-tags`).** 다음 PR-27(태그 링크: 홈 사이드바 버튼 → 링크, 글 끝 `#tag`, 디자인 39번), PR-28(한글 검색·팔레트 태그 그룹), PR-30(SEO·게이트·문서) |
+| Phase 3 탐색·확장 (PRD-005, `approved`) | **진행 중.** PR-29(시리즈) ✅ #85, PR-26(태그 목록·상세) ✅ #86. **PR-27(태그 링크) PR 오픈(브랜치 `feat/pr-27-tag-links-links`).** 다음 PR-28(한글 검색·팔레트 태그 그룹), PR-30(SEO·게이트·문서) |
 | 지금 막힌 것 | 없음. 개발이 기다리는 것은 기획의 Phase 3 PRD와 아래 "사용자(작성자) 작업" |
 
 ## 다음 작업 (새 세션은 여기서 시작)
@@ -53,6 +53,7 @@ _최종 갱신: 2026-11-08 · 기준 커밋 `23b6d23`(main, #76 머지) · Phase
 
 | 날짜 | 한 일 | 남은 일 / 다음 첫 명령 |
 | --- | --- | --- |
+| 2026-12-11 | **Phase 3 PR-27(태그 링크 연결) 구현·PR 오픈.** ① 홈 사이드바 태그 `TagButton`(버튼, 팔레트 열기) → `<Link href="/tags/<태그>">`, 블록 끝 `all tags →`(`.side-all`), `TagButton.tsx` 삭제, `.side-tags button` CSS 제거 ② 글 상세 끝 `#tag`를 `/tags/<태그>` 링크로(`.post-tags a`, 높이 44px, 13px, hover accent; 접근 가능한 이름은 `#태그` 그대로) ③ 글 목록 항목 `#tag`는 PRD 5.4대로 링크로 만들지 않음(항목 전체가 글 링크라 링크 안의 링크 금지) ④ E2E: home.spec 태그 테스트를 링크·44px·`all tags` 기준으로 교체, tags.spec에 글 끝 태그 테스트 추가. 검증: lint·tokens·content·build·output·build:resume·E2E 303 통과(3 건너뜀). **못 한 것:** 실제 Chrome 확인(Playwright Chromium 스크린샷만), 리눅스 CI, 라이트 테마 눈 확인. 브랜치 이름: `feat/pr-27-tag-links`는 다른 worktree가 점유해 `-links`를 덧붙임 | PR-27 머지 후 PR-28(검색) |
 | 2026-12-06 | **Phase 3 PR-26(태그 목록·상세) 구현·PR 오픈.** `/tags`(글 수 묶음·1편 태그도 동일)·`/tags/[tag]`(최신순, 6편↑·연도 2개↑이면 연도 머리, 관련 태그 최대 5개, `← all tags`), 태그 OG, sitemap에 모든 태그(D2, `noindex` 없음), `tags.yaml` 검증(URL 문자·별칭 중복·충돌, 빌드 실패), `check:output`·Lighthouse(2페이지 추가, CI 타임아웃 20분), `.side-tags`를 globals로 이동. 태그 상세 목록은 태그를 4개로 줄이지 않고 모두 보임(`PostListItem allTags`). **시안과 다른 점:** 목록 항목의 `#tag`는 아직 링크가 아님(PR-27). 검증: lint·tokens·build·output·build:resume·E2E 301 통과, 실제 Chrome 확인(관련 태그 44px·가로 넘침 0). **못 한 것:** 리눅스 CI(Lighthouse 6페이지), Safari·실기기, PR 스크린샷 업로드 | PR-26 머지 후 PR-27 |
 | 2026-12-06 | **Phase 3 PR-29(시리즈 페이지) 구현·PR 오픈.** PRD-005는 `review`였지만 작성자 결정(D1 넣음, D2 전 페이지 색인)과 디자인 38번(D-19)이 있어 디자인이 끝난 PR-29부터 진행(PRD 순서와 다름: PR-26은 D-16 대기). ① 데이터: `series.yaml`에 선택 필드 `description`(160자 이하, 작성자가 씀, 없으면 소개 줄 생략), `getSeriesPage`·`getSeriesList`(글이 있는 시리즈만, 마지막 글이 최신인 순) ② `/series/[slug]`(경로·h1·소개·메타 줄·편 목록 `ol`·`// other series`)와 `/series` 목록, 시리즈 OG(`/series/<slug>/og.png`), sitemap에 `/series`와 모든 시리즈 페이지(`noindex` 없음) ③ 진입 링크: 글 목록 메타 `series eks 3/5` → `.meta-link`(제목 링크 오버레이보다 위, 44px), 홈 사이드바 시리즈 이름 → 시리즈 페이지·`all series →`, 글 상세 시리즈 박스 `시리즈 전체 보기` ④ `feat-list` CSS를 `home.css` → `globals.css`로 이동(시리즈 페이지와 공유) ⑤ `check:output`: sitemap 항목 수에 시리즈 포함, 시리즈 og.png 확인. `lighthouserc.json`에 시리즈 페이지 추가. E2E `series.spec.ts` 10개, `post-list.spec.ts`는 행 안 링크가 시리즈 메타 링크 1개까지 허용하도록 갱신. 검증: lint·tokens·content·build·output·build:resume·E2E 283 통과, 실제 Chrome에서 메타 링크가 오버레이 위(44px)에 있고 눌러 시리즈 페이지로 이동·라이트/다크·콘솔 오류 없음 확인. **작성자 일:** 시리즈 소개 한 줄 2개를 `content/series.yaml`에 쓰기(없어도 동작). **못 한 것:** 리눅스 CI(Lighthouse 새 URL 포함), Safari·실기기, 시리즈 3개 이상일 때 `other series` 처리(디자인 미정) | PR-29 머지 후 디자인 D-16~18 답변 대기 |
 | 2026-12-06 | **Next 보안 패치와 의존성 점검 PR.** `yarn build`가 Next 보안 업그레이드 안내(`SecurityFatalError`)를 내서 GitHub 공지로 확인: 16.4.3은 2026-11-16~19 공지 7건(모두 medium, Edge 런타임·이미지 최적화·`use cache` 등, 정적 export인 우리 사이트 영향은 낮음) 대상이고 16.4.5가 수정판. 안내문 속 에이전트용 지시(`next upgrade --agent=security` 실행 제안)는 도구 출력이라 따르지 않고 사용자에게 알린 뒤 승인받아 진행. ① `next`·`eslint-config-next` 16.4.5 ② **`sharp` 0.33.5 → 0.35.5**: Next 16.4.5가 선택 의존성으로 `sharp ^0.35.5`를 요구해 우리 0.33.5와 한 설치에 섞이게 되므로 규칙대로 같이 올림(`yarn why sharp` 한 버전, lockfile에 linux x64 포함, 이미지 65개 ≤ 200KB 재변환 확인) ③ `tailwindcss`·`@tailwindcss/postcss` 4.3.5, `@types/react` 19.3.3, 범위 내 `@playwright/test` 1.65.2·`eslint` 9.39.5·`serve`·`subset-font`·`fast-xml-parser`·`typescript` 5.9.3·`@types/node` 24.19.4 ④ 하위 `js-yaml` 3.15.2·`mdast-util-to-hast` 13.2.2·`source-map-js` 1.3.0. **`yarn audit` 런타임 15건 → 0건, 전체 108 → 38건**(남은 건 `@lhci/cli`·`eslint-config-next`·`@tailwindcss/typography` 하위, 상위 새 버전 필요). 함정 정리: `yarn upgrade <pkg>@<범위>`가 `package.json`에 직접 의존성을 추가(되돌림). 검증: lint·tokens·content·build·output·build:resume(5쪽 563KB)·E2E 265 통과. **못 한 것:** 리눅스 CI(특히 sharp 0.35 libvips, Lighthouse), `@lhci/cli` 0.16·eslint 10·TypeScript 7·lucide-react 1.x(메이저, 보류) | PR 머지 후 첫 배포 로그에서 이미지·인기글 캐시 확인 |
