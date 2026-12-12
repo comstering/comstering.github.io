@@ -66,21 +66,26 @@ test("사이드바: 인기글 데이터가 없으면 popular를 숨기고 series
   await expect(aside.getByRole("link", { name: /about/i })).toHaveCount(0);
 });
 
-test("태그: 글 수 상위 10개, 눌러서 팔레트를 그 태그로 연다", async ({ page }) => {
+test("태그: 글 수 상위 10개는 태그 페이지 링크이고(44px), 블록 끝에 all tags →가 있다", async ({ page }) => {
   await page.goto("/");
-  await page.waitForLoadState("networkidle");
-  const tags = page.locator(".side-tags button");
+  const tags = page.locator(".side-tags a");
   await expect(tags).toHaveCount(10);
   const counts = await tags.locator("small").allTextContents();
   const numbers = counts.map(Number);
   expect(numbers).toEqual([...numbers].sort((a, b) => b - a));
+  // 버튼이 아니라 링크(PRD-005 5.4, 디자인 39번 D-17), 터치 영역 44px
+  await expect(page.locator(".side-tags button")).toHaveCount(0);
   const name = ((await tags.first().textContent()) ?? "").replace(/#|\d+$/g, "");
-  await expect(async () => {
-    await tags.first().click();
-    await expect(page.getByRole("dialog", { name: "사이트 검색" })).toBeVisible({ timeout: 1000 });
-  }).toPass({ timeout: 10000 });
-  await expect(page.getByRole("combobox")).toHaveValue(name);
-  await expect(page.getByRole("option").first()).toBeVisible();
+  await expect(tags.first()).toHaveAttribute("href", `/tags/${name}`);
+  expect((await tags.first().boundingBox())!.height).toBeGreaterThanOrEqual(44);
+
+  const all = page.getByRole("complementary", { name: "사이드바" }).getByRole("link", { name: /all tags/ });
+  await expect(all).toHaveAttribute("href", "/tags");
+  expect((await all.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+
+  await tags.first().click();
+  await expect(page).toHaveURL(new RegExp(`/tags/${name}$`));
+  await expect(page.locator("h1")).toHaveText(`#${name}`);
 });
 
 test("배치: 1024px 이상은 오른쪽 열, 미만은 글 목록 아래", async ({ page }) => {

@@ -132,6 +132,26 @@ test("태그 페이지는 360px에서도 가로로 넘치지 않는다", async (
   }
 });
 
+test("글 상세 끝 #tag는 태그 페이지 링크이고 터치 영역이 44px이다(PRD-005 5.4)", async ({ page }) => {
+  await page.goto("/posts/karpenter");
+  const links = page.locator("article > footer ul").first().getByRole("link");
+  const count = await links.count();
+  expect(count).toBeGreaterThan(1);
+  const first = links.first();
+  const name = ((await first.textContent()) ?? "").replace("#", "");
+  await expect(first).toHaveAttribute("href", `/tags/${name}`);
+  expect((await first.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  await first.click();
+  await expect(page).toHaveURL(new RegExp(`/tags/${name}$`));
+  await expect(page.locator("h1")).toHaveText(`#${name}`);
+});
+
+test("홈 목록 항목의 #tag는 링크가 아니다(행 전체가 글 링크, 링크 안에 링크를 넣지 않는다)", async ({ page }) => {
+  await page.goto("/");
+  const row = page.locator("article").first();
+  await expect(row.locator("ul a")).toHaveCount(0);
+});
+
 test("없는 태그는 404다", async ({ request }) => {
   const response = await request.get("/tags/no-such-tag");
   expect(response.status()).toBe(404);
