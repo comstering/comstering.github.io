@@ -5,9 +5,10 @@ title: comstering.github.io 전체 기획서 (마스터 PRD)
 status: active
 owner: comstering
 created: 2026-10-27
-updated: 2026-12-06
+updated: 2026-12-12
 related: [PRD-005, PRD-006]
 changelog:
+  - 2026-12-12 6.1 콘텐츠 스키마의 description 기준을 "80–160자 권장"에서 "제목에 덧붙이는 짧은 첨언(제목과 비슷하거나 조금 길게)"으로 정정(작성자 결정). 스키마 검증(min 1)은 그대로
   - 2026-12-06 AdSense 재도입을 Phase 3와 분리해 PRD-006(draft)으로 기획. F-SE-09를 보류에서 별도 기획으로 이동
   - 2026-12-06 PRD-005 approved: 시리즈 페이지 F-SR-05 확정(`/series` 목록 포함), 태그·시리즈 페이지 모두 색인
   - 2026-11-08 v2.3 Phase 2 내용을 archive/phase-2_summary.md로 요약 보관하고 본문에서 정리(PRD-004 원문 삭제). 4.1 Phase 2 기능표 제거, 현재 상태·IA·로드맵 갱신
@@ -177,7 +178,7 @@ PRD-005 1장 게이트 G3-1~G3-6.
 
 ```yaml
 title: "EKS에 Karpenter 설치"     # 필수
-description: "..."                # 필수, 80–160자 권장, 글마다 고유
+description: "..."                # 필수, 제목에 덧붙이는 짧은 첨언(제목과 비슷하거나 조금 길게), 글마다 고유
 date: "2025-07-07"                 # 필수. 작성자가 적은 날짜만 사용(수정일 표시 없음)
 categories: [infra]                # 필수, 1~2개: infra | backend | frontend | oss | note
 tags: [kubernetes, eks]            # 필수, content/tags.yaml에 등록된 값만

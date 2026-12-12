@@ -40,7 +40,7 @@ DESIGN.md     디자인 시스템 (UI 작업 전에 확인)
 ```yaml
 ---
 title: "글 제목"
-description: "이 글만의 한두 문장 요약 (80~160자 권장, 글마다 달라야 함)"
+description: "제목에 덧붙이는 짧은 첨언 한 줄 (제목과 비슷하거나 조금 길게, 글마다 달라야 함)"
 date: "2026-10-27"        # 따옴표 필수, YYYY-MM-DD
 categories: [infra]       # 1~2개. infra | backend | frontend | oss | note
 tags: [kubernetes, eks]   # content/tags.yaml에 등록된 정규 태그만

@@ -21,3 +21,5 @@ Claude Code가 자동으로 읽는 규칙 파일. 세션 역할(기획·디자�
 | [cowork-docs.md](./cowork-docs.md) | `cowork/` | 세션 기록 문서 공통 규칙 |
 | [prd-docs.md](./prd-docs.md) | `cowork/prd/` | PRD 파일명·머리말 |
 | [design-docs.md](./design-docs.md) | `cowork/design/` | 디자인 번호 문서·시안 규칙 |
+| [agent-team.md](./agent-team.md) | 항상 | agent team 역할·파일 소유·관문 (agent 정의는 `.claude/agents/`, 가이드는 `cowork/TEAM.md`) |
+| [post-style.md](./post-style.md) | `posts/` | 글 검수 기준(사실성·구조·문장·서식·안전·메타) |
