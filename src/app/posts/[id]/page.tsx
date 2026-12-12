@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import GiscusComments from "@/components/GiscusComment";
 import { PostContent } from "@/components/PostContent";
 import { PostToc } from "@/components/PostToc";
@@ -118,8 +119,14 @@ const PostPage = async ({ params }: { params: Promise<{ id: string }> }) => {
         {post.tags.length > 0 && (
           <ul className="flex flex-wrap gap-x-3 font-mono text-cap text-mute">
             {post.tags.map((tag) => (
-              <li key={tag} className="inline-flex min-h-8 items-center">
-                #{tag}
+              <li key={tag}>
+                {/* 태그 페이지로 가는 링크(PRD-005 5.4, 디자인 39번 D-17): 터치 영역 44px */}
+                <Link
+                  href={`/tags/${tag}`}
+                  className="inline-flex min-h-[44px] items-center transition-colors hover:text-accent"
+                >
+                  #{tag}
+                </Link>
               </li>
             ))}
           </ul>

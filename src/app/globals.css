@@ -506,16 +506,6 @@ body {
   font-family: var(--font-mono);
   font-size: var(--text-meta);
 }
-.side-tags button {
-  min-height: var(--tap);
-  padding-block: 10px;
-  color: var(--mute);
-  cursor: pointer;
-  transition: color var(--dur) var(--ease);
-}
-.side-tags button:hover {
-  color: var(--accent);
-}
 .side-tags a {
   display: inline-flex;
   align-items: center;
