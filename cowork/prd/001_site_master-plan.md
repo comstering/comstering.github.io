@@ -9,6 +9,7 @@ updated: 2026-12-12
 related: [PRD-005, PRD-006]
 changelog:
   - 2026-12-12 6.1 콘텐츠 스키마의 description 기준을 "80–160자 권장"에서 "제목에 덧붙이는 짧은 첨언(제목과 비슷하거나 조금 길게)"으로 정정(작성자 결정). 스키마 검증(min 1)은 그대로
+  - 2026-12-06 PRD-006 approved. 6.1 스키마에 글 `ads` 선택 필드 추가
   - 2026-12-06 AdSense 재도입을 Phase 3와 분리해 PRD-006(draft)으로 기획. F-SE-09를 보류에서 별도 기획으로 이동
   - 2026-12-06 PRD-005 approved: 시리즈 페이지 F-SR-05 확정(`/series` 목록 포함), 태그·시리즈 페이지 모두 색인
   - 2026-11-08 v2.3 Phase 2 내용을 archive/phase-2_summary.md로 요약 보관하고 본문에서 정리(PRD-004 원문 삭제). 4.1 Phase 2 기능표 제거, 현재 상태·IA·로드맵 갱신
@@ -128,7 +129,7 @@ Phase 0~2에서 끝난 기능(F-GL-01~04, F-HM-01~04·06, F-PO-01~12, F-SE-01~08
 | F-PJ-03 | 프로젝트 상세 | About 설명·불릿과 대부분 같음 |
 | F-PO-09 (보완) | 글 → 경력 연결(`relatedProject`) | 폐기(2026-11-02). About과 블로그는 서로 링크하지 않음 |
 | F-AB-05 | 영문 About | `/en/about` + 영문 PDF. 작성자 "나중에 결정"(2026-11-08). 다시 볼 조건: 해외 채용 지원 계획이 생길 때 |
-| F-SE-09 | AdSense | 보류 해제 → [PRD-006](./006_platform_adsense.md)(draft, Phase 3와 별도). 글 상세 하단 수동 광고 1개, `/privacy` 동반 |
+| F-SE-09 | AdSense | 보류 해제 → [PRD-006](./006_platform_adsense.md)(approved 2026-12-06, Phase 3와 별도). 글 상세 하단 수동 광고 1개, `/privacy` 동반 |
 
 ### 4.4 Phase 3 수용 기준
 
@@ -185,6 +186,7 @@ tags: [kubernetes, eks]            # 필수, content/tags.yaml에 등록된 값�
 series: eks-from-scratch           # 선택, content/series.yaml에 등록
 seriesOrder: 3                     # series가 있으면 필수
 draft: false                       # 선택, true면 프로덕션·sitemap·RSS에서 제외
+ads: false                         # 선택, 이 글에서 광고 숨김(PRD-006). 없으면 광고 표시
 ```
 
 | 규칙 | 내용 |
