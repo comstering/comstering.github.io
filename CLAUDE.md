@@ -108,6 +108,10 @@ cowork/design/        # 디자인 시스템 명세와 시안
 - `cowork/`(prd·design·develop)는 저장소에 커밋한다. 저장소가 public이므로 비밀·연락처·내부 수치는 쓰지 않는다.
 - 커밋·PR: **개발 세션은 작업이 끝나면 묻지 않고 커밋·push·PR까지 한다. 디자인·기획 세션은 다른 세션에 문서를 넘기는 시점마다 커밋·PR한다.** 머지는 작성자가 한다. 자세한 기준은 [.claude/rules/commit-and-pr.md](./.claude/rules/commit-and-pr.md).
 
+## Agent team
+
+기획(`planner`)·디자인(`web-designer`)·개발(`developer`)·글 검수(`post-editor`)를 Claude Code agent teams로 운영할 수 있다. agent 정의는 `.claude/agents/`, 운영 규칙은 [.claude/rules/agent-team.md](./.claude/rules/agent-team.md), 시작 프롬프트와 한계는 [cowork/TEAM.md](./cowork/TEAM.md). 팀원은 자기 소유 파일만 쓰고, 승인·확정·머지·발행은 작성자가 정한다.
+
 ## Rules
 
 매번 지켜야 하는 규칙과 겪은 함정은 [.claude/rules/](./.claude/rules/README.md)에 주제별로 나눠 둔다(경로가 지정된 파일은 그 경로를 다룰 때만 읽힌다). 새 함정·규칙은 맞는 파일에 한 줄 추가한다. 지금 상태·결정 기록은 `cowork/`에 둔다.

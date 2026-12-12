@@ -22,6 +22,7 @@ npx skills update    # 업데이트
 | Skill | 용도 | 설치 명령 | 위치 / 상태 |
 |---|---|---|---|
 | find-skills | 필요한 skill 검색·추천 | `npx skills add vercel-labs/skills --skill find-skills --agent claude-code -y` | 프로젝트 `.claude/skills/` — 설치됨 |
+| skill-finder | 레지스트리(claude-plugins.dev)에서 skill 검색·설치·생성. find-skills와 역할이 겹친다 | `npx skills add ckorhonen/claude-skills --skill skill-finder --agent claude-code -y` | 프로젝트 `.claude/skills/` — 설치됨 (2026-12-12). 아래 "skill-finder 주의" 참고. `skills-lock.json`에는 넣지 않았다(아래) |
 | design-taste-frontend (taste-skill) | 웹 디자인 품질/반AI슬롭 | `npx skills add Leonxlnx/taste-skill --skill design-taste-frontend --agent claude-code -y` | 전역 설치됨(anthropic-skills) |
 | ui-ux-pro-max | UI/UX 가이드 DB | `npx skills add nextlevelbuilder/ui-ux-pro-max-skill --agent claude-code -y` 또는 `/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill` → `/plugin install ui-ux-pro-max@ui-ux-pro-max-skill` | 전역 설치됨(anthropic-skills) |
 | impeccable | 디자인 critique/polish/audit | `npx skills add pbakaus/impeccable --agent claude-code -y` 후 `/impeccable init` | 전역 설치됨(anthropic-skills). **2026-10-31 확인: 전역 사본에는 `SKILL.md`만 있고 `scripts/`·`reference/`가 없어 `audit` 등 하위 명령을 지침대로 실행할 수 없다.** 완전한 사본(63개 파일, v0.1.18)은 위 명령으로 받을 수 있으나 `scripts/impeccable` 런처가 실행할 때 GitHub release에서 **네이티브 바이너리를 내려받아 실행**한다(체크섬은 skill에 포함). 쓰기 전에 사용자 확인 필요 |
@@ -60,6 +61,24 @@ skills.sh 보안 평가(Gen Agent Trust Hub / Socket / Snyk, 페이지를 요약
 - **skills.sh 보안 평가(Gen/Socket/Snyk)는 확인하지 못했다.** 페이지가 자바스크립트로 그려져 자동으로 읽히지 않았다. 사람이 `skills.sh/<repo>/<skill>`에서 확인하면 이 표를 채운다.
 - **webapp-testing**은 이 저장소의 E2E(`@playwright/test`, TypeScript)와 다른 Python Playwright를 쓴다. 이 PC에 Python Playwright는 설치돼 있지 않다. 이 저장소의 테스트 작성에는 `playwright-best-practices`를 쓰고, `webapp-testing`은 스크립트형 일회성 점검(스크린샷·콘솔 로그)에만 쓴다. 사용하려면 `pip install playwright`가 필요하며 그건 설치 전에 사용자에게 알린다.
 - **seo-audit**의 일반 SEO 조언은 이 사이트의 기획(PRD-001 F-SE-01~09)·구현과 충돌하면 PRD를 따른다. 광고(F-SE-09)처럼 이미 결정된 항목을 되돌리자는 제안은 기획에 묻는다.
+
+### skill-finder 주의 (2026-12-12, 설치 후 `SKILL.md` 전체를 읽음)
+
+- 구성: `SKILL.md` 하나(실행 코드 없음). 설치 때 skills.sh 평가에서 **Snyk WARN(MEDIUM, 2건)** 이 나왔고 Socket 평가도 검토 링크가 붙었다(Socket 결과는 출력이 잘려 확인하지 못했다). 사람이 `skills.sh/ckorhonen/claude-skills/skill-finder`에서 확인한다.
+- **스스로 skill을 설치한다.** 신뢰 기준이 "stars > 500 또는 installs > 50, 눈에 띄는 보안 문제 없음"뿐이고, `npx claude-plugins skills install <namespace> --local`을 확인 없이 실행하라고 적혀 있다. 이 프로젝트 규칙(새 skill 설치 전 사용자 확인)과 충돌한다.
+- **따라서 이 저장소에서는 검색·추천까지만 쓰고, 설치는 사용자에게 후보와 근거를 보여 준 뒤 승인받아서 한다.** skill이 없어서 직접 만드는 단계(Phase 4b)도 만들기 전에 묻는다. `SKILL.md`는 수정하지 않았다(수정하면 해시가 바뀐다). 규칙은 이 문서와 `.claude/rules/agent-team.md`가 지킨다.
+- 검색에는 `npx skills find "<키워드>"`(find-skills와 같은 레지스트리)가 skills.sh 링크와 설치 수를 보여 줘서 더 낫다.
+- `skills-lock.json`: 이번 `npx skills add`가 파일을 새 형식으로 다시 써서 기존 skill의 `computedHash`를 모두 비웠다. 되돌리고(`git checkout`) skill-finder는 넣지 않았다. 해시 계산 방식이 달라진 것으로 보여 lock 갱신은 `npx skills` 버전 차이를 확인한 뒤 한다. 위 설치 명령으로 복구할 수 있다.
+
+### 추가 skill 검토 (2026-12-12)
+
+`npx skills find`로 찾았다. **내용은 읽지 않았고** 설치 수만 봤다.
+
+| 영역 | 결정 | 메모 |
+| --- | --- | --- |
+| 접근성(WCAG) | **추가하지 않는다**(작성자 결정) | 후보였던 `addyosmani/web-quality-skills@accessibility`, `wshobson/agents@wcag-audit-patterns`는 설치하지 않았다. `web-design-guidelines`와 `.claude/rules/a11y.md`로 충분하다고 본다 |
+| 글 검수 | **작성자와 논의하며 하나씩 직접 만든다**(`skill-creator` 사용) | 쓸 만한 외부 skill을 찾지 못했다(`korean-writer` 22회 등 설치 수가 낮음). 기준은 우선 `.claude/rules/post-style.md`에 두고, 글을 검수하며 굳은 규칙을 skill로 옮긴다. 만든 skill은 이 표에 추가한다 |
+| PRD 작성 | 추가하지 않는다 | 전역에 `prd`·`ralph-skills:prd`가 있고 이 저장소 PRD 형식(`prd-docs.md`)이 따로 있다 |
 
 ## 출처
 
