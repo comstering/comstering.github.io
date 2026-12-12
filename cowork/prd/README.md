@@ -12,7 +12,7 @@ comstering.github.io를 발전시키기 위한 기획서를 모아 두는 곳이
 | --- | --- | --- | --- | --- |
 | PRD-001 | [001_site_master-plan.md](./001_site_master-plan.md) | site | 전체 기획서 (마스터 PRD) v2.3 | active |
 | PRD-005 | [005_discovery_search-and-tags.md](./005_discovery_search-and-tags.md) | discovery | Phase 3 탐색 (태그·시리즈 페이지, 한글 검색) | approved (2026-12-06) |
-| PRD-006 | [006_platform_adsense.md](./006_platform_adsense.md) | platform | Google AdSense 재도입 (글 상세 하단 광고) | draft |
+| PRD-006 | [006_platform_adsense.md](./006_platform_adsense.md) | platform | Google AdSense 재도입 (글 상세 하단 광고) | approved (2026-12-06) |
 
 ### 보관 (archive)
 
