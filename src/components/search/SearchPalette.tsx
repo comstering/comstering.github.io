@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
 import { lockScroll, unlockScroll } from "@/lib/scroll-lock";
 import {
+  normalize,
   searchEntries,
   searchTags,
   splitMatch,
@@ -99,15 +100,17 @@ const SearchPalette = ({
 
   // 입력이 있으면 태그(최대 3개)가 글 위에 나온다(디자인 39번 D-18). 선택은 태그·글 전체 행 기준이다.
   const q = query.trim();
+  // `-`처럼 구분 문자만 쳤으면 입력이 없는 것과 같다(최근 글)
+  const searching = normalize(q) !== "";
   const { tagHits, tagTotal, hits } = useMemo(() => {
     if (!index) return { tagHits: [], tagTotal: 0, hits: [] };
-    const found = q ? searchTags(index.tags, q) : { hits: [], total: 0 };
+    const found = searching ? searchTags(index.tags, q) : { hits: [], total: 0 };
     return {
       tagHits: found.hits,
       tagTotal: found.total,
       hits: searchEntries(index.posts, q, index.tags),
     };
-  }, [index, q]);
+  }, [index, q, searching]);
   const rowCount = tagHits.length + hits.length;
   const active = Math.min(selected, Math.max(rowCount - 1, 0));
 
@@ -145,7 +148,7 @@ const SearchPalette = ({
   if (failed) status = "검색 목록을 불러오지 못했습니다";
   else if (!index) status = "검색 목록을 불러오는 중";
   else if (!rowCount) status = "검색 결과 없음";
-  else if (!q) status = `최근 글 ${hits.length}편`;
+  else if (!searching) status = `최근 글 ${hits.length}편`;
   else status = `${tagTotal ? `태그 ${tagTotal}개, ` : ""}글 ${hits.length}개`;
 
   return (
@@ -253,7 +256,7 @@ const SearchPalette = ({
         ))}
         {hits.length > 0 && (
           <div className="palette__group" role="presentation">
-            {q ? `posts ${hits.length}` : "recent"}
+            {searching ? `posts ${hits.length}` : "recent"}
           </div>
         )}
         {hits.map(({ entry, heading }, j) => {

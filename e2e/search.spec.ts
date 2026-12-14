@@ -5,6 +5,7 @@ import {
   normalize,
   searchEntries,
   searchTags,
+  findMatch,
   recentEntries,
   splitMatch,
   toChoseong,
@@ -138,6 +139,34 @@ test.describe("정규화·별칭·초성 (PRD-005 5.5, G3-2)", () => {
     expect(searchTags(tags, "kuber").hits).toEqual([{ tag: tags[0], alias: null }]);
     // 이름에 공백을 넣어도 이름으로 맞는다
     expect(searchTags(tags, "custom networking").hits).toEqual([{ tag: tags[2], alias: null }]);
+  });
+
+  test("한글 조합 중인 입력(`카펜ㅌ`, `캎`)도 결과가 비지 않는다(R1-1)", () => {
+    // 카펜터를 치는 동안의 값. 중간의 `카페`는 그 자체로 다른 말(카페 ≠ 카펜의 앞)이라 맞추지 않는다
+    for (const typing of ["카", "캎", "카펜", "카펜ㅌ", "카펜터"]) {
+      expect(searchTags(tags, typing).hits.map((hit) => hit.tag.n), typing).toContain("karpenter");
+    }
+    // 글 결과는 별칭을 2자 이상 쳤을 때부터 넓어진다(R1-3)
+    for (const typing of ["카펜", "카펜ㅌ", "카펜터"]) {
+      expect(urls(typing), typing).toContain("/karp");
+    }
+    expect(searchTags(tags, "쿠버네티ㅅ").hits.map((hit) => hit.tag.n)).toEqual(["kubernetes"]);
+    // 받침이 겹받침이라 초성이 될 수 없으면 다음 음절로 보지 않는다
+    expect(findMatch("카펜터", "\uce7f")).toBeNull();
+    // 맞은 곳 표시는 다음 음절까지 한 글자로 잡는다
+    expect(splitMatch("카펜터 설치", "카펜ㅌ")).toEqual(["", "카펜터", " 설치"]);
+    expect(splitMatch("카펜터 설치", "캎")).toEqual(["", "카펜", "터 설치"]);
+    // 앞이 음절이 아닌 낱자 자음은 조합 중이 아니라 초성 검색어다
+    expect(findMatch("ㅎㅇㄹ", "ㅎㄱ")).toBeNull();
+    // 조합 중인 값이 엉뚱한 곳에 맞지는 않는다
+    expect(searchTags(tags, "카펜ㅋ").total).toBe(0);
+  });
+
+  test("별칭으로 글까지 넓히는 것은 검색어가 2자 이상일 때만(R1-3)", () => {
+    expect(searchTags(tags, "스").hits.map((hit) => hit.tag.n)).toEqual(["kubernetes"]);
+    // 제목 "클러스터"에 글자 그대로 맞는 글만 나오고, 별칭으로 넓어진 kubernetes 글(/karp)은 없다
+    expect(urls("스")).toEqual(["/k8s"]);
+    expect(urls("네티")).toEqual(["/k8s", "/karp"]);
   });
 
   test("G3-4: 글 100편 규모에서 한 번 검색이 100ms 안에 끝난다", () => {
@@ -410,6 +439,21 @@ test("태그는 글 위에 최대 3개, `tags N`의 N은 맞은 전체 수. 선�
   const firstPost = page.locator(".palette__item:not(.palette__item--tag)").first();
   await expect(firstPost).toHaveAttribute("aria-selected", "true");
   await expect(input).toHaveAttribute("aria-activedescendant", (await firstPost.getAttribute("id")) ?? "");
+});
+
+test("한글 조합 중인 값(`카펜ㅌ`)에서도 태그 행이 남는다(R1-1)", async ({ page }) => {
+  await typeQuery(page, "카펜ㅌ");
+  await expect(tagRows(page).first().locator(".palette__item-title")).toHaveText("#karpenter");
+  await expect(tagRows(page).first().locator(".palette__item-sub")).toHaveText("카펜터 → karpenter");
+  await expect(palette(page).getByRole("status")).not.toHaveText("검색 결과 없음");
+});
+
+test("구분 문자만 치면(`-`) 입력이 없는 것과 같다: recent 라벨과 `최근 글 5편`(R1-2)", async ({ page }) => {
+  await typeQuery(page, "-");
+  await expect(page.getByRole("option")).toHaveCount(5);
+  await expect(group(page, /^recent$/)).toBeVisible();
+  await expect(group(page, /^posts/)).toHaveCount(0);
+  await expect(palette(page).getByRole("status")).toHaveText("최근 글 5편");
 });
 
 test("글도 태그도 없으면 안내 문구와 `검색 결과 없음`, 그룹 라벨은 없다", async ({ page }) => {

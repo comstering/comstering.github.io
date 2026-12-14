@@ -111,6 +111,65 @@ export const hasHangulSyllable = (input: string): boolean =>
 export const isChoseongQuery = (normalizedQuery: string): boolean =>
   /^[ㄱ-ㅎ]{2,}$/.test(normalizedQuery);
 
+// ---------- 한글 조합 중인 입력 ----------
+// 입력란에는 조합 중인 글자가 그대로 들어온다. `카펜터`를 치는 동안 값은 카 → 캎 → 카페 → 카펜 → 카펜ㅌ → 카펜터가 된다.
+// 끝 자음(`캎`의 받침 ㅍ, `카펜ㅌ`의 ㅌ)은 다음 음절의 초성일 수 있으므로 그렇게도 맞춘다. 안 그러면 한 글자 걸러 결과가 빈다.
+
+// 받침(종성) 번호 → 초성으로 쓸 수 있는 자음(겹받침은 초성이 될 수 없어 빈 문자열)
+const JONGSEONG_AS_CHOSEONG = [
+  "", "ㄱ", "ㄲ", "", "ㄴ", "", "", "ㄷ", "ㄹ", "", "", "", "", "", "", "",
+  "ㅁ", "ㅂ", "", "ㅅ", "ㅆ", "ㅇ", "ㅈ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ",
+];
+
+const isSyllable = (char: string | undefined): boolean => {
+  const code = char?.charCodeAt(0) ?? 0;
+  return code >= HANGUL_FIRST && code <= HANGUL_LAST;
+};
+
+const choseongOf = (char: string | undefined): string | null =>
+  char && isSyllable(char)
+    ? CHOSEONG[Math.floor((char.charCodeAt(0) - HANGUL_FIRST) / SYLLABLE_SPAN)]
+    : null;
+
+// 조합 중일 수 있는 끝 글자를 "앞부분 + 다음 음절의 초성"으로 나눈다. 해당이 없으면 null.
+const splitComposing = (qn: string): { prefix: string; next: string } | null => {
+  const last = qn[qn.length - 1];
+  if (/[ㄱ-ㅎ]/.test(last)) {
+    return isSyllable(qn[qn.length - 2]) ? { prefix: qn.slice(0, -1), next: last } : null;
+  }
+  if (!isSyllable(last)) return null;
+  const jong = (last.charCodeAt(0) - HANGUL_FIRST) % 28;
+  const next = JONGSEONG_AS_CHOSEONG[jong];
+  if (!next) return null;
+  return {
+    prefix: qn.slice(0, -1) + String.fromCharCode(last.charCodeAt(0) - jong),
+    next,
+  };
+};
+
+/** 정규화한 글에서 정규화한 검색어를 찾는다. 못 찾으면 조합 중인 끝 글자로 다시 찾는다. len은 맞은 글자 수. */
+export const findMatch = (
+  haystack: string,
+  qn: string,
+): { at: number; len: number } | null => {
+  if (!qn) return null;
+  const exact = haystack.indexOf(qn);
+  if (exact > -1) return { at: exact, len: qn.length };
+  const composing = splitComposing(qn);
+  if (!composing) return null;
+  for (let from = haystack.indexOf(composing.prefix); from > -1; ) {
+    const after = haystack[from + composing.prefix.length];
+    if (choseongOf(after) === composing.next) {
+      return { at: from, len: composing.prefix.length + 1 };
+    }
+    from = haystack.indexOf(composing.prefix, from + 1);
+  }
+  return null;
+};
+
+const matches = (text: string, qn: string): boolean =>
+  findMatch(normalize(text), qn) !== null;
+
 // ---------- 글 검색 ----------
 
 const newestFirst = (a: SearchEntry, b: SearchEntry) =>
@@ -126,7 +185,7 @@ export const recentEntries = (index: SearchEntry[], limit = 5): SearchHit[] =>
 // 별칭이 검색어와 맞는 정규 태그. 글 검색은 이 태그가 달린 글도 찾는다(`k8s` → kubernetes 글).
 // 한글 별칭은 초성으로도 맞는다(`ㅋㅍㅌ` → 카펜터).
 const aliasMatches = (alias: string, qn: string): "text" | "choseong" | null => {
-  if (normalize(alias).includes(qn)) return "text";
+  if (matches(alias, qn)) return "text";
   if (isChoseongQuery(qn) && normalize(toChoseong(alias)).includes(qn)) {
     return "choseong";
   }
@@ -150,36 +209,39 @@ export const searchEntries = (
   const qn = normalize(query);
   if (!qn) return recentEntries(index);
 
+  // 글 결과로 넓히는 것은 검색어가 2자 이상일 때만 한다(`스` 한 글자가 별칭 부분 일치로 글을 잔뜩 끌어오지 않게)
   const byAlias = new Set<string>();
   const byAliasChoseong = new Set<string>();
-  for (const tag of tags) {
-    for (const alias of tag.a) {
-      const kind = aliasMatches(alias, qn);
-      if (kind === "text") byAlias.add(tag.n);
-      else if (kind === "choseong") byAliasChoseong.add(tag.n);
+  if (qn.length >= 2) {
+    for (const tag of tags) {
+      for (const alias of tag.a) {
+        const kind = aliasMatches(alias, qn);
+        if (kind === "text") byAlias.add(tag.n);
+        else if (kind === "choseong") byAliasChoseong.add(tag.n);
+      }
     }
   }
 
   const scored: (SearchHit & { score: number })[] = [];
   for (const entry of index) {
-    const titleAt = normalize(entry.t).indexOf(qn);
-    if (titleAt > -1) {
+    const title = findMatch(normalize(entry.t), qn);
+    if (title) {
       scored.push({
         entry,
         heading: null,
-        score: SCORE.titleBase - Math.min(titleAt, 99),
+        score: SCORE.titleBase - Math.min(title.at, 99),
       });
       continue;
     }
     const fields = [entry.desc, ...entry.tags, ...entry.c];
     if (
-      fields.some((field) => normalize(field).includes(qn)) ||
+      fields.some((field) => matches(field, qn)) ||
       entry.tags.some((tag) => byAlias.has(tag))
     ) {
       scored.push({ entry, heading: null, score: SCORE.rest });
       continue;
     }
-    const heading = entry.h.find((text) => normalize(text).includes(qn));
+    const heading = entry.h.find((text) => matches(text, qn));
     if (heading) {
       scored.push({ entry, heading, score: SCORE.heading });
       continue;
@@ -203,15 +265,15 @@ const TAG_SCORE = { exact: 400, prefix: 300, inside: 250, alias: 200 } as const;
 
 const rankTag = (tag: SearchTag, qn: string): TagHit & { score: number } | null => {
   const name = normalize(tag.n);
-  const at = name.indexOf(qn);
-  if (at === 0) {
+  const found = findMatch(name, qn);
+  if (found?.at === 0) {
     return {
       tag,
       alias: null,
       score: name === qn ? TAG_SCORE.exact : TAG_SCORE.prefix,
     };
   }
-  if (at > 0) return { tag, alias: null, score: TAG_SCORE.inside };
+  if (found) return { tag, alias: null, score: TAG_SCORE.inside };
   for (const alias of tag.a) {
     if (aliasMatches(alias, qn)) return { tag, alias, score: TAG_SCORE.alias };
   }
@@ -249,10 +311,10 @@ export const splitMatch = (
 ): [string, string, string] => {
   const { text, norm, map } = normalizeMapped(input);
   const qn = normalize(query);
-  const at = qn ? norm.indexOf(qn) : -1;
-  if (at < 0) return [text, "", ""];
-  const start = map[at];
-  const lastStart = map[at + qn.length - 1];
+  const found = findMatch(norm, qn);
+  if (!found) return [text, "", ""];
+  const start = map[found.at];
+  const lastStart = map[found.at + found.len - 1];
   const end = lastStart + String.fromCodePoint(text.codePointAt(lastStart) ?? 0).length;
   return [text.slice(0, start), text.slice(start, end), text.slice(end)];
 };
