@@ -10,6 +10,8 @@
 | `web-designer` | 시안·디자인 명세·구현 검토 | [web-designer.md](../.claude/agents/web-designer.md) | `cowork/design/` |
 | `developer` | 구현·검증·PR | [developer.md](../.claude/agents/developer.md) | `src/`, `scripts/`, `e2e/`, `DESIGN.md`, `cowork/develop/` |
 | `post-editor` | 글 검수·정리 | [post-editor.md](../.claude/agents/post-editor.md) | `posts/`, `content/tags.yaml`·`series.yaml` |
+| `code-reviewer` | PR 코드 리뷰 | [code-reviewer.md](../.claude/agents/code-reviewer.md) | `cowork/code-reviewer/` |
+| `qa` | 실제 화면 검증·버그 보고 | [qa.md](../.claude/agents/qa.md) | `cowork/qa/` |
 
 글 검수 기준은 [.claude/rules/post-style.md](../.claude/rules/post-style.md)(`posts/`를 다룰 때 자동으로 읽힌다).
 
@@ -27,6 +29,8 @@
   > agent team을 만들어줘. planner agent type으로 "<기능>"의 PRD 초안을 쓰게 하고, 작성자 승인 전까지 다른 팀원은 띄우지 마. PRD가 approved되면 web-designer로 시안, 확정되면 developer로 구현할 거야.
 - **이미 approved된 PRD 구현:**
   > web-designer와 developer agent type으로 팀을 만들어줘. PRD-005 PR-27을 web-designer가 시안으로 확정하고, developer는 확정 뒤에 cowork/develop/STATUS.md의 다음 작업부터 구현해.
+- **구현한 PR 리뷰·검증:**
+  > code-reviewer와 qa agent type으로 팀을 만들어줘. code-reviewer는 PR #<번호>의 diff를 리뷰하고, qa는 PRD-005 PR-27의 Success Criteria를 정적 빌드(out/)에서 PC·360px·라이트/다크로 확인해. 둘 다 코드는 고치지 말고 developer에게 보고해.
 - **글 검수:**
   > post-editor agent type 팀원 하나로 posts/<slug>.md를 검수해줘. 사실 확인 질문부터 보고하고, 오탈자·서식은 바로 고쳐도 돼.
 
@@ -36,8 +40,9 @@ spawn 프롬프트에는 대상 파일·PRD 번호·완료 조건을 적는다. 
 
 1. PRD `draft → approved` — 작성자 확인 뒤에만 시안·구현을 시작한다.
 2. 시안 확정 — 작성자 확인 뒤에만 구현을 시작한다.
-3. PR 머지 — 작성자가 한다.
-4. 글 발행(`draft` 해제) — 작성자가 한다.
+3. 코드 리뷰·QA 판정 — 두 agent가 판정을 내리지만 머지 결정은 작성자가 한다.
+4. PR 머지 — 작성자가 한다.
+5. 글 발행(`draft` 해제) — 작성자가 한다.
 
 ## 한계 (공식 문서 기준)
 

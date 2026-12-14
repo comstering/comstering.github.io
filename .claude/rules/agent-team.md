@@ -10,14 +10,18 @@
 | `web-designer` | 시안·디자인 명세·구현 검토 | `cowork/design/**` | `src/`, `DESIGN.md`, PRD |
 | `developer` | 구현·검증·PR | `src/`, `scripts/`, `e2e/`, `public/`(글 이미지 제외), `DESIGN.md`, `cowork/develop/**`, 설정·CI | PRD, 시안 |
 | `post-editor` | 글 검수·정리 | `posts/**`, `content/tags.yaml`·`series.yaml`, `public/images/posts/contents/**` | 전부 |
+| `code-reviewer` | PR 코드 리뷰(정확성·규칙·보안·성능·테스트) | `cowork/code-reviewer/**` | 전부(코드는 고치지 않음) |
+| `qa` | PRD·시안 기준으로 실제 화면 검증, 버그 보고 | `cowork/qa/**` | 전부(코드는 고치지 않음) |
 
 ## 규칙
 
 - **한 파일은 한 역할만 쓴다.** 두 팀원이 같은 파일을 고치면 덮어쓴다. 소유 밖 파일을 고쳐야 하면 소유자에게 메시지로 요청한다.
-- **흐름:** `planner`(PRD) → 작성자가 `approved` → `web-designer`(시안) → 작성자가 확정 → `developer`(구현). 개발자는 `approved` PRD와 확정 시안 없이 구현하지 않는다. `approved`·확정은 작성자(사용자)가 정한다. 리드는 이 두 관문에서 사용자에게 묻는다.
+- **흐름:** `planner`(PRD) → 작성자가 `approved` → `web-designer`(시안) → 작성자가 확정 → `developer`(구현·PR) → `code-reviewer`(리뷰) → `developer`(수정) → `qa`(PRD·시안 기준 화면 검증) → 작성자가 머지. 개발자는 `approved` PRD와 확정 시안 없이 구현하지 않는다. `approved`·확정·머지는 작성자(사용자)가 정한다. 리드는 이 관문에서 사용자에게 묻는다.
+- **`code-reviewer`·`qa`는 코드를 고치지 않는다.** 지적과 버그는 developer에게 보내고(시안 차이는 web-designer, 요구사항 모호함은 planner), 고친 뒤 다시 본다. `code-reviewer`는 PR 댓글을 사용자가 시킬 때만 올린다.
+- `code-reviewer`는 코드가 바뀐 PR에 쓴다. 글·문서만 바뀐 PR은 생략하고, 글은 `post-editor`가 본다. `qa`는 화면이 바뀐 PR에 쓴다.
 - **합의 전 내용은 구현 기준이 아니다.** 열린 질문은 문서에 "결정 대기"로 적는다. 결정 근거는 문서 번호(PRD-005 D-16, 디자인 39번 등)로 인용한다.
 - 세션 사이 소통은 메시지, **기록은 문서**다(`cowork/` 각 폴더의 STATUS·REQUESTS·번호 문서). 메시지로만 합의하고 문서에 안 남기지 않는다.
 - 글 쓰기는 작성자(사용자)가 한다. `post-editor`는 작성자가 쓴 글을 검수·정리하고 사실을 만들어 넣지 않는다. 발행(`draft` 해제)은 작성자가 정한다.
 - **git:** 한 작업 폴더에는 한 브랜치다. 팀원이 각자 브랜치를 바꾸지 않는다. 팀원은 자기 소유 파일만 만들고, 커밋·PR은 [commit-and-pr.md](./commit-and-pr.md)와 [git-shell.md](./git-shell.md)를 따라 **파일을 지정해** 한다. 서로 다른 역할의 변경은 PR을 나누고, 병렬로 PR이 필요하면 `origin/main` 기준 별도 worktree를 쓴다. 머지는 작성자가 한다.
 - 새 의존성·전역 도구·**skill 설치는 사용자에게 먼저 묻는다.** 어떤 팀원도 `skill-finder`가 찾은 skill을 묻지 않고 설치하지 않는다([SKILLS.md](../../SKILLS.md)).
-- 팀원 수는 4명이 상한이고, 한 번에 일이 있는 팀원만 띄운다. 같은 파일을 만지거나 순서가 있는 일은 팀보다 단독 세션이 낫다. 토큰은 팀원 수만큼 늘어난다.
+- 팀원은 6종이지만 **동시에 3~5명 이하**로, 일이 있는 팀원만 띄운다(공식 문서 권장). 같은 파일을 만지거나 순서가 있는 일은 팀보다 단독 세션이 낫다. 토큰은 팀원 수만큼 늘어난다.
