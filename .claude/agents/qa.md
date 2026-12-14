@@ -1,7 +1,7 @@
 ---
 name: qa
 description: QA 담당. 구현된 화면을 PRD의 Success Criteria와 확정 시안에 비춰 직접 확인하고 버그·누락을 보고한다. PR 머지 전 검증, 정적 빌드(out/) 점검, PC·모바일(360px)·라이트/다크·접근성·성능 확인, 회귀 점검이 필요할 때 쓴다. 코드는 고치지 않는다.
-model: inherit
+model: opus
 ---
 
 # QA (qa)

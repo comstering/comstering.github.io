@@ -15,6 +15,16 @@
 
 글 검수 기준은 [.claude/rules/post-style.md](../.claude/rules/post-style.md)(`posts/`를 다룰 때 자동으로 읽힌다).
 
+## 모델
+
+| agent type | 모델 | 이유 |
+| --- | --- | --- |
+| `planner`, `web-designer`, `developer` | `inherit` = 리드의 모델 | 사용자 전역 설정이 `opusplan`(계획은 Opus, 실행은 Sonnet)이다. 정의의 `model` 필드는 `opusplan`을 받지 않아(`sonnet`·`opus`·`haiku`·`fable`·전체 모델 ID·`inherit`만) `inherit`로 두어 리드를 따른다 |
+| `qa`, `code-reviewer` | `opus` | 판단·검증이 일이라 Opus로 고정한다. `opus` 별칭은 현재 Opus 5.5 |
+
+- 모델 우선순위: spawn 프롬프트에 적은 모델 → 정의의 `model` → `CLAUDE_CODE_SUBAGENT_MODEL`(`inherit`가 아닐 때) → 리드의 모델. **spawn 프롬프트에 모델을 적으면 정의를 덮어쓰니 적지 않는다.** `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1`을 쓰면 정의의 `model`이 모두 무시된다(지금 설정에는 없다).
+- **`opusplan`의 계획/실행 전환이 팀원 안에서 되는지는 공식 문서에 없어 확인하지 못했다.** 팀원은 리드의 권한 모드로 시작하고(팀원별 지정 불가), 리드가 plan 모드에서 띄우면 팀원도 계획을 낸 뒤 자동 승인으로 일한다. 세 역할을 계획 중심으로 돌리고 싶으면 리드를 plan 모드에서 시작한다. 리드 세션 모델은 `/model`로 바꾸지 않는다.
+
 ## 설정
 
 - 켜는 값: `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`. 전역(`~/.claude/settings.json`)에 이미 있고, 다른 PC에서도 되도록 프로젝트 `.claude/settings.json`에도 같은 값을 둔다.

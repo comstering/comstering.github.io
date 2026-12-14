@@ -13,6 +13,8 @@
 | `code-reviewer` | PR 코드 리뷰(정확성·규칙·보안·성능·테스트) | `cowork/code-reviewer/**` | 전부(코드는 고치지 않음) |
 | `qa` | PRD·시안 기준으로 실제 화면 검증, 버그 보고 | `cowork/qa/**` | 전부(코드는 고치지 않음) |
 
+모델: `planner`·`web-designer`·`developer`는 `model: inherit`(리드를 따른다. 전역 설정이 `opusplan`), `qa`·`code-reviewer`는 `model: opus`. `opusplan`은 정의의 `model`에 쓸 수 없다. spawn 프롬프트에 모델을 적으면 정의를 덮어쓰니 적지 않는다. 자세한 내용은 [cowork/TEAM.md](../../cowork/TEAM.md).
+
 ## 규칙
 
 - **한 파일은 한 역할만 쓴다.** 두 팀원이 같은 파일을 고치면 덮어쓴다. 소유 밖 파일을 고쳐야 하면 소유자에게 메시지로 요청한다.
