@@ -79,5 +79,6 @@ node cowork/design/tools/measure-about-first.mjs                # About 첫 화�
 | 2026-12-14 | **디자인 40번(PRD-006 A-D1·A-D2, 확정 전 제안).** `site/post.html`에 광고 자리(`?ad=` 상태), `site/privacy.html` 추가, 모든 시안 푸터에 `privacy` 링크(nav 이름 `사이트 링크`), `components.css` "Phase 3 AD" 블록, `tools/check-site.mjs` 경로·화면 목록 수정. CONTEXT 4장에 제안 행 추가 |
 | 2026-12-14 | **디자인 41번(Phase 3 구현 검토).** 시안: 시리즈 박스 `.series__all`을 펼쳤을 때만 표시, 관련 태그 숫자를 전체 글 수로(`tag.html`·`tag-single.html`·생성기), 팔레트 `app.js`에 정규화·초성 2자 이상·별칭 글 포함. 39번 정정. `tools/review-phase3.mjs` 추가 |
 | 2026-12-14 | 기획 답(PRD-006 9.2) 반영: `privacy.html` 문안 6섹션·외부 링크 4개로 교체, 40번 P2·P4·P5 확정 표시. qa 지적(`/tags`는 ul/li)에 따라 `tags.html`·생성기를 `ul.tag-links`로(41번 V7) |
+| 2026-12-14 | qa의 PR-28 관찰 3건 판단(41번): ① 허용 ② 초성 1자 안내 문구 변경(시안 반영) ③ 모바일 태그 행 `N편`을 이름 줄 오른쪽에(시안 수정, 구현에도 권장) |
 | 2026-11-08 | `.claude/rules` 점검: 링크·참조 이상 없음, 경로 지정 규칙은 Read·Write·Edit 때 불려오고 Bash는 `cat`·`head`만 해당(공식 문서). 작성자 지시로 PRD-001·004의 옛 문구 "씁니다"를 "기록합니다"로 정정(#73) |
 | 2026-11-08 | **Phase 2 종료·보관(작성자 요청).** `archive/phase2-summary.md` 작성, 25·31·32·36번을 `archive/`로 이동하고 안의 링크를 고침, 나머지 13개 번호 삭제(복구는 `archive/README.md`). README·CONTEXT·STATUS 갱신. 기획의 PRD 정리(004 보관, 005 추가, 001·README 갱신)는 기획이 끝낸 작업이라 이 PR에 함께 담음. 개발 STATUS의 25번 링크 경로 1곳 수정 |

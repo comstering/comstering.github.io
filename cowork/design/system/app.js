@@ -202,7 +202,8 @@
       items = tagItems.concat(postItems);
       sel = 0;
       if (!items.length) {
-        results.innerHTML = "<div class='palette__empty'>‘" + esc(input.value) + "’에 대한 글이나 태그가 없습니다.<br><span class='mono' style='font-size:12px'>제목, 태그, 소제목으로 찾습니다. 한글 이름(카펜터)이나 초성(ㅋㅍㅌ)으로도 찾을 수 있습니다.</span></div>";
+        var oneJamo = /^[ㄱ-ㅎ]$/.test(input.value.trim()); /* 41번: 초성 1자는 안내를 따로 */
+        results.innerHTML = "<div class='palette__empty'>‘" + esc(input.value) + "’에 대한 글이나 태그가 없습니다.<br><span class='mono' style='font-size:12px'>" + (oneJamo ? "초성은 두 글자 이상 입력해 주세요(예: ㅋㅍㅌ)." : "제목, 태그, 소제목으로 찾습니다. 한글 이름(카펜터)이나 초성(ㅋㅍㅌ)으로도 찾을 수 있습니다.") + "</span></div>";
         input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); status.textContent = "검색 결과 없음"; return;
       }
       var html = "";

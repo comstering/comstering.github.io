@@ -774,3 +774,5 @@ dialog.lightbox::backdrop { background: var(--overlay); }
 .doc-meta { margin-top: var(--s-3); font-family: var(--font-mono); font-size: var(--text-meta); color: var(--mute); }
 .doc { margin-top: var(--s-10); }
 .prose--doc h2 { font-size: var(--text-h3); margin-top: var(--s-10); padding-top: 0; }
+/* 41번(PR-28 관찰 ③): 모바일에서도 태그 행의 `N편`은 이름 줄 오른쪽에 둔다(글 행은 메타를 아래 줄로 내리지만 태그 행은 보조 줄이 이미 있어 3줄이 된다) */
+@media (max-width: 639px) { .palette__item--tag { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-3); } .palette__item--tag .palette__item-main { grid-row: 1; grid-column: 1; } .palette__item--tag .palette__item-meta { grid-row: 1; grid-column: 2; align-self: baseline; } }
