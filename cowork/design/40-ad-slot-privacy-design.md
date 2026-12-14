@@ -1,0 +1,141 @@
+# 40. 디자인 답변: 광고 자리와 `/privacy` (PRD-006 A-D1·A-D2)
+
+- 대상: 개발(PR-AD1·AD2), 기획(PRD-006 확인), 작성자(결정 대기 항목)
+- 날짜: 2026-12-14
+- **상태: 확정 전 제안.** 구현 기준이 아니다. 작성자·기획이 아래 "결정 대기"를 정하면 확정으로 바꾸고 `CONTEXT.md` 4장·`DESIGN.md` 반영을 넘긴다.
+- 시안: `site/post.html`(글 끝 광고 자리, `?ad=` 상태 전환), `site/privacy.html`, 푸터 `privacy` 링크(모든 시안 푸터에 반영)
+- CSS: `system/components.css` 끝 "Phase 3 AD" 블록(`.ad-slot*`, `.doc-meta`, `.doc`, `.prose--doc`). 토큰만 쓰고 hex·`dark:`·기본 팔레트·`.ph`는 없다
+- 근거 문서: [PRD-006](../prd/006_platform_adsense.md) 3장·6장·8장·9장
+
+## 결정 요약
+
+| 항목 | 제안 |
+| --- | --- |
+| 광고 위치 | 글 본문 끝 → **광고** → 태그 → 저자 박스. `footer.post-foot`의 **첫 항목**(8.3과 같다). 본문 안·목차 옆·헤더 아래에는 두지 않는다 |
+| 라벨 | 프레임 **바깥 위**에 mono 12px `광고`(mute). 장식이라 `aria-hidden`, 이름은 `<aside aria-label="광고">`가 맡는다. 라벨 문구는 **기획·작성자 결정 대기**(아래) |
+| 구분 | 위 64px(`post-foot` 기본 간격) · 아래 48px, `--line` 테두리 + `--surface` 배경의 프레임. 프레임 안에 사이트 링크·버튼이 없고 `#tag` 행과 48px 떨어져 헷갈리지 않는다. 광고 근처에 "눌러 달라" 문구 없음 |
+| 예약 높이 | 모바일·데스크톱 **같은 값 `280px`**(프레임 안쪽). 반응형 디스플레이의 가장 큰 흔한 크기가 336×280이고 300×250·320×100은 그 안에 들어간다. 값은 `.ad-slot { --ad-h }` 한 곳. 광고가 더 크면 아래로 자라고(`min-height`), 가로만 자른다 |
+| 프레임 모양 | 데스크톱: 읽기 폭 720px, `--r-md` 둥근 테두리, 광고는 가로 가운데. **모바일(<640px)은 코드 블록처럼 화면 끝까지**(테두리는 위아래만, 둥근 모서리 없음). `data-full-width-responsive="true"`가 광고 폭을 화면 폭에 맞추기 때문이다 |
+| 채워지지 않음(unfilled) | **화면 아래에 있으면 접는다**(`hidden`). 보고 있거나 지나쳤으면 접지 않고 프레임에 `표시할 광고가 없습니다`(mono 12px mute)만 둔다 → CLS를 만들지 않는다 |
+| 개발 환경 | 같은 크기의 **점선(`--line-strong`) 프레임** + 문구 `광고 자리 · 개발 환경에서는 광고를 불러오지 않습니다`. 스크립트·`<ins>` 없음. 배경 투명 |
+| `ads: false`·`ads.enabled: false`·draft | 라벨·프레임을 **렌더하지 않는다**(자리 표시도 없음). 태그가 바로 본문 뒤 64px에서 시작 |
+| 인쇄 | `@media print`에서 숨김(`display: none !important`) |
+| 테마 | 프레임·라벨·문구는 토큰이라 다크·라이트 모두 같은 규칙. 광고 내용 색은 통제하지 않는다(다크에서 흰 광고가 와도 프레임이 감싼다) |
+| `/privacy` | 읽기 폭 문서 페이지. `~ / privacy` 경로, h1 `개인정보처리방침`, 아래 mono `시행일 YYYY-MM-DD`, 본문은 `.prose`(제목만 글보다 작고 간격 좁게). 헤더 메뉴·검색 팔레트에는 없음 |
+| 푸터 링크 | 기존 링크 줄 **맨 끝에 `privacy`**(`github linkedin email rss privacy`). 같은 `<nav>`에 두되 이름을 `외부 링크` → **`사이트 링크`**로 고친다(`rss`·`privacy`는 외부가 아니다. 코드·E2E가 이 이름을 쓰지 않음을 확인했다). 모든 페이지 푸터에 같은 줄 |
+
+## A-D1 광고 자리
+
+### 마크업 (구현 기준안)
+
+```html
+<footer class="post-foot">
+  <aside class="ad-slot" aria-label="광고">
+    <p class="ad-slot__label" aria-hidden="true">광고</p>
+    <div class="ad-slot__box">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="…" data-ad-slot="…"
+           data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <p class="ad-slot__note"></p>   <!-- 개발·empty 상태에서만 보임 -->
+    </div>
+  </aside>
+  <div class="tags">…</div>
+  …
+</footer>
+```
+
+- 정적 export라 **`aside`·프레임·높이 예약은 서버 렌더 HTML에 이미 있어야 한다**(JS가 늦게 만들면 예약이 소용없다). 스크립트와 `push({})`만 지연 로드 대상이다.
+- `aside`는 `aria-label="광고"`로 이름을 갖고, 눈에 보이는 `광고` 라벨은 `aria-hidden`이라 낭독이 두 번 되지 않는다(PRD 8.2의 `aria-label="광고"`와 같다).
+- `ins`는 UA 기본이 밑줄이라 `text-decoration: none`을 CSS에서 준다.
+
+### 상태 4가지 (시안: `post.html`, `post.html?ad=dev`, `?ad=empty`, `?ad=none`)
+
+| 상태 | 클래스·조건 | 보이는 것 |
+| --- | --- | --- |
+| 광고 있음(기본) | `.ad-slot` | 라벨 + 프레임 안에 광고(높이 ≥ 280). 시안은 336×280 모형 상자 |
+| 개발 환경 | `.ad-slot--dev` | 점선 프레임 + 안내 문구. 같은 높이(280)라 레이아웃이 운영과 같다 |
+| unfilled, 화면 안·위 | `.ad-slot--empty` | 실선 프레임 + `표시할 광고가 없습니다`. 접지 않는다 |
+| unfilled, 화면 아래 | `hidden` 속성 | 라벨·프레임 모두 사라지고 **태그 위 간격이 64px로 복귀**(`.post-foot > .ad-slot[hidden] + * { margin-top: 0 }`) |
+| 끔(`ads: false` 등) | 렌더 안 함 | 해당 글은 광고 이전 레이아웃 그대로 |
+
+**unfilled 처리 규칙(개발):** `ins[data-ad-status="unfilled"]`가 되면 `aside.getBoundingClientRect().top > innerHeight`일 때만 `aside.hidden = true`, 아니면 `classList.add("ad-slot--empty")`. 접을 때 화면 안에 있으면 그 아래 내용이 끌려 올라와 CLS로 잡힌다. `--empty`의 안내 문구는 CSS가 `.ad-slot--empty .ad-slot__note`로 보이게 하므로 문구 `<p>`는 기본 마크업에 비워 두고 개발이 채운다(시안 `post.html` 하단 스크립트 참고).
+
+### 높이 280px을 고른 이유와 한계
+
+- 데스크톱 읽기 폭(720)에서는 728×90이 안 들어가 336×280·300×250·468×60 중에서 서빙될 가능성이 크다. 모바일(360, 화면 끝까지 360px)에서는 336×280·300×250·320×100·320×50이다. 그래서 **둘 다 280이면 어느 쪽에서도 작아서 줄어드는 일(후속 이동)이 없다.**
+- 대신 작은 광고(320×50)가 오면 프레임 안에 여백이 많다. 프레임을 줄이지 않는 것이 CLS 쪽 선택이다.
+- **한계(못 한 것):** 실제 Google 광고는 이 환경에서 불러오지 않았다(정책상 개발·미리보기에서 로드 금지). 서빙 크기 분포와 `data-full-width-responsive`가 `ins`에 붙이는 인라인 폭·여백이 프레임(모바일 화면 끝까지) 안에서 어긋나지 않는지는 **PR-AD3 라이브 측정(AD-3)에서 확인**해야 한다. 어긋나면 `--ad-h` 값 하나와 `overflow-x: clip` 처리를 먼저 본다. 광고가 280보다 크게 와도 프레임이 자라므로 잘리지는 않지만 그때는 CLS가 생길 수 있다.
+
+### 접근성
+
+- 라벨·안내 문구는 `mute`(다크 6.15:1, 라이트 5.65:1, 프레임 `--surface` 위). `opacity`로 낮춘 글자 없음(계산값 확인).
+- 광고 안의 터치 대상은 Google 소관이라 통제하지 않는다. 우리가 둔 대상(푸터 `privacy` 링크)은 높이 44px.
+- 광고 위 라벨 `광고`가 정책상 충분한지는 아래 결정 대기.
+
+## A-D2 `/privacy`
+
+- 경로 `~ / privacy`(`.path`), `<header class="page-head">` 안에 breadcrumb·h1·시행일. 본문은 `div.doc.prose.prose--doc`.
+- h1 `개인정보처리방침`, 그 아래 mono 13px mute `시행일 <time datetime>`. PRD 9장 초안은 시행일이 끝에 있으나 **위로 올렸다**(정책 문서는 시행일을 먼저 보는 것이 관례, 방문자가 스크롤 없이 확인). 기획이 끝에 두기를 원하면 `.doc-meta`를 본문 끝으로 옮기면 된다(스타일 그대로).
+- 제목 단계: h1 → h2(`1. 광고 (Google AdSense)` … `4. 문의`)로 건너뜀 없음. h2에 `id`(`ads`·`stats`·`comments`·`contact`)는 두되 `#` 앵커 링크는 두지 않는다(짧은 문서).
+- 외부 링크 3개(Google 광고 설정, Google 파트너 사이트 데이터 사용, GitHub)는 `target="_blank" rel="noopener noreferrer"` + sr-only ` (새 창에서 열림)`. 링크 색은 `.prose a`(accent + 밑줄)로 글 본문과 같다.
+- 문안은 PRD 9장 그대로 썼다. **문안은 기획이 사실 점검 중이므로 시안 문구는 확정이 아니다.** 시안의 시행일 `2026-12-15`는 자리 표시일 뿐이고 실제 값은 배포일을 개발이 넣는다.
+- 이 페이지에는 사이드바·목차·진행률 바·광고·댓글이 없다. 푸터는 다른 페이지와 같다.
+- 360px 확인: 본문 폭 320px, 한 줄 약 18자, 줄간격 1.8. 가로 넘침 0.
+
+## 푸터 링크
+
+```html
+<nav class="site-footer__links" aria-label="사이트 링크">
+  <a href="https://github.com/comstering" target="_blank" rel="noopener noreferrer">github<span class="sr-only"> (새 창에서 열림)</span></a>
+  <a href="…linkedin…">linkedin<span class="sr-only"> (새 창에서 열림)</span></a>
+  <a href="mailto:…">email</a>
+  <a href="/rss.xml">rss</a>
+  <a href="/privacy">privacy</a>
+</nav>
+```
+
+- 새 CSS 없음(기존 `.site-footer__links a`: 높이 44px, 좌우 8px). 360px에서 링크 5개 합 약 281px로 한 줄에 들어가고, © 문구는 윗줄로 올라간다(기존에도 줄바꿈됨).
+- 왼쪽 © 옆에 두는 안도 봤으나, PRD 8.4(링크 줄 끝)와 달라지고 코드 변경이 늘어 쓰지 않았다.
+- 푸터 문구는 소문자 영문(`github`·`rss`)이라 `privacy`도 영문으로 맞췄다. 한글(`개인정보처리방침`)은 페이지 h1에 있다.
+
+## 기획·작성자 결정 대기
+
+| # | 항목 | 내용 | 담당 |
+| --- | --- | --- | --- |
+| P1 | 광고 라벨 문구 | 시안은 PRD대로 `광고`. AdSense 정책이 허용하는 라벨 문구(예: "광고"·"Advertisement")와 크기·위치 조건은 디자인이 정책 원문을 확인하지 못했다. 작성자가 콘솔·정책에서 확인 | 작성자·기획 |
+| P2 | 시행일 위치 | 상단(제안) vs 말미(PRD 9장). 문안 확정과 함께 | 기획 |
+| P3 | `/privacy` 문안·문의처 | PRD 9장 그대로 넣었을 뿐이다. 이메일 대신 GitHub 링크는 PRD 9장의 후속 결정 | 기획·작성자 |
+| P4 | unfilled 안내 문구 | `표시할 광고가 없습니다`. 문구 없이 빈 프레임만 두는 안도 가능하나, 빈 상자가 오류처럼 보여 문구를 넣었다 | 디자인 제안(기획 확인) |
+| P5 | 예약 높이 280px | 라이브 측정 후 조정(PR-AD3) | 개발·디자인 |
+
+## 개발 인계 체크리스트
+
+PR-AD1 (`/privacy`)
+- [ ] `src/app/privacy/page.tsx`: `.read` 폭, `path`(`~ / privacy`), h1 `개인정보처리방침`, 시행일(mono, `<time>`), 본문 `prose prose--doc` 상당(구현 클래스는 Tailwind/`globals.css`로 옮긴다). `site/privacy.html` 마크업과 대조
+- [ ] 푸터에 `privacy` 링크 추가, `<nav>` 이름 `사이트 링크`로 변경
+- [ ] sitemap 포함, 헤더 메뉴·검색 팔레트 제외, `<title>` `개인정보처리방침 · Comstering`
+- [ ] 외부 링크 3개 실제로 열리는지 확인(PRD 9장 지시)
+- [ ] 이 페이지에 광고 없음, Lighthouse 접근성·SEO 100
+
+PR-AD2 (광고 자리)
+- [ ] `AdSlot`을 `footer.post-foot` 첫 항목으로(`PostContent` 다음, 태그 앞). `ads === false`·`site.ads.enabled === false`·draft면 **통째로 렌더하지 않는다**
+- [ ] 마크업은 위 구현 기준안. **프레임·높이(`min-height: calc(var(--ad-h) + 2px)`)가 SSR HTML에 있고** 스크립트·`push({})`만 지연 로드
+- [ ] 개발·CI·미리보기: `.ad-slot--dev`(점선, 안내 문구, `ins` 없음, 스크립트 없음)
+- [ ] unfilled 규칙(화면 아래면 `hidden`, 아니면 `.ad-slot--empty`)
+- [ ] 모바일(<640px) 화면 끝까지 확대: `margin-inline: -gutter`, 위아래 테두리만. 360px에서 가로 넘침 0 확인
+- [ ] `@media print` 숨김(AD-1 인쇄 조건)
+- [ ] E2E: 광고 자리 요소 수(공개 글 1, `ads: false`·홈·About·태그·시리즈·404·인쇄 0), 광고 스크립트 요청 0(로컬·CI), 첫 로드에 `adsbygoogle.js` 없음
+- [ ] 360·1280 스크린샷 + **실제 Chrome 확인**을 PR 본문에(개발 규칙). `ads: false` 글도 확인
+
+PR-AD3 (라이브 측정)
+- [ ] 라이브에서 실제 서빙 크기·`ins` 인라인 폭을 확인하고 `--ad-h`·모바일 화면 끝까지 처리를 조정
+- [ ] `DESIGN.md`에 광고 자리 규칙(이 문서 "결정 요약")을 반영 — 디자인은 쓰지 않는다
+
+## 검증 (2026-12-14)
+
+방법(재현 가능): 저장소 루트(worktree)에서 `python3 -m http.server 4200`을 띄우고, 저장소 `node_modules`의 Playwright Chromium(읽기 전용 참조)으로 시안을 연다.
+
+- `post.html`(기본·`?ad=dev`·`?ad=empty`·`?ad=none`), `privacy.html`, `tags.html`, `404.html`을 1280×800·360×640, 다크·라이트로 측정: 가로 넘침 0, h1 1개, 푸터 링크 5개 높이 44px. 프레임 높이는 광고 있음·dev·empty 세 상태 모두 282px(안쪽 280 + 테두리 2)이고 뒤따르는 `#tag` 행의 위치도 세 상태에서 같다(데스크톱 top 3886, 모바일 4159) → 상태가 바뀌어도 아래 내용이 밀리지 않는다. 광고를 끄면(`?ad=none`) 태그가 3529로 올라간다. 모바일 프레임 x=0·폭 360(화면 끝까지), 데스크톱 x=208·폭 720.
+- `tools/check-site.mjs`: 경로가 옛 체크아웃(`/Users/comstering/Programming/…`)에 고정돼 이 worktree에서 돌지 않았다. **스크립트를 고쳤다**(시안 경로는 스크립트 위치 기준, Playwright는 `PLAYWRIGHT=<경로>/node_modules/playwright/index.mjs` 환경 변수, 없으면 `playwright`). 대상 화면에 `privacy`·`series`·`series-index`·`tag-single`을 더해 12화면 × PC·모바일을 `file://`로 돌렸다: 가로 넘침 0, 이미지 alt 누락·깨짐 0. `.ph`는 기존 `post` 4·`projects` 5·`project` 1뿐이고 새 화면 0. 모바일 `post`의 24px 미만 대상 4개는 기존 `#` 앵커(열린 항목 O-2)이며 새 요소는 없다.
+- 라벨 색 `opacity` 1, 대비는 위 접근성 절.
+
+**못 한 것:** 실제 Chrome(Claude in Chrome) 확인, 실제 AdSense 광고 로드(정책상 안 함)와 그 크기·`full-width-responsive` 동작, 모바일 실기기, Safari·Firefox(`overflow-x: clip`은 Safari 16+), 스크린 리더 낭독, 라이트 테마 눈 확인은 스크린샷으로만 했다.

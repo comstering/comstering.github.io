@@ -30,9 +30,9 @@
 | 경로 | 내용 |
 |---|---|
 | `README.md` | 파일 목록과 보는 방법. 문서를 추가하면 여기 표도 갱신 |
-| `NN-*.md` | 시간순 대화·결정 기록. **번호 재사용 금지**(삭제된 번호 포함, **최신 39, 다음은 40**). 질문·답이 오갈 때마다 새 번호. 현역은 04·38·39번이고, 12·19·21·25·31·32·36번은 `archive/`, 나머지는 삭제(위치는 `archive/README.md`) |
+| `NN-*.md` | 시간순 대화·결정 기록. **번호 재사용 금지**(삭제된 번호 포함, **최신 40, 다음은 41**). 질문·답이 오갈 때마다 새 번호. 현역은 04·38·39·40번이고, 12·19·21·25·31·32·36번은 `archive/`, 나머지는 삭제(위치는 `archive/README.md`) |
 | `design-system.html` | 디자인 시스템 문서(브라우저로 연다) |
-| `site/*.html` | 최종 시안: index, post, projects, project, about, tags, tag, 404, og. 그 밖에 `phase1-compare.html`(기록용), `og-render.html`, `og/*.png` |
+| `site/*.html` | 최종 시안: index, post(광고 자리 `?ad=` 상태 전환), projects, project, about, tags, tag, series, privacy, 404, og. 그 밖에 `phase1-compare.html`(기록용), `og-render.html`, `og/*.png` |
 | `system/` | 시안 공용 `tokens.css`·`base.css`·`components.css`·`app.js`·`giscus-*.css` |
 | `tools/check-site.mjs` | 시안 검사 스크립트(아래 6장) |
 | `tools/build-phase2-mockups.py` | `about.html`·`index.html`·`system/search-index.js` 생성기(데이터 원본 `src/app/about/page.tsx`·`posts/`). 생성물 |
@@ -72,6 +72,7 @@
 | 시리즈 페이지(Phase 3) | **넣는다(작성자 12-06).** `/series/[slug]`(경로·제목·소개 있을 때만·`N편 · 기간 · 1편부터 읽기`·시리즈 순서 `01`~ 목록·`other series`)와 `/series` 목록(마지막 글이 최신인 시리즈가 위). 글 메타 `series eks 3/5`는 시리즈 페이지 링크(터치 44px, 행 오버레이보다 위). 홈 사이드바 `all series →`, 글 상세 시리즈 박스 `시리즈 전체 보기`. 헤더 메뉴·검색 팔레트 시리즈 그룹은 없음 | 38번 |
 | 색인(Phase 3) | **모든 페이지를 검색엔진에 노출한다(작성자 12-06).** 1편뿐인 태그 페이지도 `noindex`·sitemap 제외 없음 | 38번 |
 | 태그(Phase 3) | `/tags`는 글 수 묶음(묶음 안 알파벳), 1편 태그도 같은 모양, 태그 상세는 홈과 같은 세로 리스트+관련 태그 최대 5, 태그 링크 터치 44px, 팔레트는 `tags`(최대 3)가 `posts` 위, 별칭 맞음은 `k8s → kubernetes` 보조 줄, 한글 별칭은 초성도 맞음 | 39번 |
+| 광고 자리·`/privacy`(PRD-006) — **제안, 작성자·기획 확인 대기** | 광고는 글 상세 `post-foot` 첫 항목(본문 끝→광고→태그). 프레임 바깥 위 mono `광고` 라벨, 예약 높이 280px(위아래 테두리 포함 282), 모바일은 화면 끝까지, unfilled는 화면 아래일 때만 접고 아니면 `표시할 광고가 없습니다`, 개발 환경은 점선 자리, `ads: false`는 렌더 없음, 인쇄 숨김. `/privacy`는 읽기 폭 문서(`~ / privacy`, h1 `개인정보처리방침`, 시행일 상단), 푸터 링크 줄 끝 `privacy`(nav 이름 `사이트 링크`). 결정 대기 P1~P5 | 40번 |
 | 홈 사이드바 | 인기글(순위 번호 5, 데이터 없으면 숨김) · 시리즈(편수) · 태그(상위 10). 1024 이상 오른쪽 열, 미만은 글 목록 아래. 카테고리·최근글·About 링크 없음 | 25번 6장 |
 | 홈 히어로 | **확정(11-05, 작성자): 2b, `$ history` + 문구. 문구는 11-07에 "실행해 본 것만 기록합니다"로 변경(개발 `content/site.yaml`과 동일).** 터미널 명령 줄(`aria-hidden`, 커서 깜빡임은 이 한 곳만, reduced motion이면 정지) + 아래 `mute` 문구 `p`. h1은 `sr-only` `Comstering's Dev Notes`. 실명·직함·기술 태그·성과·`about me`/`resume` 버튼 없음. 첫 글 제목 437/458px(첫 화면 안). PRD-004 5.2 확정값 기재는 기획 몫 | 25·28번 |
 | 접근성 규칙 | 글자색은 `opacity`로 낮추지 않고 토큰을 쓴다(4.5:1). 버튼 이름은 보이는 글자를 포함한다. 제목 단계는 건너뛰지 않는다 | 19번 2장 |
