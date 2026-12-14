@@ -18,7 +18,7 @@
 | S-1 | `카펜터` | `tags` 그룹에 `#karpenter 3편` + 보조 줄 `카펜터 → karpenter`. 글 결과에 Karpenter 글 3편(`karpenter`, `install-karpenter`, `custom-networking-karpenter-eni-troubleshooting`) | G3-2, 5.5 별칭 |
 | S-2 | `k8s` | `tags`에 `#kubernetes 7편` + 보조 줄 `k8s → kubernetes`. 글 결과에 kubernetes 태그 글 7편 | G3-2 |
 | S-3 | `custom networking`, `custom-networking`, `customnetworking`, `Custom_Networking` | 네 입력 모두 `#custom-networking` 태그와 글 2편(`eks-custom-networking`, `custom-networking-karpenter-eni-troubleshooting`) | G3-2, 정규화 |
-| S-4 | `ㅎㄱ` | 제목에 "후기"가 든 글 2편(`aws-solutions-architect-associate-review`, `terraform-associate-004-review`)이 결과에 있다. "문제 해결" 글도 초성 `ㅎㄱ`이라 함께 나올 수 있음(허용으로 봄, planner에게 확인 요청함) | G3-2, 초성 |
+| S-4 | `ㅎㄱ` | 제목에 "후기"가 든 글 2편(`aws-solutions-architect-associate-review`, `terraform-associate-004-review`)이 결과에 있다. "문제 해결" 글도 초성 `ㅎㄱ`이라 함께 나올 수 있음(허용, planner 확인 2026-12-14) | G3-2, 초성 |
 | S-5 | `ㅋㅍㅌ` | `#karpenter`(별칭 `카펜터`의 초성) | 39번 D-18 |
 | S-6 | `ㅎ` (초성 1자) | 초성 검색이 돌지 않는다(2자 이상 규칙). 오탐 대량 없음 | 5.5 초성 |
 | S-7 | 소제목에만 있는 한글 단어의 초성 | 초성은 소제목을 보지 않는다 → 맞지 않음 | 5.5 "본문 소제목은 초성 대상에서 뺀다" |

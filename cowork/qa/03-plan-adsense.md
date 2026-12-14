@@ -2,7 +2,7 @@
 
 - 기준: PRD-006 4장 완료 조건, 3.1~3.3, 8장 개발 인계. 디자인 A-D1(광고 자리)·A-D2(`/privacy`)는 아직 없다(시안이 나오면 시안 대조 항목을 더한다)
 - 작성: 2026-12-14, 구현 전 계획. PR-AD1(`/privacy`) → PR-AD2(광고 자리) → PR-AD3(라이브 측정) 순서로 각 PR 최종 커밋에서 확인
-- **planner에게 물은 것(답 대기)**: ① 로컬·CI와 라이브를 가르는 기준(환경 변수) ② AD-1에서 개발 환경 자리 표시도 "광고 자리"로 세는지 ③ "가까워질 때"의 측정 기준 ④ `check:output`의 `adsbygoogle` 0건 검사를 어떻게 바꾸는지. 아래 괄호 안은 답이 오기 전의 가정이다
+- **planner 답(2026-12-14, PRD-006 4.1, PR #93)으로 아래 가정이 확정됐다:** ① 라이브는 `NEXT_PUBLIC_ADS_LIVE=1`로 빌드한 산출물만(배포 워크플로 빌드 단계에만 둔다, 이름은 개발이 바꿀 수 있음). 기본 `yarn build`·CI·로컬은 점선 자리 표시만. CI에 라이브 빌드가 없으면 QA가 PR마다 라이브 변수로 빌드해 확인하고 결과를 PR에 기록한다 ② 점선 자리 표시도 광고 자리 1개로 센다(`aside[aria-label="광고"]`). 라이브 빌드에서는 `ins.adsbygoogle` 1개도 센다 ③ "가까워질 때": 1화면보다 확실히 멀면 0, 반 화면 안이면 1(경계는 오차를 둔다) ④ `check:output`: 기본 빌드 `.html`에 `<ins class="adsbygoogle"`·`googlesyndication`·스크립트 태그 0(JS 청크 안 로더 코드는 허용). 라이브 빌드는 공개 글 상세 html만 `ins` 1개, 초기 HTML에 `adsbygoogle.js` script 태그 없음
 
 ## 1. 원칙
 
@@ -61,7 +61,7 @@ QA는 라이브 광고를 직접 띄워 측정하지 않는다. 값 확인만 �
 
 | # | 방법 | 기대 |
 | --- | --- | --- |
-| 5-1 | 기본 `yarn build`의 `out/` 모든 HTML에서 `googlesyndication` 문자열 | 0 (가정: `check:output`이 이 검사를 한다) |
+| 5-1 | 기본 `yarn build`의 `out/` 모든 `.html`에서 `<ins class="adsbygoogle"`·`googlesyndication`·스크립트 태그 | 0(`check:output`이 검사, JS 청크 안 로더 코드는 허용) |
 | 5-2 | 기본 빌드에서 글 상세를 끝까지 스크롤 | 스크립트 요청 0, 점선 자리 표시만 |
 | 5-3 | CI 로그(E2E 네트워크 검사 테스트가 돌았는지) | PR CI `Quality` 통과 |
 
