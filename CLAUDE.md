@@ -105,12 +105,12 @@ cowork/design/        # 디자인 시스템 명세와 시안
 
 - 작업이 끝나기 전에 기록을 먼저 고치고 응답한다. 확인하지 못한 것은 "못 했다"고 적는다.
 - 다른 세션 폴더의 답은 해당 폴더에 쓰고, 질문 쪽 문서에는 번호만 링크한다.
-- `cowork/`(prd·design·develop)는 저장소에 커밋한다. 저장소가 public이므로 비밀·연락처·내부 수치는 쓰지 않는다.
+- `cowork/`(prd·design·develop·qa·code-reviewer)는 저장소에 커밋한다. 저장소가 public이므로 비밀·연락처·내부 수치는 쓰지 않는다.
 - 커밋·PR: **개발 세션은 작업이 끝나면 묻지 않고 커밋·push·PR까지 한다. 디자인·기획 세션은 다른 세션에 문서를 넘기는 시점마다 커밋·PR한다.** 머지는 작성자가 한다. 자세한 기준은 [.claude/rules/commit-and-pr.md](./.claude/rules/commit-and-pr.md).
 
 ## Agent team
 
-기획(`planner`)·디자인(`web-designer`)·개발(`developer`)·글 검수(`post-editor`)를 Claude Code agent teams로 운영할 수 있다. agent 정의는 `.claude/agents/`, 운영 규칙은 [.claude/rules/agent-team.md](./.claude/rules/agent-team.md), 시작 프롬프트와 한계는 [cowork/TEAM.md](./cowork/TEAM.md). 팀원은 자기 소유 파일만 쓰고, 승인·확정·머지·발행은 작성자가 정한다.
+기획(`planner`)·디자인(`web-designer`)·개발(`developer`)·글 검수(`post-editor`)·코드 리뷰(`code-reviewer`)·QA(`qa`)를 Claude Code agent teams로 운영할 수 있다. agent 정의는 `.claude/agents/`, 운영 규칙은 [.claude/rules/agent-team.md](./.claude/rules/agent-team.md), 시작 프롬프트와 한계는 [cowork/TEAM.md](./cowork/TEAM.md). 팀원은 자기 소유 파일만 쓰고, 승인·확정·머지·발행은 작성자가 정한다.
 
 ## Rules
 
