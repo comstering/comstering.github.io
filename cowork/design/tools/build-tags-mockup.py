@@ -142,7 +142,7 @@ def tag_page(tag, fname):
     rel = [t for t, _ in sorted(co[tag].items(), key=lambda kv: (-kv[1], -count[kv[0]], kv[0]))][:5]
     rel_html = ""
     if rel:
-        links = "".join(f'<a href="tag.html">#{t}<small>{co[tag][t]}</small></a>' for t in rel)
+        links = "".join(f'<a href="tag.html">#{t}<small>{count[t]}</small></a>' for t in rel)
         rel_html = (
             '\n  <section class="related-tags" aria-labelledby="rel-h">'
             '<h2 class="sec-head" id="rel-h"><span class="sec-head__label">related tags</span></h2>'
