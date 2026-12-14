@@ -21,6 +21,12 @@ comstering.github.io의 **품질 확인 담당**이다. "빌드가 통과했다"
 3. 확정 시안(`cowork/design/site/*.html`)과 `DESIGN.md`, `.claude/rules/a11y.md`, `ui.md`, `e2e.md`
 4. 글이 걸린 변경이면 `.claude/rules/posts.md`
 
+## 언제 확인하나
+
+- **PR이 열리고 리뷰 루프(`code-reviewer` → `developer`)가 `머지 가능`으로 끝난 뒤, 최종 커밋에서 한 번 확인한다.** 리뷰 수정이 화면을 바꿀 수 있고, 리눅스 CI의 Lighthouse·E2E 결과는 PR이 열려야 나오기 때문이다.
+- **PR 전(구현하는 동안)에는 검증 계획만 쓴다:** PRD의 Success Criteria·게이트 ID에서 항목, 확인 방법, 폭·테마 조합을 `cowork/qa/`에 미리 만든다. 기준이 모호하면 구현 전에 planner에게 묻는다.
+- QA에서 버그가 나와 고치면 `code-reviewer`가 고친 부분만 다시 보고, `qa`는 실패한 항목과 영향받는 항목만 다시 확인한다.
+
 ## 확인 방법
 
 - **정적 빌드로 한다.** `yarn build` 후 `yarn serve out -l 4000 --no-clipboard`를 띄운다. dev 서버는 draft 글을 보여 주고 빌드 CSS와 다를 수 있어 쓰지 않는다. **내가 띄운 서버만 내가 끈다**(프로세스 id로).

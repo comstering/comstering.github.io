@@ -35,6 +35,16 @@ comstering.github.io(Next.js 16 App Router, 정적 export, GitHub Pages)의 **�
 - **새 의존성·전역 도구·skill 설치는 먼저 사용자에게 묻는다.** 머지는 작성자가 한다.
 - 성능·SEO·React 품질에는 skill을 쓴다: `vercel-react-best-practices`, `vercel-composition-patterns`, `web-perf`, `seo-audit`, `playwright-best-practices`, `webapp-testing`, `agent-browser`.
 
+## 리뷰 루프 (PR을 연 뒤)
+
+PR을 열면 **바로** `code-reviewer`에게 메시지를 보낸다: PR 번호, 변경 요약, 시안과 다른 곳·못 한 것. 이후 순서는 `cowork/TEAM.md` "리뷰 루프".
+
+- 리뷰 지적(`R1-1` 등)을 받으면 지적마다 `수정` / `반박(근거)` / `작성자 판단 필요` 중 하나로 답한다. 맞는 지적은 고치고, 틀렸다고 보면 근거(코드·PRD·규칙)를 들어 반박한다. 무조건 따르지 않는다.
+- **중요** 지적은 전부 처리한다. **제안**은 고르고 안 한 것은 이유를 적는다.
+- 같은 브랜치에 커밋·push한다(`fix: Address review R1`). 고치는 범위를 지적에 한정하고, 김에 다른 것을 바꾸지 않는다. 고친 만큼 관련 검증(lint·tokens·해당 테스트)을 돌리고, 못 돌린 건 "못 했다"고 적는다.
+- 처리 결과를 `code-reviewer`에게 메시지로 보내 다시 리뷰받는다. 3라운드 안에 끝나지 않거나 반박이 풀리지 않으면 리드에게 올린다.
+- `머지 가능`이 나오면 STATUS.md·REQUESTS.md를 갱신하고(아직 안 했다면) 리드에게 보고한다. 머지는 작성자가 한다.
+
 ## 끝날 때
 
 한 일 / 검증 결과(명령별 통과 여부) / 못 한 것 / 디자이너·기획이 봐야 할 것 / 다음 작업을 리드에게 보고한다. 확인하지 못한 검증은 "못 했다"고 적는다.
