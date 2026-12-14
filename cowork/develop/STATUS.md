@@ -1,6 +1,6 @@
 # 개발 진행 현황
 
-_최종 갱신: 2026-11-08 · 기준 커밋 `23b6d23`(main, #76 머지) · Phase 2 개발 완료·보관_
+_최종 갱신: 2026-12-14 · 기준 커밋 `26aa60f`(main, #91 머지) · Phase 3 PR-28 오픈_
 
 이 문서는 **지금 진행 중인 Phase의 상태와 다음 작업**만 담는다. 끝난 Phase는 [archive](./archive/README.md)에 요약돼 있다(Phase 0 안정화, Phase 1 읽기 경험, Phase 2 포트폴리오).
 
@@ -11,8 +11,8 @@ _최종 갱신: 2026-11-08 · 기준 커밋 `23b6d23`(main, #76 머지) · Phase
 | Phase 0 안정화 (PRD-002) | 완료. [요약](./archive/phase0-summary.md) |
 | Phase 1 읽기 경험 (PRD-003) | 완료. [요약](./archive/phase1-summary.md) |
 | Phase 2 포트폴리오 (PRD-004) | **개발 완료(PR-18~25, #60~#76).** [요약](./archive/phase2-summary.md). 게이트 G2-2~G2-8 통과, **G2-1(5초 테스트)은 작성자 몫으로 대기** |
-| Phase 3 탐색·확장 (PRD-005, `approved`) | **진행 중.** PR-29(시리즈) ✅ #85, PR-26(태그 목록·상세) ✅ #86. **PR-27(태그 링크 연결) PR 오픈(브랜치 `feat/pr-27-tag-links`).** 다음 PR-28(한글·초성 검색, 팔레트 태그 그룹, `tags.yaml` 한글 별칭 초안은 작성자 확인), PR-30(SEO·게이트·문서) |
-| 지금 막힌 것 | 없음. 개발이 기다리는 것은 기획의 Phase 3 PRD와 아래 "사용자(작성자) 작업" |
+| Phase 3 탐색·확장 (PRD-005, `approved`) | **진행 중.** PR-29(시리즈) ✅ #85, PR-26(태그 목록·상세) ✅ #86, PR-27(태그 링크 연결) ✅ #88. **PR-28(한글·초성 검색, 팔레트 태그 그룹) PR 오픈(브랜치 `feat/pr-28-ko-search-tag-palette`).** 다음 PR-30(SEO·게이트·문서) |
+| 지금 막힌 것 | 없음. 작성자가 확인할 것: PR-28의 `content/tags.yaml` 한글 별칭 초안(PR 본문 목록), 아래 "사용자(작성자) 작업" |
 
 ## 다음 작업 (새 세션은 여기서 시작)
 
@@ -22,9 +22,9 @@ _최종 갱신: 2026-11-08 · 기준 커밋 `23b6d23`(main, #76 머지) · Phase
    - **Chrome:** 새 세션은 시작하자마자 `tabs_context_mcp {createIfEmpty:true}`로 탭을 열고, **눈에 보이는 변경은 실제 Chrome으로 매번 확인**한다(메모리 `feedback-verify-in-chrome`). 실제 Chrome 창은 406px 아래로 줄지 않으니 360px은 Playwright Chromium으로 잰다
    - **규칙 위치:** 코드·접근성 규칙, PR 순서, 함정은 `.claude/rules/`(`rules/README.md` 표). 새 함정은 거기에 한 줄 추가한다
    - **PR 규칙:** 작업이 끝나면 커밋·push·PR까지 바로 올리고 후속은 같은 브랜치에 커밋한다. 눈에 보이는 결과물이 있으면 PC·Mobile 스크린샷을 PR 본문에 넣는다(`tools/shoot.mjs`·`publish-shots.sh`). 새 의존성·CI 액션은 먼저 알린다
-2. **Phase 3(PRD-005):** PR-29(시리즈, 디자인 38번) 머지 후, 디자인 **D-16(태그 목록·상세)·D-17(태그 링크)·D-18(팔레트 태그 그룹)** 답변이 나오면 PR-26 → PR-27 → PR-28 순서로 한다. 그전에 기획이 PRD-005를 D2(전 페이지 색인, 1편 태그 `noindex` 없음)·D1(`/series` 목록 포함)에 맞게 고치고 `approved`로 올려야 한다(REQUESTS Q25). 후보 외 범위(영문 About 등)는 빠졌다
+2. **Phase 3(PRD-005):** PR-29·26·27은 머지됐다. **PR-28(한글·초성 검색, 팔레트 태그 그룹, 디자인 39번 D-18)이 열려 있다.** 머지되면 **PR-30**(SEO·게이트·문서): 6장 구조화 데이터·sitemap 확인, E2E J4(G3-1), `README.md`에 "태그 별칭 추가 방법"(한글 별칭·정규화 규칙 포함)과 "새 글은 기존 태그부터", `DESIGN.md`·`CONTEXT.md` 갱신, G3-1~G3-6 기록. 후보 외 범위(영문 About 등)는 빠졌다
 3. **작성자 확인 대기:** ① G2-1 5초 테스트 3명(루트 `CONTEXT.md` "G2-1 5초 테스트 방법과 결과" 표에 기록, 보여 줄 화면은 PR #76 본문 스크린샷) ② PR-24 라이브 Rich Results Test(`/`, `/about`, 오류 0) ③ 이월: 카카오·LinkedIn OG 미리보기(LinkedIn Post Inspector는 로그인 필요), Search Console·네이버 sitemap 재제출, 사이트 1차 완성 후 branch protection
-4. 열린 질문: REQUESTS **Q24**(PRD-004는 보관 정리돼 사실상 종결, 닫아도 됨), **Q25**(기획: PRD-005를 D1·D2·PR 순서에 맞게), 다음 번호 Q26
+4. 열린 질문: 없음(REQUESTS Q24·Q25는 기획이 답해 닫힘). 다음 번호 Q26
 
 ## 사용자에게 보이는 현재 상태 (라이브 사이트, #76 머지 기준)
 
@@ -44,6 +44,7 @@ _최종 갱신: 2026-11-08 · 기준 커밋 `23b6d23`(main, #76 머지) · Phase
 
 ## 사용자(작성자) 작업
 
+- **PR-28 한글 별칭 초안 확인:** `content/tags.yaml`에 새로 넣은 한글 별칭(PR 본문 목록)을 보고 뺄 것·바꿀 것을 알려 주기
 - G2-1 5초 테스트(지인 3명), PR-24 라이브 Rich Results Test
 - Search Console·네이버 서치어드바이저 sitemap 재제출
 - LinkedIn Post Inspector로 OG 확인 (로그인 필요)
@@ -53,6 +54,7 @@ _최종 갱신: 2026-11-08 · 기준 커밋 `23b6d23`(main, #76 머지) · Phase
 
 | 날짜 | 한 일 | 남은 일 / 다음 첫 명령 |
 | --- | --- | --- |
+| 2026-12-14 | **Phase 3 PR-28(한글·초성 검색, 팔레트 태그 그룹) 구현·PR 오픈.** 기준: PRD-005 5.5·PR-28·G3-2·G3-4, 디자인 39번 D-18. ① 검색 규칙(`src/lib/search.ts`): 정규화(NFC·대소문자·띄어쓰기·하이픈·밑줄 무시, 맞은 곳은 원문 위치로 표시), 별칭 → 정규 태그(그 태그가 달린 글도 가중 200으로 찾음), 초성(검색어가 자음만 2자 이상일 때 제목 초성 `tc`와 한글 별칭 초성, 가중 50 = 가장 낮음, 소제목 제외), `searchTags`(이름 완전 > 앞 > 중간 > 별칭, 같으면 글 수 순, 최대 3개, 전체 수) ② `/search-index.json`이 배열에서 `{ posts, tags }`로 바뀜(`tags`는 `{n,c,a}`, 이름과 같은 별칭은 뺌, `tc`는 제목에 한글이 있을 때만) ③ 팔레트: `tags N` 그룹이 `posts N` 위, 태그 행 `#name`·`N편`·별칭 보조 줄 `k8s → kubernetes`, 선택·`aria-activedescendant`는 전체 행 기준, Enter는 `/tags/<태그>`, 상태 `태그 N개, 글 M개`, 빈 결과 안내 문구, CSS `.palette__item--tag` ④ `tags.yaml` 한글 별칭 초안 24개 태그(작성자 확인), `checkTagRegistry`가 정규화 기준으로 같음을 봄(`new year`=`new-year`) ⑤ `check:output`: 인덱스 모양·태그 수 = 태그 페이지 수·100편 환산 gzip ≤ 50KB. 인덱스 9KB·gzip 3.5KB(15편), 100편 환산 약 23KB. E2E: 검색 규칙 단위 7개, G3-2 4개 시나리오, 태그 그룹 3개, 인덱스 모양·G3-4. **시안과 다른 점:** (a) 초성 검색은 PRD대로 2자 이상(시안은 1자도) (b) 별칭이 이름과 같은 경우(`custom networking`)는 정규화로 이름 일치가 돼 보조 줄이 없음 (c) 제목 초성을 빌드 때 인덱스에 넣음(PRD 5.5, 시안은 브라우저에서 계산). 검증: lint·tokens·content·build·output·build:resume·E2E 331 통과. **못 한 것:** 실제 Chrome 확인(`mcp__claude-in-chrome__*` 도구가 이 세션에 없음, Playwright Chromium으로 PC·Mobile·라이트 확인), 리눅스 CI·Lighthouse, Safari·실기기, IME 조합 중 중간 글자(`카펜ㅌ`) 처리 | 작성자: 한글 별칭 초안 확인. PR-28 머지 후 PR-30 |
 | 2026-12-11 | **Phase 3 PR-27(태그 링크 연결) 구현·PR 오픈.** 홈 사이드바 태그를 버튼(검색 팔레트 열기) → `/tags/<태그>` 링크로(44px), 블록 끝 `all tags →`(`.side-all`). 글 상세 끝 `#tag` → 태그 페이지 링크(44px, hover accent). 홈·태그 상세의 글 목록 항목 `#tag`는 글자 그대로(링크 안에 링크 금지, PRD 5.4). `TagButton`과 `.side-tags button` CSS 삭제(검색 팔레트의 `search:open` 수신은 남김). E2E: `home.spec`(링크·44px·all tags·이동), `tags.spec`(글 끝 태그 링크, 홈 행 태그는 링크 아님). 검증: lint·tokens·build·output·build:resume·E2E 305 통과. **못 한 것:** 리눅스 CI, Safari·실기기 | PR-27 머지 후 PR-28 |
 | 2026-12-06 | **Phase 3 PR-26(태그 목록·상세) 구현·PR 오픈.** `/tags`(글 수 묶음·1편 태그도 동일)·`/tags/[tag]`(최신순, 6편↑·연도 2개↑이면 연도 머리, 관련 태그 최대 5개, `← all tags`), 태그 OG, sitemap에 모든 태그(D2, `noindex` 없음), `tags.yaml` 검증(URL 문자·별칭 중복·충돌, 빌드 실패), `check:output`·Lighthouse(2페이지 추가, CI 타임아웃 20분), `.side-tags`를 globals로 이동. 태그 상세 목록은 태그를 4개로 줄이지 않고 모두 보임(`PostListItem allTags`). **시안과 다른 점:** 목록 항목의 `#tag`는 아직 링크가 아님(PR-27). 검증: lint·tokens·build·output·build:resume·E2E 301 통과, 실제 Chrome 확인(관련 태그 44px·가로 넘침 0). **못 한 것:** 리눅스 CI(Lighthouse 6페이지), Safari·실기기, PR 스크린샷 업로드 | PR-26 머지 후 PR-27 |
 | 2026-12-06 | **Phase 3 PR-29(시리즈 페이지) 구현·PR 오픈.** PRD-005는 `review`였지만 작성자 결정(D1 넣음, D2 전 페이지 색인)과 디자인 38번(D-19)이 있어 디자인이 끝난 PR-29부터 진행(PRD 순서와 다름: PR-26은 D-16 대기). ① 데이터: `series.yaml`에 선택 필드 `description`(160자 이하, 작성자가 씀, 없으면 소개 줄 생략), `getSeriesPage`·`getSeriesList`(글이 있는 시리즈만, 마지막 글이 최신인 순) ② `/series/[slug]`(경로·h1·소개·메타 줄·편 목록 `ol`·`// other series`)와 `/series` 목록, 시리즈 OG(`/series/<slug>/og.png`), sitemap에 `/series`와 모든 시리즈 페이지(`noindex` 없음) ③ 진입 링크: 글 목록 메타 `series eks 3/5` → `.meta-link`(제목 링크 오버레이보다 위, 44px), 홈 사이드바 시리즈 이름 → 시리즈 페이지·`all series →`, 글 상세 시리즈 박스 `시리즈 전체 보기` ④ `feat-list` CSS를 `home.css` → `globals.css`로 이동(시리즈 페이지와 공유) ⑤ `check:output`: sitemap 항목 수에 시리즈 포함, 시리즈 og.png 확인. `lighthouserc.json`에 시리즈 페이지 추가. E2E `series.spec.ts` 10개, `post-list.spec.ts`는 행 안 링크가 시리즈 메타 링크 1개까지 허용하도록 갱신. 검증: lint·tokens·content·build·output·build:resume·E2E 283 통과, 실제 Chrome에서 메타 링크가 오버레이 위(44px)에 있고 눌러 시리즈 페이지로 이동·라이트/다크·콘솔 오류 없음 확인. **작성자 일:** 시리즈 소개 한 줄 2개를 `content/series.yaml`에 쓰기(없어도 동작). **못 한 것:** 리눅스 CI(Lighthouse 새 URL 포함), Safari·실기기, 시리즈 3개 이상일 때 `other series` 처리(디자인 미정) | PR-29 머지 후 디자인 D-16~18 답변 대기 |

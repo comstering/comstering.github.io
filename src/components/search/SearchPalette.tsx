@@ -6,8 +6,9 @@ import { Search } from "lucide-react";
 import { lockScroll, unlockScroll } from "@/lib/scroll-lock";
 import {
   searchEntries,
+  searchTags,
   splitMatch,
-  type SearchEntry,
+  type SearchIndex,
 } from "@/lib/search";
 
 interface SearchPaletteProps {
@@ -18,12 +19,12 @@ interface SearchPaletteProps {
 }
 
 // 인덱스는 팔레트를 처음 열 때 한 번만 내려받는다(PRD-004 5.7). 실패하면 다음에 다시 시도한다.
-let indexPromise: Promise<SearchEntry[]> | null = null;
-const loadIndex = (): Promise<SearchEntry[]> => {
+let indexPromise: Promise<SearchIndex> | null = null;
+const loadIndex = (): Promise<SearchIndex> => {
   indexPromise ??= fetch("/search-index.json")
     .then((response) => {
       if (!response.ok) throw new Error(String(response.status));
-      return response.json() as Promise<SearchEntry[]>;
+      return response.json() as Promise<SearchIndex>;
     })
     .catch((error) => {
       indexPromise = null;
@@ -53,7 +54,7 @@ const SearchPalette = ({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const listId = useId();
-  const [index, setIndex] = useState<SearchEntry[] | null>(null);
+  const [index, setIndex] = useState<SearchIndex | null>(null);
   const [failed, setFailed] = useState(false);
   const [query, setQuery] = useState(initialQuery);
   const [selected, setSelected] = useState(0);
@@ -96,34 +97,43 @@ const SearchPalette = ({
     };
   }, [onClose]);
 
-  const hits = useMemo(
-    () => (index ? searchEntries(index, query) : []),
-    [index, query],
-  );
+  // 입력이 있으면 태그(최대 3개)가 글 위에 나온다(디자인 39번 D-18). 선택은 태그·글 전체 행 기준이다.
   const q = query.trim();
-  const active = Math.min(selected, Math.max(hits.length - 1, 0));
+  const { tagHits, tagTotal, hits } = useMemo(() => {
+    if (!index) return { tagHits: [], tagTotal: 0, hits: [] };
+    const found = q ? searchTags(index.tags, q) : { hits: [], total: 0 };
+    return {
+      tagHits: found.hits,
+      tagTotal: found.total,
+      hits: searchEntries(index.posts, q, index.tags),
+    };
+  }, [index, q]);
+  const rowCount = tagHits.length + hits.length;
+  const active = Math.min(selected, Math.max(rowCount - 1, 0));
 
-  const go = (entry: SearchEntry) => {
-    router.push(entry.u);
+  const go = (href: string) => {
+    router.push(href);
     onClose();
   };
 
   const onKeyDown = (event: React.KeyboardEvent) => {
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
-      if (!hits.length) return;
+      if (!rowCount) return;
       const next =
-        (active + (event.key === "ArrowDown" ? 1 : -1) + hits.length) %
-        hits.length;
+        (active + (event.key === "ArrowDown" ? 1 : -1) + rowCount) % rowCount;
       setSelected(next);
       document
         .getElementById(`${listId}-${next}`)
         ?.scrollIntoView({ block: "nearest" });
     } else if (event.key === "Enter") {
-      const hit = hits[active];
-      if (hit) {
+      const href =
+        active < tagHits.length
+          ? `/tags/${tagHits[active].tag.n}`
+          : hits[active - tagHits.length]?.entry.u;
+      if (href) {
         event.preventDefault();
-        go(hit.entry);
+        go(href);
       }
     } else if (event.key === "Tab") {
       event.preventDefault();
@@ -134,8 +144,9 @@ const SearchPalette = ({
   let status = "";
   if (failed) status = "검색 목록을 불러오지 못했습니다";
   else if (!index) status = "검색 목록을 불러오는 중";
-  else if (!hits.length) status = "검색 결과 없음";
-  else status = q ? `글 ${hits.length}개` : `최근 글 ${hits.length}편`;
+  else if (!rowCount) status = "검색 결과 없음";
+  else if (!q) status = `최근 글 ${hits.length}편`;
+  else status = `${tagTotal ? `태그 ${tagTotal}개, ` : ""}글 ${hits.length}개`;
 
   return (
     <dialog
@@ -155,11 +166,11 @@ const SearchPalette = ({
           className="palette__input"
           type="text"
           role="combobox"
-          aria-expanded={hits.length > 0}
+          aria-expanded={rowCount > 0}
           aria-controls={listId}
           aria-autocomplete="list"
           aria-activedescendant={
-            hits.length ? `${listId}-${active}` : undefined
+            rowCount ? `${listId}-${active}` : undefined
           }
           aria-label="글 검색"
           placeholder="제목, 태그, 소제목으로 글 검색"
@@ -198,50 +209,85 @@ const SearchPalette = ({
             검색 목록을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.
           </div>
         )}
-        {!failed && index && !hits.length && (
+        {!failed && index && !rowCount && (
           <div className="palette__empty">
-            ‘{query}’에 대한 글이 없습니다.
+            ‘{query}’에 대한 글이나 태그가 없습니다.
             <br />
             <span className="font-mono text-xs">
-              제목, 태그, 소제목으로 찾습니다. 다른 키워드나 영문 표기로 검색해
-              보세요.
+              제목, 태그, 소제목으로 찾습니다. 한글 이름(카펜터)이나
+              초성(ㅋㅍㅌ)으로도 찾을 수 있습니다.
             </span>
           </div>
         )}
-        {hits.length > 0 && (
+        {tagHits.length > 0 && (
           <div className="palette__group" role="presentation">
-            {q ? `posts ${hits.length}` : "recent"}
+            tags {tagTotal}
           </div>
         )}
-        {hits.map(({ entry, heading }, i) => (
+        {tagHits.map(({ tag, alias }, i) => (
           <a
-            key={entry.u}
+            key={tag.n}
             id={`${listId}-${i}`}
             role="option"
             aria-selected={i === active}
-            href={entry.u}
-            className="palette__item"
+            href={`/tags/${tag.n}`}
+            className="palette__item palette__item--tag"
             onClick={(event) => {
               event.preventDefault();
-              go(entry);
+              go(`/tags/${tag.n}`);
             }}
             onMouseMove={() => i !== active && setSelected(i)}
           >
             <span className="palette__item-main">
               <span className="palette__item-title">
-                <Marked text={entry.t} query={q} />
+                #<Marked text={tag.n} query={q} />
               </span>
-              {heading && (
+              {alias && (
                 <span className="palette__item-sub">
-                  # <Marked text={heading} query={q} />
+                  <Marked text={alias} query={q} /> → {tag.n}
                 </span>
               )}
             </span>
-            <span className="palette__item-meta">
-              {entry.d} · {entry.c.join(", ")}
-            </span>
+            <span className="palette__item-meta">{tag.c}편</span>
           </a>
         ))}
+        {hits.length > 0 && (
+          <div className="palette__group" role="presentation">
+            {q ? `posts ${hits.length}` : "recent"}
+          </div>
+        )}
+        {hits.map(({ entry, heading }, j) => {
+          const i = tagHits.length + j;
+          return (
+            <a
+              key={entry.u}
+              id={`${listId}-${i}`}
+              role="option"
+              aria-selected={i === active}
+              href={entry.u}
+              className="palette__item"
+              onClick={(event) => {
+                event.preventDefault();
+                go(entry.u);
+              }}
+              onMouseMove={() => i !== active && setSelected(i)}
+            >
+              <span className="palette__item-main">
+                <span className="palette__item-title">
+                  <Marked text={entry.t} query={q} />
+                </span>
+                {heading && (
+                  <span className="palette__item-sub">
+                    # <Marked text={heading} query={q} />
+                  </span>
+                )}
+              </span>
+              <span className="palette__item-meta">
+                {entry.d} · {entry.c.join(", ")}
+              </span>
+            </a>
+          );
+        })}
       </div>
 
       <div className="palette__foot" aria-hidden>
