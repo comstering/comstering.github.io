@@ -8,7 +8,7 @@ _최종 갱신: 2026-12-14 · 디자인 v1.4 확정 · Phase 0·1·2 종료(보�
 
 ## 최신 (2026-12-14): 디자인 40번 — PRD-006 광고 자리·`/privacy`
 
-[40번](./40-ad-slot-privacy-design.md)으로 A-D1·A-D2에 답했다(**확정 전 제안**). 시안 `site/post.html`(글 끝 광고 자리, `?ad=dev|empty|none`으로 상태 전환)·`site/privacy.html`, 모든 시안 푸터에 `privacy` 링크, CSS는 `system/components.css` 끝 "Phase 3 AD". 기획·작성자 결정 대기 P1~P5(라벨 문구·시행일 위치·`/privacy` 문안·unfilled 문구·예약 높이). Playwright 360/1280 다크·라이트 가로 넘침 0, 광고 상태 3가지에서 아래 내용 위치가 같음을 확인. 못 한 것: 실제 Chrome·실제 광고 로드(예약 높이 280은 PR-AD3 라이브 측정으로 조정)·Safari·실기기. `tools/check-site.mjs`가 옛 경로에 고정돼 있어 고쳤다(12화면). **다음: 개발에 PR-AD1·AD2 인계, 구현 검토(qa가 `out/`을 알리면 41번).**
+[40번](./40-ad-slot-privacy-design.md)으로 A-D1·A-D2에 답했다(**확정 전 제안**). 시안 `site/post.html`(글 끝 광고 자리, `?ad=dev|empty|none`으로 상태 전환)·`site/privacy.html`, 모든 시안 푸터에 `privacy` 링크, CSS는 `system/components.css` 끝 "Phase 3 AD". 기획 답(PR #93): P2·P4·P5 채택, 문안은 PRD-006 9.2(6섹션)로 시안 갱신. 작성자 대기는 P1 라벨 `광고`(AdSense 허용 문구 확인)·S2 문의처·문안 표현. Playwright 360/1280 다크·라이트 가로 넘침 0, 광고 상태 3가지에서 아래 내용 위치가 같음을 확인. 못 한 것: 실제 Chrome·실제 광고 로드(예약 높이 280은 PR-AD3 라이브 측정으로 조정)·Safari·실기기. `tools/check-site.mjs`가 옛 경로에 고정돼 있어 고쳤다(12화면). **다음: 개발에 PR-AD1·AD2 인계, 구현 검토(qa가 `out/`을 알리면 41번).**
 
 ## 이전 (2026-11-08): Phase 2 종료·보관
 
@@ -45,7 +45,7 @@ node cowork/design/tools/measure-about-first.mjs                # About 첫 화�
 |---|---|
 | Phase 0·1·2 | **종료·보관.** 요약 [phase0](./archive/phase0-summary.md), [phase1](./archive/phase1-summary.md), [phase2](./archive/phase2-summary.md). 삭제한 번호는 [archive/README.md](./archive/README.md) |
 | Phase 3 | D-16~D-19는 38·39번으로 답함, 구현 검토는 41번. PRD-006 광고·`/privacy`는 40번으로 답함(확정 전). 다음 번호 **42** |
-| 열린 질문 | 40번 결정 대기 P1~P5(기획·작성자) |
+| 열린 질문 | 40번 P1(라벨 문구, 작성자)·S2(문의처·문안, 작성자) |
 | 지금 막힌 것 | 없음 |
 
 ## 다음 작업 (위에서부터)
@@ -78,5 +78,6 @@ node cowork/design/tools/measure-about-first.mjs                # About 첫 화�
 | 2026-11-02 ~ 11-07 | Phase 2 이력(재검토 반영, 히어로 확정, About 현재 회사 제거, 홈 OG B, `DESIGN.md` 반영안, 개발 인수, 파비콘 C `c_`, 개발 Q19~Q23 답변·PR-19~22 검토). 상세는 `archive/phase2-summary.md` |
 | 2026-12-14 | **디자인 40번(PRD-006 A-D1·A-D2, 확정 전 제안).** `site/post.html`에 광고 자리(`?ad=` 상태), `site/privacy.html` 추가, 모든 시안 푸터에 `privacy` 링크(nav 이름 `사이트 링크`), `components.css` "Phase 3 AD" 블록, `tools/check-site.mjs` 경로·화면 목록 수정. CONTEXT 4장에 제안 행 추가 |
 | 2026-12-14 | **디자인 41번(Phase 3 구현 검토).** 시안: 시리즈 박스 `.series__all`을 펼쳤을 때만 표시, 관련 태그 숫자를 전체 글 수로(`tag.html`·`tag-single.html`·생성기), 팔레트 `app.js`에 정규화·초성 2자 이상·별칭 글 포함. 39번 정정. `tools/review-phase3.mjs` 추가 |
+| 2026-12-14 | 기획 답(PRD-006 9.2) 반영: `privacy.html` 문안 6섹션·외부 링크 4개로 교체, 40번 P2·P4·P5 확정 표시. qa 지적(`/tags`는 ul/li)에 따라 `tags.html`·생성기를 `ul.tag-links`로(41번 V7) |
 | 2026-11-08 | `.claude/rules` 점검: 링크·참조 이상 없음, 경로 지정 규칙은 Read·Write·Edit 때 불려오고 Bash는 `cat`·`head`만 해당(공식 문서). 작성자 지시로 PRD-001·004의 옛 문구 "씁니다"를 "기록합니다"로 정정(#73) |
 | 2026-11-08 | **Phase 2 종료·보관(작성자 요청).** `archive/phase2-summary.md` 작성, 25·31·32·36번을 `archive/`로 이동하고 안의 링크를 고침, 나머지 13개 번호 삭제(복구는 `archive/README.md`). README·CONTEXT·STATUS 갱신. 기획의 PRD 정리(004 보관, 005 추가, 001·README 갱신)는 기획이 끝낸 작업이라 이 PR에 함께 담음. 개발 STATUS의 25번 링크 경로 1곳 수정 |

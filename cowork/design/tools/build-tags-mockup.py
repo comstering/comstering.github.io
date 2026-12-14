@@ -107,10 +107,10 @@ for t, n in count.items():
 blocks = []
 for n in sorted(groups, reverse=True):
     names = sorted(groups[n])
-    links = "".join(f'<a href="tag.html">#{t}</a>' for t in names)
+    links = "".join(f'<li><a href="tag.html">#{t}</a></li>' for t in names)
     blocks.append(
         f'<section class="tag-group" aria-labelledby="g{n}"><h2 class="tag-group__head" id="g{n}"><span>{n}편</span><span class="tag-group__n">{len(names)} tags</span></h2>'
-        f'<div class="tag-links">{links}</div></section>'
+        f'<ul class="tag-links">{links}</ul></section>'
     )
 tags_main = f"""<main id="main">
 <div class="read">
