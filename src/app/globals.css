@@ -1174,6 +1174,11 @@ dialog.palette::backdrop {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/* 태그 행(D-18): 이름은 mono, 별칭으로 맞으면 .palette__item-sub에 `별칭 → 이름` */
+.palette__item--tag .palette__item-title {
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
 .palette__item-meta {
   font-family: var(--font-mono);
   font-size: 11px;

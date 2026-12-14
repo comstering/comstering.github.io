@@ -132,28 +132,61 @@ checkXml("sitemap.xml", (xml) => {
   }
 });
 
-// 검색 인덱스(PRD-004 5.7): 글 수와 같고, 항목 모양이 맞고, gzip 50KB(글 100편 기준 목표)를 넘지 않는다
+// 검색 인덱스(PRD-004 5.7, PRD-005 G3-4): { posts, tags }. 글 수·태그 수가 산출물과 같고, 항목 모양이 맞고,
+// gzip 50KB(글 100편 기준 목표)를 넘지 않는다. 100편 기준은 지금 크기를 글 수로 나눠 100편으로 늘려 본 값이다.
 {
   const indexPath = path.join(OUT, "search-index.json");
   if (!fs.existsSync(indexPath)) {
     fail("search-index.json: 파일이 없습니다");
   } else {
     const index = JSON.parse(fs.readFileSync(indexPath, "utf8"));
-    if (!Array.isArray(index) || index.length !== postFiles.length) {
-      fail(`search-index.json: 항목 ${index.length}개, 발행된 글 ${postFiles.length}개로 일치해야 합니다`);
-    } else if (
-      index.some(
-        (item) =>
-          typeof item.t !== "string" ||
-          typeof item.d !== "string" ||
-          !Array.isArray(item.h) ||
-          !String(item.u).startsWith("/posts/"),
-      )
-    ) {
-      fail("search-index.json: 항목 모양(t, d, h, u)이 맞지 않습니다");
+    const { posts, tags } = index ?? {};
+    if (!Array.isArray(posts) || !Array.isArray(tags)) {
+      fail("search-index.json: { posts, tags } 모양이어야 합니다");
+    } else {
+      if (posts.length !== postFiles.length) {
+        fail(`search-index.json: 글 ${posts.length}개, 발행된 글 ${postFiles.length}개로 일치해야 합니다`);
+      } else if (
+        posts.some(
+          (item) =>
+            typeof item.t !== "string" ||
+            typeof item.d !== "string" ||
+            !Array.isArray(item.h) ||
+            !String(item.u).startsWith("/posts/"),
+        )
+      ) {
+        fail("search-index.json: 글 항목 모양(t, d, h, u)이 맞지 않습니다");
+      }
+      // 태그: 공개 글이 1편 이상인 정규 태그 = 태그 페이지가 있는 태그
+      const tagPages = fs.existsSync(path.join(OUT, "tags"))
+        ? fs
+            .readdirSync(path.join(OUT, "tags"))
+            .filter((file) => file.endsWith(".html"))
+            .map((file) => file.replace(/\.html$/, ""))
+            .sort()
+        : [];
+      if (
+        tags.some(
+          (tag) =>
+            typeof tag.n !== "string" ||
+            typeof tag.c !== "number" ||
+            !Array.isArray(tag.a) ||
+            tag.a.some((alias) => typeof alias !== "string"),
+        )
+      ) {
+        fail("search-index.json: 태그 항목 모양(n, c, a)이 맞지 않습니다");
+      } else if (JSON.stringify(tags.map((tag) => tag.n).sort()) !== JSON.stringify(tagPages)) {
+        fail(`search-index.json: 태그 ${tags.length}개가 태그 페이지 ${tagPages.length}개와 일치해야 합니다`);
+      }
+      if (posts.length > 0) {
+        const gzipped = zlib.gzipSync(fs.readFileSync(indexPath)).length;
+        const at100 = (gzipped / posts.length) * 100;
+        if (gzipped > 50 * 1024) fail(`search-index.json: gzip ${Math.round(gzipped / 1024)}KB로 50KB를 넘습니다`);
+        else if (at100 > 50 * 1024) {
+          fail(`search-index.json: 글 100편이면 gzip 약 ${Math.round(at100 / 1024)}KB로 50KB를 넘습니다(지금 ${Math.round(gzipped / 1024)}KB, 글 ${posts.length}편)`);
+        }
+      }
     }
-    const gzipped = zlib.gzipSync(fs.readFileSync(indexPath)).length;
-    if (gzipped > 50 * 1024) fail(`search-index.json: gzip ${Math.round(gzipped / 1024)}KB로 50KB를 넘습니다`);
   }
 }
 

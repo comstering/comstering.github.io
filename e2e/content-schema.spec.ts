@@ -59,6 +59,10 @@ test("tags.yaml: URL에 못 쓰는 태그 이름, 중복·충돌 별칭은 빌�
   expect(checkTagRegistry({ kubernetes: ["k8s"], karpenter: ["K8S"] }).join()).toContain("동시에");
   // 별칭이 다른 정규 태그 이름과 같다
   expect(checkTagRegistry({ eks: [], kubernetes: ["eks"] }).join()).toContain("다른 정규 태그");
+  // 검색이 띄어쓰기·하이픈·밑줄·대소문자를 무시하므로 같음도 그 기준으로 본다(PRD-005 5.5). 자기 이름과 같은 별칭은 괜찮다
+  expect(checkTagRegistry({ "new-year": ["new year"], karpenter: ["카펜터"] })).toEqual([]);
+  expect(checkTagRegistry({ a: ["new year"], b: ["New-Year"] }).join()).toContain("동시에");
+  expect(checkTagRegistry({ "new-year": [], kubernetes: ["new year"] }).join()).toContain("다른 정규 태그");
 });
 
 test("series label은 8자 이하", () => {
