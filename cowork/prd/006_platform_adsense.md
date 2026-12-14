@@ -8,6 +8,7 @@ created: 2026-12-06
 updated: 2026-12-14
 related: [PRD-001, PRD-005]
 changelog:
+  - 2026-12-14 qa 질문 4건에 답해 4.1(광고 켜는 기준 `NEXT_PUBLIC_ADS_LIVE`, 확인 방법, `check:output` 변경)을 추가하고 8.2 끄기 줄을 정정
   - 2026-12-14 디자인 40번(A-D1·A-D2, PR #95) 반영: 예약 높이 280px·unfilled 처리·개발 환경 자리 표시(3.1, 8.2), 푸터 nav 이름 `사이트 링크`(8.4), 시행일을 문서 상단으로(9.2). 광고 라벨 정책 확인 결정 대기 S3 추가
   - 2026-12-14 PR-27 머지(#88)에 맞춰 일정 문구를 고치고 PR-28·PR-30·PR-AD1~3의 권장 진행 순서를 5.1에 추가(결정 대기 S1). `/privacy` 문안 초안을 실제 코드(GoatCounter·Giscus·테마 저장·글꼴)와 대조해 9장을 고침(9.1 점검 결과). 3.4에 GoatCounter 지표 확인 필요 메모. 승인 범위(A1~A4, AD-1~5)는 바뀌지 않음
   - 2026-12-06 approved. A1~A4를 기획 추천안으로 확정(작성자: "개발이 작업만 할 수 있게"). 개발 인계 8장(데이터·컴포넌트·스키마), `/privacy` 문안 초안 9장 추가
@@ -113,6 +114,27 @@ changelog:
 | AD-4 | `/privacy` 존재, 푸터 링크, sitemap 포함, 접근성·SEO 100 | Lighthouse CI |
 | AD-5 | 로컬·CI에서 광고 스크립트 요청 0 | E2E |
 
+### 4.1 확인 방법과 구현 기준 (qa 질문 답, 2026-12-14)
+
+**광고를 켜고 끄는 기준(AD-2와 AD-5를 가르는 것).** 정적 export라 광고 여부는 **빌드 때** 정해진다. 환경 변수 **`NEXT_PUBLIC_ADS_LIVE=1`로 빌드한 산출물에서만** 실제 광고 마크업(`<ins class="adsbygoogle">`)과 스크립트 로더가 켜진다. 이 변수는 **`.github/workflows/deploy.yaml`의 빌드 단계에만** 설정한다. `ci.yaml`·로컬·PR 미리보기·`yarn build` 기본은 미설정이라 같은 크기의 점선 자리 표시만 그린다(`NODE_ENV`로는 구분하지 않는다. CI의 `yarn build`도 production이기 때문). 변수 이름은 개발이 바꿔도 되지만 "라이브 배포 빌드만 켠다"는 의미는 같아야 한다.
+
+| 조건 | 기본 빌드(변수 없음) | 라이브 빌드(`NEXT_PUBLIC_ADS_LIVE=1`) |
+| --- | --- | --- |
+| 공개 글 상세(`ads !== false`, `ads.enabled`) | `aside[aria-label="광고"]` 1개, 안은 `ad-slot--dev` 점선 자리 표시. `ins`·스크립트 없음 | `aside[aria-label="광고"]` 1개 + `ins.adsbygoogle` 1개, 스크립트는 지연 로드 |
+| 그 밖의 모든 페이지, `ads: false` 글, draft | `aside` 0개 | `aside` 0개 |
+| `adsbygoogle.js` 요청 | 0 | 자리에 가까워질 때 1회 |
+
+**AD-1:** 위 표의 `aside[aria-label="광고"]` 개수를 센다. **개발 환경 점선 자리 표시도 "광고 자리 1개"로 센다**(기본 빌드에서 공개 글 1개, 그 밖 0개). 라이브 빌드에서는 `ins.adsbygoogle` 개수도 같이 센다. 인쇄는 `page.emulateMedia({ media: "print" })`에서 `aside`가 보이지 않는지(`display: none`)로 본다.
+
+**AD-2:** 라이브 빌드를 Playwright로 열고 `adsbygoogle.js` 요청을 `route`로 모의한다. ① 첫 화면 로드와 네트워크 안정 뒤 요청 0 ② 자리 위쪽이 뷰포트 아래 **1 화면 높이 안**에 들어오게 스크롤하면 요청 1 ③ 더 스크롤해도 총 1회. 경계는 오차를 두고 본다(자리가 1 화면보다 확실히 멀면 0, 반 화면 안이면 1). 라이브 빌드는 기본 `out/`과 달라서 **별도 산출물이 필요하다**. CI 정규 단계에 한 번 더 빌드를 넣을지는 개발이 빌드 시간(5.2 ≤ 3분)과 비교해 정한다. 넣지 않으면 PR마다 qa가 라이브 변수로 빌드해 확인하고 결과를 PR에 기록한다.
+
+**AD-5:** 기본 빌드로 본다. `yarn test:e2e`에서 모든 페이지를 열어 `googlesyndication`·`adsbygoogle.js` 요청이 0인지 확인한다.
+
+**`check:output` 변경(지금은 산출물 전체에서 `adsbygoogle` 문자열 0건이 실패 조건, `scripts/check-build-output.mjs` 3번):** 컴포넌트 JS 청크에 `adsbygoogle` 문자열이 들어갈 수 있으므로 "문자열 0건"을 아래로 바꾼다. PR-AD2에서 개발이 같이 고친다.
+- 기본 빌드: `.html` 파일에 `<ins class="adsbygoogle"`·`pagead2.googlesyndication.com` 0건. 모든 파일에서 `pagead2.googlesyndication.com/pagead/js/adsbygoogle.js`를 **스크립트 태그로 박은 곳** 0건. (JS 청크 안의 로더 코드는 허용)
+- 라이브 빌드(변수가 켜졌을 때 같은 검사를 다른 모드로): 공개 글 상세 `.html`만 `<ins class="adsbygoogle"` 1개이고 `ads: false`·draft 글·홈·About·태그·시리즈·privacy·404·`resume.pdf` 인쇄 쪽은 0개. **초기 HTML에 `adsbygoogle.js` `<script>` 태그가 직접 들어 있지 않아야 한다**(AD-2 첫 로드 요청 0).
+- 두 모드 모두 `ads.txt`의 게시자 ID와 `site.yaml`의 `ads.client`가 같은지(8.1 빌드 검증)는 그대로 둔다.
+
 ## 5. 작업 목록 (PR 단위)
 
 Phase 3 PR 번호와 겹치지 않게 `AD-` 접두를 쓴다.
@@ -198,7 +220,7 @@ ads: false        # 이 글에서 광고 숨김. 없으면 true
 | 렌더 | `<aside aria-label="광고">` 안에 라벨 `광고` + `<ins class="adsbygoogle" style="display:block" data-ad-client data-ad-slot data-ad-format="auto" data-full-width-responsive="true">` |
 | 스크립트 | `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=<client>`를 `crossorigin="anonymous"`로, **자리가 뷰포트 아래 1 화면 높이 안에 들어올 때** 한 번만 삽입. 삽입 뒤 `(window.adsbygoogle = window.adsbygoogle || []).push({})` |
 | 높이 | 디자인 A-D1의 최소 높이를 CSS로 예약. `data-ad-status="unfilled"`면 자리를 접는다(화면 밖일 때만 접히도록 3.1) |
-| 끄기 | `site.ads.enabled === false`, 글 `ads === false`, draft, 개발 환경(`NODE_ENV !== "production"` 또는 CI·미리보기 환경 변수)에서는 스크립트를 넣지 않고, 개발 환경에서는 같은 크기의 자리 표시(점선)만 |
+| 끄기 | `site.ads.enabled === false`, 글 `ads === false`, draft면 `aside`를 렌더하지 않는다. **`NEXT_PUBLIC_ADS_LIVE=1`이 아닌 빌드(로컬·CI·미리보기)**에서는 `ins`·스크립트 없이 같은 크기의 점선 자리 표시만(4.1) |
 | 인쇄 | `@media print`에서 숨김 |
 | 쓰지 않는 것 | 콘솔 코드의 `<head>` 즉시 로드, AMP(`amp-ad`) 코드 |
 

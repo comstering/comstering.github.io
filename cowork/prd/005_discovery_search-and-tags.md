@@ -8,6 +8,7 @@ created: 2026-11-08
 updated: 2026-12-14
 related: [PRD-001]
 changelog:
+  - 2026-12-14 G3-2 초성 예시의 통과 기준을 "후기 글이 모두 포함, 같은 초성의 다른 글은 허용"으로 명확히 함(qa 질문)
   - 2026-12-14 `in-progress`로 변경(구현 시작: PR-29 #85, PR-26 #86, PR-27 #88 머지). 7장에 진행 상태·실제 PR 순서, 8장 D-16~D-18 완료(디자인 39번), 10장에 디자인 39번의 범위 확인 답 추가. 승인 내용·범위는 바뀐 것 없음
   - 2026-12-06 작성자 결정 반영, approved. D1 시리즈 페이지 넣음 + `/series` 목록 페이지·글 메타 시리즈 링크 추가(디자인 38번). D2 모든 태그·시리즈 페이지 색인(noindex 없음). 개발 Q24 답(10장)
   - 2026-11-08 초안. 사전 확인 2건 반영(커스텀 도메인: comstering.github.io 유지, 영문 About: 나중에 결정). 결정 대기 2건(0장)
@@ -39,7 +40,7 @@ changelog:
 | # | 조건 | 확인 방법 |
 | --- | --- | --- |
 | G3-1 | **E2E J4:** ① 글 상세 하단 태그 → `/tags/<tag>` → 다른 글 ② 홈 사이드바 태그 → 태그 페이지 ③ 글 메타 `series eks 3/5` → `/series/<slug>` → 다른 편 ④ 홈 사이드바 `all series →` → `/series` → 시리즈 페이지 | Playwright |
-| G3-2 | **검색:** `카펜터` → Karpenter 글, `k8s` → `#kubernetes` 태그 결과와 글, `custom networking` → `custom-networking` 글, 초성 `ㅎㄱ` → 제목에 "후기"가 든 글. 태그 결과 Enter → 태그 페이지 | Playwright + 인덱스 단위 테스트 |
+| G3-2 | **검색:** `카펜터` → Karpenter 글, `k8s` → `#kubernetes` 태그 결과와 글, `custom networking` → `custom-networking` 글, 초성 `ㅎㄱ` → 제목에 "후기"가 든 글이 **모두 결과에 있다**(같은 초성의 다른 제목, 예: "문제 해결"이 함께 나오는 것은 허용. 글 제목이 바뀌어도 깨지지 않게 단위 테스트는 fixture 제목으로). 태그 결과 Enter → 태그 페이지 | Playwright + 인덱스 단위 테스트 |
 | G3-3 | `/tags`, `/tags/kubernetes`, `/series`, `/series/eks-from-scratch`가 PRD-001 5.1 차단선 통과, 접근성 100, SEO 100 | Lighthouse CI(페이지 3개 추가) |
 | G3-4 | 검색 인덱스 ≤ 50KB gzip(글 100편 가정 fixture), 인덱스 로드 후 첫 결과 ≤ 100ms(Phase 2 기준 그대로, archive/phase-2_summary.md) | 빌드 산출물 검사, 성능 테스트 |
 | G3-5 | 모든 정규 태그·시리즈에 페이지가 있고 **모두 sitemap에 있다**(D2). 사이트 안 태그·시리즈 링크가 깨지지 않는다. 글이 0편인 태그(draft 전용 포함)는 페이지·링크 모두 없다 | 빌드 검사 + 링크 체커 |
