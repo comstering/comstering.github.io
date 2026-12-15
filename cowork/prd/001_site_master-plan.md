@@ -5,9 +5,10 @@ title: comstering.github.io 전체 기획서 (마스터 PRD)
 status: active
 owner: comstering
 created: 2026-10-27
-updated: 2026-12-12
+updated: 2026-12-14
 related: [PRD-005, PRD-006]
 changelog:
+  - 2026-12-14 2장 현재 상태를 Phase 3 진행(PR-26·27·29 머지)과 PRD-006 대기에 맞춤, 4.2에 진행 표시, 7장에 AdSense 순서 안내. PRD-005 `in-progress`. 작성자 확인 목록은 PRD README로 모음
   - 2026-12-12 6.1 콘텐츠 스키마의 description 기준을 "80–160자 권장"에서 "제목에 덧붙이는 짧은 첨언(제목과 비슷하거나 조금 길게)"으로 정정(작성자 결정). 스키마 검증(min 1)은 그대로
   - 2026-12-06 PRD-006 approved. 6.1 스키마에 글 `ads` 선택 필드 추가
   - 2026-12-06 AdSense 재도입을 Phase 3와 분리해 PRD-006(draft)으로 기획. F-SE-09를 보류에서 별도 기획으로 이동
@@ -66,14 +67,16 @@ changelog:
 3. **발견성:** 검색엔진과 사이트 내부 검색 모두에서 글이 잘 찾아진다.
 4. **낮은 운영 비용:** 정적 사이트 + GitHub Pages, 서버 비용 0원.
 
-## 2. 현재 상태 (2026-11-08)
+## 2. 현재 상태 (2026-12-14)
 
 | 항목 | 상태 |
 | --- | --- |
 | 완료 | Phase 0 안정화, Phase 1 읽기 경험, Phase 2 포트폴리오(2026-11-08). 상세는 archive 요약본 |
-| 진행 중 | Phase 3 탐색([PRD-005](./005_discovery_search-and-tags.md), approved 2026-12-06). 디자인 D-16~D-18 시안 대기, D-19(시리즈) 완료 |
+| 진행 중 | Phase 3 탐색([PRD-005](./005_discovery_search-and-tags.md), `in-progress`): 시리즈 #85, 태그 목록·상세 #86, 태그 링크 #88 머지, 한글 검색(PR-28) 구현 중, SEO·게이트(PR-30) 대기 |
+| 대기 | [PRD-006](./006_platform_adsense.md) AdSense(approved, 구현 전). Phase 3 PR-30 뒤 `/privacy` → 광고 자리 → 측정 순서를 추천(PRD-006 5.1, 작성자 확인 대기) |
+| 작성자 확인 대기 | [PRD README](./README.md)의 "작성자 확인 대기" 표 |
 | 스택 | Next.js 16 App Router 정적 export, React 19, Tailwind v4, GitHub Pages, GitHub Actions(CI 품질 게이트 + 자동 배포) |
-| 페이지 | 홈(`/`), 글 상세(`/posts/[id]`), About(`/about`, `/resume.pdf`), 404, `/rss.xml`, `/sitemap.xml`, `/search-index.json` |
+| 페이지 | 홈(`/`), 글 상세(`/posts/[id]`), 태그(`/tags`, `/tags/[tag]`), 시리즈(`/series`, `/series/[slug]`), About(`/about`, `/resume.pdf`), 404, `/rss.xml`, `/sitemap.xml`, `/search-index.json` |
 | 알려진 예외 | 없음(About 성능 예외는 Phase 2에서 해제) |
 
 ## 3. 정보 구조(IA)·사용자 여정
@@ -120,6 +123,8 @@ Phase 0~2에서 끝난 기능(F-GL-01~04, F-HM-01~04·06, F-PO-01~12, F-SE-01~08
 | F-SR-03 | 한글 검색 | 별칭 사전(`tags.yaml`에 한글 별칭), 초성 검색, 띄어쓰기·하이픈 정규화 | P1 |
 | F-SR-05 | 시리즈 페이지 (신규) | `/series` 목록, `/series/[slug]`, 글 메타 시리즈 링크. 작성자 결정으로 넣음(2026-12-06) | P1 |
 | F-HM-05 | 페이지네이션 | 글 30편 초과 시 도입. 지금 14편이라 Phase 3에서는 하지 않음 | P2 |
+
+진행(2026-12-14): F-SR-04 태그 페이지(PR-26), F-SR-01 태그 링크(PR-27), F-SR-05 시리즈 페이지(PR-29)는 머지됨. F-SR-03 한글 검색과 F-SR-01의 팔레트 태그 그룹은 PR-28 구현 중.
 
 ### 4.3 보류
 
@@ -238,6 +243,7 @@ flowchart LR
 
 - PRD-005 사전 확인(2026-11-08): 커스텀 도메인은 `comstering.github.io` 유지, 영문 About은 나중에 결정(4.3 보류).
 - Phase 3 이후는 분기마다 5.3 KPI를 점검하며 백로그에서 골라 진행한다.
+- AdSense([PRD-006](./006_platform_adsense.md))는 Phase 3 게이트(PR-30) 뒤에 `/privacy` → 광고 자리 → 라이브 측정 순으로 한다(추천, 작성자 확인 대기).
 
 ### 7.1 백로그 (후보)
 

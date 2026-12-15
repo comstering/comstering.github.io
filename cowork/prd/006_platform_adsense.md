@@ -5,9 +5,12 @@ title: Google AdSense 재도입 (글 상세 하단 광고)
 status: approved
 owner: comstering
 created: 2026-12-06
-updated: 2026-12-06
-related: [PRD-001]
+updated: 2026-12-14
+related: [PRD-001, PRD-005]
 changelog:
+  - 2026-12-14 qa 질문 4건에 답해 4.1(광고 켜는 기준 `NEXT_PUBLIC_ADS_LIVE`, 확인 방법, `check:output` 변경)을 추가하고 8.2 끄기 줄을 정정
+  - 2026-12-14 디자인 40번(A-D1·A-D2, PR #95) 반영: 예약 높이 280px·unfilled 처리·개발 환경 자리 표시(3.1, 8.2), 푸터 nav 이름 `사이트 링크`(8.4), 시행일을 문서 상단으로(9.2). 광고 라벨 정책 확인 결정 대기 S3 추가
+  - 2026-12-14 PR-27 머지(#88)에 맞춰 일정 문구를 고치고 PR-28·PR-30·PR-AD1~3의 권장 진행 순서를 5.1에 추가(결정 대기 S1). `/privacy` 문안 초안을 실제 코드(GoatCounter·Giscus·테마 저장·글꼴)와 대조해 9장을 고침(9.1 점검 결과). 3.4에 GoatCounter 지표 확인 필요 메모. 승인 범위(A1~A4, AD-1~5)는 바뀌지 않음
   - 2026-12-06 approved. A1~A4를 기획 추천안으로 확정(작성자: "개발이 작업만 할 수 있게"). 개발 인계 8장(데이터·컴포넌트·스키마), `/privacy` 문안 초안 9장 추가
   - 2026-12-06 광고 단위 `post-bottom` 생성(작성자). 게시자 ID·슬롯 값 3.1에 기록
   - 2026-12-06 사이트 승인 유지 확인(작성자). 콘솔 설정 3.5 추가: 자동 광고 끔, 수동 광고 단위 1개
@@ -27,7 +30,7 @@ changelog:
 | 노출 페이지 | 글 상세만. 홈·About·`resume.pdf`·태그·시리즈·404에는 없음 |
 | 성능 | 광고 스크립트는 광고 자리가 화면에 가까워질 때 불러온다. 광고 자리 높이를 미리 잡아 CLS를 막는다. 5.1 차단선을 넘으면 광고를 넣지 않는다 |
 | 필수 동반 작업 | 개인정보처리방침 페이지 `/privacy`(NF-08), 푸터 링크, `ads.txt` 유지 |
-| 일정 | Phase 3 PR-27(글 상세 하단 태그 링크) 머지 이후. 같은 영역(글 하단)을 건드리기 때문 |
+| 일정 | PR-27(글 상세 하단 태그 링크)은 머지됨(#88, 2026-12-12)이라 같은 영역 충돌은 없다. **권장 순서는 5.1**: PR-28 → PR-30 → PR-AD1 → PR-AD2 → PR-AD3(작성자 확인 S1) |
 | 결정 | **A1** 글 하단 수동 1개 · **A2** 본문 중간 광고 없음(효과를 본 뒤 재검토) · **A3** 글별 끄기 `ads: false` 허용 · **A4** 유럽 등은 AdSense 콘솔의 Google 동의 메시지(코드 작업 없음). 2026-12-06 추천안으로 확정, 작성자가 바꾸면 이 줄을 고친다 |
 | 확인 | AdSense 사이트 승인은 **유지 중**(작성자 2026-12-06). 콘솔 설정은 3.5. 정책 최신 내용(3.3 동의)은 작성자가 콘솔에서 확인 |
 
@@ -58,11 +61,12 @@ changelog:
 | --- | --- |
 | 위치 | 글 상세에서 본문(`PostContent`) 끝 → **광고** → 태그 → 저자 박스 → 이전/다음 글 → 관련 글 → 댓글 |
 | 단위 | AdSense 반응형 디스플레이 광고 1개 **`post-bottom`**(작성자 2026-12-06 생성): `data-ad-client="ca-pub-2657417531473772"`, `data-ad-slot="4759556285"`, `data-ad-format="auto"`, `data-full-width-responsive="true"`. 값은 `content/site.yaml`의 `ads` 항목에 둔다(두 값 모두 페이지 HTML에 공개되는 값이라 비밀 아님). **콘솔이 준 코드를 그대로 `<head>`에 붙이지 않는다**: 스크립트는 3.2대로 광고 자리에 가까워질 때 불러오고, `<ins>`와 `push({})`는 `AdSlot` 컴포넌트가 만든다 |
-| 표시 | 광고 위에 작은 라벨 `광고`(mono, mute). 사이트 링크·버튼처럼 보이지 않게 테두리·여백으로 구분(디자인 요청 A-D1) |
-| 높이 예약 | 광고 자리에 최소 높이를 미리 잡는다(모바일·데스크톱 값은 디자인). 광고가 채워지지 않으면(`data-ad-status="unfilled"`) 자리를 접되, 화면 밖에서만 접히게 해 CLS에 잡히지 않게 한다 |
-| 제외 | 홈, About, `resume.pdf`(인쇄 스타일에서도 숨김), 태그·시리즈 페이지, 404, draft 글. 글 frontmatter `ads: false`면 그 글에서 숨김(A3) |
+| 표시 | 프레임 바깥 위에 작은 라벨 `광고`(mono 12px, mute, `aria-hidden`, 이름은 `aside aria-label="광고"`가 맡음). 프레임(`--line` 테두리, `--surface` 배경) 안에는 사이트 링크·버튼이 없고 `#tag` 행과 48px 떨어진다. 모바일(<640px)은 코드 블록처럼 화면 끝까지. 라벨 문구는 **정책 확인 대기 S3**. 모양은 [디자인 40번](../design/40-ad-slot-privacy-design.md) |
+| 높이 예약 | 프레임 안쪽 **`280px`**(모바일·데스크톱 같은 값, 디자인 40번 제안을 채택, CSS 변수 `--ad-h` 한 곳). `aside`·프레임·높이는 **서버 렌더 HTML에 이미 있어야 하고** 스크립트와 `push({})`만 지연 로드한다. 광고가 더 크면 아래로 자란다. 값은 PR-AD3 라이브 측정으로 조정한다 |
+| unfilled | `data-ad-status="unfilled"`가 되면 **프레임이 화면 아래(`top > innerHeight`)에 있을 때만 접는다**(`hidden`). 보고 있거나 지나쳤으면 접지 않고 프레임에 `표시할 광고가 없습니다`만 둔다(`ad-slot--empty`). 접으면 아래가 끌려 올라와 CLS로 잡히기 때문 |
+| 제외 | 홈, About, `resume.pdf`(인쇄 스타일에서도 숨김), 태그·시리즈 페이지, 404, draft 글. 글 frontmatter `ads: false`(A3)나 `ads.enabled: false`면 라벨·프레임을 **통째로 렌더하지 않는다**(자리 표시도 없음) |
 | 테마 | 다크/라이트 어느 쪽이든 광고 자리 배경은 사이트 토큰. 광고 내용 색은 통제하지 않는다 |
-| 개발 환경 | 로컬·PR 미리보기·CI에서는 광고 스크립트를 부르지 않고 같은 크기의 자리 표시만 그린다(정책상 자기 클릭·무효 노출 방지) |
+| 개발 환경 | 로컬·PR 미리보기·CI에서는 광고 스크립트를 부르지 않고 같은 크기(280px)의 점선 프레임과 `광고 자리 · 개발 환경에서는 광고를 불러오지 않습니다`만 그린다(정책상 자기 클릭·무효 노출 방지) |
 
 ### 3.2 성능
 
@@ -89,6 +93,7 @@ changelog:
 | --- | --- |
 | 수익 | AdSense 콘솔에서 월 1회 확인. PRD-001 5.3 KPI에는 넣지 않는다(목표 없음) |
 | 부작용 감시 | 광고 도입 전후 4주의 글 평균 체류·두 번째 페이지 조회율(GoatCounter), Search Console 실사용 CWV를 비교. 눈에 띄게 나빠지면 광고를 끄고 다시 기획 |
+| 지표 확인 (미확인) | **GoatCounter가 "평균 체류 시간"과 "두 번째 페이지 조회율"을 주는지 기획이 확인하지 못했다.** 주지 않으면 경로별 조회·방문 수와 Search Console 지표로 대체한다. 작성자가 GoatCounter 대시보드에서 어떤 지표가 있는지 확인하고, 없으면 PR-AD3에서 비교 지표를 확정한다 |
 
 ### 3.5 AdSense 콘솔 설정 (작성자)
 
@@ -109,6 +114,27 @@ changelog:
 | AD-4 | `/privacy` 존재, 푸터 링크, sitemap 포함, 접근성·SEO 100 | Lighthouse CI |
 | AD-5 | 로컬·CI에서 광고 스크립트 요청 0 | E2E |
 
+### 4.1 확인 방법과 구현 기준 (qa 질문 답, 2026-12-14)
+
+**광고를 켜고 끄는 기준(AD-2와 AD-5를 가르는 것).** 정적 export라 광고 여부는 **빌드 때** 정해진다. 환경 변수 **`NEXT_PUBLIC_ADS_LIVE=1`로 빌드한 산출물에서만** 실제 광고 마크업(`<ins class="adsbygoogle">`)과 스크립트 로더가 켜진다. 이 변수는 **`.github/workflows/deploy.yaml`의 빌드 단계에만** 설정한다. `ci.yaml`·로컬·PR 미리보기·`yarn build` 기본은 미설정이라 같은 크기의 점선 자리 표시만 그린다(`NODE_ENV`로는 구분하지 않는다. CI의 `yarn build`도 production이기 때문). 변수 이름은 개발이 바꿔도 되지만 "라이브 배포 빌드만 켠다"는 의미는 같아야 한다.
+
+| 조건 | 기본 빌드(변수 없음) | 라이브 빌드(`NEXT_PUBLIC_ADS_LIVE=1`) |
+| --- | --- | --- |
+| 공개 글 상세(`ads !== false`, `ads.enabled`) | `aside[aria-label="광고"]` 1개, 안은 `ad-slot--dev` 점선 자리 표시. `ins`·스크립트 없음 | `aside[aria-label="광고"]` 1개 + `ins.adsbygoogle` 1개, 스크립트는 지연 로드 |
+| 그 밖의 모든 페이지, `ads: false` 글, draft | `aside` 0개 | `aside` 0개 |
+| `adsbygoogle.js` 요청 | 0 | 자리에 가까워질 때 1회 |
+
+**AD-1:** 위 표의 `aside[aria-label="광고"]` 개수를 센다. **개발 환경 점선 자리 표시도 "광고 자리 1개"로 센다**(기본 빌드에서 공개 글 1개, 그 밖 0개). 라이브 빌드에서는 `ins.adsbygoogle` 개수도 같이 센다. 인쇄는 `page.emulateMedia({ media: "print" })`에서 `aside`가 보이지 않는지(`display: none`)로 본다.
+
+**AD-2:** 라이브 빌드를 Playwright로 열고 `adsbygoogle.js` 요청을 `route`로 모의한다. ① 첫 화면 로드와 네트워크 안정 뒤 요청 0 ② 자리 위쪽이 뷰포트 아래 **1 화면 높이 안**에 들어오게 스크롤하면 요청 1 ③ 더 스크롤해도 총 1회. 경계는 오차를 두고 본다(자리가 1 화면보다 확실히 멀면 0, 반 화면 안이면 1). 라이브 빌드는 기본 `out/`과 달라서 **별도 산출물이 필요하다**. CI 정규 단계에 한 번 더 빌드를 넣을지는 개발이 빌드 시간(5.2 ≤ 3분)과 비교해 정한다. 넣지 않으면 PR마다 qa가 라이브 변수로 빌드해 확인하고 결과를 PR에 기록한다.
+
+**AD-5:** 기본 빌드로 본다. `yarn test:e2e`에서 모든 페이지를 열어 `googlesyndication`·`adsbygoogle.js` 요청이 0인지 확인한다.
+
+**`check:output` 변경(지금은 산출물 전체에서 `adsbygoogle` 문자열 0건이 실패 조건, `scripts/check-build-output.mjs` 3번):** 컴포넌트 JS 청크에 `adsbygoogle` 문자열이 들어갈 수 있으므로 "문자열 0건"을 아래로 바꾼다. PR-AD2에서 개발이 같이 고친다.
+- 기본 빌드: `.html` 파일에 `<ins class="adsbygoogle"`·`pagead2.googlesyndication.com` 0건. 모든 파일에서 `pagead2.googlesyndication.com/pagead/js/adsbygoogle.js`를 **스크립트 태그로 박은 곳** 0건. (JS 청크 안의 로더 코드는 허용)
+- 라이브 빌드(변수가 켜졌을 때 같은 검사를 다른 모드로): 공개 글 상세 `.html`만 `<ins class="adsbygoogle"` 1개이고 `ads: false`·draft 글·홈·About·태그·시리즈·privacy·404·`resume.pdf` 인쇄 쪽은 0개. **초기 HTML에 `adsbygoogle.js` `<script>` 태그가 직접 들어 있지 않아야 한다**(AD-2 첫 로드 요청 0).
+- 두 모드 모두 `ads.txt`의 게시자 ID와 `site.yaml`의 `ads.client`가 같은지(8.1 빌드 검증)는 그대로 둔다.
+
 ## 5. 작업 목록 (PR 단위)
 
 Phase 3 PR 번호와 겹치지 않게 `AD-` 접두를 쓴다.
@@ -121,14 +147,41 @@ Phase 3 PR 번호와 겹치지 않게 `AD-` 접두를 쓴다.
 
 **작성자 할 일:** ~~사이트 승인 확인~~ ✅, ~~광고 단위 생성~~ ✅, 콘솔에서 자동 광고 끄기(3.5), 동의 메시지 켜기(A4), `/privacy` 문안 확인(9장, PR-AD1 전).
 
-**순서:** PR-AD1은 바로 시작할 수 있다. PR-AD2는 Phase 3 PR-27 머지 후(같은 글 하단 영역). 커밋·PR은 개발이 이 문서까지 포함해 올린다.
+**순서:** 아래 5.1. (이전 문구 "PR-AD2는 PR-27 머지 후"는 #88 머지로 조건이 풀렸다.) 이 문서의 변경은 기획이 별도 PR로 올린다.
+
+### 5.1 권장 진행 순서 (2026-12-14, 작성자 확인 대기 S1)
+
+현재: Phase 3 PR-29·26·27 머지, PR-28 구현 중, PR-30 대기. 디자인 A-D1·A-D2는 디자인 40번으로 답변 완료(PR #95, 머지는 작성자). 작성자는 PR을 직접 머지한다.
+
+| 순서 | PR | 시작 조건 | 이 자리에 두는 이유 |
+| --- | --- | --- | --- |
+| 1 | **PR-28** 한글 검색(진행 중) | 이미 진행 | 바꾸지 않는다. 검색 파일(`SearchPalette`·`search.ts`·`tags.yaml`)은 AD 작업과 겹치지 않아 병행 가능하지만 개발이 한 명이라 순차로 본다 |
+| 2 | **PR-30** SEO·게이트·문서 | PR-28 머지 | **Phase 3를 광고보다 먼저 닫는다.** ① 광고가 들어가기 전 글 상세로 G3-1~G3-6·Lighthouse를 한 번 깨끗하게 기록한다. ② PR-30과 PR-AD3가 `README.md`·`DESIGN.md`·`CONTEXT.md`를 둘 다 고쳐 같이 열면 충돌한다. ③ 3.4의 도입 전후 비교는 AD2 배포일을 기준으로 4주를 보는데, 태그·검색 변경이 같은 시기에 배포되면 광고 때문인지 가려낼 수 없다 |
+| 3 | **PR-AD1** `/privacy` | 디자인 A-D2(40번, 답변 완료·PR #95) + 작성자 문안 확인(9장) | 광고보다 먼저 배포해야 한다(AdSense 승인·정책에도 필요). AD1은 PR-28·PR-30과 파일이 거의 겹치지 않는다(`Footer`, 새 페이지, sitemap 항목 수, Lighthouse URL). **디자인 40번과 문안 확인이 PR-30보다 먼저 끝나면 AD1을 2번 자리에 둬도 된다** |
+| 4 | **PR-AD2** 광고 자리 | AD1 배포, 디자인 A-D1(40번, 답변 완료), **콘솔 자동 광고 끄기·동의 메시지 켜기**(3.5, 3.3) | PR 머지 = 배포라 머지 순간 광고가 나간다. 콘솔 두 작업이 안 끝났으면 `ads.enabled: false`로 머지하고 끝난 뒤 `true`로 바꾸는 한 줄 PR을 낸다 |
+| 5 | **PR-AD3** 측정·문서 | AD2 배포 뒤 | 라이브 글 3편 PageSpeed Insights 모바일, README·DESIGN.md. AD2 머지일에 도입 전 기준치(3.4)를 같이 적는다 |
+
+**작성자 확인 대기 S1:** 위 순서(추천: PR-28 → PR-30 → AD1 → AD2 → AD3)로 갈지. 광고를 가능한 한 빨리 켜고 싶으면 PR-30 전에 AD1~AD2를 끼울 수 있지만, 위 ①~③ 때문에 추천하지 않는다.
+
+**디자인 40번의 결정 대기 처리 (2026-12-14):** P2 시행일 상단 → 채택(9.2). P4 unfilled 문구 `표시할 광고가 없습니다` → 채택(3.1). P5 예약 높이 280px → 채택, PR-AD3 라이브 측정 뒤 조정(AD-3과 같이 기록). P3은 위 S2. **P1 라벨 문구는 작성자 확인 S3:** AdSense 도움말(영문)은 광고 위 라벨로 "Advertisements"와 "Sponsored Links"만 허용하고 "Favorite Sites" 같은 오해를 부르는 문구와 "resources" 같은 제목을 금지한다고 한다(웹 검색 결과 요약으로 확인, 정책 원문 페이지를 직접 읽지는 못했다). 한국어 `광고`가 이 허용 문구의 번역으로 인정되는지는 확인하지 못했다. 추천: 시안대로 `광고`로 시작하고, 작성자가 콘솔의 한국어 정책 페이지에서 허용 문구를 확인해 다르면 문자열 하나만 바꾼다(필요하면 `Advertisements` 병기).
+
+**작성자 선행 작업 정리 (PR 시작 전에 끝나야 하는 것)**
+
+| 언제까지 | 작업 | 위치 |
+| --- | --- | --- |
+| PR-AD1 머지 전 | `/privacy` 문안 확인(9장, 문의처를 GitHub로 할지 이메일로 할지 포함) | 이 문서 9.2 |
+| PR-AD2 머지 전 | AdSense 콘솔: 자동 광고 끄기 → 사이트에 적용 | 3.5 |
+| PR-AD2 머지 전 | AdSense 콘솔: 개인정보 보호 및 메시지에서 유럽 규정(Google 동의) 메시지 켜기 | 3.3(A4) |
+| PR-AD2 머지 전 | **S3** 광고 라벨 `광고`가 정책 허용 문구인지 한국어 정책 페이지에서 확인 | 5.1 |
+| PR-AD2 머지 전 | Google 정책 최신 내용 확인(기획은 정책 원문을 확인하지 못했다) | 3.3 |
+| AD2 배포 후 | AdSense 콘솔 "코드 가져오기" 경고가 사라지는지 확인, 광고가 실제로 채워지는지 확인 | 3.5 |
 
 ## 6. 디자인 요청
 
 | # | 내용 | 쓰는 PR |
 | --- | --- | --- |
-| A-D1 | **광고 자리:** 본문 끝과 태그 사이 배치, `광고` 라벨, 구분선·여백, 모바일·데스크톱 예약 높이, 채워지지 않았을 때 모양, 다크/라이트 | PR-AD2 |
-| A-D2 | **`/privacy` 페이지:** 읽기 폭 문서 페이지(경로 `~ / privacy`), 푸터 링크 위치 | PR-AD1 |
+| A-D1 | ✅ 40번 | **광고 자리:** 본문 끝과 태그 사이 배치, `광고` 라벨, 구분선·여백, 모바일·데스크톱 예약 높이, 채워지지 않았을 때 모양, 다크/라이트 | PR-AD2 |
+| A-D2 | ✅ 40번 | **`/privacy` 페이지:** 읽기 폭 문서 페이지(경로 `~ / privacy`), 푸터 링크 위치 | PR-AD1 |
 
 ## 7. 리스크
 
@@ -167,38 +220,69 @@ ads: false        # 이 글에서 광고 숨김. 없으면 true
 | 렌더 | `<aside aria-label="광고">` 안에 라벨 `광고` + `<ins class="adsbygoogle" style="display:block" data-ad-client data-ad-slot data-ad-format="auto" data-full-width-responsive="true">` |
 | 스크립트 | `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=<client>`를 `crossorigin="anonymous"`로, **자리가 뷰포트 아래 1 화면 높이 안에 들어올 때** 한 번만 삽입. 삽입 뒤 `(window.adsbygoogle = window.adsbygoogle || []).push({})` |
 | 높이 | 디자인 A-D1의 최소 높이를 CSS로 예약. `data-ad-status="unfilled"`면 자리를 접는다(화면 밖일 때만 접히도록 3.1) |
-| 끄기 | `site.ads.enabled === false`, 글 `ads === false`, draft, 개발 환경(`NODE_ENV !== "production"` 또는 CI·미리보기 환경 변수)에서는 스크립트를 넣지 않고, 개발 환경에서는 같은 크기의 자리 표시(점선)만 |
+| 끄기 | `site.ads.enabled === false`, 글 `ads === false`, draft면 `aside`를 렌더하지 않는다. **`NEXT_PUBLIC_ADS_LIVE=1`이 아닌 빌드(로컬·CI·미리보기)**에서는 `ins`·스크립트 없이 같은 크기의 점선 자리 표시만(4.1) |
 | 인쇄 | `@media print`에서 숨김 |
 | 쓰지 않는 것 | 콘솔 코드의 `<head>` 즉시 로드, AMP(`amp-ad`) 코드 |
 
 ### 8.3 글 상세 배치
 
-`src/app/posts/[id]/page.tsx`: `PostContent` 다음, 태그 목록(`footer` 첫 항목) 앞에 `AdSlot`. Phase 3 PR-27이 같은 `footer`의 태그를 링크로 바꾸므로 그 뒤에 작업한다.
+`src/app/posts/[id]/page.tsx`: `PostContent` 다음, 태그 목록(`footer` 첫 항목) 앞에 `AdSlot`. Phase 3 PR-27이 같은 `footer`의 태그를 링크로 바꿨고 머지됐다(#88). 지금 `footer`의 첫 항목은 링크가 된 태그 목록이다.
 
 ### 8.4 `/privacy`
 
 - `src/app/privacy/page.tsx`, 읽기 폭 문서 페이지, 경로 `~ / privacy`, h1 `개인정보처리방침`. 본문은 9장 문안(작성자 확인 후 확정)을 마크다운이나 데이터 파일로.
-- `Footer.tsx` 외부 링크 줄 끝에 내부 링크 `privacy`. sitemap 포함, OG는 기본.
+- `Footer.tsx` 링크 줄 끝에 내부 링크 `privacy`(`github linkedin email rss privacy`). 같은 `<nav>`의 이름을 `외부 링크`에서 **`사이트 링크`**로 바꾼다(`rss`·`privacy`는 외부가 아니다. 디자인 40번이 코드·E2E에서 이 이름을 쓰지 않음을 확인했다고 적었으나 기획은 확인하지 못했다 → 개발이 `e2e/`에서 `외부 링크`를 검색해 확인). sitemap 포함, `<title>` `개인정보처리방침 · Comstering`, OG는 기본.
 
-## 9. `/privacy` 문안 초안 (작성자 확인 필요)
+## 9. `/privacy` 문안 (작성자 확인 필요)
+
+### 9.1 사실 점검 (2026-12-14, 코드를 읽기만 함)
+
+사이트가 방문자의 브라우저로 무엇을 불러오고 저장하는지 `src/`·`content/`·`public/`·`scripts/`를 읽고 대조했다. 실행해서 네트워크를 본 것은 아니다(빌드·실제 Chrome 확인은 못 했다).
+
+| 항목 | 코드에서 확인한 사실 | 초안과 비교 |
+| --- | --- | --- |
+| GoatCounter | `src/app/layout.tsx`: 모든 페이지에 `//gc.zgo.at/count.js`를 `lazyOnload`로 불러오고 `https://comstering.goatcounter.com/count`로 보낸다. 글 상세 `PostHeader`의 `ViewCounter`(`src/components/ViewCounter.tsx`)는 브라우저가 `comstering.goatcounter.com/counter/posts/<id>.json`을 직접 불러 조회수를 보여 준다 | 초안은 "페이지 조회수를 집계"만 있었다. **조회수를 화면에 보여 주려고 브라우저가 GoatCounter에서 숫자를 가져오는 것**이 빠져 있었다 → 추가 |
+| 쿠키·방문자 식별 | 사이트 코드에는 `document.cookie` 사용이 없다(`grep` 0건). GoatCounter 쪽은 웹 검색 결과 요약으로만 확인했다(`goatcounter.com/help/privacy` 원문 페이지는 직접 열어 읽지 못했다): 방문자 브라우저에 쿠키·localStorage를 저장하지 않고, IP 주소·전체 User-Agent·추적 ID를 저장하지 않으며, 브라우저·OS·대략적 위치·언어·화면 폭을 집계해 쌓는다고 한다. 검색 결과에 해당 페이지가 오래됐다는 표시가 있어 현재 내용은 작성자가 한 번 읽어야 한다 | 초안의 "방문자를 개별로 식별하지 않습니다"는 단정이라 **"쿠키를 쓰지 않는다"와 "집계 통계를 만든다"까지만** 쓰고, 세부는 GoatCounter 안내 링크(`https://www.goatcounter.com/help/privacy`, 검색 결과로 존재 확인)로 넘긴다 |
+| Giscus | `GiscusComment.tsx`가 글 상세에서만 `https://giscus.app/client.js`를 `async`로 넣고 iframe으로 댓글을 보인다(`loading=lazy`). 홈·About·태그·시리즈에는 없다. 로그인·댓글 데이터는 giscus.app과 GitHub가 처리한다 | 초안 대체로 맞음. **댓글 영역을 불러오는 것만으로 giscus.app·GitHub 서버와 통신한다**(글 상세에서만)는 점을 추가 |
+| 테마 저장 | `src/context/ThemeContext.tsx`: `next-themes`가 선택한 테마를 `localStorage`의 `theme` 키에 저장한다. 서버로 보내지 않고 쿠키가 아니다. 그 밖의 `localStorage`·`sessionStorage`·쿠키 사용은 `src/`에서 찾지 못했다 | 초안에 **없었다** → 추가(브라우저 저장 항목) |
+| 사이트 검색 | `SearchPalette`·`src/lib/search.ts`: 빌드 때 만든 `/search-index.json`을 같은 도메인에서 받아 브라우저 안에서 찾는다. 검색어를 외부로 보내는 코드는 없다 | 초안에 없었다 → 한 줄 추가(검색어는 서버로 보내지 않음) |
+| 글꼴 | 본문 글꼴은 `/_font/pretendard-subset.woff2`(같은 도메인), `JetBrains_Mono`는 `next/font/google`이라 **빌드 때 내려받아 같은 도메인에서 제공**한다(Next 문서 기준, 빌드 산출물에서 외부 글꼴 요청이 없는지는 확인하지 못했다) | Google Fonts 런타임 요청 없음. 문안에 쓸 필요 없음 |
+| 이미지·본문 | `posts/`에 외부 이미지·`iframe`·`script`가 없다(`grep` 0건). OG 이미지는 빌드 때 만든 같은 도메인 파일 | 문안에 쓸 필요 없음 |
+| 호스팅 | GitHub Pages(`deploy.yaml`). 방문 시 GitHub가 접속 기록을 처리할 수 있다 | 초안에 **없었다** → 한 줄 추가. GitHub 정책 원문은 확인하지 못했다 |
+| 광고 | 지금 코드에는 AdSense 스크립트가 **없다**(`grep adsbygoogle` 0건). `public/ads.txt`의 게시자 ID는 `pub-2657417531473772`로 3.1·8.1의 값과 같다 | **PR-AD1이 PR-AD2보다 먼저 배포**되므로, 초안의 "광고를 게재합니다"는 AD1 배포 시점에 사실이 아니다 → "게재할 수 있습니다"로 쓴다. 광고는 **글 상세에만** 나온다는 것을 명시 |
+| EEA 동의 | 문안의 "동의 메시지가 표시됩니다"는 **작성자가 콘솔에서 켜야** 사실이 된다(A4) | 콘솔 작업(3.3)이 끝나기 전에는 이 문장을 쓰지 않는다 → 선행 작업에 묶음(5.1) |
+| 연락처 | 푸터에 이메일 링크가 이미 공개돼 있다(`Footer.tsx`, 주소는 이 문서에 쓰지 않음) | 문의처를 GitHub로 할지 이메일로 할지 작성자 결정(S2) |
+
+**이 문안은 사실 기술이다.** 한국 개인정보 보호법이 요구하는 처리방침 항목(보유기간·파기·국외 이전 등)을 충족하는지는 확인하지 못했다. 사이트가 직접 개인정보를 받지 않고 외부 서비스가 처리한다는 전제로 썼다. 법적 요건이 걱정되면 작성자가 따로 확인한다.
+
+**확인하지 못한 것:** GoatCounter 원문 페이지 직접 읽기, giscus·GitHub Pages·Google 정책 원문(문안 속 표현은 일반적으로 알려진 내용이며 원문 대조를 못 했다), 문안 속 외부 링크 2개가 지금 열리는지(개발이 배포 전 확인), 실제 브라우저 네트워크 탭에서 외부 요청 목록.
+
+### 9.2 문안 (수정본, 작성자 확인 필요)
 
 > **개인정보처리방침**
 >
-> comstering.github.io(이하 "사이트")는 개인이 운영하는 기술 블로그입니다. 사이트는 회원 가입이나 별도의 개인정보 입력을 받지 않습니다.
+> 시행일: (PR-AD1 배포일)
+>
+> comstering.github.io(이하 "사이트")는 개인이 운영하는 기술 블로그입니다. 사이트는 회원 가입이나 별도의 개인정보 입력을 받지 않습니다. 아래 외부 서비스를 쓰며, 각 서비스가 방문자의 브라우저와 직접 통신합니다.
 >
 > **1. 광고 (Google AdSense)**
-> 사이트는 글 하단에 Google AdSense 광고를 게재합니다. Google과 광고 파트너는 쿠키 또는 광고 식별자를 사용해 방문자의 이 사이트와 다른 사이트 방문 기록을 바탕으로 광고를 보여 줄 수 있습니다. 맞춤 광고는 [Google 광고 설정](https://adssettings.google.com)에서 끌 수 있으며, Google의 데이터 사용 방식은 [Google 파트너 사이트 데이터 사용](https://policies.google.com/technologies/partner-sites)에서 볼 수 있습니다. 유럽 경제 지역·영국·스위스 방문자에게는 Google 동의 메시지가 표시됩니다.
+> 사이트는 글 상세 페이지 하단에 Google AdSense 광고를 게재할 수 있습니다(홈, About 등 다른 페이지에는 광고가 없습니다). Google과 광고 파트너는 쿠키 또는 광고 식별자를 사용해 방문자의 이 사이트와 다른 사이트 방문 기록을 바탕으로 광고를 보여 줄 수 있습니다. 맞춤 광고는 [Google 광고 설정](https://adssettings.google.com)에서 끌 수 있으며, Google의 데이터 사용 방식은 [Google 파트너 사이트 데이터 사용](https://policies.google.com/technologies/partner-sites)에서 볼 수 있습니다. 유럽 경제 지역·영국·스위스 방문자에게는 Google 동의 메시지가 표시됩니다. *(마지막 문장은 콘솔 동의 메시지를 켠 뒤에만 쓴다)*
 >
 > **2. 방문 통계 (GoatCounter)**
-> 사이트는 GoatCounter로 페이지 조회 수를 집계합니다. GoatCounter는 쿠키를 쓰지 않으며 방문자를 개별로 식별하지 않습니다.
+> 사이트는 GoatCounter로 어떤 페이지가 얼마나 읽히는지 집계합니다. 사이트 코드는 GoatCounter용 쿠키를 만들지 않습니다. 글 상세 페이지에 보이는 조회수는 방문자의 브라우저가 GoatCounter에서 숫자를 받아 와 표시합니다. 수집 항목과 처리 방식은 [GoatCounter 개인정보 안내](https://www.goatcounter.com/help/privacy)를 따릅니다. *(링크가 열리는지는 개발이 배포 전 확인, 위 설명이 안내 페이지와 맞는지 작성자가 한 번 읽어 확인)*
 >
 > **3. 댓글 (Giscus)**
-> 댓글은 GitHub Discussions 기반의 Giscus로 작성됩니다. 댓글을 쓰려면 GitHub에 로그인해야 하며, 이때 정보 처리는 GitHub의 개인정보처리방침을 따릅니다.
+> 글 상세 페이지의 댓글은 GitHub Discussions 기반의 Giscus입니다. 이 페이지를 열면 브라우저가 giscus.app과 GitHub와 통신하며, 댓글을 쓰려면 GitHub에 로그인해야 합니다. 이때 정보 처리는 Giscus와 GitHub의 정책을 따릅니다.
 >
-> **4. 문의**
-> 개인정보 관련 문의는 GitHub(github.com/comstering)로 해 주세요.
+> **4. 브라우저에 저장되는 값**
+> 사이트는 방문자가 고른 화면 테마(다크/라이트)를 브라우저의 `localStorage`에 저장합니다. 이 값은 서버로 보내지 않으며 브라우저 설정에서 지울 수 있습니다. 사이트 검색은 방문자의 브라우저 안에서만 동작하고 검색어를 서버로 보내지 않습니다.
 >
-> 시행일: (PR-AD1 배포일)
+> **5. 호스팅**
+> 사이트는 GitHub Pages에서 제공됩니다. 접속할 때 GitHub가 접속 기록을 처리할 수 있으며, 이는 GitHub의 개인정보 처리방침을 따릅니다.
+>
+> **6. 문의**
+> 개인정보 관련 문의는 GitHub(github.com/comstering)로 해 주세요. *(S2: 이메일로 바꿀지는 작성자 결정)*
 
-- 링크 두 개(Google 광고 설정, 파트너 사이트 데이터 사용)는 배포 전에 개발이 실제로 열리는지 확인한다.
-- 문의처를 이메일로 바꿀지는 작성자가 정한다(사이트 푸터에는 이미 이메일이 있다).
+- 외부 링크 3개(Google 광고 설정, 파트너 사이트 데이터 사용, GoatCounter 개인정보 안내)는 배포 전에 개발이 실제로 열리는지 확인한다.
+- **시행일 위치(디자인 40번 P2): 문서 상단**으로 확정(기획 결정). 정책 문서는 시행일을 먼저 보는 관례이고 방문자가 스크롤 없이 확인한다. 값은 배포일을 개발이 넣는다.
+- **작성자 확인 대기 S2:** 문의처(GitHub 링크 / 이메일), 위 문안의 표현(특히 2번 GoatCounter, 5번 호스팅).
