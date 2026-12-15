@@ -114,6 +114,15 @@ html:not(.dark) .theme-icon-light{display:inline-flex}html:not(.dark) .theme-ico
     </div>
 
     <footer class="post-foot">
+      <!-- 디자인 40번(A-D1, 확정 전 제안): 본문 끝 → 광고 → 태그. 상태는 ?ad=dev|empty|none 으로 바꿔 본다 -->
+      <aside class="ad-slot" aria-label="광고" data-ad-slot>
+        <p class="ad-slot__label" aria-hidden="true">광고</p>
+        <div class="ad-slot__box">
+          <ins class="adsbygoogle" data-ad-status="filled"><div class="ad-slot__mock">Google 광고 예시<br>336 × 280</div></ins>
+          <p class="ad-slot__note"></p>
+        </div>
+      </aside>
+
       <div class="tags" style="font-size:13px"><a class="tag" href="tag.html">eks</a><a class="tag" href="tag.html">karpenter</a><a class="tag" href="tag.html">custom-networking</a><a class="tag" href="tag.html">troubleshooting</a></div>
 
       <section class="author" aria-label="글쓴이">
@@ -163,11 +172,12 @@ html:not(.dark) .theme-icon-light{display:inline-flex}html:not(.dark) .theme-ico
   <div class="container site-footer__inner">
     <p>© 2026 comstering</p>
     <p class="ph-note">점선 밑줄과 점선 테두리는 시안용 예시 값</p>
-    <nav class="site-footer__links" aria-label="외부 링크">
+    <nav class="site-footer__links" aria-label="사이트 링크">
       <a href="https://github.com/comstering" target="_blank" rel="noopener noreferrer">github<span class="sr-only"> (새 창에서 열림)</span></a>
       <a href="https://www.linkedin.com/in/hansu-choi-05775a244" target="_blank" rel="noopener noreferrer">linkedin<span class="sr-only"> (새 창에서 열림)</span></a>
       <a href="mailto:comstering@gmail.com">email</a>
       <a href="#rss">rss</a>
+      <a href="privacy.html">privacy</a>
     </nav>
   </div>
 </footer>
@@ -181,6 +191,14 @@ html:not(.dark) .theme-icon-light{display:inline-flex}html:not(.dark) .theme-ico
   <div class="palette__results" id="palette-results" role="listbox" aria-label="검색 결과"></div>
   <div class="palette__foot"><span><span class="kbd">↑</span><span class="kbd">↓</span> 이동</span><span><span class="kbd">↵</span> 열기</span><span><span class="kbd">esc</span> 닫기</span></div>
 </div>
+<script>
+/* 시안 전용 상태 전환: post.html?ad=dev(개발 환경 자리) | empty(unfilled, 화면 안) | none(ads:false 글) */
+(function(){var m=(location.search.match(/[?&]ad=(\w+)/)||[])[1],a=document.querySelector('[data-ad-slot]');if(!a||!m)return;
+var n=a.querySelector('.ad-slot__note');
+if(m==='none'){a.remove();return}
+if(m==='dev'){a.classList.add('ad-slot--dev');a.querySelector('ins').remove();n.textContent='광고 자리 · 개발 환경에서는 광고를 불러오지 않습니다'}
+if(m==='empty'){a.classList.add('ad-slot--empty');a.querySelector('ins').remove();n.textContent='표시할 광고가 없습니다'}})();
+</script>
 <script src="../system/app.js" defer></script>
 </body>
 </html>

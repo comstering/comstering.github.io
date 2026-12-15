@@ -1,8 +1,9 @@
-import { chromium } from '/Users/comstering/Programming/comstering.github.io/node_modules/playwright/index.mjs';
-const base='file:///Users/comstering/Programming/comstering.github.io/cowork/design/site/';
+// Playwright는 저장소 node_modules에 있다. worktree처럼 node_modules가 없으면 PLAYWRIGHT=<절대경로>/node_modules/playwright/index.mjs 로 지정한다.
+const { chromium } = await import(process.env.PLAYWRIGHT || 'playwright');
+const base=new URL('../site/', import.meta.url).href;  // 이 스크립트가 있는 체크아웃의 시안을 연다(40번)
 const S=process.argv[2];
 const b=await chromium.launch();
-const pages=['index','post','tag','about','projects','project','tags','404'];
+const pages=['index','post','tag','about','projects','project','tags','404','privacy','series','series-index','tag-single'];
 for (const [name,w,h] of [['pc',1280,800],['m',360,640]]) {
   const ctx=await b.newContext({viewport:{width:w,height:h}});
   for (const p of pages) {
