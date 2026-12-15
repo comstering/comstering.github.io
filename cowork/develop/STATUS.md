@@ -1,6 +1,6 @@
 # 개발 진행 현황
 
-_최종 갱신: 2026-12-14 · 기준 커밋 `26aa60f`(main, #91 머지) · Phase 3 PR-28 오픈_
+_최종 갱신: 2026-12-15 · 기준 커밋 `90dc9d3`(main, #96 머지) · Phase 3 PR-28 머지, 다음 PR-30_
 
 이 문서는 **지금 진행 중인 Phase의 상태와 다음 작업**만 담는다. 끝난 Phase는 [archive](./archive/README.md)에 요약돼 있다(Phase 0 안정화, Phase 1 읽기 경험, Phase 2 포트폴리오).
 
@@ -11,8 +11,8 @@ _최종 갱신: 2026-12-14 · 기준 커밋 `26aa60f`(main, #91 머지) · Phase
 | Phase 0 안정화 (PRD-002) | 완료. [요약](./archive/phase0-summary.md) |
 | Phase 1 읽기 경험 (PRD-003) | 완료. [요약](./archive/phase1-summary.md) |
 | Phase 2 포트폴리오 (PRD-004) | **개발 완료(PR-18~25, #60~#76).** [요약](./archive/phase2-summary.md). 게이트 G2-2~G2-8 통과, **G2-1(5초 테스트)은 작성자 몫으로 대기** |
-| Phase 3 탐색·확장 (PRD-005, `approved`) | **진행 중.** PR-29(시리즈) ✅ #85, PR-26(태그 목록·상세) ✅ #86, PR-27(태그 링크 연결) ✅ #88. **PR-28(한글·초성 검색, 팔레트 태그 그룹) PR 오픈(브랜치 `feat/pr-28-ko-search-tag-palette`).** 다음 PR-30(SEO·게이트·문서) |
-| 지금 막힌 것 | 없음. 작성자가 확인할 것: PR-28의 `content/tags.yaml` 한글 별칭 초안(PR 본문 목록), 아래 "사용자(작성자) 작업" |
+| Phase 3 탐색·확장 (PRD-005, `in-progress`) | **진행 중.** PR-29(시리즈) ✅ #85, PR-26(태그 목록·상세) ✅ #86, PR-27(태그 링크 연결) ✅ #88. PR-28(한글·초성 검색, 팔레트 태그 그룹) ✅ #94(리뷰 2라운드·QA 조건부 통과). **다음 PR-30(SEO·게이트·문서).** PRD-006(AdSense)은 PRD-005 PR-30 뒤(권장 PR-AD1 → AD2 → AD3, 작성자 확인 대기) |
+| 지금 막힌 것 | 없음. 작성자가 확인할 것: `content/tags.yaml` 한글 별칭 초안(#94 본문 목록, 머지는 됐고 확인 기록은 아직 없다), 광고 라벨·`/privacy` 문안(PRD README "작성자 확인 대기"), 아래 "사용자(작성자) 작업" |
 
 ## 다음 작업 (새 세션은 여기서 시작)
 
@@ -22,7 +22,7 @@ _최종 갱신: 2026-12-14 · 기준 커밋 `26aa60f`(main, #91 머지) · Phase
    - **Chrome:** 새 세션은 시작하자마자 `tabs_context_mcp {createIfEmpty:true}`로 탭을 열고, **눈에 보이는 변경은 실제 Chrome으로 매번 확인**한다(메모리 `feedback-verify-in-chrome`). 실제 Chrome 창은 406px 아래로 줄지 않으니 360px은 Playwright Chromium으로 잰다
    - **규칙 위치:** 코드·접근성 규칙, PR 순서, 함정은 `.claude/rules/`(`rules/README.md` 표). 새 함정은 거기에 한 줄 추가한다
    - **PR 규칙:** 작업이 끝나면 커밋·push·PR까지 바로 올리고 후속은 같은 브랜치에 커밋한다. 눈에 보이는 결과물이 있으면 PC·Mobile 스크린샷을 PR 본문에 넣는다(`tools/shoot.mjs`·`publish-shots.sh`). 새 의존성·CI 액션은 먼저 알린다
-2. **Phase 3(PRD-005):** PR-29·26·27은 머지됐다. **PR-28(한글·초성 검색, 팔레트 태그 그룹, 디자인 39번 D-18)이 열려 있다.** 머지되면 **PR-30**(SEO·게이트·문서): 6장 구조화 데이터·sitemap 확인, E2E J4(G3-1), `README.md`에 "태그 별칭 추가 방법"(한글 별칭·정규화 규칙 포함)과 "새 글은 기존 태그부터", `DESIGN.md`·`CONTEXT.md` 갱신, G3-1~G3-6 기록. **같이 고칠 것(QA·디자인 41번):** 경로 breadcrumb 링크 높이 43.5px → 44px 이상(QA-1), Lighthouse 요약 댓글 범례의 "목표선"을 설정(차단선 error)에 맞춤(QA-2), `lighthouserc.json`에 `/series` 목록 추가(QA-3), `series.css`의 `.series-meta .link-arrow`에서 `color: var(--fg)`·hover 삭제(`1편부터 읽기`를 accent로). 후보 외 범위(영문 About 등)는 빠졌다
+2. **Phase 3(PRD-005):** PR-29·26·27은 머지됐다. **PR-28은 #94로 머지됐다.** 다음은 **PR-30**(SEO·게이트·문서): 6장 구조화 데이터·sitemap 확인, E2E J4(G3-1), `README.md`에 "태그 별칭 추가 방법"(한글 별칭·정규화 규칙 포함)과 "새 글은 기존 태그부터", `DESIGN.md`·`CONTEXT.md` 갱신, G3-1~G3-6 기록. **같이 고칠 것(QA·디자인 41번):** 경로 breadcrumb 링크 높이 43.5px → 44px 이상(QA-1), Lighthouse 요약 댓글 범례의 "목표선"을 설정(차단선 error)에 맞춤(QA-2), `lighthouserc.json`에 `/series` 목록 추가(QA-3), `series.css`의 `.series-meta .link-arrow`에서 `color: var(--fg)`·hover 삭제(`1편부터 읽기`를 accent로), `/tags` 묶음 링크를 `div.tag-links > a`에서 `ul.tag-links > li > a`로(디자인 41번 V7, 스타일은 그대로, `li` 마커·여백만 지움), 검색 팔레트에서 자음 한 글자일 때 빈 결과 문구를 "초성은 두 글자 이상 입력해 주세요(예: ㅋㅍㅌ)."로(`SearchPalette.tsx` 분기 한 곳), 360px 팔레트 태그 행의 `N편`을 이름 줄 오른쪽에 두도록 `.palette__item--tag`를 2열로(행 79→62px, 41번 PR-28 관찰 ③). 후보 외 범위(영문 About 등)는 빠졌다
 3. **작성자 확인 대기:** ① G2-1 5초 테스트 3명(루트 `CONTEXT.md` "G2-1 5초 테스트 방법과 결과" 표에 기록, 보여 줄 화면은 PR #76 본문 스크린샷) ② PR-24 라이브 Rich Results Test(`/`, `/about`, 오류 0) ③ 이월: 카카오·LinkedIn OG 미리보기(LinkedIn Post Inspector는 로그인 필요), Search Console·네이버 sitemap 재제출, 사이트 1차 완성 후 branch protection
 4. 열린 질문: 없음(REQUESTS Q24·Q25는 기획이 답해 닫힘). 다음 번호 Q26
 
@@ -64,3 +64,4 @@ _최종 갱신: 2026-12-14 · 기준 커밋 `26aa60f`(main, #91 머지) · Phase
 | 2026-11-08 | **Phase 2 압축 정리·보관.** `archive/phase2-summary.md` 작성(결과·게이트, PR 순서, 핵심 결정, 함정, 일하는 방식, Phase 3 이월, 원본 위치). 이 STATUS에서 Phase 2 PR 표·세션 기록·PR별 안내를 걷어내고 현재 상태·성능 값(PR #74 CI)만 남김. REQUESTS의 Q16~Q23(모두 답·구현 확인)을 요약으로 옮기고 열린 Q24만 남김. `archive/README.md`·루트 `CONTEXT.md`·`DESIGN.md`·develop `CONTEXT.md`의 Phase 2 안내를 갱신. 원문은 git 기록(`23b6d23` 시점의 STATUS·REQUESTS). **못 한 것:** 기획·디자인 폴더의 Phase 2 보관(그쪽 세션 몫), G2-1 | 기획의 Phase 3 PRD 대기. 새 PR 전 `git fetch` 후 `origin/main` 기준 브랜치 |
 | 2026-12-12 | **agent team 구성(PR 아님, 설정·규칙).** `.claude/agents/`에 `planner`·`web-designer`·`developer`·`post-editor` 정의, 운영 규칙 `.claude/rules/agent-team.md`, 글 검수 기준 `.claude/rules/post-style.md`, 가이드 `cowork/TEAM.md`, 프로젝트 `.claude/settings.json`(agent teams 환경변수). `skill-finder` 설치(Snyk WARN, 자동 설치 동작이 프로젝트 규칙과 충돌해 검색·추천만 쓰기로 `SKILLS.md`에 기록). description 기준을 "제목에 덧붙이는 짧은 첨언"으로 정정(README·PRD-001 6.1·posts.md). 접근성 skill은 추가하지 않기로 함. **못 한 것:** agent team을 실제로 띄워 보지 않았다, `skills-lock.json`에 skill-finder 미등록(`npx skills`가 lock을 새 형식으로 다시 써서 되돌림) | 글 검수 skill은 작성자와 논의하며 하나씩 만든다. 머지 후 작업 폴더를 `main`으로 pull |
 | 2026-12-14 | **agent 2개 추가: `qa`, `code-reviewer`**(PR 아님, 설정·규칙). `.claude/agents/`에 정의, 기록 폴더 `cowork/qa/`·`cowork/code-reviewer/`(README·STATUS), `agent-team.md`·`cowork/TEAM.md`에 흐름(구현 → 리뷰 → 수정 → QA → 작성자 머지) 반영. 둘 다 코드를 고치지 않고 developer에게 보고한다. 실제 디렉토리는 `main`(`d0162d8`)으로 pull 완료(작성자 PRD 변경은 #90으로 먼저 반영). **못 한 것:** 팀을 실제로 띄워 보지 않았다 | 두 agent를 PR 하나에 시험해 보고 지침 보완. **리뷰 루프 추가(작성자 결정 12-14):** PR 오픈 → code-reviewer 리뷰(PR 요약 댓글 1개/라운드) → developer 수정 → 재리뷰, 최대 3라운드, 이후 qa(최종 커밋 1회). 절차 `cowork/TEAM.md`, 실제로 돌려 보지 않았다. 글 검수 skill은 작성자와 논의하며 만든다 |
+| 2026-12-15 | **첫 agent team 실행 결과(5명: planner·web-designer·developer·qa·code-reviewer 역할).** #92~#96 머지, PR-28(#94)은 리뷰 루프 **2라운드**(R1 중요 1건 = 한글 조합 중 `카펜ㅌ` 결과 없음 → 수정, R2 머지 가능)·QA 조건부 통과·리눅스 CI Lighthouse 98~99/100/100. 위 "다음 작업"에 PR-30 같이 고칠 것을 반영. **못 한 것:** 실제 Chrome·실제 한글 IME·Safari·실기기 확인(세션에 Chrome 도구 없음, Playwright Chromium으로 대신) | PR-30 착수. 한글 별칭·광고 라벨·`/privacy` 문안은 작성자 확인 |

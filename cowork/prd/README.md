@@ -18,7 +18,7 @@ comstering.github.io를 발전시키기 위한 기획서를 모아 두는 곳이
 
 | 영역 | 상태 |
 | --- | --- |
-| PRD-005 Phase 3 | PR-29 #85, PR-26 #86, PR-27 #88 머지. PR-28 구현 중, PR-30 대기. 상세는 PRD-005 7장 |
+| PRD-005 Phase 3 | PR-29 #85, PR-26 #86, PR-27 #88, PR-28 #94 머지. PR-30 다음. 상세는 PRD-005 7장 |
 | PRD-006 AdSense | approved, 구현 전. 권장 순서 PR-28 → PR-30 → PR-AD1 → PR-AD2 → PR-AD3(작성자 확인 대기 S1). 디자인 40번(A-D1·A-D2) 답변 완료(PR #95). PRD-006 5.1 |
 
 ### 작성자 확인 대기 (2026-12-14)
@@ -33,7 +33,7 @@ comstering.github.io를 발전시키기 위한 기획서를 모아 두는 곳이
 | W4 | **AdSense 콘솔: 개인정보 보호 및 메시지에서 유럽 규정(Google 동의) 메시지 켜기**, Google 정책 최신 내용 확인 | PR-AD2 머지 전 | PRD-006 3.3(A4) |
 | W4b | **광고 라벨 `광고` 확인(S3)**: AdSense 한국어 정책 페이지에서 광고 위 라벨 허용 문구 확인(영문은 "Advertisements"·"Sponsored Links"만 허용). 다르면 문자열 하나 교체 | PR-AD2 머지 전 | PRD-006 5.1 |
 | W5 | GoatCounter 대시보드에서 평균 체류 시간·두 번째 페이지 조회율 지표가 있는지 확인(없으면 대체 지표를 AD3에서 정함) | PR-AD3 | PRD-006 3.4 |
-| W6 | **한글 별칭 초안 확인**(`content/tags.yaml`, PR-28 PR 리뷰 때) | PR-28 머지 전 | PRD-005 4.1·7장 |
+| W6 | **한글 별칭 초안 확인**(`content/tags.yaml`, PR-28 PR 리뷰 때) | PR-28 머지됨(확인은 아직) | PRD-005 4.1·7장 |
 | W7 | 시리즈 소개 한 줄 2개 작성(`content/series.yaml`의 `description`, 선택). 없어도 동작하지만 비어 있으면 시리즈 페이지에 소개 줄이 없다 | PR-30 전 권장 | PRD-005 4.2·7장 |
 | W8 | 시리즈가 3개 이상이 될 때 `// other series` 처리 결정(디자인과 함께) | 시리즈 3번째가 생길 때 | 디자인 38번 |
 | W9 | G2-1 5초 테스트 3명(결과는 저장소 루트 `CONTEXT.md`의 표) | Phase 2 게이트 잔여(미실시) | 개발 STATUS |
