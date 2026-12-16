@@ -17,7 +17,7 @@
 
 | 번호 | PR | 위치 | 내용 | 확인 방법 |
 | --- | --- | --- | --- | --- |
-| B-1 | #85 | `src/app/globals.css:695` | `.series:not(.is-expanded) .series__all { display: none }` 때문에 글 상세 시리즈 박스가 **접힌 기본 상태에서 `시리즈 전체 보기`가 안 보인다.** 시안(`cowork/design/site/post.html` 62행, `system/components.css` 718행)은 목록만 접고 이 링크는 늘 보인다. 진입 경로 ④(디자인 38번)가 한 번 펼쳐야 나온다. PR 본문·STATUS에 차이 기록 없음. 의도면 기록, 아니면 규칙 삭제 | 소스와 빌드 CSS에서 규칙 확인. 브라우저로는 안 봄 |
+| B-1 | #85 | **닫힘(디자인 41번 V1: 구현이 맞고 시안을 고침)** `src/app/globals.css:695` | `.series:not(.is-expanded) .series__all { display: none }` 때문에 글 상세 시리즈 박스가 **접힌 기본 상태에서 `시리즈 전체 보기`가 안 보인다.** 시안(`cowork/design/site/post.html` 62행, `system/components.css` 718행)은 목록만 접고 이 링크는 늘 보인다. 진입 경로 ④(디자인 38번)가 한 번 펼쳐야 나온다. PR 본문·STATUS에 차이 기록 없음. 의도면 기록, 아니면 규칙 삭제 | 소스와 빌드 CSS에서 규칙 확인. 브라우저로는 안 봄 |
 | B-2 | #85 | `src/lib/content/schema.ts:54` | `series.yaml` 키(slug)는 `/series/<slug>` URL이 되는데 문자 검사가 없다. 태그는 #86에서 `TAG_NAME`(소문자·숫자·하이픈)을 넣었다. 대문자·공백 slug를 쓰면 URL·sitemap이 깨진 채 빌드가 통과한다(추정) | 읽고 추정 |
 | B-3 | #85 | `e2e/series.spec.ts:58` | "소개가 없으면 소개 줄을 그리지 않는다"는 소개 줄이 없으면 아무것도 단정하지 않아 **항상 통과**한다. description 없는 시리즈에서 `header p.text-lead` 0개를 단정하거나, 있는 시리즈에서 그 문구가 보이는지 단정해야 동작을 검증한다 | 읽고 확인 |
 | B-4 | #85·#86·#88 | `e2e/series.spec.ts:69`(`2개의 시리즈 · 글 8편`), `:54`(other series가 `cilium-on-eks` 하나), `e2e/tags.spec.ts:5`(`SINGLE = "blog"`), `:136`(`/posts/karpenter`) | E2E가 지금 콘텐츠 수치에 묶여 있다. 시리즈에 글을 하나 더하거나 `blog` 태그 글을 하나 더 쓰면 코드 변경 없이 CI가 실패한다. 기대값을 빌드 데이터(`content/series.yaml`, 목록 개수)에서 계산하거나 "1편인 태그 아무거나"처럼 고르게 | 읽고 추정(실패를 재현하지는 않음) |
