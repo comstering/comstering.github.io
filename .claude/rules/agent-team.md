@@ -1,8 +1,8 @@
 # Agent team 운영 규칙
 
-> Claude Code agent teams(실험 기능)로 팀을 꾸릴 때의 규칙이다. 시작 프롬프트, 흐름, 한계는 [cowork/TEAM.md](../../cowork/TEAM.md).
+> Claude Code agent teams(실험 기능)로 팀을 꾸릴 때의 규칙이다. **모든 팀원이 자동으로 읽는 공통 규칙은 여기 한 곳에만 둔다**(정의 파일 `.claude/agents/*.md`에 반복하지 않는다). 시작 프롬프트·템플릿·한계는 [cowork/TEAM.md](../../cowork/TEAM.md).
 
-팀원은 `.claude/agents/`의 정의를 agent type으로 쓴다. 정의 본문은 팀원 시스템 프롬프트에 붙는다. 팀원은 CLAUDE.md·`.claude/rules/`·project skill을 일반 세션처럼 읽고, 리드의 대화 기록은 받지 않는다(spawn 프롬프트에 필요한 맥락을 적는다).
+팀원은 `.claude/agents/`의 정의를 agent type으로 쓴다. 팀원은 CLAUDE.md·이 규칙·project skill을 일반 세션처럼 읽고, 리드의 대화 기록은 받지 않는다.
 
 | agent type | 역할 | 쓰는 파일(소유) | 읽기만 |
 | --- | --- | --- | --- |
@@ -10,26 +10,34 @@
 | `web-designer` | 시안·디자인 명세·구현 검토 | `cowork/design/**` | `src/`, `DESIGN.md`, PRD |
 | `developer` | 구현·검증·PR | `src/`, `scripts/`, `e2e/`, `public/`(글 이미지 제외), `DESIGN.md`, `cowork/develop/**`, 설정·CI | PRD, 시안 |
 | `post-editor` | 글 검수·정리 | `posts/**`, `content/tags.yaml`·`series.yaml`, `public/images/posts/contents/**` | 전부 |
-| `code-reviewer` | PR 코드 리뷰(정확성·규칙·보안·성능·테스트) | `cowork/code-reviewer/**` | 전부(코드는 고치지 않음) |
+| `code-reviewer` | 코드 검수(정확성·규칙·보안·성능·테스트) | `cowork/code-reviewer/**` | 전부(코드는 고치지 않음) |
 | `qa` | PRD·시안 기준으로 실제 화면 검증, 버그 보고 | `cowork/qa/**` | 전부(코드는 고치지 않음) |
 
-모델: `planner`·`web-designer`·`developer`는 `model: inherit`(리드를 따른다. 전역 설정이 `opusplan`), `qa`·`code-reviewer`는 `model: opus`. `opusplan`은 정의의 `model`에 쓸 수 없다. spawn 프롬프트에 모델을 적으면 정의를 덮어쓰니 적지 않는다. 자세한 내용은 [cowork/TEAM.md](../../cowork/TEAM.md).
+모델: `planner`·`web-designer`·`developer`·`post-editor`는 `inherit`(리드를 따름, 전역 설정 `opusplan`), `qa`·`code-reviewer`는 `opus`. 정의의 `model`에 `opusplan`은 쓸 수 없고, spawn 프롬프트에 모델을 적으면 정의를 덮어쓰니 적지 않는다.
 
-## 규칙
+## 흐름과 관문
 
-- **한 파일은 한 역할만 쓴다.** 두 팀원이 같은 파일을 고치면 덮어쓴다. 소유 밖 파일을 고쳐야 하면 소유자에게 메시지로 요청한다.
-- **흐름:** `planner`(PRD) → 작성자가 `approved` → `web-designer`(시안) → 작성자가 확정 → `developer`(구현·PR) → `code-reviewer`(리뷰) → `developer`(수정) → `qa`(PRD·시안 기준 화면 검증) → 작성자가 머지. 개발자는 `approved` PRD와 확정 시안 없이 구현하지 않는다. `approved`·확정·머지는 작성자(사용자)가 정한다. 리드는 이 관문에서 사용자에게 묻는다.
-- **`code-reviewer`·`qa`는 코드를 고치지 않는다.** 지적과 버그는 developer에게 보내고(시안 차이는 web-designer, 요구사항 모호함은 planner), 고친 뒤 다시 본다. PR 댓글은 아래 "리뷰 루프"에서만 올린다.
-- `code-reviewer`는 코드가 바뀐 PR에 쓴다. `qa`는 리뷰 루프가 끝난 **최종 커밋**에서 한 번 확인하고(고칠 게 나오면 고친 부분만 재리뷰·재확인), 그 전에는 PRD 항목에서 검증 계획만 미리 쓴다. 글·문서만 바뀐 PR은 생략하고, 글은 `post-editor`가 본다. `qa`는 화면이 바뀐 PR에 쓴다.
-- **리뷰 루프(작성자 결정 2026-12-14):** developer가 PR을 열면 `code-reviewer`가 리뷰하고, developer가 고치고, 다시 리뷰받아 `머지 가능`이 될 때까지 돈다. 사람이 중계하지 않고 팀원이 메시지로 주고받는다. 절차는 [cowork/TEAM.md](../../cowork/TEAM.md) "리뷰 루프".
-  - developer는 PR을 열자마자 `code-reviewer`에게 PR 번호와 변경 요약을 보낸다.
-  - `code-reviewer`는 **라운드마다 PR에 요약 댓글 1개**(`gh pr comment`)와 developer에게 같은 내용의 메시지를 보낸다. 인라인 댓글을 흩뿌리지 않는다. 댓글은 작성자의 GitHub 계정으로 올라간다.
-  - **차단 지적(중요)만 고쳐야 머지 가능이 된다.** 사소·제안은 developer가 고르거나 근거를 적고 넘어간다. 라운드 2부터는 새 커밋과 이전 지적의 해결 여부만 본다(새 취향 지적을 쌓지 않는다).
-  - developer는 지적마다 `수정` / `반박(근거)` / `작성자 판단 필요` 중 하나로 답하고, 같은 브랜치에 커밋·push한다(고치다 범위를 넓히지 않는다). 반박이 풀리지 않으면 리드가 사용자에게 올린다.
-  - **최대 3라운드.** 넘으면 멈추고 리드가 남은 지적과 쟁점을 사용자에게 보고한다. `머지 가능`이 나오면 `qa`로 넘긴다.
-- **합의 전 내용은 구현 기준이 아니다.** 열린 질문은 문서에 "결정 대기"로 적는다. 결정 근거는 문서 번호(PRD-005 D-16, 디자인 39번 등)로 인용한다.
-- 세션 사이 소통은 메시지, **기록은 문서**다(`cowork/` 각 폴더의 STATUS·REQUESTS·번호 문서). 메시지로만 합의하고 문서에 안 남기지 않는다.
-- 글 쓰기는 작성자(사용자)가 한다. `post-editor`는 작성자가 쓴 글을 검수·정리하고 사실을 만들어 넣지 않는다. 발행(`draft` 해제)은 작성자가 정한다.
-- **git:** 한 작업 폴더에는 한 브랜치다. 팀원이 각자 브랜치를 바꾸지 않는다. 팀원은 자기 소유 파일만 만들고, 커밋·PR은 [commit-and-pr.md](./commit-and-pr.md)와 [git-shell.md](./git-shell.md)를 따라 **파일을 지정해** 한다. 서로 다른 역할의 변경은 PR을 나누고, **역할마다 `origin/main` 기준 별도 worktree를 리드가 미리 만들어 준다**(경로·브랜치·포트·임시 파일 폴더는 spawn 프롬프트에 적는다. 자세한 내용은 [cowork/TEAM.md](../../cowork/TEAM.md) "첫 실행에서 배운 것"). 머지는 작성자가 한다.
-- 새 의존성·전역 도구·**skill 설치는 사용자에게 먼저 묻는다.** 어떤 팀원도 `skill-finder`가 찾은 skill을 묻지 않고 설치하지 않는다([SKILLS.md](../../SKILLS.md)).
-- 팀원은 6종이지만 **동시에 3~5명 이하**로, 일이 있는 팀원만 띄운다(공식 문서 권장). 같은 파일을 만지거나 순서가 있는 일은 팀보다 단독 세션이 낫다. 토큰은 팀원 수만큼 늘어난다.
+`planner`(PRD) → 작성자 `approved` → `web-designer`(시안) → 작성자 확정 → `developer`(구현) → **검수 게이트(PR 전)** → PR → 작성자 머지. `approved`·확정·머지·글 발행은 작성자가 정하고, 리드는 이 관문에서 사용자에게 묻는다. 개발자는 `approved` PRD와 확정 시안 없이 구현하지 않는다.
+
+### 검수 게이트 (작성자 결정 2026-12-21: PR을 열기 전에 검수한다)
+
+1. developer가 로컬 검증을 끝내면 **push·PR 없이** `code-reviewer`와 `qa`에게 **같은 커밋(SHA)** 으로 동시에 검수를 요청한다. 요청서는 PR 본문 초안 파일 하나다(템플릿은 TEAM.md). 둘이 같은 파일을 읽으니 설명을 두 번 쓰지 않는다.
+2. `code-reviewer`는 developer worktree의 `git diff origin/main...<sha>`를 읽기만 한다. `qa`는 그 worktree의 `out/`을 쓴다(`out/`이 이 SHA로 빌드됐고 작업 트리가 깨끗하면 다시 빌드하지 않는다). 둘 다 코드·git 상태를 바꾸지 않는다.
+3. 판정은 `approve @<sha>` 또는 지적이다. 지적은 번호(`R1-1`, `QA-1`)와 등급(**중요** = 고쳐야 approve, **제안** = 고르거나 근거를 적고 넘어감)을 붙인다. 중요가 0개일 때만 approve. 라운드 2부터는 새 커밋과 이전 지적만 본다.
+4. developer는 지적마다 `수정` / `반박(근거)` / `작성자 판단 필요`로 답하고, 고치면 새 SHA로 다시 요청한다. 코드가 바뀌면 둘 다, 문서·테스트만 바뀌면 `code-reviewer`만 다시 본다. 최대 3라운드, 넘으면 리드가 쟁점을 사용자에게 올린다.
+5. **둘이 같은 최종 SHA에 approve하기 전에는 `git push`와 `gh pr create`를 하지 않는다.** PR 본문 맨 위에 approve한 SHA와 판정을 적는다. 검수 중에는 PR 댓글을 쓰지 않는다.
+6. **리눅스 CI·Lighthouse 값은 PR이 열려야 나온다.** CI가 실패하거나 문서에 CI 값을 채워야 하면 developer가 PR 뒤에 고쳐 push하고, 코드 변경이면 `code-reviewer`가 그 diff만 본다. CI에서만 나오는 값은 "CI 확인 대기"로 적고 근거 없이 통과로 쓰지 않는다.
+
+`code-reviewer`는 코드가 바뀐 변경에, `qa`는 화면이 바뀐 변경에 쓴다. 글·문서만 바뀌면 생략하고, 글은 `post-editor`가 본다. `qa`는 구현하는 동안 PRD 항목에서 검증 계획만 미리 쓸 수 있다.
+
+## 공통 규칙 (모든 팀원)
+
+- **소유:** 한 파일은 한 역할만 쓴다. 소유 밖 파일을 고쳐야 하면 소유자에게 메시지로 요청한다. `code-reviewer`·`qa`는 코드를 고치지 않고 지적·버그를 developer에게(시안 차이는 web-designer, 요구사항 모호함은 planner에게) 보낸다.
+- **기록:** 소통은 메시지, **기록은 문서**(`cowork/` 각 폴더의 STATUS·REQUESTS·번호 문서)다. 합의 전 내용은 구현 기준이 아니고 "결정 대기"로 적는다. 결정 근거는 문서 번호(PRD-005 D-16, 디자인 39번)로 인용한다.
+- **정직:** 확인하지 못한 것은 "못 했다"고 적는다. 측정값에는 환경(로컬·CI·브라우저)을 적는다. 이 세션에는 실제 Chrome 도구가 없을 수 있다(없으면 Playwright Chromium으로 대신하고 그렇게 적는다).
+- **공개 저장소:** 비밀·연락처·내부 수치를 문서·코드·PR 댓글에 쓰지 않는다.
+- **설치:** 새 의존성·전역 도구·skill은 설치하지 않고 사용자에게 제안한다(`skill-finder`가 찾은 것도 마찬가지, [SKILLS.md](../../SKILLS.md)).
+- **git:** 한 작업 폴더에는 한 브랜치. 리드가 역할마다 `origin/main` 기준 worktree를 만들어 주고(경로·브랜치는 spawn 프롬프트), 팀원은 브랜치를 바꾸지 않는다. 커밋은 파일을 지정해 `git add`하고 `git commit -F <파일>`, `gh pr create --body-file <파일>`을 쓴다([git-shell.md](./git-shell.md)). 커밋 끝줄(`Co-Authored-By`)은 spawn 프롬프트에 적힌 값을 쓴다. 머지는 작성자.
+- **임시 파일·서버:** 임시 파일은 리드가 알려 준 scratchpad 아래 **자기 역할 폴더**(`<scratchpad>/<역할>/`)에만 쓴다(공용 파일명을 쓰면 서로 덮어쓴다). 서버 포트는 developer 4000, qa 4100, designer 4200이고 자기가 띄운 프로세스만 끈다. 저장소 폴더에 실험 산출물을 남기지 않는다.
+- **읽기 절약(토큰):** 정의 파일의 "시작할 때 읽는 것"은 **해당 작업에 필요한 절만** 읽는다. PRD는 0장 요약과 해당 PR 절, `DESIGN.md`·PRD-006(30KB 이상) 같은 큰 문서는 `grep -n`으로 절을 찾아 그 부분만, `STATUS.md`는 "한눈에 보기"·"다음 작업"까지만(세션 기록은 필요할 때). 요청서·메시지에 이미 요약된 내용은 원문을 다시 읽지 않는다. 같은 문서를 팀원마다 통째로 읽게 시키지 않는다. 보고에는 파일을 통째로 붙이지 않고 경로·핵심만 쓴다.
+- **팀 크기:** 팀원은 6종이지만 **동시에 3~5명 이하**로, 일이 있는 팀원만 띄운다. 같은 파일을 만지거나 순서가 있는 일은 팀보다 단독 세션이 낫다. 토큰은 팀원 수만큼 늘어난다.

@@ -4,7 +4,7 @@
 
 ## 개발 세션
 
-- 작업과 검증이 끝나면 **묻지 않고** 커밋 → push → `gh pr create`까지 한다.
+- 작업과 검증이 끝나면 **묻지 않고** 커밋 → push → `gh pr create`까지 한다. **단 agent team으로 일할 때는 `code-reviewer`·`qa`가 같은 최종 커밋(SHA)에 approve한 뒤에** push·PR한다([agent-team.md](./agent-team.md) "검수 게이트").
 - PR을 연 뒤 생긴 수정은 같은 브랜치에 커밋을 더한다.
 - 새 의존성·전역 도구 설치, 외부 서비스로 내보내는 작업은 여전히 먼저 묻는다.
 

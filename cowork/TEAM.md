@@ -39,35 +39,56 @@
   > agent team을 만들어줘. planner agent type으로 "<기능>"의 PRD 초안을 쓰게 하고, 작성자 승인 전까지 다른 팀원은 띄우지 마. PRD가 approved되면 web-designer로 시안, 확정되면 developer로 구현할 거야.
 - **이미 approved된 PRD 구현:**
   > web-designer와 developer agent type으로 팀을 만들어줘. PRD-005 PR-27을 web-designer가 시안으로 확정하고, developer는 확정 뒤에 cowork/develop/STATUS.md의 다음 작업부터 구현해.
-- **구현한 PR 리뷰·검증:**
-  > code-reviewer와 qa agent type으로 팀을 만들어줘. code-reviewer는 PR #<번호>의 diff를 리뷰하고, qa는 PRD-005 PR-27의 Success Criteria를 정적 빌드(out/)에서 PC·360px·라이트/다크로 확인해. 둘 다 코드는 고치지 말고 developer에게 보고해.
+- **구현·검수 한 번에:**
+  > developer, code-reviewer, qa agent type으로 팀을 만들어줘(모델은 정하지 마). developer가 <PR-N / 작업>을 구현해 로컬 검증까지 끝내면 push·PR 하지 말고 요청서를 써서 code-reviewer와 qa에게 동시에 검수를 요청해. 둘이 같은 SHA에 approve하면 그때 push하고 PR을 열어. 결과는 나한테 보고해. 머지는 내가 해.
 - **글 검수:**
   > post-editor agent type 팀원 하나로 posts/<slug>.md를 검수해줘. 사실 확인 질문부터 보고하고, 오탈자·서식은 바로 고쳐도 돼.
 
 spawn 프롬프트에는 대상 파일·PRD 번호·완료 조건을 적는다. 팀원은 리드의 대화 기록을 받지 못한다.
 
-## 리뷰 루프 (PR → 리뷰 → 수정 → 재리뷰 → QA)
+## 검수 게이트 (push·PR 전에 리뷰·QA)
 
-PR을 열면 팀원들이 메시지로 주고받으며 리뷰·수정을 돈다. 사람이 중계하지 않는다. 규칙의 요약은 [agent-team.md](../.claude/rules/agent-team.md).
+작성자 결정(2026-12-21): PR을 연 뒤가 아니라 **열기 전에** `code-reviewer`와 `qa`가 검수하고, 둘 다 approve해야 push·PR을 한다. PR 뒤에 돌리면 오래 걸리고 복잡했다. 규칙은 [agent-team.md](../.claude/rules/agent-team.md) "검수 게이트".
 
 ```
-developer: 구현 → 검증 → PR 열기 ──메시지(PR 번호·요약)──▶ code-reviewer
-code-reviewer: 라운드 1 리뷰 → PR 요약 댓글 1개 + 메시지(R1-1…, 중요/제안)
-   ├─ 중요 0개 → 판정 "머지 가능" ──▶ (리드·developer에 알림) ──▶ qa
-   └─ 중요 있음 → developer: 지적마다 수정/반박/작성자 판단 필요 → 같은 브랜치에 커밋·push
-                  ──메시지(처리 결과)──▶ code-reviewer: 라운드 2(새 커밋·이전 지적만) …
-최대 3라운드. 넘으면 멈추고 리드가 남은 쟁점을 작성자에게 보고.
+developer: 구현 → 로컬 검증 → 요청서(PR 본문 초안) 작성
+   ├──▶ code-reviewer: worktree의 git diff origin/main...<sha> 검수 ─┐ (동시에)
+   └──▶ qa:           worktree의 out/(<sha>)으로 화면 검수           ─┤
+   중요 지적 있음 → developer 수정(새 SHA) → 영향받는 쪽만 재검수 (최대 3라운드)
+   둘 다 "approve @<같은 sha>" → developer가 push + PR(본문 맨 위에 approve한 SHA)
+PR 뒤: CI(리눅스 Lighthouse 등) 결과 반영 → 코드가 바뀌면 reviewer가 그 diff만
 ```
 
-- **시작 프롬프트 (리드에게):**
-  > developer, code-reviewer, qa agent type으로 팀을 만들어줘(모델은 정하지 마). developer가 <PR-N / 작업>을 구현해 PR을 열면 곧바로 code-reviewer에게 PR 번호를 보내. code-reviewer는 리뷰하고 PR에 요약 댓글 1개와 developer에게 메시지로 지적을 보내. developer는 지적마다 수정/반박/작성자 판단 필요로 답하고 같은 브랜치에 고쳐 push한 뒤 다시 리뷰받아. 중요 지적이 0개가 되면(최대 3라운드) qa가 최종 커밋을 확인하고, 그 결과를 나한테 보고해. 머지는 내가 해.
-- **이미 열린 PR만 리뷰·수정할 때:** developer와 code-reviewer를 띄우고 "PR #<번호>부터 리뷰 루프를 돌려"라고 한다. developer가 그 PR 브랜치에서 일하도록 작업 폴더를 맞춘다(한 폴더에는 한 브랜치).
-- **중요 / 제안:** 중요만 머지를 막는다. 제안은 developer가 고르고, 안 한 것은 이유를 적는다. 이 구분이 루프가 끝나게 하는 장치다.
-- **PR 댓글은 작성자의 GitHub 계정으로 올라간다.** 라운드마다 요약 1개뿐이고 인라인 댓글은 쓰지 않는다. 비밀·내부 정보는 쓰지 않는다.
-- **반박:** developer가 지적이 틀렸다고 근거와 함께 답하면 code-reviewer는 타당성을 따져 철회하거나 유지한다. 풀리지 않으면 작성자가 정한다.
-- **QA 시점:** 리뷰 루프가 끝난 최종 커밋에서 한 번 한다. 리뷰 수정이 화면을 바꿀 수 있고, 리눅스 CI(Lighthouse·E2E) 결과는 PR이 열려야 나오기 때문이다. 구현하는 동안 `qa`는 PRD 항목에서 검증 계획만 미리 쓸 수 있다. QA 중 버그가 나와 고치면 그 부분만 재리뷰·재확인한다.
-- **작업 폴더:** `code-reviewer`는 `gh pr diff`로 읽으니 체크아웃이 필요 없다. `qa`는 PR 브랜치가 체크아웃된 폴더에서 `yarn build`로 `out/`을 만든다. developer가 쉬는 동안(리뷰 후)에만 한다.
-- **세션이 없을 때도 PR마다 자동으로 돌리고 싶다면:** GitHub Actions에서 Claude Code를 돌리는 방법이 따로 있다. API 키 시크릿과 비용이 들고 외부 서비스로 코드를 보내는 일이라 지금은 설정하지 않았다. 필요하면 말씀해 주시면 따로 제안한다.
+- **요청서(공통 맥락 파일):** developer가 `<scratchpad>/dev/review-request.md`에 한 번만 쓰고 두 검수자가 같이 읽는다. PR 본문 초안과 같은 파일이라 PR을 열 때 그대로 쓴다. 템플릿은 아래.
+- **동시 진행:** 둘은 읽기만 하므로 병렬로 돈다. 단 둘 다 **같은 SHA**를 본다. 수정이 생기면 새 SHA로 다시 요청한다(코드 변경이면 둘 다, 문서·테스트만이면 reviewer만).
+- **`out/` 재사용:** developer가 마지막 검증 빌드를 요청한 SHA로 했고 작업 트리가 깨끗하면 qa는 다시 빌드하지 않는다.
+- **중요 / 제안:** 중요만 approve를 막는다. 제안은 developer가 고르고 안 한 이유를 적는다. 이 구분이 루프를 끝낸다.
+- **CI에서만 나오는 것**(리눅스 Lighthouse, 폰트·폭 차이)은 PR 뒤에 확인한다. 검수 단계에서 통과로 적지 않고 "CI 확인 대기"로 적는다.
+- **PR 댓글:** 검수 중에는 쓰지 않는다. 판정과 지적은 팀원 메시지로 오가고, PR 본문에 approve한 SHA와 판정 요약만 남는다.
+- **강제 수단은 지침뿐이다.** `git push`·`gh pr create`를 막는 훅은 두지 않았다. 어기는 일이 생기면 `PreToolUse` 훅(승인 기록 파일이 없으면 차단)을 검토한다.
+
+### 요청서 템플릿 (`<scratchpad>/dev/review-request.md`)
+
+```md
+<!-- approve 전에는 PR 본문 초안이다. 검수자는 이 파일과 diff만 읽는다 -->
+브랜치: feat/…  SHA: <sha>  worktree: <경로>  out/은 이 SHA로 빌드됨: 예/아니오
+기준: PRD-… PR-… (절), 디자인 NN번
+변경 요약: 3~5줄
+봐 줄 곳: 가장 위험한 파일:줄, 시안과 다르게 한 곳과 이유
+검증(명령별 통과/실패, E2E 개수): …
+스크린샷: <경로> (PC/Mobile)
+못 한 것: 실제 Chrome, CI, …
+```
+
+### spawn 프롬프트 템플릿 (공통 규칙은 agent-team.md에 있으니 반복하지 않는다)
+
+```
+너는 <agent type>이다(이름 <name>). 리드=main. 팀원: <이름 목록>.
+worktree: <경로> (브랜치 <브랜치>, origin/main 기준 <sha>). 임시 파일: <scratchpad>/<역할>/. 커밋 끝줄: <Co-Authored-By …>.
+할 일: <PRD/PR 번호와 완료 조건 3~5줄>
+읽을 것: <문서와 절만>
+넘길 곳: <누구에게 무엇을, 어떤 형식으로>
+```
 
 ## 첫 실행(2026-12-14)에서 배운 것
 
@@ -85,7 +106,7 @@ code-reviewer: 라운드 1 리뷰 → PR 요약 댓글 1개 + 메시지(R1-1…,
 
 1. PRD `draft → approved` — 작성자 확인 뒤에만 시안·구현을 시작한다.
 2. 시안 확정 — 작성자 확인 뒤에만 구현을 시작한다.
-3. 코드 리뷰·QA 판정 — 두 agent가 판정을 내리지만 머지 결정은 작성자가 한다.
+3. 코드 리뷰·QA approve — 두 agent가 같은 SHA에 approve해야 push·PR을 한다. 머지 결정은 작성자가 한다.
 4. PR 머지 — 작성자가 한다.
 5. 글 발행(`draft` 해제) — 작성자가 한다.
 
@@ -97,3 +118,18 @@ code-reviewer: 라운드 1 리뷰 → PR 요약 댓글 1개 + 메시지(R1-1…,
 - agent 정의의 `skills` 항목은 팀원에게 적용되지 않는다. 팀원은 프로젝트·사용자 설정의 skill을 읽는다(그래서 정의 본문에 쓸 skill 이름을 적어 뒀다).
 - 정의의 `tools`로는 경로별 쓰기 제한을 걸 수 없다. 소유 파일 규칙은 지침이다. 어기는 일이 생기면 `TaskCompleted` 훅으로 막는 것을 검토한다(아직 두지 않았다).
 - 토큰 비용은 팀원 수에 비례한다.
+
+## 토큰 절약 (2026-12-21 점검)
+
+측정(문서 크기, UTF-8 바이트): 모든 팀원이 자동으로 읽는 것은 `CLAUDE.md` 8.8KB와 경로 지정 없는 규칙(`agent-team.md`·`git-shell.md`·`pr-workflow.md`·`commit-and-pr.md`·`README.md`) 약 17KB, 거기에 정의 파일 3~4KB다. 시작할 때 정의 파일이 시키는 읽기는, 개발을 예로 들면 100KB가 넘었다( `develop/STATUS.md` 22KB + `CONTEXT.md` 11KB + PRD 22~33KB + `DESIGN.md` 22KB). 다른 역할도 같은 큰 문서(`DESIGN.md`, PRD, STATUS)를 겹쳐 읽는다.
+
+| 중복·낭비 | 조치 |
+| --- | --- |
+| 정의 파일 6개가 같은 규칙을 각각 적음(공개 저장소, 못 했다, skill 설치, 임시 파일, git 사용법) | 공통 규칙을 `agent-team.md` 한 곳에만 두고 정의 파일에서 뺐다(자동으로 읽히므로 팀원은 손해 없음) |
+| spawn 프롬프트마다 환경 설명(커밋·PR 방법, 임시 파일, 포트)을 반복 | 위 "spawn 프롬프트 템플릿"으로 줄임. 공통은 규칙 파일에 있음 |
+| reviewer·qa가 같은 PR을 각자 다시 파악(PRD·STATUS·시안을 따로 읽음) | **요청서 한 파일**을 둘이 같이 읽음. 읽을 PRD·시안 절도 요청서가 지정 |
+| qa가 developer가 이미 한 빌드·전체 검증을 다시 실행 | 같은 SHA면 `out/` 재사용, 의심 항목만 재확인 |
+| `develop/STATUS.md` 22KB 중 세션 기록 15KB를 시작 때마다 통째로 읽음 | "한눈에 보기"·"다음 작업"까지만 읽도록 지시. 오래된 세션 기록은 archive로 옮기는 것은 #98 머지 뒤로 미룸(충돌 방지) |
+| 큰 문서(PRD-006 33KB, DESIGN.md 22KB)를 전부 읽음 | `grep -n`으로 필요한 절만 읽도록 공통 규칙에 명시 |
+
+남은 후보(작성자 판단): `CLAUDE.md`의 CI·디렉토리 구조 서술이 `develop/CONTEXT.md`·규칙과 겹친다. `qa`·`code-reviewer`는 `opus`라서 같은 분량이면 비용이 더 든다(작성자 결정이라 유지). `pr-workflow.md`는 개발 전용인데 모든 팀원이 읽는다(2.8KB, 경로 지정으로 바꿀 수 있으나 개발이 빠뜨릴 위험이 있어 두었다).
