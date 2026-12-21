@@ -1,9 +1,11 @@
 import "./tags.css";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
 import { PostPath } from "@/components/post/PostPath";
 import { getSortedPostsData, getTagGroups, getTagList } from "@/lib/posts";
 import { SITE_URL, pageAlternates, pageOpenGraph } from "@/lib/site";
+import { buildCollectionJsonLd } from "@/lib/structured-data";
 
 export const generateMetadata = (): Metadata => {
   const description = `주제별로 글 찾기. 태그 ${getTagList().length}개`;
@@ -29,6 +31,14 @@ const TagsPage = () => {
 
   return (
     <div className="mx-auto max-w-[720px]">
+      <JsonLd
+        data={buildCollectionJsonLd({
+          name: "tags",
+          path: "/tags",
+          description: `주제별로 글 찾기. 태그 ${tagTotal}개`,
+          crumbs: [{ name: "tags", path: "/tags" }],
+        })}
+      />
       <PostPath slug="tags" section={null} />
       <header className="pt-6 sm:pt-8">
         <h1 className="text-title font-bold leading-heading tracking-title text-fg">
@@ -50,13 +60,13 @@ const TagsPage = () => {
               <span>{group.count}편</span>
               <span className="tag-group__n">{group.tags.length} tags</span>
             </h2>
-            <div className="tag-links">
+            <ul className="tag-links">
               {group.tags.map((tag) => (
-                <Link key={tag.name} href={`/tags/${tag.name}`}>
-                  #{tag.name}
-                </Link>
+                <li key={tag.name}>
+                  <Link href={`/tags/${tag.name}`}>#{tag.name}</Link>
+                </li>
               ))}
-            </div>
+            </ul>
           </section>
         ))}
       </div>

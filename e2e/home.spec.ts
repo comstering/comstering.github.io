@@ -75,7 +75,13 @@ test("태그: 글 수 상위 10개는 태그 페이지 링크이고(44px), 블�
   expect(numbers).toEqual([...numbers].sort((a, b) => b - a));
   // 버튼이 아니라 링크(PRD-005 5.4, 디자인 39번 D-17), 터치 영역 44px
   await expect(page.locator(".side-tags button")).toHaveCount(0);
-  const name = ((await tags.first().textContent()) ?? "").replace(/#|\d+$/g, "");
+  // 링크 글자 `#eks`(글 수 small은 뺀다)와 href가 같은 태그를 가리킨다. 이름이 숫자로 끝나도(`ec2`) 안 깨진다
+  const label = await tags
+    .first()
+    .evaluate((el) =>
+      [...el.childNodes].filter((node) => node.nodeType === Node.TEXT_NODE).map((node) => node.textContent).join(""),
+    );
+  const name = label.replace(/^#/, "");
   await expect(tags.first()).toHaveAttribute("href", `/tags/${name}`);
   expect((await tags.first().boundingBox())!.height).toBeGreaterThanOrEqual(44);
 

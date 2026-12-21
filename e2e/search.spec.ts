@@ -412,11 +412,15 @@ test("G3-2 `custom networking`은 `custom-networking` 글을 찾고, 태그 행�
   expect(titles.some((title) => /custom network/i.test(title))).toBe(true);
 });
 
-test("G3-2 초성 `ㅎㄱ` → 제목에 `후기`가 든 글, `ㅋㅍㅌ` → `#karpenter`", async ({ page }) => {
+test("G3-2 초성 `ㅎㄱ` → 제목에 `후기`가 든 글 모두, `ㅋㅍㅌ` → `#karpenter`", async ({ page, request }) => {
+  // 기대값은 인덱스에서 읽는다(제목에 "후기"가 든 글 전부가 결과에 있어야 한다)
+  const index = (await (await request.get("/search-index.json")).json()) as SearchIndex;
+  const expected = index.posts.filter((post) => post.t.includes("후기")).map((post) => post.u);
+  expect(expected.length).toBeGreaterThan(0);
+
   await typeQuery(page, "ㅎㄱ");
-  const titles = await page.locator(".palette__item:not(.palette__item--tag) .palette__item-title").allTextContents();
-  expect(titles.length).toBeGreaterThan(0);
-  expect(titles.some((title) => title.includes("후기"))).toBe(true);
+  const hrefs = await page.locator(".palette__item:not(.palette__item--tag)").evaluateAll((els) => els.map((el) => el.getAttribute("href")));
+  for (const url of expected) expect(hrefs).toContain(url);
 
   await page.getByRole("combobox").fill("ㅋㅍㅌ");
   await expect(tagRows(page).first().locator(".palette__item-title")).toHaveText("#karpenter");
@@ -463,4 +467,27 @@ test("글도 태그도 없으면 안내 문구와 `검색 결과 없음`, 그룹
   await expect(palette(page).getByRole("status")).toHaveText("검색 결과 없음");
   await expect(group(page, /^tags/)).toHaveCount(0);
   await expect(group(page, /^posts/)).toHaveCount(0);
+});
+
+test("자음 한 글자(`ㅎ`)의 빈 결과는 초성 2자 규칙을 알려 준다(디자인 41번 ②)", async ({ page }) => {
+  await typeQuery(page, "ㅎ");
+  // 낱자 `ㅎ`이 그대로 든 글·태그가 없어 결과는 비고, 안내 문구가 2자 규칙을 알려 준다
+  const empty = palette(page).locator(".palette__empty");
+  await expect(page.getByRole("option")).toHaveCount(0);
+  await expect(empty).toContainText("초성은 두 글자 이상 입력해 주세요(예: ㅋㅍㅌ).");
+  await page.getByRole("combobox").fill("zzzz");
+  await expect(empty).not.toContainText("초성은 두 글자");
+  await expect(empty).toContainText("초성(ㅋㅍㅌ)으로도 찾을 수 있습니다.");
+});
+
+test("태그 행의 `N편`은 360px에서도 이름 줄 오른쪽에 있다(디자인 41번 ③)", async ({ page }) => {
+  await typeQuery(page, "k8s");
+  const row = tagRows(page).first();
+  const title = await row.locator(".palette__item-title").boundingBox();
+  const sub = await row.locator(".palette__item-sub").boundingBox();
+  const meta = await row.locator(".palette__item-meta").boundingBox();
+  // 이름 줄과 같은 줄(보조 줄보다 위)이고 이름보다 오른쪽
+  expect(meta!.y).toBeLessThan(sub!.y);
+  expect(meta!.x).toBeGreaterThan(title!.x + 40);
+  expect(Math.abs(meta!.y + meta!.height / 2 - (title!.y + title!.height / 2))).toBeLessThan(title!.height);
 });

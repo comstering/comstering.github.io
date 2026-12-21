@@ -56,3 +56,56 @@ test("글 상세: 기존 BlogPosting JSON-LD 유지", async ({ page }) => {
   const types = (await jsonLd(page)).map((d) => d["@type"]);
   expect(types).toContain("BlogPosting");
 });
+
+// PRD-005 6장: 태그·시리즈 페이지 CollectionPage + BreadcrumbList, 상세는 글 ItemList(시리즈는 시리즈 순서)
+const graph = async (page: Page) => {
+  const nodes = (await jsonLd(page)).flatMap((d) => (d["@graph"] as Json[] | undefined) ?? [d]);
+  return {
+    collection: nodes.find((n) => n["@type"] === "CollectionPage")!,
+    crumbs: nodes.find((n) => n["@type"] === "BreadcrumbList")!,
+  };
+};
+const crumbNames = (crumbs: Json) =>
+  (crumbs.itemListElement as Json[]).map((item) => [item.position, item.name, new URL(item.item).pathname]);
+
+test("/tags·/series: CollectionPage + BreadcrumbList(홈 → 구간), 글 목록은 없다", async ({ page }) => {
+  for (const [path, name] of [["/tags", "tags"], ["/series", "series"]]) {
+    await page.goto(path);
+    const { collection, crumbs } = await graph(page);
+    expect(collection.name).toBe(name);
+    expect(collection.url).toBe(`https://comstering.github.io${path}`);
+    expect(collection).not.toHaveProperty("mainEntity");
+    expect(crumbNames(crumbs)).toEqual([
+      [1, "Comstering's Dev Notes", "/"],
+      [2, name, path],
+    ]);
+  }
+});
+
+test("/tags/[tag]: BreadcrumbList 홈 → tags → #tag, ItemList는 글 수와 같다", async ({ page }) => {
+  await page.goto("/tags/kubernetes");
+  const { collection, crumbs } = await graph(page);
+  expect(collection.name).toBe("#kubernetes");
+  expect(crumbNames(crumbs).map((row) => row.slice(1))).toEqual([
+    ["Comstering's Dev Notes", "/"],
+    ["tags", "/tags"],
+    ["#kubernetes", "/tags/kubernetes"],
+  ]);
+  const items = collection.mainEntity.itemListElement as Json[];
+  expect(collection.mainEntity["@type"]).toBe("ItemList");
+  expect(collection.mainEntity.numberOfItems).toBe(items.length);
+  expect(items.length).toBeGreaterThan(1);
+  expect(items.every((item) => /^https:\/\/comstering\.github\.io\/posts\//.test(item.url))).toBe(true);
+  // 화면의 글 목록과 같은 수다
+  await expect(page.locator("article")).toHaveCount(items.length);
+});
+
+test("/series/[slug]: ItemList는 시리즈 순서(1편 → N편)", async ({ page }) => {
+  await page.goto("/series/eks-from-scratch");
+  const { collection, crumbs } = await graph(page);
+  expect(crumbNames(crumbs).map((row) => row[2])).toEqual(["/", "/series", "/series/eks-from-scratch"]);
+  const items = collection.mainEntity.itemListElement as Json[];
+  expect(items.map((item) => item.position)).toEqual(items.map((_, i) => i + 1));
+  const onPage = await page.locator("ol.ep-list > li h3 a").evaluateAll((els) => els.map((el) => el.getAttribute("href")));
+  expect(items.map((item) => new URL(item.url).pathname)).toEqual(onPage);
+});
