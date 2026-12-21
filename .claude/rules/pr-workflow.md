@@ -9,7 +9,7 @@
 3. 구현
 4. 검증(전부): `yarn lint` → `yarn check:tokens` → `yarn check:content` → `yarn build` → `yarn check:output` → `yarn build:resume`(PDF 생성, Playwright 브라우저 필요) → `yarn test:e2e`(**build·build:resume 후**, `out/`을 띄운다). 새 기능에는 E2E를 같이 추가한다
 5. **화면이 바뀌는 PR은 PC·Mobile 스크린샷을 PR 본문에 넣는다**(아래). CI·문서만 바뀌는 PR은 생략
-6. 커밋 → push → `gh pr create`([commit-and-pr.md](./commit-and-pr.md)). CI(`Quality`)가 돌고 Lighthouse 점수 댓글이 자동으로 달린다
+6. (agent team이면 먼저 **검수 게이트**: `code-reviewer`·`qa`가 같은 SHA에 approve, [agent-team.md](./agent-team.md)) 커밋 → push → `gh pr create`([commit-and-pr.md](./commit-and-pr.md)). CI(`Quality`)가 돌고 Lighthouse 점수 댓글이 자동으로 달린다
 7. **기록**: `cowork/develop/STATUS.md`(진행 표, 다음 작업, 세션 기록), `REQUESTS.md`. 사용자가 시키지 않아도 한다
 8. 작업자에게 보고: 한 일 / 검증 결과 / 못 한 것 / 디자이너·기획이 봐야 할 것 / 다음 작업. 머지는 기다린다
 
