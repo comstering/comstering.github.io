@@ -11,37 +11,38 @@ comstering.github.io를 발전시키기 위한 기획서를 모아 두는 곳이
 | ID | 파일 | 영역 | 제목 | 상태 |
 | --- | --- | --- | --- | --- |
 | PRD-001 | [001_site_master-plan.md](./001_site_master-plan.md) | site | 전체 기획서 (마스터 PRD) v2.3 | active |
-| PRD-005 | [005_discovery_search-and-tags.md](./005_discovery_search-and-tags.md) | discovery | Phase 3 탐색 (태그·시리즈 페이지, 한글 검색) | in-progress (approved 2026-12-06, 구현 시작 12-06) |
+| PRD-005 | [005_discovery_search-and-tags.md](./005_discovery_search-and-tags.md) | discovery | Phase 3 탐색 (태그·시리즈 페이지, 한글 검색) | in-progress (approved 2026-12-06, 개발 완료 12-21, 작성자 확인 2건 뒤 done·원문 삭제) |
 | PRD-006 | [006_platform_adsense.md](./006_platform_adsense.md) | platform | Google AdSense 재도입 (글 상세 하단 광고) | approved (2026-12-06) |
 
-### 진행 요약 (2026-12-14)
+### 진행 요약 (2026-12-21)
 
 | 영역 | 상태 |
 | --- | --- |
-| PRD-005 Phase 3 | PR-29 #85, PR-26 #86, PR-27 #88, PR-28 #94 머지. PR-30 다음. 상세는 PRD-005 7장 |
-| PRD-006 AdSense | approved, 구현 전. 권장 순서 PR-28 → PR-30 → PR-AD1 → PR-AD2 → PR-AD3(작성자 확인 대기 S1). 디자인 40번(A-D1·A-D2) 답변 완료(PR #95). PRD-006 5.1 |
+| PRD-005 Phase 3 | **개발 완료**(PR-29 #85, PR-26 #86, PR-27 #88, PR-28 #94, PR-30 #98). 요약은 [archive/phase-3_summary.md](./archive/phase-3_summary.md). 작성자 대기 2건(W6 한글 별칭 확인, W15 G3-6)이 끝나면 `done`·원문 삭제 |
+| PRD-006 AdSense | approved, 구현 전. 선행(PR-28·PR-30)이 끝나 다음은 PR-AD1(`/privacy`). 순서 확정 S1, 문안 S2, 라벨 S3는 작성자 확인 대기. 디자인 40번 답변 완료(PR #95). PRD-006 5.1 |
 
-### 작성자 확인 대기 (2026-12-14)
+### 작성자 확인 대기 (2026-12-21 갱신)
 
 흩어져 있던 작성자 몫을 한곳에 모았다. 끝난 줄은 ✅로 바꾸거나 지운다(기획이 갱신). 개발 STATUS의 "사용자(작성자) 작업"과 같은 항목은 출처를 적었다.
 
 | # | 항목 | 막는 것·시점 | 출처 |
 | --- | --- | --- | --- |
-| W1 | **PRD-006 진행 순서 확정(S1).** 추천: PR-28 → PR-30 → AD1 → AD2 → AD3 | PR-30·AD1 착수 순서 | PRD-006 5.1 |
+| W1 | **PRD-006 진행 순서 확정(S1).** PR-28·PR-30은 머지됨. 추천: AD1 → AD2 → AD3 | AD1 착수 | PRD-006 5.1 |
 | W2 | **`/privacy` 문안 확인(S2)**: 9.2 문안, 문의처를 GitHub 링크로 할지 이메일로 할지, GoatCounter 안내 페이지를 읽고 2번 문장이 맞는지 | PR-AD1 머지 전 | PRD-006 9장 |
 | W3 | **AdSense 콘솔: 자동 광고 끄기** → 사이트에 적용 | PR-AD2 머지 전(머지 = 광고 노출) | PRD-006 3.5 |
 | W4 | **AdSense 콘솔: 개인정보 보호 및 메시지에서 유럽 규정(Google 동의) 메시지 켜기**, Google 정책 최신 내용 확인 | PR-AD2 머지 전 | PRD-006 3.3(A4) |
 | W4b | **광고 라벨 `광고` 확인(S3)**: AdSense 한국어 정책 페이지에서 광고 위 라벨 허용 문구 확인(영문은 "Advertisements"·"Sponsored Links"만 허용). 다르면 문자열 하나 교체 | PR-AD2 머지 전 | PRD-006 5.1 |
 | W5 | GoatCounter 대시보드에서 평균 체류 시간·두 번째 페이지 조회율 지표가 있는지 확인(없으면 대체 지표를 AD3에서 정함) | PR-AD3 | PRD-006 3.4 |
-| W6 | **한글 별칭 초안 확인**(`content/tags.yaml`, PR-28 PR 리뷰 때) | PR-28 머지됨(확인은 아직) | PRD-005 4.1·7장 |
-| W7 | 시리즈 소개 한 줄 2개 작성(`content/series.yaml`의 `description`, 선택). 없어도 동작하지만 비어 있으면 시리즈 페이지에 소개 줄이 없다 | PR-30 전 권장 | PRD-005 4.2·7장 |
+| W6 | **한글 별칭 초안 확인**(`content/tags.yaml`, #94 본문 목록). 머지됐고 확인 기록은 아직 없다 | **PRD-005 `done`·원문 삭제 조건** | PRD-005 4.1·7장 |
+| W7 | 시리즈 소개 한 줄 2개 작성(`content/series.yaml`의 `description`, 선택). 없어도 동작하지만 비어 있으면 시리즈 페이지에 소개 줄이 없다 | 선택(PR-30은 끝남) | PRD-005 4.2·7장 |
 | W8 | 시리즈가 3개 이상이 될 때 `// other series` 처리 결정(디자인과 함께) | 시리즈 3번째가 생길 때 | 디자인 38번 |
 | W9 | G2-1 5초 테스트 3명(결과는 저장소 루트 `CONTEXT.md`의 표) | Phase 2 게이트 잔여(미실시) | 개발 STATUS |
 | W10 | PR-24 라이브 Rich Results Test(`/`, `/about`, 오류 0) | Phase 2 게이트 잔여 | 개발 STATUS |
 | W11 | 카카오·LinkedIn OG 미리보기(LinkedIn Post Inspector는 로그인 필요) | 이월 | 개발 STATUS |
-| W12 | Search Console·네이버 서치어드바이저 sitemap 재제출. 태그·시리즈·`/privacy`가 sitemap에 들어가므로 **PR-30과 PR-AD1 머지·배포 뒤 한 번에** 하는 것을 추천 | 이월 | 개발 STATUS |
-| W13 | branch protection(PR CI 통과 필수) 켤 시점 결정. 추천: **PR-30 머지 직후**(Phase 3 기능이 끝나고 광고가 나가기 전) | 개발 STATUS는 "사이트 1차 완성 후" | 개발 STATUS |
+| W12 | Search Console·네이버 서치어드바이저 sitemap 재제출. 태그·시리즈·`/privacy`가 sitemap에 들어가므로 **PR-AD1 머지·배포 뒤 한 번에**(PR-30은 머지됨) 하는 것을 추천 | 이월 | 개발 STATUS |
+| W13 | branch protection(PR CI 통과 필수) 켤 시점 결정. 추천: **지금**(PR-30이 머지돼 Phase 3 기능이 끝났고 광고는 아직 안 나감) | 개발 STATUS는 "사이트 1차 완성 후" | 개발 STATUS |
 | W14 | SAA 후기 글(#81, 머지됨) 확인 3건: Terraform 발급처 표기(`IBM Professional Certification`)가 의도인지, Credly 배지 이미지의 이름 노출 허용, 준비 과정의 "IAM, VPC, EKS 등" 표현. **답이 기록돼 있지 않아 아직 열린 것으로 둔다** | 라이브 About·글 | 개발 STATUS 세션 기록(2026-12-06) |
+| W15 | **G3-6**: 배포 후 GoatCounter에서 `/tags/…`·`/series/…` 경로 조회수가 보이는지 확인(이벤트 추가 없음, 다음 분기 KPI 기준치) | **PRD-005 `done`·원문 삭제 조건** | PRD-005 G3-6, 루트 `CONTEXT.md` |
 
 ### 보관 (archive)
 
@@ -51,6 +52,7 @@ comstering.github.io를 발전시키기 위한 기획서를 모아 두는 곳이
 | --- | --- |
 | [archive/phase-0-1_summary.md](./archive/phase-0-1_summary.md) | Phase 0~1 요약: 유효한 결정, 콘텐츠 규칙, 품질 기준, 게이트 결과, 철회한 결정, 협업 방식, Phase 2로 넘어간 것 |
 | [archive/phase-2_summary.md](./archive/phase-2_summary.md) | Phase 2(포트폴리오) 요약: 유효한 방향(홈=블로그, About=경력), 데이터 규칙, 화면 결정, 게이트 결과, 철회한 결정, 협업 방식 변화, Phase 3로 넘어간 것. 원문 PRD-004는 2026-11-08 삭제 |
+| [archive/phase-3_summary.md](./archive/phase-3_summary.md) | Phase 3(탐색: 태그·시리즈 페이지, 한글 검색) 요약: 유효한 방향, 데이터·검색 규칙, 화면 결정, 게이트 G3-1~G3-6 결과, 철회한 결정, agent team·검수 게이트 도입, 다음으로 넘어간 것. **원문 PRD-005는 W6·W15가 끝난 뒤 삭제** |
 
 ### 작성 예정
 
