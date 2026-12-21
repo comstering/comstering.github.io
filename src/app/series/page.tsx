@@ -1,10 +1,12 @@
 import "./series.css";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
 import { PostPath } from "@/components/post/PostPath";
 import { DateRange } from "@/components/series/DateRange";
 import { getSeriesList } from "@/lib/posts";
 import { pageAlternates, pageOpenGraph } from "@/lib/site";
+import { buildCollectionJsonLd } from "@/lib/structured-data";
 
 const DESCRIPTION = "순서대로 읽도록 묶은 시리즈 글 목록입니다.";
 
@@ -26,6 +28,14 @@ const SeriesIndexPage = () => {
 
   return (
     <div className="mx-auto max-w-[720px]">
+      <JsonLd
+        data={buildCollectionJsonLd({
+          name: "series",
+          path: "/series",
+          description: DESCRIPTION,
+          crumbs: [{ name: "series", path: "/series" }],
+        })}
+      />
       <PostPath slug="series" section={null} />
       <header className="pt-6 sm:pt-8">
         <h1 className="text-title font-bold leading-heading tracking-title text-fg">

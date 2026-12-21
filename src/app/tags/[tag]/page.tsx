@@ -3,11 +3,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
+import { JsonLd } from "@/components/JsonLd";
 import { PostListItem } from "@/components/PostListItem";
 import { PostPath } from "@/components/post/PostPath";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { getTagList, getTagPage, type PostMetadata } from "@/lib/posts";
 import { SITE_URL, pageAlternates, pageOpenGraph } from "@/lib/site";
+import { buildCollectionJsonLd } from "@/lib/structured-data";
 
 export const dynamicParams = false;
 
@@ -64,6 +66,18 @@ const TagPage = async ({ params }: { params: Promise<{ tag: string }> }) => {
 
   return (
     <div className="mx-auto max-w-[720px]">
+      <JsonLd
+        data={buildCollectionJsonLd({
+          name: `#${tag}`,
+          path: `/tags/${tag}`,
+          description: `${tag} 태그 글 ${page.count}편`,
+          crumbs: [
+            { name: "tags", path: "/tags" },
+            { name: `#${tag}`, path: `/tags/${tag}` },
+          ],
+          posts: page.posts,
+        })}
+      />
       <PostPath slug={tag} section={{ label: "tags", href: "/tags" }} />
       <header className="pt-6 sm:pt-8">
         <h1 className="text-title font-bold leading-heading tracking-title text-fg">

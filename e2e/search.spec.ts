@@ -464,3 +464,26 @@ test("글도 태그도 없으면 안내 문구와 `검색 결과 없음`, 그룹
   await expect(group(page, /^tags/)).toHaveCount(0);
   await expect(group(page, /^posts/)).toHaveCount(0);
 });
+
+test("자음 한 글자(`ㅎ`)의 빈 결과는 초성 2자 규칙을 알려 준다(디자인 41번 ②)", async ({ page }) => {
+  await typeQuery(page, "ㅎ");
+  // 낱자 `ㅎ`이 그대로 든 글·태그가 없어 결과는 비고, 안내 문구가 2자 규칙을 알려 준다
+  const empty = palette(page).locator(".palette__empty");
+  await expect(page.getByRole("option")).toHaveCount(0);
+  await expect(empty).toContainText("초성은 두 글자 이상 입력해 주세요(예: ㅋㅍㅌ).");
+  await page.getByRole("combobox").fill("zzzz");
+  await expect(empty).not.toContainText("초성은 두 글자");
+  await expect(empty).toContainText("초성(ㅋㅍㅌ)으로도 찾을 수 있습니다.");
+});
+
+test("태그 행의 `N편`은 360px에서도 이름 줄 오른쪽에 있다(디자인 41번 ③)", async ({ page }) => {
+  await typeQuery(page, "k8s");
+  const row = tagRows(page).first();
+  const title = await row.locator(".palette__item-title").boundingBox();
+  const sub = await row.locator(".palette__item-sub").boundingBox();
+  const meta = await row.locator(".palette__item-meta").boundingBox();
+  // 이름 줄과 같은 줄(보조 줄보다 위)이고 이름보다 오른쪽
+  expect(meta!.y).toBeLessThan(sub!.y);
+  expect(meta!.x).toBeGreaterThan(title!.x + 40);
+  expect(Math.abs(meta!.y + meta!.height / 2 - (title!.y + title!.height / 2))).toBeLessThan(title!.height);
+});

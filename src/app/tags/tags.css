@@ -26,6 +26,8 @@
 }
 .tag-links {
   display: flex;
+  padding: 0;
+  list-style: none;
   flex-wrap: wrap;
   gap: 0 20px;
   margin-top: 4px;

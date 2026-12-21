@@ -51,8 +51,11 @@ export const frontmatterSchema = z
 
 export type Frontmatter = z.infer<typeof frontmatterSchema>;
 
+// 시리즈 slug는 URL(/series/<slug>)에 그대로 쓰이므로 소문자 영문·숫자·하이픈만 허용한다(태그와 같은 규칙, 리뷰 B-2)
+export const SERIES_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
 export const seriesRegistrySchema = z.record(
-  z.string(),
+  z.string().regex(SERIES_SLUG, "시리즈 slug는 소문자 영문·숫자·하이픈만 쓸 수 있습니다(URL에 그대로 쓰입니다)"),
   z.strictObject({
     // 360px 글 목록 메타 줄에 들어가도록 8자 이하 (디자인 12번 E8)
     label: z.string().min(1).max(8, "label은 8자 이하여야 합니다"),

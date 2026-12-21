@@ -3,12 +3,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
+import { JsonLd } from "@/components/JsonLd";
 import { PostPath } from "@/components/post/PostPath";
 import { DateRange } from "@/components/series/DateRange";
 import { EpisodeItem } from "@/components/series/EpisodeItem";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { getSeriesList, getSeriesPage } from "@/lib/posts";
 import { SITE_URL, pageAlternates, pageOpenGraph } from "@/lib/site";
+import { buildCollectionJsonLd } from "@/lib/structured-data";
 
 export const dynamicParams = false;
 
@@ -50,6 +52,19 @@ const SeriesPage = async ({ params }: { params: Promise<{ slug: string }> }) => 
 
   return (
     <div className="mx-auto max-w-[720px]">
+      <JsonLd
+        data={buildCollectionJsonLd({
+          name: series.title,
+          path: `/series/${slug}`,
+          description:
+            series.description ?? `${series.title} 시리즈, 총 ${series.count}편`,
+          crumbs: [
+            { name: "series", path: "/series" },
+            { name: series.title, path: `/series/${slug}` },
+          ],
+          posts: series.posts,
+        })}
+      />
       <PostPath slug={series.slug} section={{ label: "series", href: "/series" }} />
       <header className="pt-6 sm:pt-8">
         <h1 className="text-title font-bold leading-heading tracking-title text-fg">

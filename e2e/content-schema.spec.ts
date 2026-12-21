@@ -65,6 +65,14 @@ test("tags.yaml: URL에 못 쓰는 태그 이름, 중복·충돌 별칭은 빌�
   expect(checkTagRegistry({ "new-year": [], kubernetes: ["new year"] }).join()).toContain("다른 정규 태그");
 });
 
+test("series.yaml: slug는 URL에 쓸 수 있는 문자만(리뷰 B-2)", () => {
+  const entry = { label: "l", title: "t" };
+  expect(seriesRegistrySchema.safeParse({ "eks-from-scratch": entry }).success).toBe(true);
+  for (const bad of ["EKS", "my series", "a_b", "시리즈", "-a", "a--b"]) {
+    expect(seriesRegistrySchema.safeParse({ [bad]: entry }).success, bad).toBe(false);
+  }
+});
+
 test("series label은 8자 이하", () => {
   const ok = seriesRegistrySchema.safeParse({ s: { label: "12345678", title: "t" } });
   const long = seriesRegistrySchema.safeParse({ s: { label: "123456789", title: "t" } });

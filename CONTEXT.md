@@ -2,7 +2,7 @@
 
 **프로젝트**: comstering.github.io
 **목적**: DevOps · Cloud Native Engineer 최한수(Comstering)의 개발 블로그와 프로필 사이트
-**마지막 업데이트**: 2026-11-08 (Phase 2 개발 완료·보관 시점)
+**마지막 업데이트**: 2026-12-21 (Phase 3 PR-30 시점)
 
 이 문서는 **요약과 배포 정보**만 담는다. 진행 중인 작업·다음 작업·측정 기준값은 [cowork/develop/STATUS.md](./cowork/develop/STATUS.md), 규칙과 함정은 [.claude/rules/](./.claude/rules/README.md), 결정과 요구사항은 [cowork/prd/](./cowork/prd/README.md)에 있다. 여기에 진행 상황을 복사하지 않는다(어긋난다).
 
@@ -10,13 +10,15 @@
 
 - Phase 0(안정화), Phase 1(읽기 경험)은 끝났다([개발 요약](./cowork/develop/archive/README.md)).
 - **Phase 2(포트폴리오, PRD-004) 개발 완료**(PR-18~25, [개발 요약](./cowork/develop/archive/phase2-summary.md)). About 재작성·검색 팔레트·홈 히어로와 사이드바·`resume.pdf` 생성·인기글(GoatCounter)·SEO(JSON-LD)·게이트 기록까지 머지됐다. 남은 것은 작성자의 G2-1 5초 테스트와 PR-24 Rich Results Test. 다음은 Phase 3(기획이 PRD를 쓴 뒤).
+- **Phase 3(탐색·확장, PRD-005) 개발 완료**(PR-26~30: 태그 목록·상세, 태그 링크, 시리즈 페이지·목록, 한글·초성 검색과 팔레트 태그 그룹, 구조화 데이터·게이트). 남은 것은 G3-6(배포 후 GoatCounter 조회 확인, 작성자). 다음은 PRD-006(AdSense).
 - 디자인은 Terminal Graphite 디자인 시스템([DESIGN.md](./DESIGN.md)), 자동 배포 가동.
 
 ### 기능 개요
 
 - 블로그: frontmatter v2(단일 `category`, 정규 태그, 시리즈, `draft`)를 빌드 때 zod로 검증. 홈은 연도별 세로 리스트·카테고리 필터, 헤더 검색 팔레트(`⌘K`), 사이드바(인기글·시리즈·태그). 글 상세는 목차·시리즈·관련 글·읽기 진행률·OG 자동 생성
 - About: `content/profile.yaml`·`experience.yaml`에서 그린다. 경력 전부 펼침, 회사 바로가기, `resume.pdf`(빌드 때 About 인쇄본으로 생성)
-- SEO: `metadataBase`, canonical, OG/Twitter, JSON-LD(글 `BlogPosting`, 홈 `WebSite`, About `ProfilePage > Person`), `/rss.xml`, sitemap
+- 탐색: 태그 페이지(`/tags`, `/tags/<태그>`)와 시리즈 페이지(`/series`, `/series/<slug>`)가 빌드 때 만들어지고 모두 sitemap에 들어간다(1편 태그도). 검색 팔레트는 글과 태그(`tags` 그룹)를 찾고, 한글 별칭·초성(`ㅋㅍㅌ`)·띄어쓰기/하이픈 차이를 처리한다(별칭은 `content/tags.yaml`, 방법은 README "태그 별칭 추가 방법")
+- SEO: `metadataBase`, canonical, OG/Twitter, JSON-LD(글 `BlogPosting`, 홈 `WebSite`, About `ProfilePage > Person`, 태그·시리즈 `CollectionPage` + `BreadcrumbList`), `/rss.xml`, sitemap
 - 인기글: 배포 워크플로가 GoatCounter 통계(최근 30일)를 하루 한 번 받아 홈 사이드바에 표시
 - 품질: PR CI(`Quality`)가 lint·토큰·콘텐츠·빌드·산출물 검사·E2E·Lighthouse를 돌린다(순서와 기준값은 `cowork/develop/CONTEXT.md` 6장)
 
@@ -41,6 +43,17 @@
 | 일시 | 사람(익명) | 기기 | 이름 | 직무 | 연차 | 연락 방법 | 비고 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | | | | | | | | 아직 안 했다 |
+
+## Phase 3 게이트 기록 (PRD-005 1장, 2026-12-21 로컬·CI 기준)
+
+| 게이트 | 결과 | 근거 |
+| --- | --- | --- |
+| G3-1 J4 (태그·시리즈로 이어 읽기 ①~④) | 통과 | E2E `j4.spec.ts`: ① 글 상세 끝 태그 → 태그 페이지 → 다른 글 ② 홈 사이드바 태그 → 태그 페이지 ③ 글 메타 `series …` → 시리즈 페이지 → 다른 편 ④ 사이드바 `all series →` → `/series` → 시리즈 페이지 |
+| G3-2 검색 | 통과 | E2E `search.spec.ts`: `카펜터` → `#karpenter`(`카펜터 → karpenter`)와 Karpenter 글, `k8s` → `#kubernetes`와 글(Enter로 `/tags/kubernetes`), `custom networking` → `custom-networking` 글, 초성 `ㅎㄱ` → 제목에 "후기"가 든 글, `ㅋㅍㅌ` → `#karpenter`. 규칙 단위 테스트(정규화·별칭·초성·태그 순위) 포함 |
+| G3-3 Lighthouse 4페이지 | G3_3_RESULT | `lighthouserc.json`에 `/tags`·`/tags/kubernetes`·`/series`·`/series/eks-from-scratch` 포함(차단선 error) |
+| G3-4 인덱스 크기·응답 | 통과 | 15편 9KB·gzip 3.5KB, 100편 환산 약 23KB(≤ 50KB, `check:output`과 E2E가 환산해 검사). 100편 규모 한 번 검색 100ms 안(E2E, 실측 수 ms) |
+| G3-5 모든 태그·시리즈 페이지가 sitemap에 있고 링크가 깨지지 않음 | 통과(링크 체커는 배포 후) | `check:output`: 태그 30·시리즈 2 페이지가 모두 sitemap·og.png 있음, `noindex` 없음, 검색 인덱스 태그 수 = 태그 페이지 수. 없는 태그는 404(E2E). 글이 0편인 태그는 페이지·링크가 없음(draft 전용 태그 포함). 사이트 안 링크는 `Links` 워크플로(주 1회)가 본다 |
+| G3-6 태그·시리즈 조회수를 GoatCounter에서 봄 | **작성자 확인 대기** | 배포 후 GoatCounter에서 `/tags/…`·`/series/…` 경로 조회수 확인(이벤트 추가 없음) |
 
 ## 알려진 이슈 / 확인 필요
 

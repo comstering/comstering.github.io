@@ -156,3 +156,32 @@ test("없는 태그는 404다", async ({ request }) => {
   const response = await request.get("/tags/no-such-tag");
   expect(response.status()).toBe(404);
 });
+
+test("/tags 묶음은 ul > li > a 목록이다(PRD-005 6장, 디자인 41번 V7)", async ({ page }) => {
+  await page.goto("/tags");
+  const lists = page.locator("section ul.tag-links");
+  expect(await lists.count()).toBeGreaterThan(0);
+  await expect(page.locator("div.tag-links")).toHaveCount(0);
+  for (const list of await lists.all()) {
+    const items = list.locator(":scope > li");
+    await expect(items.first().locator("> a")).toHaveAttribute("href", /^\/tags\//);
+    await expect(list.getByRole("link")).toHaveCount(await items.count());
+  }
+  // li 기본 마커·여백이 없다
+  const style = await lists.first().evaluate((el) => {
+    const css = getComputedStyle(el);
+    return [css.listStyleType, css.paddingLeft];
+  });
+  expect(style).toEqual(["none", "0px"]);
+});
+
+test("경로(breadcrumb) 링크는 터치 영역 44px 이상이다(NF-04, QA-1)", async ({ page }) => {
+  for (const route of ["/tags/kubernetes", "/tags", "/series/eks-from-scratch", "/posts/karpenter"]) {
+    await page.goto(route);
+    const links = page.getByRole("navigation", { name: "현재 위치" }).getByRole("link");
+    expect(await links.count(), route).toBeGreaterThanOrEqual(1);
+    for (const link of await links.all()) {
+      expect((await link.boundingBox())!.height, route).toBeGreaterThanOrEqual(44);
+    }
+  }
+});

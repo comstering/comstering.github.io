@@ -16,11 +16,7 @@
   align-items: center;
   gap: 6px;
   min-height: var(--tap);
-  color: var(--fg);
-  transition: color var(--dur) var(--ease);
-}
-.series-meta .link-arrow:hover {
-  color: var(--accent);
+  color: var(--accent); /* 다음 단계 링크는 accent(디자인 38번·41번 V3) */
 }
 
 /* 편 목록: 번호 열 + 본문. 행 전체는 제목 링크의 ::before 오버레이로 눌린다 */

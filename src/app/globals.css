@@ -1232,4 +1232,14 @@ dialog.palette::backdrop {
   .palette__item-main {
     grid-row: 1;
   }
+  /* 태그 행(디자인 41번 PR-28 관찰 ③): 모바일에서도 `N편`은 이름 줄 오른쪽에 둔다 */
+  .palette__item--tag {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 12px;
+  }
+  .palette__item--tag .palette__item-meta {
+    grid-row: 1;
+    grid-column: 2;
+    align-self: baseline;
+  }
 }

@@ -1,6 +1,6 @@
 // Lighthouse CI 결과(.lighthouseci/lhr-*.json)를 PR 댓글용 마크다운 표로 만든다.
 //   node scripts/lighthouse-summary.mjs [출력 파일]   (기본: lighthouse-summary.md)
-// 차단선·목표선은 lighthouserc.json의 assertMatrix를 그대로 읽는다. 이 스크립트는 표시만 하고 CI를 실패시키지 않는다.
+// 차단선(error)·목표선(warn)은 lighthouserc.json의 assertMatrix를 그대로 읽는다. 이 스크립트는 표시만 하고 CI를 실패시키지 않는다.
 import fs from "node:fs";
 import path from "node:path";
 
@@ -9,13 +9,24 @@ export const MARKER = "<!-- lighthouse-ci-summary -->";
 const DIR = path.resolve(process.env.LHCI_DIR ?? ".lighthouseci");
 const outFile = process.argv[2] ?? "lighthouse-summary.md";
 
-// PRD-003 "성능 측정 기준": assertMatrix[0]이 차단선, [1]이 목표선이다.
+// PRD-003 "성능 측정 기준": assertMatrix의 항목마다 error가 차단선, warn이 목표선이다.
+// 항목 수·순서에는 기대지 않고 수준(error·warn)으로 모아 합친다(QA-2: 예전에는 [0]·[1]을 차단선·목표선으로 읽어 error인 성능·CLS·TBT가 "목표선"으로 적혔다).
 const matrix =
   JSON.parse(fs.readFileSync("lighthouserc.json", "utf8")).ci?.assert
     ?.assertMatrix ?? [];
-const tier = (index) => matrix[index]?.assertions ?? {};
-const blockTier = tier(0);
-const targetTier = tier(1);
+const tierOf = (level) =>
+  Object.assign(
+    {},
+    ...matrix.map((entry) =>
+      Object.fromEntries(
+        Object.entries(entry.assertions ?? {}).filter(
+          ([, setting]) => setting?.[0] === level,
+        ),
+      ),
+    ),
+  );
+const blockTier = tierOf("error");
+const targetTier = tierOf("warn");
 const minScore = (source, key) => source[`categories:${key}`]?.[1]?.minScore;
 const maxValue = (source, key) => source[key]?.[1]?.maxNumericValue;
 

@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { PostsBlock } from "@/components/PostsBlock";
 import { loadSite } from "@/lib/content/profile";
 import { loadSeriesRegistry } from "@/lib/content/registry";
-import { getSortedPostsData } from "@/lib/posts";
+import { getSortedPostsData, getTagList } from "@/lib/posts";
 import { loadPopular } from "@/lib/popular";
 import {
   SITE_DESCRIPTION,
@@ -45,15 +45,8 @@ const Home = () => {
     }))
     .filter((item) => item.count > 0);
 
-  // 태그: 글 수 상위 10개, 같으면 이름순
-  const tagCounts = new Map<string, number>();
-  posts.forEach((post) =>
-    post.tags.forEach((tag) => tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1)),
-  );
-  const tags = [...tagCounts.entries()]
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-    .slice(0, TAG_LIMIT)
-    .map(([name, count]) => ({ name, count }));
+  // 태그: 글 수 상위 10개, 같으면 이름순. 태그 페이지가 있는 태그만(draft 전용 태그는 링크가 404라 뺀다)
+  const tags = getTagList().slice(0, TAG_LIMIT);
 
   return (
     <div className="home">

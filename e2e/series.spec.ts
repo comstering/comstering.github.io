@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { loadSeriesRegistry } from "../src/lib/content/registry";
 
 // PRD-005 F-SR-05·D1·D2, 디자인 38번: 시리즈 페이지(/series/[slug])와 목록(/series), 들어가는 길.
 const SLUG = "eks-from-scratch";
@@ -55,12 +56,13 @@ test("다른 시리즈 블록: 지금 시리즈를 뺀 시리즈가 링크로 �
   await expect(other.getByRole("link", { name: "cilium-on-eks" })).toHaveAttribute("href", "/series/cilium-on-eks");
 });
 
-test("소개(description)가 없으면 소개 줄을 그리지 않는다", async ({ page }) => {
+test("소개(description)는 있을 때만 그린다(없으면 소개 줄도 없다)", async ({ page }) => {
   await page.goto(`/series/${SLUG}`);
-  // 작성자가 content/series.yaml에 description을 쓰기 전까지는 비어 있다
   const lead = page.locator("header p.text-lead");
-  const count = await lead.count();
-  if (count > 0) expect((await lead.first().innerText()).trim().length).toBeGreaterThan(0);
+  // 기대값은 content/series.yaml에서 읽는다(작성자가 쓰면 소개 줄이, 안 쓰면 없음이 맞다)
+  const description = loadSeriesRegistry()[SLUG].description;
+  if (description) await expect(lead).toHaveText(description);
+  else await expect(lead).toHaveCount(0);
 });
 
 test("시리즈 목록: 마지막 글이 최신인 시리즈가 위, 편수와 기간, 읽기 폭(사이드바 없음)", async ({ page }) => {
@@ -128,4 +130,18 @@ test("메타·OG·sitemap: canonical, og:image, 모든 시리즈 페이지를 �
   for (const loc of ["/series", `/series/${SLUG}`, "/series/cilium-on-eks"]) {
     expect(sitemap, loc).toMatch(new RegExp(`<loc>[^<]*${loc.replace(/\//g, "\\/")}</loc>`));
   }
+});
+
+test("`1편부터 읽기`는 accent 색이다(디자인 41번 V3)", async ({ page }) => {
+  await page.goto(`/series/${SLUG}`);
+  const color = await page.getByRole("link", { name: /1편부터 읽기/ }).evaluate((el) => getComputedStyle(el).color);
+  const accent = await page.evaluate(() => {
+    const probe = document.createElement("span");
+    probe.style.color = "var(--accent)";
+    document.body.append(probe);
+    const value = getComputedStyle(probe).color;
+    probe.remove();
+    return value;
+  });
+  expect(color).toBe(accent);
 });
