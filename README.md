@@ -100,7 +100,7 @@ draft: true               # 선택. 기본 false
 
 ### 시리즈 만들기
 
-1. `content/series.yaml`에 slug를 등록합니다. `label`은 목록 메타용 짧은 이름(8자 이하, 예: `series eks 3/5`), `title`은 시리즈 박스 제목입니다.
+1. `content/series.yaml`에 slug를 등록합니다. slug는 `/series/<slug>` 주소에 그대로 쓰이므로 소문자 영문·숫자·하이픈만 씁니다(어기면 빌드 실패). `label`은 목록 메타용 짧은 이름(8자 이하, 예: `series eks 3/5`), `title`은 시리즈 박스 제목입니다.
 2. 시리즈에 들어갈 글마다 frontmatter에 `series: <slug>`와 `seriesOrder`(1부터 빠짐없이)를 적습니다.
 3. 빌드가 미등록 slug와 빠진·중복된 순서를 잡아 줍니다.
 4. 시리즈 페이지(`/series/<slug>`) 제목 아래에 소개 한 줄을 넣으려면 `content/series.yaml`에 `description`(160자 이하)을 씁니다. 없으면 그 줄은 그려지지 않습니다. 시리즈 목록(`/series`)과 시리즈 페이지는 시리즈가 생기면 자동으로 만들어지고 sitemap에도 들어갑니다.

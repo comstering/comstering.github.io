@@ -412,11 +412,15 @@ test("G3-2 `custom networking`은 `custom-networking` 글을 찾고, 태그 행�
   expect(titles.some((title) => /custom network/i.test(title))).toBe(true);
 });
 
-test("G3-2 초성 `ㅎㄱ` → 제목에 `후기`가 든 글, `ㅋㅍㅌ` → `#karpenter`", async ({ page }) => {
+test("G3-2 초성 `ㅎㄱ` → 제목에 `후기`가 든 글 모두, `ㅋㅍㅌ` → `#karpenter`", async ({ page, request }) => {
+  // 기대값은 인덱스에서 읽는다(제목에 "후기"가 든 글 전부가 결과에 있어야 한다)
+  const index = (await (await request.get("/search-index.json")).json()) as SearchIndex;
+  const expected = index.posts.filter((post) => post.t.includes("후기")).map((post) => post.u);
+  expect(expected.length).toBeGreaterThan(0);
+
   await typeQuery(page, "ㅎㄱ");
-  const titles = await page.locator(".palette__item:not(.palette__item--tag) .palette__item-title").allTextContents();
-  expect(titles.length).toBeGreaterThan(0);
-  expect(titles.some((title) => title.includes("후기"))).toBe(true);
+  const hrefs = await page.locator(".palette__item:not(.palette__item--tag)").evaluateAll((els) => els.map((el) => el.getAttribute("href")));
+  for (const url of expected) expect(hrefs).toContain(url);
 
   await page.getByRole("combobox").fill("ㅋㅍㅌ");
   await expect(tagRows(page).first().locator(".palette__item-title")).toHaveText("#karpenter");

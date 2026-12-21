@@ -50,9 +50,9 @@
 | --- | --- | --- |
 | G3-1 J4 (태그·시리즈로 이어 읽기 ①~④) | 통과 | E2E `j4.spec.ts`: ① 글 상세 끝 태그 → 태그 페이지 → 다른 글 ② 홈 사이드바 태그 → 태그 페이지 ③ 글 메타 `series …` → 시리즈 페이지 → 다른 편 ④ 사이드바 `all series →` → `/series` → 시리즈 페이지 |
 | G3-2 검색 | 통과 | E2E `search.spec.ts`: `카펜터` → `#karpenter`(`카펜터 → karpenter`)와 Karpenter 글, `k8s` → `#kubernetes`와 글(Enter로 `/tags/kubernetes`), `custom networking` → `custom-networking` 글, 초성 `ㅎㄱ` → 제목에 "후기"가 든 글, `ㅋㅍㅌ` → `#karpenter`. 규칙 단위 테스트(정규화·별칭·초성·태그 순위) 포함 |
-| G3-3 Lighthouse 4페이지 | G3_3_RESULT | `lighthouserc.json`에 `/tags`·`/tags/kubernetes`·`/series`·`/series/eks-from-scratch` 포함(차단선 error) |
+| G3-3 Lighthouse 4페이지 | 통과(리눅스 CI, PR #98 Lighthouse 댓글, 3회 중앙값) | `/tags`·`/tags/kubernetes`·`/series`·`/series/eks-from-scratch` 4페이지 모두 성능 98~99, 접근성 100, SEO 100, LCP 1.6~1.7s, CLS ≤ 0.014, TBT ≤ 101ms로 차단선·목표선 통과. 4페이지는 `lighthouserc.json`의 대상(차단선 error) |
 | G3-4 인덱스 크기·응답 | 통과 | 15편 9KB·gzip 3.5KB, 100편 환산 약 23KB(≤ 50KB, `check:output`과 E2E가 환산해 검사). 100편 규모 한 번 검색 100ms 안(E2E, 실측 수 ms) |
-| G3-5 모든 태그·시리즈 페이지가 sitemap에 있고 링크가 깨지지 않음 | 통과(링크 체커는 배포 후) | `check:output`: 태그 30·시리즈 2 페이지가 모두 sitemap·og.png 있음, `noindex` 없음, 검색 인덱스 태그 수 = 태그 페이지 수. 없는 태그는 404(E2E). 글이 0편인 태그는 페이지·링크가 없음(draft 전용 태그 포함). 사이트 안 링크는 `Links` 워크플로(주 1회)가 본다 |
+| G3-5 모든 태그·시리즈 페이지가 sitemap에 있고 링크가 깨지지 않음 | 빌드 검사 통과, 링크 체커는 이월 | `check:output`: 태그 30·시리즈 2 페이지가 모두 sitemap·og.png 있음, `noindex` 없음, 검색 인덱스 태그 수 = 태그 페이지 수. 없는 태그는 404(E2E). 글이 0편인 태그는 페이지·링크가 없음(draft 전용 태그 포함). 사이트 안 링크는 `Links` 워크플로(주 1회)가 본다 |
 | G3-6 태그·시리즈 조회수를 GoatCounter에서 봄 | **작성자 확인 대기** | 배포 후 GoatCounter에서 `/tags/…`·`/series/…` 경로 조회수 확인(이벤트 추가 없음) |
 
 ## 알려진 이슈 / 확인 필요
