@@ -62,7 +62,7 @@ sources: prd/005(in-progress, 원문 유지), prd/001 v2.3, design 38~41번, 루
 | G3-4 인덱스 크기·응답 | 통과. 15편 9KB·gzip 3.5KB, 100편 환산 약 23KB(≤ 50KB), 100편 규모 검색 100ms 안 |
 | G3-5 모든 태그·시리즈 sitemap, 링크 안 깨짐 | **빌드 검사 통과, 링크 체커는 이월.** `check:output`: 태그 30·시리즈 2 페이지 모두 sitemap·og.png 있음, `noindex` 없음. 사이트 안 링크는 주 1회 `Links` 워크플로가 본다 |
 | G3-6 GoatCounter에서 태그·시리즈 조회수 | **작성자 확인 대기**(배포 후 `/tags/…`·`/series/…` 경로 조회수) |
-| 남은 작성자 확인 | G3-6, `content/tags.yaml` 한글 별칭 초안(#94 머지, 확인 기록 없음) |
+| 남은 작성자 확인 | G3-6(나중에 확인). 한글 별칭 초안은 2026-12-21 확정 |
 
 ## 6. 바꾸거나 철회한 결정
 
@@ -99,6 +99,6 @@ sources: prd/005(in-progress, 원문 유지), prd/001 v2.3, design 38~41번, 루
 
 | 문서 | 내용 |
 | --- | --- |
-| `prd/005_discovery_search-and-tags.md` | Phase 3 원문. **지금은 지우지 않는다.** 작성자 대기 항목 둘(**G3-6 GoatCounter 조회수 확인**, **한글 별칭 초안 확인**)이 끝난 뒤 `done`으로 올리고 원문을 삭제한다(원문은 git 기록). |
+| `prd/005_discovery_search-and-tags.md` | Phase 3 원문. **지금은 지우지 않는다.** 작성자 대기 항목 **G3-6(GoatCounter 조회수 확인)**이 끝난 뒤 `done`으로 올리고 원문을 삭제한다(원문은 git 기록). 한글 별칭 확인은 2026-12-21에 끝났다. |
 | `design/38~41번` | 시리즈·태그·광고 자리·구현 검토(디자인 세션이 정리) |
 | 루트 `CONTEXT.md` "Phase 3 게이트 기록" | 게이트 측정 상세 |
