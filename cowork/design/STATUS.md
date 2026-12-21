@@ -4,7 +4,7 @@ _최종 갱신: 2026-12-21 · 디자인 v1.4 확정 · Phase 0~3 종료(보관) 
 
 ## 최신 (2026-12-21, 이어서): 디자인 40번 확정
 
-작성자가 [40번](./40-ad-slot-privacy-design.md)을 **확정**했다: 라벨 `광고`(근거: AdSense 한국어 정책 페이지가 `광고`·`스폰서 링크`만 허용. 그 페이지에 AI 번역 안내가 붙어 있다), 시행일 상단, unfilled 문구 `표시할 광고가 없습니다`, 예약 높이 280px, 문안 PRD-006 9.2, **문의처는 GitHub 링크만**. `CONTEXT.md` 4장을 확정으로 바꿨고 `DESIGN.md` 반영 목록은 40번 맨 아래에 적었다(반영은 PRD-006 PR-AD3, 개발). `site/privacy.html` 문안은 기획의 9.2 최종본에 맞춘다. **다음: PR-AD1·AD2가 올라오면 `out/`으로 대조해 42번.** 38~41번 `archive/` 이동은 그 뒤.
+작성자가 [40번](./40-ad-slot-privacy-design.md)을 **확정**했다: 라벨 `광고`(근거: AdSense 한국어 정책 페이지가 `광고`·`스폰서 링크`만 허용. 그 페이지에 AI 번역 안내가 붙어 있다), 시행일 상단, unfilled 문구 `표시할 광고가 없습니다`, 예약 높이 280px, 문안 PRD-006 9.2, **문의처는 GitHub 링크만**. `CONTEXT.md` 4장을 확정으로 바꿨고 `DESIGN.md` 반영 목록은 40번 맨 아래에 적었다(반영은 PRD-006 PR-AD3, 개발). `site/privacy.html` 문안은 기획의 9.2 최종본(PR #107, `6f43d7f`)에 맞췄다(2번 GoatCounter·4번 변경). **다음: PR-AD1·AD2가 올라오면 `out/`으로 대조해 42번.** 38~41번 `archive/` 이동은 그 뒤.
 
 ## 이전 (2026-12-21): Phase 3 종료·보관
 
@@ -45,7 +45,7 @@ node cowork/design/tools/measure-about-first.mjs                # About 첫 화�
 |---|---|
 | Phase 0·1·2 | **종료·보관.** 요약 [phase0](./archive/phase0-summary.md), [phase1](./archive/phase1-summary.md), [phase2](./archive/phase2-summary.md). 삭제한 번호는 [archive/README.md](./archive/README.md) |
 | Phase 3 | **종료·보관.** 요약 [phase3](./archive/phase3-summary.md). D-16~D-19는 38·39번, 구현 검토는 41번(원문은 이 폴더에 둠). PRD-006 광고·`/privacy`는 40번(**확정 12-21**). 다음 번호 **42** |
-| 열린 질문 | 없음(9.2 최종본이 오면 `privacy.html` 문안 맞춤) |
+| 열린 질문 | 없음 |
 | 지금 막힌 것 | 없음 |
 
 ## 다음 작업 (위에서부터)
