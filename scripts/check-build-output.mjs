@@ -109,11 +109,17 @@ const tagUrls = tagFiles.length > 0 ? tagFiles.length + 1 : 0;
 
 checkXml("sitemap.xml", (xml) => {
   const urls = countMatches(xml, /<url>/g);
-  // 홈 + About + 글 + (시리즈 목록 + 시리즈 페이지)
-  if (urls !== postFiles.length + 2 + seriesUrls + tagUrls) {
+  // 홈 + About + privacy + 글 + (시리즈 목록 + 시리즈 페이지) + (태그 목록 + 태그 페이지)
+  if (urls !== postFiles.length + 3 + seriesUrls + tagUrls) {
     fail(
-      `sitemap.xml: URL ${urls}개, 글 ${postFiles.length}개 + 홈·About 2개 + 시리즈 ${seriesUrls}개 + 태그 ${tagUrls}개로 일치해야 합니다`,
+      `sitemap.xml: URL ${urls}개, 글 ${postFiles.length}개 + 홈·About·privacy 3개 + 시리즈 ${seriesUrls}개 + 태그 ${tagUrls}개로 일치해야 합니다`,
     );
+  }
+  // 개인정보처리방침(PRD-006 AD-4): 색인한다(sitemap 포함, noindex 없음), 광고 스크립트 없음(3번 검사가 전체를 본다)
+  if (!xml.includes(`${SITE_URL}/privacy<`)) fail("sitemap.xml: /privacy가 없습니다");
+  if (!fs.existsSync(path.join(OUT, "privacy.html"))) fail("privacy.html: 파일이 없습니다");
+  else if (/<meta name="robots" content="[^"]*noindex/.test(read("privacy.html"))) {
+    fail("privacy.html: noindex가 있습니다(sitemap에 넣은 페이지입니다)");
   }
   for (const file of tagFiles) {
     const tag = file.replace(/\.html$/, "");

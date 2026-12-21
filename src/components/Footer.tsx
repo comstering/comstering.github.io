@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { AUTHOR, RSS_PATH } from "@/lib/site";
 
@@ -8,7 +9,7 @@ export const Footer: React.FC = () => (
   <footer className="site-footer mt-24 border-t border-line">
     <Container className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-6 font-mono text-xs text-mute">
       <p>&copy; {new Date().getFullYear()} comstering</p>
-      <nav aria-label="외부 링크" className="flex flex-wrap">
+      <nav aria-label="사이트 링크" className="flex flex-wrap">
         <a
           href={AUTHOR.github}
           target="_blank"
@@ -31,6 +32,9 @@ export const Footer: React.FC = () => (
         <a href={RSS_PATH} className={linkClass}>
           rss
         </a>
+        <Link href="/privacy" className={linkClass}>
+          privacy
+        </Link>
       </nav>
     </Container>
   </footer>

@@ -1,0 +1,17 @@
+/* 개인정보처리방침 (디자인 40번 A-D2, 시안 components.css "Phase 3 AD" 중 .doc) */
+
+.doc-meta {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  color: var(--mute);
+}
+.doc {
+  margin-top: 40px;
+}
+/* 문서 본문의 제목은 글보다 작고 간격이 좁다 */
+.prose--doc h2 {
+  margin-top: 40px;
+  padding-top: 0;
+  font-size: var(--text-h3);
+}

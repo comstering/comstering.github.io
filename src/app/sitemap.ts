@@ -1,5 +1,5 @@
 import { getSeriesList, getSortedPostsData, getTagList } from "@/lib/posts";
-import { ABOUT_LAST_MODIFIED, SITE_URL } from "@/lib/site";
+import { ABOUT_LAST_MODIFIED, PRIVACY_EFFECTIVE_DATE, SITE_URL } from "@/lib/site";
 import type { MetadataRoute } from "next";
 
 export const dynamic = "force-static";
@@ -28,6 +28,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: ABOUT_LAST_MODIFIED,
       changeFrequency: "monthly",
       priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/privacy`,
+      lastModified: PRIVACY_EFFECTIVE_DATE,
+      changeFrequency: "yearly",
+      priority: 0.3,
     },
     // 모든 페이지를 색인한다(PRD-005 D2): 시리즈 목록과 시리즈 페이지. 수정일은 시리즈의 마지막 글 날짜
     ...(seriesList.length > 0
