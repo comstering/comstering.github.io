@@ -1,7 +1,8 @@
 # 03. 검증 계획: PRD-006 AdSense (AD-1~AD-5)
 
-- 기준: PRD-006 4장 완료 조건, 3.1~3.3, 8장 개발 인계. 디자인 A-D1(광고 자리)·A-D2(`/privacy`)는 아직 없다(시안이 나오면 시안 대조 항목을 더한다)
-- 작성: 2026-12-14, 구현 전 계획. PR-AD1(`/privacy`) → PR-AD2(광고 자리) → PR-AD3(라이브 측정) 순서로 각 PR 최종 커밋에서 확인
+- 기준: PRD-006 4장 완료 조건, 3.1~3.3, 8장 개발 인계, 9.2 문안. 디자인 40번(A-D1 광고 자리 `site/post.html`, A-D2 `/privacy` `site/privacy.html`)
+- 작성: 2026-12-14, 구현 전 계획. 2026-12-21 AD-4를 PRD-006 9.2·디자인 40번·문의처 결정(GitHub 링크만)에 맞춰 고침
+- 확인 시점(2026-12-21부터 검수 게이트, `.claude/rules/agent-team.md`): dev가 push·PR 전에 요청한 SHA를 dev worktree `out/`에서 확인하고 dev에게 `approve @<sha>` / `조건부 통과 @<sha>` / `수정 필요 @<sha>`로 답한다. 리눅스 CI·Lighthouse 값은 PR 뒤에 나오므로 "CI 확인 대기"로 적는다. PR-AD1(`/privacy`) → PR-AD2(광고 자리) → PR-AD3(라이브 측정)
 - **planner 답(2026-12-14, PRD-006 4.1, PR #93)으로 아래 가정이 확정됐다:** ① 라이브는 `NEXT_PUBLIC_ADS_LIVE=1`로 빌드한 산출물만(배포 워크플로 빌드 단계에만 둔다, 이름은 개발이 바꿀 수 있음). 기본 `yarn build`·CI·로컬은 점선 자리 표시만. CI에 라이브 빌드가 없으면 QA가 PR마다 라이브 변수로 빌드해 확인하고 결과를 PR에 기록한다 ② 점선 자리 표시도 광고 자리 1개로 센다(`aside[aria-label="광고"]`). 라이브 빌드에서는 `ins.adsbygoogle` 1개도 센다 ③ "가까워질 때": 1화면보다 확실히 멀면 0, 반 화면 안이면 1(경계는 오차를 둔다) ④ `check:output`: 기본 빌드 `.html`에 `<ins class="adsbygoogle"`·`googlesyndication`·스크립트 태그 0(JS 청크 안 로더 코드는 허용). 라이브 빌드는 공개 글 상세 html만 `ins` 1개, 초기 HTML에 `adsbygoogle.js` script 태그 없음
 
 ## 1. 원칙
@@ -49,13 +50,24 @@ QA는 라이브 광고를 직접 띄워 측정하지 않는다. 값 확인만 �
 
 | # | 방법 | 기대 |
 | --- | --- | --- |
-| 4-1 | `/privacy` 200, h1 1개 `개인정보처리방침`, 경로 `~ / privacy`, 읽기 폭 | PRD 8.4 |
-| 4-2 | 모든 페이지 푸터에 `privacy` 내부 링크(44px), 헤더 메뉴에는 없음 | 3.3 |
-| 4-3 | sitemap 포함, `noindex` 없음, canonical | 3.3 |
-| 4-4 | 문안이 작성자 확인본과 같은지, 시행일 채워짐, 외부 링크 2개(Google 광고 설정, 파트너 사이트 데이터 사용)가 실제로 열림(새 창 표시 `sr-only`) | 9장 |
-| 4-5 | Lighthouse 접근성·SEO 100(`lighthouserc.json`에 `/privacy` 추가 여부) | AD-4 |
-| 4-6 | 360px 가로 넘침 0, 라이트·다크, 글자 200% | 공통 |
-| 4-7 | `public/ads.txt`가 `out/ads.txt`에 있고 게시자 ID가 `site.yaml` `ads.client`와 같음(다르면 빌드 실패 규칙, 8.1) | 3.3 |
+기준: PRD-006 3.3·4장 AD-4·8.4·9.2(6절 문안, 시행일 상단), 디자인 40번 A-D2(`site/privacy.html`). **문의처는 GitHub 링크만**(작성자 결정 S2, 2026-12-21). 근거는 PRD-006 9.2 "문안 (최종, 2026-12-21)"·9.1 연락처 행·5.1 표(planner PR #107, 이 계획을 쓴 시점 머지 전). 대조는 그 최종 문안으로 한다(기울임 메모는 최종본에서 모두 없앴다).
+
+| # | 방법 | 기대 |
+| --- | --- | --- |
+| 4-1 | `/privacy` 200, `<title>` `개인정보처리방침 · Comstering`, h1 1개 `개인정보처리방침`, 경로 `~ / privacy`(경로 링크 44px), 읽기 폭(`.read`, 사이드바 없음), 헤더 메뉴·검색 팔레트에는 없음 | 8.4, 40번 |
+| 4-2 | **시행일이 h1 바로 아래**(mono, `<time datetime="YYYY-MM-DD">`), 값이 배포일. 비어 있거나 `(PR-AD1 배포일)` 문자열이 화면에 남으면 버그(중요) | 9.2, 40번 P2 |
+| 4-3 | 본문 6절이 9.2 순서와 제목대로: 1 광고(Google AdSense) · 2 방문 통계(GoatCounter) · 3 댓글(Giscus) · 4 브라우저에 저장되는 값 · 5 호스팅 · 6 문의. 머리 문단(회원 가입·개인정보 입력 없음, 외부 서비스가 브라우저와 직접 통신). 9.2의 *기울임 메모*(`(링크가 열리는지는…)`, `(S2: …)`, `(마지막 문장은 …)`)가 화면에 **남아 있지 않다**(남아 있으면 중요). 본문 텍스트를 9.2 최종 문안과 공백·마크다운 기호를 빼고 문장 단위로 대조(빠진 문장·바뀐 낱말 보고, 4-5 문장 제외). 제목 단계 건너뜀 없음(h1 → h2) | 9.2 |
+| 4-4 | **6 문의는 GitHub 링크만**: `github.com/comstering` 링크 1개, 이메일 주소·`mailto:` 없음(페이지 본문 기준. 푸터의 기존 `email` 링크는 대상 아님) | S2 결정 |
+| 4-5 | 1절 마지막 문장("유럽 경제 지역… 동의 메시지가 표시됩니다")의 유무가 콘솔 동의 메시지 상태(W4)와 맞는가: 켜 둔 상태면 문장이 있고, 안 켰으면 이 문장만 빠짐(켠 뒤 한 줄 PR로 넣는다, AD2 머지 전까지). **PR-AD1 기준(리드 2026-12-21): W4를 켰다는 확인이 없으므로 이 문장은 없어야 정상이다. 있으면 사실과 다른 안내라 중요 지적(수정 필요).** 작성자가 켰다고 알려 오면 기준을 바꾼다 | 9.2 최종 290행 규칙 |
+| 4-6 | 외부 링크 3개 + 문의 GitHub 링크(Google 광고 설정 `adssettings.google.com`, 파트너 사이트 데이터 사용 `policies.google.com/technologies/partner-sites`, GoatCounter 개인정보 안내 `goatcounter.com/help/privacy`): href가 문안과 같음, `target="_blank"`면 `rel="noopener noreferrer"`와 `sr-only` "(새 창에서 열림)". **열리는지는 dev가 배포 전 확인한 결과를 요청서에서 본다**(QA는 외부 사이트에 요청을 보내지 않는다) | 9.2 |
+| 4-7 | 모든 페이지 푸터에 `privacy` 내부 링크가 **줄 맨 끝**(`github linkedin email rss privacy`), 높이 44px, `<nav>` 이름 `사이트 링크`(`외부 링크` 아님). 대상: sitemap의 모든 URL + 404 | 3.3, 8.4, 40번 |
+| 4-8 | sitemap에 `/privacy`, `noindex` 없음, canonical = 자기 주소, OG는 기본 이미지, `check:output`의 sitemap 항목 수 검사가 `/privacy`를 포함 | 3.3 |
+| 4-9 | Lighthouse 접근성·SEO 100: `lighthouserc.json`에 `/privacy` 추가 여부를 보고, 리눅스 CI 값은 PR 뒤라 "CI 확인 대기"로 적는다(agent-team 6). 게이트 단계에서는 로컬 맥 Lighthouse 3회 중앙값을 참고값으로 잰다 | AD-4 |
+| 4-10 | PC 1280·360 × 라이트·다크: 가로 넘침 0, h1 1개, 글자 200%(`html{font-size:200%}`) 넘침 0, 링크 포커스 링, 콘솔 오류 0, 본문 대비(`.prose` 토큰) | 공통 |
+| 4-11 | 회귀: 푸터 nav 이름 변경으로 깨지는 E2E·접근성 이름이 없는지(요청서의 E2E 결과 확인), 기존 푸터 링크 4개 동작 그대로, 글 상세·홈 레이아웃 변화 없음 | 8.4 |
+| 4-12 | `public/ads.txt`가 `out/ads.txt`에 그대로 있음(PR-AD1은 광고 코드를 넣지 않으므로 `site.yaml` `ads.client` 대조는 PR-AD2에서) | 3.3 |
+
+PR-AD1에는 광고 코드가 없으므로 AD-5(로컬 요청 0)는 `out/` `.html`의 `googlesyndication` 0건만 회귀로 본다.
 
 ### AD-5 로컬·CI에서 광고 스크립트 요청 0
 
