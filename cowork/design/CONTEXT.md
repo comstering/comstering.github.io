@@ -42,6 +42,7 @@
 | `tools/measure-fallback-cls.mjs` | About·홈 CLS 폴백 글꼴 보정 측정 |
 | `archive/phase0-summary.md` | Phase 0 디자인 요약 보관본(01~11번) |
 | `archive/phase1-summary.md` | Phase 1 디자인 요약 보관본(결정·검토 결과·함정·못 한 것). 원문은 `archive/README.md`의 번호표로 찾는다 |
+| `archive/phase3-summary.md` | Phase 3 디자인 요약 보관본(38~41번: 시리즈·태그·팔레트 결정, 광고 자리·`/privacy` 제안, 구현 검토, 함정, 못 한 것, 넘기는 것). 원문 38~41번은 이 폴더에 그대로 있다 |
 | `archive/phase2-summary.md` | Phase 2 디자인 요약 보관본(18~37번: 결과·확정 결정·구현 검토·함정·못 한 것·Phase 3로 넘기는 것) |
 
 ## 4. 확정된 디자인 결정 (되돌릴 때는 근거 문서 번호를 확인)

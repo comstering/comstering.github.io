@@ -22,6 +22,7 @@
 | [archive/phase0-summary.md](./archive/phase0-summary.md) | **Phase 0 디자인 요약 보관본.** 01~11번(진단·방향·명세·시안·기획 검토·v1.3·사용자 결정)의 핵심 |
 | [archive/phase1-summary.md](./archive/phase1-summary.md) | **Phase 1 디자인 요약 보관본.** 결과, 확정 결정, 구현 검토 결과, 함정, 못 한 것, Phase 2로 넘기는 것. |
 | [archive/phase2-summary.md](./archive/phase2-summary.md) | **Phase 2 디자인 요약 보관본.** 18~37번(홈=블로그·About=경력, 히어로·검색·인쇄·OG·파비콘 결정, PR-19~22 검토, 함정, 못 한 것, Phase 3로 넘기는 것) |
+| [archive/phase3-summary.md](./archive/phase3-summary.md) | **Phase 3 디자인 요약 보관본.** 38~41번(시리즈·태그·팔레트 결정, 광고 자리·`/privacy` 제안, 구현 검토 7건, 함정, 못 한 것, 넘기는 것). **38~41번 원문은 이 폴더에 그대로 둔다** |
 | [archive/README.md](./archive/README.md) | **보관 폴더 안내.** 요약본 3개, 원문이 남은 12·19·21·25·31·32·36번, 삭제한 번호의 위치와 복구 방법 |
 | `tools/check-site.mjs` | 시안 12개 화면(index·post·tag·about·projects·project·tags·404·privacy·series·series-index·tag-single) × PC·모바일 검사 스크립트. 시안 경로는 스크립트 위치 기준, Playwright는 `PLAYWRIGHT` 환경 변수(40번) |
 | `tools/build-series-mockup.py` | 시리즈 페이지 시안(`site/series*.html`) 생성기와 홈·글 상세·태그 시안의 시리즈 링크 패치(38번) |
@@ -49,4 +50,4 @@
 
 [`.claude/rules/design-docs.md`](../../.claude/rules/design-docs.md)에 있다(번호 문서, 시안, `✅ 반영됨` 표시, 인용 규칙). 커밋·PR 시점은 [commit-and-pr.md](../../.claude/rules/commit-and-pr.md).
 
-_최종 갱신: 2026-12-14 (40번 광고 자리·`/privacy` 시안, 41번 Phase 3 구현 검토. 현재 상태는 STATUS.md)_
+_최종 갱신: 2026-12-21 (Phase 3 요약 보관 `archive/phase3-summary.md`. 현재 상태는 STATUS.md)_
