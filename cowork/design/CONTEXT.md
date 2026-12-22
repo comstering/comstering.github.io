@@ -61,7 +61,7 @@
 | 시리즈 label | 8자 이하 | 12번 E8 |
 | 직함·역할 | **`DevOps · Cloud Native Engineer · 경력 N년+`**(데이터 `profile.yaml`의 `role`이 원본, 영문). Phase 0의 한글 직함(10번 D4)은 PRD-004 4.2의 영문 `role`로 대체됨. 360px에서는 직함 줄이 줄바꿈되지 않게 아바타 행 아래 전폭으로 둔다(36번 3.1). `personal`/`work` 표기는 Phase 2에서 없어졌다 | 10번 D4, 36번 |
 | `?category=` 직접 진입 시 전체 목록이 잠깐 보임 | 허용 | 16번(삭제, `archive/phase1-summary.md` 3장) |
-| 글꼴 로딩 | Pretendard **단일 서브셋**(사이트가 쓰는 글자만, `wght 400–700`, 약 102KB) 자체 호스팅 + `font-display: swap`, **preload 없음**. `optional`은 쓰지 않는다(첫 방문이 시스템 글꼴로 보임). 구현은 개발 대기 | 19번 |
+| 글꼴 로딩 | Pretendard **단일 서브셋**(사이트가 쓰는 글자만, `wght 400–700`, 약 102KB) 자체 호스팅 + `font-display: swap`, **preload 없음**. `optional`은 쓰지 않는다(첫 방문이 시스템 글꼴로 보임). **예외(작성자 12-22): `/privacy` 본문(`.doc`)만 `optional`(CLS 0.112 → 0.000, 첫 방문의 두 글꼴 혼합 감수, preload 없음). 새 예외는 측정 후 승인.** 구현은 개발 대기 | 19번, 40번 부록 A |
 | 파비콘 | **C `c_` 확정(작성자, 11-07).** 어두운 둥근 사각형(`canvas`) + 흰 `c`(`fg`) + 초록 커서 `_`(`accent`). 파일은 `favicon/final/`(`icon.svg`·`favicon.ico` 16·32·48·`apple-icon.png` 180 꽉 찬 정사각형). 소스 SVG를 고치면 `tools/build-favicon-final.mjs`로 다시 생성. 현재 파비콘(흰 바탕 필기체)은 16px에서 읽히지 않아 교체 | 35번 |
 | 홈 OG(Phase 2) | **B안 확정(작성자, 11-07):** 제목 `Comstering's Dev Notes`, 하단 mono 줄 `$ history`(accent) + `실행해 본 것만 기록합니다`. 기존 `renderOg` 템플릿 그대로. 한글 글리프는 개발이 satori 빌드에서 확인 | 31번 3장, 34번 |
 | `DESIGN.md` 원칙 4(Phase 2) | **홈은 블로그, About은 경력.** 서로 링크하지 않는다(헤더 `about`·저자 박스 일반 `about` 링크만 예외), 성과 수치 합산 금지, 외부 근거(PR·`verify ↗`·사이드 프로젝트 저장소)는 링크. `personal`/`work` 표기 없음. 시그니처 3번 예시는 `// popular ────` | 33번(기획 확정) |
