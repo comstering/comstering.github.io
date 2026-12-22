@@ -38,7 +38,7 @@
 | `system/` | 시안이 공유하는 `tokens.css` · `base.css` · `components.css` · `app.js` · `giscus-{dark,light}.css` |
 | [38-series-page-design.md](./38-series-page-design.md) | **디자인 답변(PRD-005 D-19, D1·D2): 시리즈 페이지·`/series` 목록 시안.** 작성자 결정: 시리즈 페이지 넣음(글 메타 시리즈 링크·목록 페이지 포함), **모든 페이지 검색엔진 노출**. 구성·컴포넌트 규칙·개발 인수. D-16~D-18은 후속 |
 | [39-tags-design.md](./39-tags-design.md) | **디자인 답변(PRD-005 D-16·D-17·D-18): 태그 목록·상세, 태그 링크, 팔레트 태그 그룹 시안.** `/tags` 글 수 묶음, 1편 태그 같게, 관련 태그 최대 5, 태그 OG, 사이드바·글 끝 태그 링크 44px, 팔레트 `tags` 그룹(별칭 보조 줄·초성). 시안 `site/tags.html`·`tag.html`·`tag-single.html` |
-| [40-ad-slot-privacy-design.md](./40-ad-slot-privacy-design.md) | **디자인 답변(PRD-006 A-D1·A-D2, 확정 전 제안): 글 끝 광고 자리와 `/privacy` 시안.** 본문 끝→광고→태그, `광고` 라벨, 예약 높이 280px(모바일은 화면 끝까지), unfilled·개발 환경 상태, 푸터 `privacy` 링크. 시안 `site/post.html`(`?ad=dev\|empty\|none`)·`site/privacy.html`. 기획·작성자 결정 대기 P1~P5 |
+| [40-ad-slot-privacy-design.md](./40-ad-slot-privacy-design.md) | **디자인 답변(PRD-006 A-D1·A-D2, 작성자 확정 2026-12-21): 글 끝 광고 자리와 `/privacy` 시안.** 본문 끝→광고→태그, `광고` 라벨, 예약 높이 280px(모바일은 화면 끝까지), unfilled·개발 환경 상태, 푸터 `privacy` 링크. 시안 `site/post.html`(`?ad=dev\|empty\|none`)·`site/privacy.html`. 결정 기록 P1~P5·S2 확정, `DESIGN.md` 반영 목록 포함 |
 | [41-phase3-impl-review.md](./41-phase3-impl-review.md) | **디자인 검토(Phase 3 구현 PR-26·27·29 + 리뷰어 B-1 + PR-28 이탈 4건).** 시안과 거의 같음. 시안 수정 2(시리즈 박스 링크는 펼쳤을 때만·관련 태그 숫자=전체 글 수), 개발 수정 1(`1편부터 읽기` accent), PR-28 이탈 4건 모두 구현 유지(시안·39번을 구현에 맞춤) |
 | [04-design-system.md](./04-design-system.md) | 디자인 시스템 명세 (v1.3 + v1.4 D5) (DESIGN.md 반영 후보) |
 
@@ -50,4 +50,4 @@
 
 [`.claude/rules/design-docs.md`](../../.claude/rules/design-docs.md)에 있다(번호 문서, 시안, `✅ 반영됨` 표시, 인용 규칙). 커밋·PR 시점은 [commit-and-pr.md](../../.claude/rules/commit-and-pr.md).
 
-_최종 갱신: 2026-12-21 (Phase 3 요약 보관 `archive/phase3-summary.md`. 현재 상태는 STATUS.md)_
+_최종 갱신: 2026-12-21 (40번 확정. Phase 3 요약은 `archive/phase3-summary.md`. 현재 상태는 STATUS.md)_
