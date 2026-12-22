@@ -10,4 +10,5 @@ paths:
 - **전역 `:focus-visible`(globals.css)은 Tailwind 레이어 밖이라 `outline-none` 유틸리티가 안 먹는다.** 포커스 링을 끄려면 `globals.css`에 일반 CSS 규칙(예: `.post-link:focus-visible`)을 추가한다.
 - **`overflow-x-auto` 컨테이너는 안쪽 요소의 `::after` 히트 영역 확장을 위아래로 잘라 낸다**(overflow-y도 auto가 됨). 칩 줄에 `py-1.5 -my-1.5`로 여유를 줘서 해결(Q14).
 - **페이지 CSS(`about.css`·`home.css`)는 `globals.css`보다 나중에 로드돼 같은 선택자 우선순위면 이긴다.** 인쇄(`@media print`) 레이아웃 규칙을 globals.css에 두면 화면 규칙에 덮여 시안 크기가 안 먹는다(PR-22에서 쪽 수가 6쪽으로 나온 원인). 인쇄 레이아웃은 `about.css` 끝의 `@media print`에, 라이트 토큰 덮어쓰기·숨김(hex 필요)만 globals.css에 둔다.
+- **긴 한글 본문이 첫 화면을 채우는 페이지는 글꼴 swap이 CLS를 만든다(리눅스 CI에서만 보임).** `/privacy`(PR-AD1)가 폴백 → Pretendard로 바뀔 때 문단 줄 수가 달라져 CLS 0.112(차단선 0.1 초과)였다(맥 로컬 0). 폴백 폭 보정(`size-adjust`)만으로는 맞출 수 없어(전역 값이라 페이지마다 다르게 못 바꿈) 그 본문(`.doc`)만 `font-display: optional`인 별도 `@font-face`("Pretendard Doc", `privacy.css`)를 쓴다. 맥에서는 폴백 글꼴이 Pretendard와 거의 같아 재현이 안 되니 Lighthouse 아티팩트의 `layout-shifts`(원인 `Web font loaded`)와 `screenshot-thumbnails`로 본다. 새 긴 문서 페이지를 만들 때 같은 방법을 쓴다.
 - 화면 확인은 `yarn build` 결과(`out/`)로 한다. dev 서버와 빌드 CSS가 다를 수 있다.

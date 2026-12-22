@@ -109,3 +109,15 @@ test("/privacy는 360px에서도 가로로 넘치지 않는다", async ({ page }
   );
   expect(overflow).toBeLessThanOrEqual(0);
 });
+
+test("문서 본문은 글꼴이 늦게 와도 바꿔 끼우지 않는다(font-display: optional, 리눅스 CI CLS 0.112 회귀 방지)", async ({ page }) => {
+  await page.goto("/privacy");
+  const display = await page.evaluate(() => {
+    const face = [...document.fonts].find((font) => font.family.replace(/"/g, "") === "Pretendard Doc");
+    return face?.display;
+  });
+  expect(display).toBe("optional");
+  expect(await page.locator(".doc").evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/^"?Pretendard Doc"?,/);
+  // 제목은 전역 swap 그대로(h1 한 줄이라 바뀌어도 줄 수가 달라지지 않는다)
+  expect(await page.locator("h1").evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/Pretendard Variable/);
+});
