@@ -1,6 +1,6 @@
 # QA STATUS
 
-최종 갱신: 2026-12-21 (PR-AD1 검수 게이트 추가)
+최종 갱신: 2026-12-22 (PR-AD1 글꼴 수정분 사후 확인)
 
 ## 검증 현황
 
@@ -11,7 +11,8 @@
 | PR #94 (PR-28, `24d8842`, 머지됨 2026-12-15) | PRD-005 G3-2, G3-4, 39번 D-18 | 조건부 통과 | [04](./04-pr28.md) | 2026-12-14 |
 | PR #98 (PR-30, `9da2841`) | PRD-005 6장, G3-1~G3-6 기록, QA-1~3, 디자인 41번 후속 | 조건부 통과 | [05](./05-pr30.md) | 2026-12-21 |
 | PRD-006 AdSense | AD-1~AD-5 | 계획(AD-4는 2026-12-21에 9.2 최종 문안·리드 기준으로 고침) | [03](./03-plan-adsense.md) | 2026-12-21 |
-| PR-AD1 `/privacy` (`5131c42`, 검수 게이트) | PRD-006 AD-4 | approve(리눅스 CI 확인 대기) | [06](./06-ad1-privacy.md) | 2026-12-21 |
+| PR-AD1 `/privacy` (`5131c42`, 검수 게이트) | PRD-006 AD-4 | approve. 뒤에 리눅스 CI CLS 0.112로 수정분이 생김(07) | [06](./06-ad1-privacy.md) | 2026-12-21 |
+| PR-AD1 수정분 `/privacy` 글꼴 optional (`daaca93`, 사후 확인) | AD-4 CLS, 디자인 Q26 | 조건부 통과. 리눅스 CI CLS 0.000, 작성자가 예외 허용(2026-12-22) | [07](./07-ad1-font-optional.md) | 2026-12-22 |
 
 ## 열린 버그
 
@@ -20,6 +21,7 @@
 | QA-1 | 사소 | 경로(breadcrumb) 링크 높이 43.5px(44px 미달), Phase 1부터 | [01](./01-phase3-tags-series.md) | developer | 닫음: PR #98에서 44px 확인([05](./05-pr30.md)) |
 | QA-2 | 사소 | Lighthouse CI 댓글 범례가 `lighthouserc.json` 차단선과 다름 | [01](./01-phase3-tags-series.md) | developer | 닫음: PR #98([05](./05-pr30.md)) |
 | QA-3 | 사소 | G3-3의 `/series`가 Lighthouse CI 대상에 없음 | [01](./01-phase3-tags-series.md) | developer | 닫음: PR #98([05](./05-pr30.md)) |
+| QA-5 | 사소(제안) | `/privacy` 본문 optional 글꼴이 첫 방문에 자주 폴백(localhost 3/5). `/privacy`만 preload 검토 | [07](./07-ad1-font-optional.md) | developer·web-designer(Q26) | 닫음: 작성자가 preload 시도 없음으로 결정(2026-12-22) |
 | QA-4 | 사소 | 받침 없는 중간 글자(`카페`)에서 결과가 한 번 빔 | [04](./04-pr28.md) | developer | 알려진 한계(의도, 열지 않음) |
 
 ## 시안 차이
@@ -37,13 +39,14 @@
 - 리눅스 CI 측정은 머지된 PR의 CI 댓글을 인용(QA가 직접 돌리지 않음). `/series` 목록은 맥 로컬 Lighthouse만.
 - G3-6 GoatCounter 조회(배포 후 작성자).
 - 라이브 Rich Results Test(배포 후 작성자). QA는 정적 JSON-LD를 필수 속성 규칙으로만 검사.
-- PR-AD1: 리눅스 CI Lighthouse(`/privacy` 접근성·SEO 100)는 PR 뒤. 외부 링크는 QA가 직접 열지 않음(dev curl 인용).
+- PR-AD1: 리눅스 CI Lighthouse는 `daaca93`에서 확인됨(07). 리눅스 폴백 글꼴은 로컬에서 재현 못 함. 외부 링크는 QA가 직접 열지 않음(dev curl 인용).
 - PR-28: 실제 IME 조합 입력(macOS·iOS 한글 입력기). `fill`로만 넣어 봤다.
 
 ## 변경 이력
 
 | 날짜 | 내용 |
 | --- | --- |
+| 2026-12-22 | 07(PR-AD1 수정분 `daaca93` 사후 확인, 조건부 통과). 리눅스 CI `/privacy` CLS 0.112 → 0.000, 작성자가 글꼴 optional 예외 허용·preload 없음 결정으로 QA-5 닫음. CSS 커밋이 QA 승인 전에 push된 건은 dev가 밝힘. |
 | 2026-12-21 | 06(PR-AD1 `/privacy` 검수 게이트, approve @5131c42, 제안 2건). 03 AD-4를 PRD-006 9.2 최종 문안(PR #107)·문의처 GitHub 결정·유럽 동의 메시지 문장 제외 기준으로 고침. |
 | 2026-12-21 | 05(PR #98 PR-30 최종 검증, 조건부 통과). QA-1~3 닫음, 디자인 41번 후속 반영 확인. 관찰 O-1(G3-3 기록 값이 덮어쓴 CI 댓글과 다름). |
 | 2026-12-14 | 04(PR #94 PR-28 최종 검증, 조건부 통과, QA-4 알려진 한계). 시안 차이 1건 닫힘(41번). AdSense 기준은 planner 답(PRD-006 4.1) 반영. |
