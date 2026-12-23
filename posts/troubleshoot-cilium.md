@@ -10,15 +10,15 @@ seriesOrder: 3
 
 ## Cilium CNI 설치 이후 발생한 Networking Error
 
-Cilium CNI를 설치하고 나서 문제가 발생했다. 몇몇 Pod들에서 정상적으로 통신이 네트워크 통신이 안되고 있던 것이다.
+Cilium CNI를 설치하고 나서 문제가 발생했다. 몇몇 Pod들에서 정상적으로 네트워크 통신이 안 되고 있던 것이다.
 
 그래서 Pod들의 Restart 횟수는 점점 올라왔고 해당 Pod는 정상적으로 동작하지 않고 있었다.
 
-이러한 Pod들의 공통점이 1가지가 보였다. 바로 Cilium CNI DaemonSet Pod가 Scheduling되기 전에 Scheduled된 DaemonSet Pod들에서 이런 현상이 보였다.
+이러한 Pod들의 공통점이 한 가지 보였다. 바로 Cilium CNI DaemonSet Pod가 Scheduling되기 전에 Scheduled된 DaemonSet Pod들에서 이런 현상이 보였다.
 
 ### Taint and Toleration
 
-이 문제는 내가 위에서 설정한 taint의 설정이 제대로 적용이 안되고 있다는 부분에 초점을 잡았다.
+이 문제는 내가 위에서 설정한 taint의 설정이 제대로 적용이 안 되고 있다는 부분에 초점을 잡았다.
 
 대표적으로 몇몇 Pod들을 살펴보면 ebs-csi-driver, istio-cni-node(추후 포스팅할 istio 관련 pod이다)들에서 발생했다.
 
@@ -30,27 +30,27 @@ tolerations:
     operator: Exists
 ```
 
-이 toleration 옵션은 taint를 무시하는 옵션이다. 이전 포스팅에서 나는 Cilium Pod가 실행되기 전에 다른 Pod들이 scheduling될 수 없도록 taint 설정을 걸어놨다. 하지만 이 eks-cis-driver DamonSet과 istio-cni-node DaemonSet에는 이 toleration이 설정되어 있었다.
+이 toleration 옵션은 taint를 무시하는 옵션이다. 이전 포스팅에서 나는 Cilium Pod가 실행되기 전에 다른 Pod들이 scheduling될 수 없도록 taint 설정을 걸어놨다. 하지만 이 eks-cis-driver DaemonSet과 istio-cni-node DaemonSet에는 이 toleration이 설정되어 있었다.
 
 이 toleration이 의미하는 건 간단하다. NoExecute라는 taint는 무시하고 Pod를 scheduling 한다는 것이다.
 
-## Troubleshooting(How to Fix?)
+## Troubleshooting (How to Fix?)
 
 ### Cilium Operator
 
 Cilium을 설치할 때 cilium operator라는 component가 함께 설치된다.
 
-이 Cilium Operator는 Cilium을 사용하는데 함께 필요한 operation을 처리해주는 역할을 한다.
+이 Cilium Operator는 Cilium을 사용하는 데 함께 필요한 operation을 처리해주는 역할을 한다.
 
 ### UnmanagedPodWatcher
 
-Cilium Operator에는 unmanagedWatcher라는 옵션이 있다. 이름에서 알 수 있듯 Cilium이 Managed(관리)하지 않는 Pod를 찾는 역할을 한다.
+Cilium Operator에는 unmanagedPodWatcher라는 옵션이 있다. 이름에서 알 수 있듯 Cilium이 Managed(관리)하지 않는 Pod를 찾는 역할을 한다.
 
 #### Cilium Endpoint
 
 그렇다면 Cilium이 Managed하고 있는 Pod의 기준은 무엇으로 판단할까? 바로 `Cilium Endpoint`라는 Custom Resource를 통해서 판단한다.
 
-Cilium은 자신이 Network록 관리하고 있는 Pod들에 대한 정보를 Cilium Endpoint라는 Resource를 통해서 관리한다.
+Cilium은 자신이 Network로 관리하고 있는 Pod들에 대한 정보를 Cilium Endpoint라는 Resource를 통해서 관리한다.
 
 ![cilium-endpoint-resources](/images/posts/contents/troubleshoot-cilium/cilium-endpoint-resources.png)
 
@@ -66,13 +66,13 @@ Cilium Operator에서는 이러한 Unmanaged Pod를 종료시키고 재시작하
 
 #### Don't restart aws-node pod(VPC CNI DaemonSet)
 
-여기서 주의해야할 점이 VPC CNI DaemonSet인 aws-node pod이다. 이 pod는 Cilium보다 먼저 Node에 생성되고 Pod들의 IPAM, Routing을 관리해주어야한다.
+여기서 주의해야 할 점이 VPC CNI DaemonSet인 aws-node pod이다. 이 pod는 Cilium보다 먼저 Node에 생성되고 Pod들의 IPAM, Routing을 관리해주어야 한다.
 
-즉, 이 Pod는 예외로 Cilium의 관리를 받지 않는 Pod가 되어야한다는 것이다.
+즉, 이 Pod는 예외로 Cilium의 관리를 받지 않는 Pod가 되어야 한다는 것이다.
 
 #### Add Cilium Operator Values in values.yaml
 
-```yaml
+```yaml title="values.yaml"
 # cilium values.yaml
 
 # 중략...
@@ -87,7 +87,7 @@ operator:
 
 cilium operator의 unmanagedPodWatcher에 대한 설정을 한다.
 
-UnmanagedWatcher에 대상이 되면 restart를 할 수 있도록 true로 설정하고 extraArgs를 통해서 aws-node는 UnmanagedWatcher 대상에서 제외한다.
+UnmanagedPodWatcher에 대상이 되면 restart를 할 수 있도록 true로 설정하고 extraArgs를 통해서 aws-node는 UnmanagedPodWatcher 대상에서 제외한다.
 
 ## Result
 

@@ -10,19 +10,19 @@ seriesOrder: 3
 
 ## Prerequisite
 
-설치하기 전에 미리 설정해야하는 것들이 있다.
+설치하기 전에 미리 설정해야 하는 것들이 있다.
 
 ### Install helm
 
-Karpenter는 helm chart를 통해서 k8s에 설치가 가능하다. helm에 대한 내용은 나중에 포스팅해보도록 하고 간단하게 kubernetes 리소스들을 정해진 template에 맞춰서 배포할 수 있게 해주는 도구라고만 알고 넘어가자.
+Karpenter는 helm chart를 통해서 k8s에 설치가 가능하다. helm에 대한 내용은 나중에 포스팅해보도록 하고 간단하게 Kubernetes 리소스들을 정해진 template에 맞춰서 배포할 수 있게 해주는 도구라고만 알고 넘어가자.
 
 helm이 일단 먼저 필요하다. [Helm Install Docs](https://helm.sh/docs/intro/install/)
 
 ### AWS 리소스 생성
 
-Karpenter는 EC2 Instance를 생성해서 Node를 추가한다. AWS에 EC2를 생성할 수 있도록 AWS IAM Role을 생성해야한다.
+Karpenter는 EC2 Instance를 생성해서 Node를 추가한다. AWS에 EC2를 생성할 수 있도록 AWS IAM Role을 생성해야 한다.
 
-또한 EC2는 VPC subnet에 Provision 되기 때문에 어떤 Subnet에 Node를 Provision할 지 Karpenter가 알아야한다.
+또한 EC2는 VPC subnet에 Provision 되기 때문에 어떤 Subnet에 Node를 Provision할지 Karpenter가 알아야 한다.
 
 #### IAM Role for Karpenter Node
 
@@ -276,7 +276,7 @@ resource "aws_iam_service_linked_role" "spot" {
 
 #### SQS for SPOT Instance
 
-Spot Instance를 사용하기 위해서는 SQS를 사용해야한다. Spot Instance는 on-demand Instance와 달리 언제 Interruption이 발생해서 뺏길지 모르는 Instance이다. 이런 Interruption을 Queue로 관리하기 위해 SQS를 필요로한다.
+Spot Instance를 사용하기 위해서는 SQS를 사용해야 한다. Spot Instance는 on-demand Instance와 달리 언제 Interruption이 발생해서 뺏길지 모르는 Instance이다. 이런 Interruption을 Queue로 관리하기 위해 SQS를 필요로 한다.
 
 ```hcl
 resource "aws_sqs_queue" "karpenter_spot" {
@@ -293,7 +293,7 @@ AWS에서 리소스를 관리하고 적용하는 방식을 대부분 리소스�
 
 Karpenter도 마찬가지다. Karpenter가 Node를 배포할 수 있는 Subnet 판단을 Subnet에 달린 tag를 보고 판단하고 Node가 사용할 Security Group도 Security Group에 달린 tag를 보고 판단한다.
 
-**"karpenter.sh/discovery" = ${EKS_CLUSTER_NAME}** 으로 Subent과 Security group에 tag를 추가해야한다.
+**"karpenter.sh/discovery" = ${EKS_CLUSTER_NAME}** 으로 Subnet과 Security group에 tag를 추가해야 한다.
 
 ```hcl
 resource "aws_subnet" "private" {
@@ -324,7 +324,7 @@ resource "null_resource" "add_karpenter_tag" {
 
 #### Update aws-auth ConfigMap
 
-먼저 aws-auth ConfigMap을 변경해줘야한다.
+먼저 aws-auth ConfigMap을 변경해줘야 한다.
 
 kubectl 명령으로 ConfigMap 수정을 진행한다. ${}로 표시한 값들은 각자 AWS 계정에 맞는 값을 입력해주면 된다.
 
@@ -345,11 +345,9 @@ kubectl edit configmap aws-auth -n kube-system
 
 Helm chart를 이용해서 Karpenter를 설치한다.
 
-**values.yaml**
-
 ${}로 표시된 values는 각자가 설정한 AWS 리소스를 명시하면 된다.
 
-```yaml
+```yaml title="values.yaml"
 # Service Account에서 사용할 IAM Role ARN 정의
 serviceAccount:
   annotations:
@@ -489,8 +487,8 @@ Karpenter가 새로 추가한 Node에는 아래처럼 **karpenter.k8s.aws/** 로
 
 ## Finished
 
-Karpenter로 Node를 유연하게 Provisioning 되는 것까지 완료했다.
+Karpenter로 Node가 유연하게 Provisioning 되는 것까지 완료했다.
 
-Side Project이다 보니 당연하게 비용을 최저로 나가게 하고 싶은 맘이 컸다. 그래서 node pool은 최대한 spot이 뜨게 하려고 node pool에 추가했고 t class로 node를 띄웠다.
+Side Project이다 보니 당연하게 비용을 최저로 나가게 하고 싶은 마음이 컸다. 그래서 node pool은 최대한 spot이 뜨게 하려고 node pool에 추가했고 t class로 node를 띄웠다.
 
-Side Project에서 캐시카우가 점점 늘어나게 되면 고민을 해보겠지만 지금 당장 트래픽이 엄청 많은 것도 아니고 t class로도 문제없이 돌릴 수 있는 상황이기 때문에 최대함 비용이 안나가는 걸 최우선으로 했다.
+Side Project에서 캐시카우가 점점 늘어나게 되면 고민을 해보겠지만 지금 당장 트래픽이 엄청 많은 것도 아니고 t class로도 문제없이 돌릴 수 있는 상황이기 때문에 최대한 비용이 안 나가는 걸 최우선으로 했다.

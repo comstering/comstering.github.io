@@ -10,11 +10,11 @@ seriesOrder: 1
 
 ## What is EKS?
 
-[EKS Documentation](http://docs.aws.amazon.com/ko_kr/eks/latest/userguide/what-is-eks.html)
+[EKS Documentation](https://docs.aws.amazon.com/ko_kr/eks/latest/userguide/what-is-eks.html)
 
 ### Structure of Kubernetes
 
-k8s 관한 것까지 이 포스팅에서 다루려면 너무 크기 때문에 EKS에 대해 알기 위해 필요한 부분만 설명하려고 한다.
+k8s에 관한 것까지 이 포스팅에서 다루려면 너무 크기 때문에 EKS에 대해 알기 위해 필요한 부분만 설명하려고 한다.
 
 k8s 구조에는 크게 [Control Plane](https://kubernetes.io/docs/concepts/overview/components/#control-plane-components)과 [Data Plane(Node Component)](https://kubernetes.io/docs/concepts/overview/components/#node-components)이 있다.
 
@@ -26,9 +26,9 @@ k8s는 이렇게 크게 2가지 구분되는 큰 구조를 가진다.
 
 ### Managed Control Plane
 
-위에서 말했던 것처럼 Control Plane은 k8s의 가장 중심이 되는 중요 영역이다. 여기에서 발생하는 장애는 Data Plane에서 발생하는 장애와는 차원이 다르며 k8s를 운영하고 서비스에서는 절대로 발생하면 안되는 장애 영역이다.
+위에서 말했던 것처럼 Control Plane은 k8s의 가장 중심이 되는 중요 영역이다. 여기에서 발생하는 장애는 Data Plane에서 발생하는 장애와는 차원이 다르며 k8s를 운영하고 서비스에서는 절대로 발생하면 안 되는 장애 영역이다.
 
-이렇게 중요한 영역인 만큼 관리하는데 많은 인적 자원 및 컴퓨팅 자원을 사용하며 관리복잡성이 매우 높다.
+이렇게 중요한 영역인 만큼 관리하는 데 많은 인적 자원 및 컴퓨팅 자원을 사용하며 관리 복잡성이 매우 높다.
 
 EKS는 이런 Control Plane을 AWS가 직접 Managed로 관리해주고 AWS를 사용하는 사용자는 Data Plane 영역만을 관리하면 된다는 Concepts을 가지는 AWS 관리형 k8s Cluster 서비스이다.
 
@@ -46,20 +46,20 @@ Data Plane의 Pod 애플리케이션 및 k8s 리소스들은 저 교차 계정 E
 
 ### Control Plane ENI subnet 분리
 
-EKS는 Control Plane과 Data Plane은 통신을 교차 계정 ENI를 사용한다. 교차 계정 ENI는 간단하게 AWS EKS VPC의 IP와 내 VPC에 있는 IP가 연결되어 있는 것으로 이해하면 쉽다. 즉, 내 VPC 대역의 IP로 EKS Control Plane과 통신이 가능하다는 것이다.
+EKS는 Control Plane과 Data Plane의 통신에 교차 계정 ENI를 사용한다. 교차 계정 ENI는 간단하게 AWS EKS VPC의 IP와 내 VPC에 있는 IP가 연결되어 있는 것으로 이해하면 쉽다. 즉, 내 VPC 대역의 IP로 EKS Control Plane과 통신이 가능하다는 것이다.
 
 EKS Control Plane ENI 대역과 Data Plane 대역을 같은 Subnet으로 묶어서 사용하게 될 경우 하나의 시나리오에서 문제가 발생할 수 있다.
 
-바로 EKS의 k8s Cluster 버전을 업그레이드하는 상황에 Subnet에 더이상 할당할 수 있는 IP가 없는 상황이 발생할 수 있다.
+바로 EKS의 k8s Cluster 버전을 업그레이드하는 상황에 Subnet에 더 이상 할당할 수 있는 IP가 없는 상황이 발생할 수 있다.
 
 #### Scenario
 
-1. Subnet에 100개의 IP가 사용가능하다.
+1. Subnet에 100개의 IP가 사용 가능하다.
 2. EKS Control Plane ENI로 4개를 사용한다.
 3. Worker Node와 Pod IP로 96개의 IP를 사용한다.
 4. k8s version을 Upgrade한다.
-5. Control Plane은 종료되면 안되기 때문에 Upgrade를 위한 새 ENI를 subnet에 할당해야한다.
-6. 이미 Subnet에서 사용가능한 IP가 없기 때문에 ENI를 할당할 수 없으므로 Version을 올릴 수 없다.
+5. Control Plane은 종료되면 안 되기 때문에 Upgrade를 위한 새 ENI를 subnet에 할당해야 한다.
+6. 이미 Subnet에서 사용 가능한 IP가 없기 때문에 ENI를 할당할 수 없으므로 Version을 올릴 수 없다.
 
 #### AWS EKS Best Practice
 
@@ -69,7 +69,7 @@ EKS Control Plane ENI 대역과 Data Plane 대역을 같은 Subnet으로 묶어�
 
 ## Create EKS using Terraform
 
-그럼 EKS가 무엇이고 어떤 형태로 EKS를 구성해야되는지 알았으니 EKS를 내 VPC에 만들어서 구성해보자. 저번 포스팅에서 말했듯이 나는 Terraform을 통해 IaC로 Infra를 관리하고 있으므로 Terraform으로 EKS를 구성한다.
+그럼 EKS가 무엇이고 어떤 형태로 EKS를 구성해야 되는지 알았으니 EKS를 내 VPC에 만들어서 구성해보자. 저번 포스팅에서 말했듯이 나는 Terraform을 통해 IaC로 Infra를 관리하고 있으므로 Terraform으로 EKS를 구성한다.
 
 ### VPC subnet for Control Plane ENI
 
@@ -104,7 +104,7 @@ Control Plane subnet도 준비되었겠다. EKS 생성에 필요한 리소스들
 
 #### IAM for EKS
 
-먼저 EKS는 EC2 Node 및 ENI 등을 생성해야되기 때문에 관련된 IAM Role을 먼저 만들어준다. 대부분의 권한은 이미 AWS가 자체적으로 생성해 놓은 Policy가 존재해서 해당 Policy를 그냥 사용하면 된다.
+먼저 EKS는 EC2 Node 및 ENI 등을 생성해야 되기 때문에 관련된 IAM Role을 먼저 만들어준다. 대부분의 권한은 이미 AWS가 자체적으로 생성해 놓은 Policy가 존재해서 해당 Policy를 그냥 사용하면 된다.
 
 ```hcl
 resource "aws_iam_role" "eks" {
@@ -251,11 +251,11 @@ resource "aws_eks_addon" "kube_proxy" {
 
 #### EKS Access Entries
 
-EKS cluster가 만들어지면 EKS에 접속해서 내부 Pod 상태를 확인하거나 장애가 있을 경우 조치를 해야한다.
+EKS cluster가 만들어지면 EKS에 접속해서 내부 Pod 상태를 확인하거나 장애가 있을 경우 조치를 해야 한다.
 
-그러기 위해서는 내가 가진 계정이 EKS에 접속할 수 있도록 EKS Access Entries에 추가해줘야한다.
+그러기 위해서는 내가 가진 계정이 EKS에 접속할 수 있도록 EKS Access Entries에 추가해줘야 한다.
 
-Terraform 예시로는 그냥 root 사용자를 추가하는 것으로 했지만 당연하게 root 사용자가 아니라 자신의 IAM 계정을 추가해줘야한다. (Cluster Admin권한으로 부여 중이지만 상황과 IAM 대상 유저에 따라서 적절한 권한을 부여해주어야한다.)
+Terraform 예시로는 그냥 root 사용자를 추가하는 것으로 했지만 당연하게 root 사용자가 아니라 자신의 IAM 계정을 추가해줘야 한다. (Cluster Admin 권한으로 부여 중이지만 상황과 IAM 대상 유저에 따라서 적절한 권한을 부여해주어야 한다.)
 
 ```hcl
 data "aws_caller_identity" "name" {}
@@ -305,4 +305,4 @@ Lens는 상용버전이고 오픈소스로 비상용버전인 Open Lens가 있�
 
 이렇게 AWS EKS를 구성하고 실제 정상적으로 Cluster가 운영되는 것까지 확인했다. 이제 만든 k8s Cluster 위에서 애플리케이션을 배포하고 운영하면서 Side Project를 하나씩 올려보려고 한다.
 
-지금은 정말 EKS의 기본을 설정해놓은 상태이기 때문에 추가적인 설정들을 더 해야한다. 내가 추가로 한 설정들은 다음 포스팅에서 다뤄보려고 한다.
+지금은 정말 EKS의 기본을 설정해놓은 상태이기 때문에 추가적인 설정들을 더 해야 한다. 내가 추가로 한 설정들은 다음 포스팅에서 다뤄보려고 한다.

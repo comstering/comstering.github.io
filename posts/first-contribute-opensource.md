@@ -8,9 +8,9 @@ tags: [kafka, open-source, contribution]
 
 ## 사용하다 보인 이상한 오타....
 
-회사에서 Kafka UI Management로 [kafbat ui](https://ui.docs.kafbat.io/)를 사용하고 있었다.
+회사에서 Kafka UI Management로 [Kafbat UI](https://ui.docs.kafbat.io/)를 사용하고 있었다.
 
-평소처럼 사용하다가 괜히 보기싫은 이상한 오타를 발견했다.
+평소처럼 사용하다가 괜히 보기 싫은 이상한 오타를 발견했다.
 
 ![typo-error](/images/posts/contents/first-contribute-opensource/typo-error.png)
 
@@ -30,17 +30,17 @@ tags: [kafka, open-source, contribution]
 
 ### Repository Fork
 
-일단 해당 repo에 branch를 만들거나 PR을 직접적으로 생성할 수는 없는 것 같아서 일단 해당 repo를 fork떠서 내 repo에 가져왔다.
+일단 해당 repo에 branch를 만들거나 PR을 직접적으로 생성할 수는 없는 것 같아서 일단 해당 repo를 fork 떠서 내 repo에 가져왔다.
 
 ![fork-repository](/images/posts/contents/first-contribute-opensource/fork-repository.png)
 
 ### Contribution 문서 읽어보기
 
-대부분의 오픈소스들이 그렇겠지만 어떻게 해당 오픈소스에 기여하는지 문서로 작성되어 있다. kafbat ui도 당연하게 contribution을 어떻게 하는지 문서로 작성되어 있었다.
+대부분의 오픈소스들이 그렇겠지만 어떻게 해당 오픈소스에 기여하는지 문서로 작성되어 있다. Kafbat UI도 당연하게 contribution을 어떻게 하는지 문서로 작성되어 있었다.
 
-[kafbat contributing](https://ui.docs.kafbat.io/development/contributing)
+[Kafbat contributing](https://ui.docs.kafbat.io/development/contributing)
 
-내용은 크게 중요한 부분이 없었지만 조금 아쉬웠던건 본인들이 올려놓거나 만들어진 issue를 잡아서 진행하는 형태의 내용이 주였고 일반적으로 발생한 contribution은 어떻게 해야하는지 잘 나와있지는 않았다.
+내용은 크게 중요한 부분이 없었지만 조금 아쉬웠던 건 본인들이 올려놓거나 만들어진 issue를 잡아서 진행하는 형태의 내용이 주였고 일반적으로 발생한 contribution은 어떻게 해야 하는지 잘 나와 있지는 않았다.
 
 그래서 다른 부분은 다 의미 없었고 branch name 정도만 `feat/**` 형태로 만들었다.
 
@@ -58,13 +58,13 @@ Fork 떠서 가져온 repo에서 branch를 만들어서 수정을 진행하고 c
 
 시차가 있어서였는지 저녁 9시 조금 넘어서 해당 maintainer에게서 PR 리뷰가 들어왔고 PR 제목 등의 몇몇 수정을 진행한 뒤 approve를 받았다.
 
-원래는 Test / Build가 정상적으로 끝난 뒤에 머지를 직접하는 형태인 것 같지만 kafbat 쪽에 issue가 있었는지 실패가 나는 상황이었고 Maintainer가 직접 바로 Merge를 해주었다.
+원래는 Test / Build가 정상적으로 끝난 뒤에 머지를 직접 하는 형태인 것 같지만 kafbat 쪽에 issue가 있었는지 실패가 나는 상황이었고 Maintainer가 직접 바로 Merge를 해주었다.
 
 ![congratulation](/images/posts/contents/first-contribute-opensource/congratulation.png)
 
-Merge 이후에 이렇게 Maintainer로 부터 축하 comment를 받고 다음 Release에 포함되게 되었다.
+Merge 이후에 이렇게 Maintainer로부터 축하 comment를 받고 다음 Release에 포함되게 되었다.
 
-정말 간단한 오타 수정으로 한 Contribution이었지만 오픈소스라는 곳에 처음으로 내 커밋이 들어가봤다는게 신기했다.
+정말 간단한 오타 수정으로 한 Contribution이었지만 오픈소스라는 곳에 처음으로 내 커밋이 들어가 봤다는 게 신기했다.
 
 ![commit](/images/posts/contents/first-contribute-opensource/commit.png)
 
