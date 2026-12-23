@@ -123,7 +123,9 @@ const fillAndMeasure = async (page: Page, adHeight: number) => {
   await page.goto(POST);
   await scrollAsideTo(page, 0.3);
   await expect.poll(() => page.evaluate(() => window.adsbygoogle?.length)).toBe(1);
-  await page.waitForTimeout(800); // 기존 이동(글꼴 교체 등)이 끝나도록
+  // 기존 이동(글꼴 교체 등)이 끝나도록 글꼴이 준비될 때까지 기다린 뒤 잠깐 더 둔다
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(500);
   const tagsBefore = (await page.locator("article > footer ul").first().boundingBox())!;
   const filledAt = await page.evaluate(() => performance.now());
   // 광고가 채워진 모습을 흉내 낸다(실제 광고는 불러오지 않는다)
@@ -137,6 +139,12 @@ const fillAndMeasure = async (page: Page, adHeight: number) => {
     (t0) => (window as unknown as { __shifts: { value: number; at: number; nodes: string[] }[] }).__shifts.filter((entry) => entry.at >= t0),
     filledAt,
   );
+  // 채우기 전의 이동은 실패 조건이 아니지만 원인 확인용으로 남긴다(리눅스 CI 로그·리포트에서 글꼴 교체 등인지 본다)
+  const before = await page.evaluate(
+    (t0) => (window as unknown as { __shifts: { value: number; at: number; nodes: string[] }[] }).__shifts.filter((entry) => entry.at < t0),
+    filledAt,
+  );
+  test.info().annotations.push({ type: "채우기 전 layout-shift(참고)", description: JSON.stringify(before) });
   return { moved: Math.round(tagsAfter.y - tagsBefore.y), after: shifts.reduce((sum, entry) => sum + entry.value, 0), shifts };
 };
 
