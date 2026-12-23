@@ -10,6 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
 import matter from "gray-matter";
+import { parse } from "yaml";
 import { XMLValidator } from "fast-xml-parser";
 
 const OUT = path.resolve(process.env.OUT_DIR ?? "out");
@@ -210,6 +211,8 @@ const walk = (dir) =>
 
 const adsEnv = process.env.NEXT_PUBLIC_ADS_LIVE;
 const adsMode = adsEnv === "1" ? "live" : adsEnv === "0" ? "off" : "dev";
+// content/site.yaml의 ads.enabled가 false면 모든 페이지에서 광고 자리가 없어야 한다
+const adsEnabled = parse(fs.readFileSync(path.resolve("content", "site.yaml"), "utf8"))?.ads?.enabled !== false;
 const adsOffPosts = new Set(
   fs
     .readdirSync(path.resolve("posts"))
@@ -223,7 +226,7 @@ for (const file of walk(OUT)) {
   const rel = path.relative(OUT, file).split(path.sep).join("/");
   const html = fs.readFileSync(file, "utf8");
   const postId = /^posts\/([^/]+)\.html$/.exec(rel)?.[1];
-  const wantAside = adsMode !== "off" && postId !== undefined && !adsOffPosts.has(postId) ? 1 : 0;
+  const wantAside = adsMode !== "off" && adsEnabled && postId !== undefined && !adsOffPosts.has(postId) ? 1 : 0;
   const wantIns = adsMode === "live" ? wantAside : 0;
   const asides = countIn(html, /<aside class="ad-slot[^"]*" aria-label="광고"/g);
   const inses = countIn(html, /<ins class="adsbygoogle"/g);

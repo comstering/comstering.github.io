@@ -48,12 +48,19 @@ jobs:
         env:
           GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
 
+      # 광고(PRD-006): `1` = 실제 AdSense 광고(머지·배포 = 광고 노출), `0` = 광고 자리·스크립트 없음(배포하되 광고만 끌 때).
+      # 값이 없으면 로컬·CI용 점선 자리 표시(개발 환경)가 공개 사이트에 나오므로 비워 두지 않는다.
+      # 글 하나만 끄려면 frontmatter `ads: false`, 설정으로 모두 끄려면 content/site.yaml `ads.enabled: false`(README "광고 끄는 방법").
       - name: Build
         run: yarn build
         env:
-          # 광고(PRD-006): `0` = 광고 자리·스크립트 없음, `1` = 실제 AdSense 광고. 켜는 것은 별도 PR(PR-AD2b)에서 `"1"`로 바꾼다.
-          # 값이 없으면 로컬·CI용 점선 자리 표시(개발 환경)가 공개 사이트에 나오므로 비워 두지 않는다.
-          NEXT_PUBLIC_ADS_LIVE: "0"
+          NEXT_PUBLIC_ADS_LIVE: "1"
+
+      # 라이브 빌드가 기대한 모양인지 본다: 공개 글 상세에만 광고 자리 1개와 `<ins class="adsbygoogle">` 1개, HTML에 광고 스크립트 태그 0건(지연 로드), ads.txt 일치
+      - name: Check build output (ads live)
+        run: yarn check:output
+        env:
+          NEXT_PUBLIC_ADS_LIVE: "1"
 
       # About을 인쇄해 out/resume.pdf를 만든다. 실패하면 배포하지 않는다(About과 PDF가 어긋나지 않게)
       - name: Install Playwright browser

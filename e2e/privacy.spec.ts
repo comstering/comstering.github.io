@@ -16,10 +16,11 @@ test("/privacy: 경로·h1·시행일(time)·6개 절, 제목 단계를 건너�
 
   const ids = await page.locator(".doc h2").evaluateAll((els) => els.map((el) => el.id));
   expect(ids).toEqual(SECTION_IDS);
-  // 기획 메모·자리표시자가 화면에 남지 않는다. 1번 끝의 동의 메시지 문장은 콘솔에서 켠 뒤(W4)에만 사실이라 아직 없다(켠 뒤 한 줄 PR로 추가)
+  // 기획 메모·자리표시자가 화면에 남지 않는다
   const text = (await page.locator("main").innerText()).replace(/\s+/g, " ");
   for (const leftover of ["배포일", "작성자 확인", "S2", "*(", "(PR-AD1"]) expect(text).not.toContain(leftover);
-  expect(text).not.toContain("동의 메시지");
+  // 1번 끝의 유럽 동의 메시지 문장(콘솔의 유럽 규정 메시지가 게시된 뒤에만 사실, W4 2026-12-23 확인)
+  expect(text).toContain("유럽 경제 지역·영국·스위스 방문자에게는 Google 동의 메시지가 표시됩니다.");
   // 2번은 GoatCounter 안내 페이지 근거 범위의 문장이다
   expect(text).toContain("메모리에 최대 8시간 동안만 보관하고 데이터베이스에는 저장하지 않습니다");
   expect(text).toContain("GoatCounter와 별개로, 사이트 자체는");
