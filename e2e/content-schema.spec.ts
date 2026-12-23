@@ -4,6 +4,7 @@ import {
   seriesRegistrySchema,
 } from "../src/lib/content/schema";
 import { checkTagRegistry } from "../src/lib/content/registry";
+import { adsSchema, checkAdsTxt } from "../src/lib/content/profile-schema";
 
 // 브라우저 없이 frontmatter 규칙만 검사한다(PRD-003 PR-9 수용 기준 3).
 const valid = {
@@ -78,4 +79,27 @@ test("series label은 8자 이하", () => {
   const long = seriesRegistrySchema.safeParse({ s: { label: "123456789", title: "t" } });
   expect(ok.success).toBe(true);
   expect(long.success).toBe(false);
+});
+
+// PRD-006 8.1: site.yaml `ads`, 글 frontmatter `ads`
+test("글 frontmatter `ads`는 선택 boolean이다(false면 광고 자리 없음)", () => {
+  expect(frontmatterSchema.parse(valid).ads).toBeUndefined();
+  expect(frontmatterSchema.parse({ ...valid, ads: false }).ads).toBe(false);
+  expect(messages({ ...valid, ads: "no" }).length).toBeGreaterThan(0);
+});
+
+test("site.yaml ads: 게시자 ID·광고 단위 형식, 알 수 없는 키는 실패", () => {
+  const ok = { enabled: true, client: "ca-pub-123", slots: { postBottom: "456" } };
+  expect(adsSchema.safeParse(ok).success).toBe(true);
+  expect(adsSchema.safeParse({ ...ok, client: "pub-123" }).success).toBe(false);
+  expect(adsSchema.safeParse({ ...ok, slots: { postBottom: "abc" } }).success).toBe(false);
+  expect(adsSchema.safeParse({ ...ok, extra: 1 }).success).toBe(false);
+  expect(adsSchema.safeParse({ client: ok.client, slots: ok.slots }).success).toBe(false);
+});
+
+test("ads.client가 public/ads.txt의 게시자 ID와 다르면 빌드 실패", () => {
+  const adsTxt = "# 주석\ngoogle.com, pub-123, DIRECT, f08c47fec0942fa0\n";
+  expect(checkAdsTxt("ca-pub-123", adsTxt)).toEqual([]);
+  expect(checkAdsTxt("ca-pub-999", adsTxt).join()).toContain("ads.txt");
+  expect(checkAdsTxt("ca-pub-123", "").join()).toContain("google.com 줄 없음");
 });

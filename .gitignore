@@ -16,6 +16,7 @@
 # next.js
 /.next/
 /out/
+/out-live/
 
 # 빌드 입력(인기글 등). 커밋하지 않는다
 /.cache/
@@ -50,6 +51,7 @@ next-env.d.ts
 # vscode
 .vscode
 /playwright-report/
+/playwright-report-live/
 /test-results/
 /.lighthouseci/
 /lighthouse-summary.md

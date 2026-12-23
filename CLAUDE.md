@@ -18,6 +18,7 @@ yarn check:content # experience.yaml 제목이 src/에 하드코딩됐는지 검
 yarn check:output # 빌드 산출물 검사 (yarn build 이후, out/)
 yarn build:resume # out/about을 인쇄해 out/resume.pdf 생성 (yarn build 이후, Playwright 브라우저 필요)
 yarn test:e2e     # Playwright E2E (yarn build·build:resume 이후, out/ 사용)
+yarn build:live   # 광고 라이브 빌드(NEXT_PUBLIC_ADS_LIVE=1) → out-live/ (PRD-006). check:output:live, test:e2e:live와 짝
 ```
 
 ## Tech Stack
@@ -118,10 +119,10 @@ cowork/design/        # 디자인 시스템 명세와 시안
 
 ## CI
 
-`pull_request`(대상 `main`)마다 `.github/workflows/ci.yaml`의 **Quality** 잡이 돈다: `yarn install --frozen-lockfile` → `yarn lint` → `yarn check:tokens` → `yarn check:content` → `yarn build`(frontmatter·콘텐츠 검증 포함) → `yarn check:output` → `playwright install` → `yarn build:resume` → `yarn test:e2e` → `yarn lhci`(Lighthouse) → 요약 댓글. 로컬에서 PR 전에 같은 순서로 확인할 수 있다. 자세한 순서와 기준값은 `cowork/develop/CONTEXT.md` 6장, PR 순서는 [.claude/rules/pr-workflow.md](./.claude/rules/pr-workflow.md).
+`pull_request`(대상 `main`)마다 `.github/workflows/ci.yaml`의 **Quality** 잡이 돈다: `yarn install --frozen-lockfile` → `yarn lint` → `yarn check:tokens` → `yarn check:content` → `yarn build`(frontmatter·콘텐츠 검증 포함) → `yarn check:output` → `playwright install` → `yarn build:resume` → `yarn test:e2e` → `yarn build:live` → `yarn check:output:live` → `yarn test:e2e:live`(광고 라이브 빌드, 광고 스크립트는 모의) → `yarn lhci`(Lighthouse) → 요약 댓글. 로컬에서 PR 전에 같은 순서로 확인할 수 있다. 자세한 순서와 기준값은 `cowork/develop/CONTEXT.md` 6장, PR 순서는 [.claude/rules/pr-workflow.md](./.claude/rules/pr-workflow.md).
 
 - `check:tokens`: `src/`(`globals.css` 제외)에서 Tailwind 기본 팔레트 색 클래스, `dark:`, hex 색상, 시안 표시(`ph`)를 찾으면 실패
-- `check:output`: 모든 글의 og:image 파일 존재, `rss.xml`·`sitemap.xml`·`search-index.json` 유효성과 항목 수, JSON-LD·홈 description 길이, `adsbygoogle` 0건
+- `check:output`: 모든 글의 og:image 파일 존재, `rss.xml`·`sitemap.xml`·`search-index.json` 유효성과 항목 수, JSON-LD·홈 description 길이, 광고 자리(`section[aria-label="광고"]`)·`<ins class="adsbygoogle">` 개수가 빌드 모드(`NEXT_PUBLIC_ADS_LIVE`: 없음 dev·`0` off·`1` live)와 맞음
 
 ## Path Aliases
 

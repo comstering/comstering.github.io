@@ -14,6 +14,12 @@ jobs:
   build:
     name: Build
     runs-on: ubuntu-latest
+    # 광고(PRD-006): `1` = 실제 AdSense 광고(머지·배포 = 광고 노출), `0` = 광고 자리·스크립트 없음(배포하되 광고만 끌 때).
+    # Build와 Check build output이 같은 값을 읽도록 job 수준 한 곳에만 둔다(한 줄만 바꾸면 둘이 같이 바뀐다).
+    # 값이 없으면 로컬·CI용 점선 자리 표시(개발 환경)가 공개 사이트에 나오므로 비워 두지 않는다.
+    # 글 하나만 끄려면 frontmatter `ads: false`, 설정으로 모두 끄려면 content/site.yaml `ads.enabled: false`(README "광고 끄는 방법").
+    env:
+      NEXT_PUBLIC_ADS_LIVE: "1"
 
     steps:
       - name: Checkout my code
@@ -50,6 +56,11 @@ jobs:
 
       - name: Build
         run: yarn build
+
+      # 빌드가 기대한 모양인지 본다(위 job env와 같은 모드): 1이면 공개 글 상세에만 광고 자리 1개와 `<ins class="adsbygoogle">` 1개, 0이면 광고 자리 0개.
+      # 어느 모드든 HTML에 광고 스크립트 태그 0건(지연 로드), ads.txt 일치
+      - name: Check build output (ads)
+        run: yarn check:output
 
       # About을 인쇄해 out/resume.pdf를 만든다. 실패하면 배포하지 않는다(About과 PDF가 어긋나지 않게)
       - name: Install Playwright browser

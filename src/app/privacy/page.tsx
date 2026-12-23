@@ -26,7 +26,7 @@ const External = ({ href, children }: { href: string; children: string }) => (
 );
 
 // 문안은 PRD-006 9.2 최종본(2026-12-21, 작성자 결정 반영)이다. 1번 끝의 "유럽 경제 지역·영국·스위스 … Google 동의 메시지" 문장은
-// 작성자가 AdSense 콘솔에서 동의 메시지를 켠 뒤(W4)에만 사실이라 아직 넣지 않았다(켠 뒤 한 줄 PR로 추가). 시행일 위치는 디자인 40번. 이 페이지에는 사이드바·목차·광고·댓글이 없다.
+// 작성자가 AdSense 콘솔에서 유럽 규정 메시지를 게시한 뒤(W4, 2026-12-23 확인)에만 사실이다. 시행일 위치는 디자인 40번. 이 페이지에는 사이드바·목차·광고·댓글이 없다.
 const PrivacyPage = () => (
   <div className="mx-auto max-w-[720px]">
     <PostPath slug="privacy" section={null} />
@@ -59,7 +59,8 @@ const PrivacyPage = () => (
         <External href="https://policies.google.com/technologies/partner-sites">
           Google 파트너 사이트 데이터 사용
         </External>
-        에서 볼 수 있습니다.
+        에서 볼 수 있습니다. 유럽 경제 지역·영국·스위스 방문자에게는 Google
+        동의 메시지가 표시됩니다.
       </p>
 
       <h2 id="stats">2. 방문 통계 (GoatCounter)</h2>

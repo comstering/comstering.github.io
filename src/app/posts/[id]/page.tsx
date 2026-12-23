@@ -5,6 +5,8 @@ import { PostContent } from "@/components/PostContent";
 import { PostToc } from "@/components/PostToc";
 import { hasToc } from "@/lib/toc";
 import { JsonLd } from "@/components/JsonLd";
+import { AdSlot } from "@/components/post/AdSlot";
+import { loadSite } from "@/lib/content/profile";
 import { AuthorBox } from "@/components/post/AuthorBox";
 import { PostHeader } from "@/components/post/PostHeader";
 import { PostPager } from "@/components/post/PostPager";
@@ -116,6 +118,9 @@ const PostPage = async ({ params }: { params: Promise<{ id: string }> }) => {
       </div>
 
       <footer className="mt-16 space-y-12">
+        {/* 본문 끝 → 광고 → 태그(PRD-006 3.1). 렌더 조건은 AdSlot 안(설정·draft·`ads: false`·빌드 모드) */}
+        <AdSlot ads={loadSite().ads} draft={post.draft} postAds={post.ads} />
+
         {post.tags.length > 0 && (
           <ul className="flex flex-wrap gap-x-3 font-mono text-cap text-mute">
             {post.tags.map((tag) => (

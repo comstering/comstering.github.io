@@ -1,7 +1,7 @@
 // `yarn build` 산출물(out/) 검사. 하나라도 어긋나면 비정상 종료한다.
 //   1) 모든 글 HTML의 og:image 경로가 out/ 안에 실제로 존재
 //   2) rss.xml / sitemap.xml 이 올바른 XML이고, 항목 수가 발행된 글 수(+시리즈·태그 페이지)와 일치(search-index.json도 글 수·모양·크기)
-//   3) 산출물에 adsbygoogle 문자열이 없음 (AdSense 제거 유지)
+//   3) 광고 자리·`<ins class="adsbygoogle">` 개수가 빌드 모드(NEXT_PUBLIC_ADS_LIVE)와 맞고 HTML에 광고 스크립트 태그가 없음, ads.txt 일치(PRD-006 4.1)
 //   4) 빌드 CSS에 무효가 된 font 단축 속성이 없음 (`font:400 var(--x),var(--y)`)
 //   5) 글 본문 이미지가 모두 변환본(/_img)이고 파일이 있으며 200KB 이하, width·height 지정 (G1-5)
 //   6) 홈 WebSite·About Person JSON-LD(worksFor 없음)와 홈 description 길이 80~160자 (PRD-004 5.6)
@@ -9,6 +9,8 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
+import matter from "gray-matter";
+import { parse } from "yaml";
 import { XMLValidator } from "fast-xml-parser";
 
 const OUT = path.resolve(process.env.OUT_DIR ?? "out");
@@ -196,17 +198,52 @@ checkXml("sitemap.xml", (xml) => {
   }
 }
 
-// 3) adsbygoogle
+// 3) 광고(PRD-006 4.1). 모드는 빌드와 같은 환경 변수 NEXT_PUBLIC_ADS_LIVE로 정한다(`1` live, `0` off, 없음 dev).
+//    컴포넌트 JS 청크에는 광고 로더 코드(adsbygoogle 문자열)가 들어 있어도 되므로 "문자열 0건"이 아니라 HTML을 본다:
+//    - 광고 자리(`section[aria-label="광고"]`)는 off 모드에 0개, 그 밖에는 `ads: false`가 아닌 공개 글 상세에만 1개
+//    - `<ins class="adsbygoogle">`는 live 모드의 그 글에만 1개, dev·off에는 0개(dev 자리는 `ad-slot--dev` 점선 자리)
+//    - 어느 HTML에도 `adsbygoogle.js` <script> 태그가 직접 들어 있지 않다(첫 로드 요청 0, 스크립트는 지연 로드)
 const walk = (dir) =>
   fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const full = path.join(dir, entry.name);
     return entry.isDirectory() ? walk(full) : [full];
   });
 
+const adsEnv = process.env.NEXT_PUBLIC_ADS_LIVE;
+const adsMode = adsEnv === "1" ? "live" : adsEnv === "0" ? "off" : "dev";
+// content/site.yaml의 ads.enabled가 false면 모든 페이지에서 광고 자리가 없어야 한다
+const adsEnabled = parse(fs.readFileSync(path.resolve("content", "site.yaml"), "utf8"))?.ads?.enabled !== false;
+const adsOffPosts = new Set(
+  fs
+    .readdirSync(path.resolve("posts"))
+    .filter((file) => file.endsWith(".md"))
+    .filter((file) => matter(fs.readFileSync(path.resolve("posts", file), "utf8")).data.ads === false)
+    .map((file) => file.replace(/\.md$/, "")),
+);
+const countIn = (html, regex) => (html.match(regex) ?? []).length;
 for (const file of walk(OUT)) {
-  if (!/\.(html|js|txt|xml|css|json)$/.test(file)) continue;
-  if (fs.readFileSync(file, "utf8").includes("adsbygoogle")) {
-    fail(`${path.relative(OUT, file)}: adsbygoogle 가 남아 있습니다`);
+  if (!file.endsWith(".html")) continue;
+  const rel = path.relative(OUT, file).split(path.sep).join("/");
+  const html = fs.readFileSync(file, "utf8");
+  const postId = /^posts\/([^/]+)\.html$/.exec(rel)?.[1];
+  const wantAside = adsMode !== "off" && adsEnabled && postId !== undefined && !adsOffPosts.has(postId) ? 1 : 0;
+  const wantIns = adsMode === "live" ? wantAside : 0;
+  const slots = countIn(html, /<section class="ad-slot[^"]*" aria-label="광고"/g);
+  const inses = countIn(html, /<ins class="adsbygoogle"/g);
+  if (slots !== wantAside) fail(`${rel}: 광고 자리 ${slots}개(${adsMode} 빌드는 ${wantAside}개여야 합니다)`);
+  if (inses !== wantIns) fail(`${rel}: <ins class="adsbygoogle"> ${inses}개(${adsMode} 빌드는 ${wantIns}개여야 합니다)`);
+  if (adsMode === "dev" && wantAside === 1 && !html.includes("ad-slot--dev")) {
+    fail(`${rel}: dev 빌드의 광고 자리는 점선 자리(ad-slot--dev)여야 합니다`);
+  }
+  if (/<script[^>]+adsbygoogle\.js/.test(html)) {
+    fail(`${rel}: adsbygoogle.js <script> 태그가 HTML에 직접 들어 있습니다(지연 로드여야 합니다)`);
+  }
+}
+{
+  const adsTxt = path.join(OUT, "ads.txt");
+  if (!fs.existsSync(adsTxt)) fail("ads.txt: 파일이 없습니다");
+  else if (fs.readFileSync(adsTxt, "utf8") !== fs.readFileSync(path.resolve("public", "ads.txt"), "utf8")) {
+    fail("ads.txt: public/ads.txt와 다릅니다");
   }
 }
 
@@ -317,5 +354,5 @@ if (errors.length > 0) {
   process.exit(1);
 }
 console.log(
-  `산출물 검사 통과: 글 ${postFiles.length}편, og:image 고유 PNG 1200×630, rss·sitemap 유효, adsbygoogle 0건, CSS font 단축 속성 정상, 본문 이미지 ${imageCount}개 변환본·200KB 이하, 글꼴 서브셋 단일 woff2, 홈 WebSite·About Person JSON-LD, 홈 description ${descriptionLength}자`,
+  `산출물 검사 통과: 글 ${postFiles.length}편, og:image 고유 PNG 1200×630, rss·sitemap 유효, 광고 자리 ${adsMode} 모드 일치, CSS font 단축 속성 정상, 본문 이미지 ${imageCount}개 변환본·200KB 이하, 글꼴 서브셋 단일 woff2, 홈 WebSite·About Person JSON-LD, 홈 description ${descriptionLength}자`,
 );

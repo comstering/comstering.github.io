@@ -91,6 +91,7 @@ test("히트 영역: 헤더 링크·로고·칩은 위아래로 넓혀 44px가 �
 
 test("PC 목차는 aside 랜드마크가 아니다(landmark-complementary-is-top-level)", async ({ page }) => {
   await page.goto(CODE_POST);
+  // 광고 자리도 aside가 아니라 `section[aria-label="광고"]`다(디자인 40번 부록 B)
   await expect(page.locator("aside")).toHaveCount(0);
 });
 

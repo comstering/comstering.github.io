@@ -47,6 +47,7 @@ tags: [kubernetes, eks]   # content/tags.yaml에 등록된 정규 태그만
 series: eks-from-scratch  # 선택. content/series.yaml에 등록된 slug
 seriesOrder: 1            # series를 쓰면 필수. 1부터 빠짐없이
 draft: true               # 선택. 기본 false
+ads: false                # 선택. false면 이 글에는 광고 자리를 두지 않는다(기본: 광고 자리 있음)
 ---
 ```
 
@@ -110,6 +111,21 @@ draft: true               # 선택. 기본 false
 - **OG 이미지**: 글마다 빌드 때 `/posts/<slug>/og.png`(1200×630), 시리즈마다 `/series/<slug>/og.png`가 만들어지고 `og:image`로 쓰입니다. 제목·카테고리·날짜·시리즈가 들어가니 따로 만들 필요가 없습니다.
 - **읽기 진행률**: 글 상세 헤더 아래의 얇은 바(CSS만 사용, 지원하지 않는 브라우저에서는 숨김).
 - **링크 검사**: `Links` 워크플로가 매주 월요일에 모든 글의 외부 링크를 검사하고, 깨진 링크가 있으면 이슈를 만듭니다(PR에서는 바뀐 글만, 실패시키지 않음). 예외는 `lychee.toml`.
+
+## 광고 끄는 방법
+
+광고(Google AdSense)는 **글 상세 하단에 1개**만 나오고, 정적 export라 광고 여부는 **빌드 때** 정해집니다(PRD-006).
+
+| 끄고 싶은 범위 | 방법 | 반영 |
+| --- | --- | --- |
+| 글 하나 | 그 글 frontmatter에 `ads: false` | 그 글만 광고 자리(라벨·프레임)가 통째로 사라진다 |
+| 사이트 전체 | `content/site.yaml`의 `ads.enabled: false`로 고치는 한 줄 PR | 머지·배포 뒤 모든 페이지에서 광고 자리·스크립트가 없다 |
+| 배포는 하되 광고만 끔 | `.github/workflows/deploy.yaml` **build job의 `env`**(한 곳)의 `NEXT_PUBLIC_ADS_LIVE`를 `"1"` → `"0"` | 같은 효과(자리 없음). Build와 `check:output` 단계가 이 값을 같이 읽어 어긋나지 않는다. 값을 비워 두면 개발용 점선 자리가 공개 사이트에 나오니 비우지 않는다 |
+
+- **빌드 모드:** `NEXT_PUBLIC_ADS_LIVE`가 `1`이면 실제 광고, `0`이면 광고 자리 없음, 없으면(로컬·CI·`yarn dev`) 같은 크기(280px)의 점선 자리 표시만 나오고 광고 스크립트는 부르지 않는다. 라이브 빌드를 로컬에서 확인하려면 `yarn build:live`(→ `out-live/`)와 `yarn check:output:live`, `yarn test:e2e:live`.
+- **광고 스크립트**는 첫 화면에서 요청하지 않고, 광고 자리가 화면 아래 한 화면 안에 들어올 때 한 번만 불러온다.
+- `content/site.yaml`의 `ads.client`는 `public/ads.txt`의 게시자 ID와 같아야 한다(다르면 빌드 실패).
+- 자기 광고는 누르지 않는다(무효 트래픽). 광고 근처에 클릭을 유도하는 문구를 두지 않는다.
 
 ## 경력 수정 방법
 
