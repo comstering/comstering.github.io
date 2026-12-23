@@ -12,7 +12,8 @@
 | 1 | `54611eb` | 수정 필요 | QA-6 범위(작성자 결정과 다름: `deploy.yaml` `"0"`, `/privacy` 그대로), QA-7 되돌리기 경로에서 `check:output`이 실패 |
 | 2 | `aced35d` | **approve** | 중요 0. 제안 QA-8(선택자 `section`). QA-6·QA-7 닫음 |
 | 3 | `3e9ca41`(PR #116, `aside` → `section`) | 수정 필요(테스트만) | 제품 코드 지적 0, QA-8 닫음. QA-9: CI `E2E (ads live)` CLS 테스트가 로드 때 이동까지 세서 리눅스에서 실패 |
-| 4 | `d7a8183`(테스트만) | **approve** | 채운 뒤 이동만 합산 + 600px 유효성 테스트. QA 모의 측정과 같은 창. 두 테스트 desktop·mobile 각 3회 12건 통과. QA-9 닫음, 리눅스 CI는 push 뒤 확인 |
+| 4 | `d7a8183`(테스트만) | **approve** | 채운 뒤 이동만 합산 + 600px 유효성 테스트. QA 모의 측정과 같은 창. 두 테스트 desktop·mobile 각 3회 12건 통과. QA-9 닫음 |
+| 최종 | `2c4ee93`(PR #116, `d7a8183` 뒤 CI·테스트만) | **approve** | 리눅스 CI run 51230794554 통과: `E2E (ads live)` 16건(desktop 8·mobile 8), Lighthouse 8페이지. `src/` 변경 없음 |
 
 ## 2. 항목별 결과 (`aced35d`)
 
@@ -41,6 +42,15 @@
 - `[aria-label="광고"]` 선택자로 기본 45·라이브 69항목 다시 통과. CSS에 `aside` 선택자 없음
 - PR #116 본문의 되돌리기 표 S1·S2는 QA S-4 결과와 같다. S3(deploy `"0"`)는 dev 결과 인용
 
+## 2-2. 채우기 전 이동의 정체 (R5-2 annotation, CI 아티팩트 `e2e-lighthouse-reports` → `playwright-report-live`)
+
+| 프로젝트 | 테스트 | 채우기 전 layout-shift |
+| --- | --- | --- |
+| desktop | 280px 채움, 600px 유효성 | 1건, value **0.019694**(첫 CI 실패 값 0.0197과 같음), 탐색 후 142ms·239ms. 움직인 노드: `DIV.mt-10`(post-tools), `P.mt-4 text-lead`(설명), `P.mt-6 …font-mono`(메타 줄), `#text` |
+| mobile | 같음 | 0건 |
+
+로드 직후 글 머리 제목 블록의 높이가 바뀌어 그 아래 요소가 밀린 것이다. 광고 자리와는 무관하다. 글꼴 교체(swap)로 제목 줄바꿈이 달라진 것으로 **추정**한다(기존 글 상세 리눅스 CI CLS 0.030과도 맞는다). 글꼴 로드 시각까지 맞춰 본 직접 증거는 없다.
+
 ## 3. 라이브 CLS (S-5)
 
 **CI는 기본 빌드(점선 자리)로만 Lighthouse를 재므로 라이브 광고의 CLS를 잡지 않는다. 머지 전 근거는 아래 QA 로컬 모의 측정뿐이다.** 실제 광고의 크기·지연·iframe 동작은 반영하지 못했고, 실측은 배포 뒤 AD-3(PageSpeed Insights 라이브 글 3편)이다.
@@ -65,4 +75,4 @@
 
 - 실제 광고 로드와 실제 광고의 CLS·성능(AD-3, 배포 뒤).
 - 실제 Chrome(이 세션에 도구 없음), Safari·실기기.
-- 리눅스 CI(PR 뒤): 새 CI 3단계(라이브 빌드·검사·E2E)의 첫 실행, 기본 빌드 Lighthouse.
+- 리눅스 CI는 `2c4ee93`에서 통과를 확인했다(새 라이브 3단계 포함). 리눅스 글꼴 교체를 로컬에서 재현하지는 못했다.
