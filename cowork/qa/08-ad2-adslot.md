@@ -11,6 +11,7 @@
 | --- | --- | --- | --- |
 | 1 | `54611eb` | 수정 필요 | QA-6 범위(작성자 결정과 다름: `deploy.yaml` `"0"`, `/privacy` 그대로), QA-7 되돌리기 경로에서 `check:output`이 실패 |
 | 2 | `aced35d` | **approve** | 중요 0. 제안 QA-8(선택자 `section`). QA-6·QA-7 닫음 |
+| 3 | `3e9ca41`(PR #116, `aside` → `section`) | 수정 필요(테스트만) | 제품 코드 지적 0, QA-8 닫음. QA-9: CI `E2E (ads live)` CLS 테스트가 로드 때 이동까지 세서 리눅스에서 실패 |
 
 ## 2. 항목별 결과 (`aced35d`)
 
@@ -24,7 +25,7 @@
 | 1-9 키보드·접근성 | Tab 250회 중 광고 자리 포커스 0, 이름 `광고` 1개 | 통과 |
 | AD-2 지연 로드 | 긴 글: 로드 0 → 자리 2화면 아래 0 → 1.6화면 아래 1(`rootMargin 100%`) → 반 화면·끝·위·끝 계속 1, `push` 1. `script[data-ads-loader]` 1개, `crossorigin="anonymous"`, `?client=ca-pub-…`. 가장 짧은 글(자리 2.8화면 아래)도 0 → 1 | 통과 |
 | 2-6 클라이언트 이동 | 홈 → 글 → 이전/다음 글: 스크립트 1개 유지, 글마다 `push` 1 | 통과 |
-| 2-7 unfilled | 화면 아래 → `hidden`, 화면 안·지나친 뒤 → `ad-slot--empty` + `표시할 광고가 없습니다`(282px 유지). PC·360 CLS 0(지나친 뒤 1280에서 한 번 0.020이 나왔으나 8회 재측정에서 0, 광고 자리 bbox는 그대로라 무관한 흔들림으로 본다) | 통과 |
+| 2-7 unfilled | 화면 아래 → `hidden`, 화면 안·지나친 뒤 → `ad-slot--empty` + `표시할 광고가 없습니다`(282px 유지). PC·360 CLS 0(지나친 뒤 1280에서 한 번 0.020이 나왔으나 8회 재측정에서 0, 광고 자리 bbox는 그대로라 광고와 무관한 이동이다. 같은 크기의 로드 중 이동이 CI에서 QA-9로 드러났다) | 통과 |
 | R1-4 스크립트 실패 | `adsbygoogle.js` abort: 화면 아래 `hidden`, 화면 안 `ad-slot--empty`, CLS 0 | 통과 |
 | 2-8 서드파티 | GoatCounter·Giscus 요청 시점 그대로 | 통과 |
 | AD-5 기본 | 53페이지 모두 열고 글 끝까지 스크롤: 광고 도메인 요청 0. HTML 56개에 `<ins class="adsbygoogle"`·`pagead2.googlesyndication.com`·`adsbygoogle.js` 스크립트 태그 0(라이브도 스크립트 태그 0) | 통과 |
@@ -32,6 +33,12 @@
 | S-3 `/privacy` | 1번 절 끝 유럽 문장이 PRD-006 9.2와 글자 그대로 같음(두 빌드). `<time dateTime="2026-12-23">`, sitemap lastmod 2026-12-23, `배포일` 문자열 없음 | 통과(머지일이 다르면 상수 조정, 요청서 1번) |
 | S-4 되돌리기 | `aced35d`를 `git archive`로 꺼내 빌드. `ads.enabled: false`: `build:live`+`check:output:live`, deploy 모드(변수 1로 `build`+`check:output`), 기본 `build`+`check:output` 모두 통과, 라이브 53페이지 자리·`ins`·광고 요청 0. 글 `ads: false`(karpenter): deploy 모드 통과, karpenter만 0·나머지 14편 1 | 통과 |
 | 회귀 | 360 홈·About·`/privacy`·`/tags/kubernetes`·글 상세 넘침 0·h1 1, 4조합 콘솔 오류 0 | 통과 |
+
+## 2-1. 라운드 3 (`3e9ca41`) 다시 본 것
+
+- 광고 자리 `<section class="ad-slot…" aria-label="광고">`(article·main 안). ARIA 스냅샷 `region "광고"` 1, `complementary` 0, main 안 `aside` 0. axe-core 전체 실행(기본·라이브, 두 글)에서 광고 관련 위반 0. `landmark-unique` 1건은 yaml 코드 블록 `pre[role=region]` 중복으로 기존 사항
+- `[aria-label="광고"]` 선택자로 기본 45·라이브 69항목 다시 통과. CSS에 `aside` 선택자 없음
+- PR #116 본문의 되돌리기 표 S1·S2는 QA S-4 결과와 같다. S3(deploy `"0"`)는 dev 결과 인용
 
 ## 3. 라이브 CLS (S-5)
 
@@ -50,7 +57,8 @@
 | --- | --- | --- | --- |
 | QA-6 | 중요 | `54611eb`가 작성자 결정(한 PR, 머지 = 노출)과 다름 | `9d3269c`·`aced35d`에서 수정, 닫음 |
 | QA-7 | 중요 | `ads.enabled: false`로 라이브 빌드하면 산출물은 광고 0인데 `check:output:live`가 글 15편 "자리 0개"로 실패(설정을 읽지 않음) | `9d3269c`(check:output)·`3f01938`(E2E)에서 수정, QA가 다시 빌드해 닫음 |
-| QA-8 | 제안 | 디자인 40번 정정(PR #114)·PRD-006 정정(PR #113, 확인 시점 OPEN)이 광고 자리를 `section[aria-label="광고"]`로 바꾼다. 이 SHA는 `aside`. 이 PR에서 바꿀지 다음 PR로 넘길지 dev가 정한다 | 보고함 |
+| QA-8 | 제안 | 디자인 40번 정정(PR #114)·PRD-006 정정(PR #113)이 광고 자리를 `section[aria-label="광고"]`로 바꾼다. `aced35d`는 `aside` | `3e9ca41`에서 `section`으로 바꿈, 닫음 |
+| QA-9 | 주요(테스트) | `ads-live.spec.ts:105`가 `__cls`를 페이지 로드부터 더해(`buffered`) 리눅스 글꼴 교체 이동(0.0197)까지 세서 CI가 2회 실패(run 51229557347). 태그 위치는 그대로라 광고 문제 아님. 광고를 채우기 직전에 0으로 맞추면 된다 | 보고함. 테스트만 바뀌면 그 커밋의 CI 통과로 approve |
 
 ## 5. 못 한 것
 

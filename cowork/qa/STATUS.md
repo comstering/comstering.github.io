@@ -13,7 +13,7 @@
 | PRD-006 AdSense | AD-1~AD-5 | 계획(AD-4 2026-12-21, AD-1·AD-2·AD-5와 S-1~S-5 2026-12-23, 선택자 `[aria-label="광고"]`) | [03](./03-plan-adsense.md) | 2026-12-23 |
 | PR-AD1 `/privacy` (`5131c42`, 검수 게이트) | PRD-006 AD-4 | approve. 뒤에 리눅스 CI CLS 0.112로 수정분이 생김(07) | [06](./06-ad1-privacy.md) | 2026-12-21 |
 | PR-AD1 수정분 `/privacy` 글꼴 optional (`daaca93`, 사후 확인) | AD-4 CLS, 디자인 Q26 | 조건부 통과. 리눅스 CI CLS 0.000, 작성자가 예외 허용(2026-12-22) | [07](./07-ad1-font-optional.md) | 2026-12-22 |
-| PR-AD2 `AdSlot` + 노출 스위치 + `/privacy` 유럽 문장 (`54611eb` → `aced35d`, 검수 게이트) | PRD-006 AD-1·AD-2·AD-5, S-1~S-5 | `54611eb` 수정 필요 → `aced35d` approve(라이브 CLS는 QA 모의가 유일한 사전 근거, 리눅스 CI 확인 대기) | [08](./08-ad2-adslot.md) | 2026-12-23 |
+| PR-AD2 `AdSlot` + 노출 스위치 + `/privacy` 유럽 문장 (`54611eb` → `aced35d`, 검수 게이트) | PRD-006 AD-1·AD-2·AD-5, S-1~S-5 | `54611eb` 수정 필요 → `aced35d` approve → `3e9ca41`(section) 제품 통과·QA-9 테스트 수정 필요(PR #116 CI 실패). 라이브 CLS는 QA 모의가 유일한 사전 근거 | [08](./08-ad2-adslot.md) | 2026-12-23 |
 
 ## 열린 버그
 
@@ -22,7 +22,8 @@
 | QA-1 | 사소 | 경로(breadcrumb) 링크 높이 43.5px(44px 미달), Phase 1부터 | [01](./01-phase3-tags-series.md) | developer | 닫음: PR #98에서 44px 확인([05](./05-pr30.md)) |
 | QA-2 | 사소 | Lighthouse CI 댓글 범례가 `lighthouserc.json` 차단선과 다름 | [01](./01-phase3-tags-series.md) | developer | 닫음: PR #98([05](./05-pr30.md)) |
 | QA-3 | 사소 | G3-3의 `/series`가 Lighthouse CI 대상에 없음 | [01](./01-phase3-tags-series.md) | developer | 닫음: PR #98([05](./05-pr30.md)) |
-| QA-8 | 사소(제안) | 광고 자리가 `aside`, 디자인 40번·PRD-006 정정(PR #114·#113)은 `section[aria-label="광고"]` | [08](./08-ad2-adslot.md) | developer | 보고함(이 PR 또는 다음 PR) |
+| QA-8 | 사소(제안) | 광고 자리가 `aside`, 디자인 40번·PRD-006 정정(PR #114·#113)은 `section[aria-label="광고"]` | [08](./08-ad2-adslot.md) | developer | 닫음: `3e9ca41` |
+| QA-9 | 주요(테스트) | `ads-live.spec` CLS 테스트가 로드 때 이동까지 세서 리눅스 CI 실패(0.0197) | [08](./08-ad2-adslot.md) | developer | 보고함 |
 | QA-7 | 중요 | `ads.enabled: false`면 `check:output`이 실패하던 되돌리기 경로 | [08](./08-ad2-adslot.md) | developer | 닫음: `9d3269c`·`3f01938`, QA 재빌드 확인 |
 | QA-6 | 중요 | `54611eb` 범위가 작성자 결정(한 PR, 머지 = 노출)과 다름 | [08](./08-ad2-adslot.md) | developer | 닫음: `9d3269c` |
 | QA-5 | 사소(제안) | `/privacy` 본문 optional 글꼴이 첫 방문에 자주 폴백(localhost 3/5). `/privacy`만 preload 검토 | [07](./07-ad1-font-optional.md) | developer·web-designer(Q26) | 닫음: 작성자가 preload 시도 없음으로 결정(2026-12-22) |
@@ -51,6 +52,7 @@
 
 | 날짜 | 내용 |
 | --- | --- |
+| 2026-12-23 | 08 라운드 3(`3e9ca41`, aside→section): 랜드마크·선택자 재확인, QA-8 닫음, QA-9(테스트) 보고. |
 | 2026-12-23 | 08(PR-AD2 검수 게이트: `54611eb` 수정 필요 QA-6·QA-7, `aced35d` approve, 제안 QA-8). 03에 AD-1·AD-2·AD-5와 범위 변경 S-1~S-5, 선택자 변경 반영. |
 | 2026-12-22 | 07(PR-AD1 수정분 `daaca93` 사후 확인, 조건부 통과). 리눅스 CI `/privacy` CLS 0.112 → 0.000, 작성자가 글꼴 optional 예외 허용·preload 없음 결정으로 QA-5 닫음. CSS 커밋이 QA 승인 전에 push된 건은 dev가 밝힘. |
 | 2026-12-21 | 06(PR-AD1 `/privacy` 검수 게이트, approve @5131c42, 제안 2건). 03 AD-4를 PRD-006 9.2 최종 문안(PR #107)·문의처 GitHub 결정·유럽 동의 메시지 문장 제외 기준으로 고침. |
