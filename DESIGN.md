@@ -155,6 +155,19 @@ comstering.github.io 디자인 시스템 (v1.4, Phase 2·3 반영). UI를 만들
 - **태그로 들어가는 길(D-17):** 홈 사이드바 태그(글 수 상위 10개)는 버튼이 아니라 `/tags/<태그>` 링크(`#eks 8`)이고 블록 끝에 `all tags →`(`.side-all`, `all series →`와 같은 모양). 글 상세 끝 `#tag`도 링크(글자 크기 그대로, 높이 44px, hover accent). **글 목록 항목의 `#tag`는 글자 그대로**다(행 전체가 글 링크라 링크 안에 링크를 넣지 않는다).
 - **`tags.yaml` 검증(빌드 실패):** 태그 이름은 소문자 영문·숫자·하이픈만(URL), 같은 별칭을 두 태그에, 별칭이 다른 정규 태그 이름과 같은 경우.
 
+### 광고 자리 (PRD-006, 디자인 40번)
+- **위치:** 글 상세 `footer`의 **첫 항목**(본문 끝 → 광고 → 태그 → 저자 박스 → …), 공개 글 상세에만 1개. 홈·About·`resume.pdf`·태그·시리즈·404·`/privacy`, draft, 글 `ads: false`, `content/site.yaml` `ads.enabled: false`에서는 **렌더하지 않는다**(자리 표시도 없음).
+- **마크업:** `section.ad-slot[aria-label="광고"]`(`aside`가 아니다: 글 `main` 안의 aside는 axe `landmark-complementary-is-top-level`에 걸리고, 사이트도 같은 이유로 PC 목차를 aside로 두지 않는다). 안에 라벨 `광고`(프레임 **바깥 위**, mono 12px `mute`, 프레임과 8px, `aria-hidden`. 이름은 section이 맡는다)와 프레임 `.ad-slot__box`(`line` 1px 테두리, `surface` 배경, `radius-md`) 안에 `ins`와 안내 문구. 프레임 안에는 사이트 링크·버튼을 두지 않는다. 라벨 문구는 AdSense 정책(`광고`·`스폰서 링크`만 허용)을 따른다.
+- **높이 예약(CLS):** 프레임 안쪽 `--ad-h: 280px` + 테두리 2px(`min-height: 282px`, 값은 `ad-slot.css` 한 곳). **`section`·프레임·높이는 서버 렌더 HTML에 이미 있고** 스크립트만 지연 로드한다. 광고가 더 크면 자란다(세로를 자르지 않고 `overflow-x`만 `clip`). 뒤따르는 `#tag` 행과 48px.
+- **모바일(<640px):** 프레임이 코드 블록처럼 **화면 끝까지**(`margin-inline: calc(var(--gutter) * -1)`, 좌우 테두리·모서리 없음). 360px에서 가로 넘침 0.
+- **상태:** ① 광고 있음(라이브 빌드, `ins`) ② 개발 환경: 같은 크기 점선 프레임(`ad-slot--dev`)과 `광고 자리 · 개발 환경에서는 광고를 불러오지 않습니다`, `ins`·스크립트 없음 ③ unfilled(또는 스크립트 실패): 자리가 화면 **아래**면 `hidden`으로 접고, 보고 있거나 지나쳤으면 접지 않고 `ad-slot--empty` 프레임에 `표시할 광고가 없습니다`(접으면 아래가 끌려 올라와 CLS) ④ 끔 = 렌더 없음. 인쇄(`@media print`)에서는 숨긴다.
+- **로드:** 광고 스크립트(`adsbygoogle.js`)는 첫 화면에서 요청하지 않고 자리가 화면 아래 한 화면 안으로 들어올 때 한 번만 불러 `push({})` 한다. 빌드 모드(`NEXT_PUBLIC_ADS_LIVE` 1·0·없음)와 끄는 방법은 `README.md` "광고 끄는 방법".
+- **접근성·정책:** 라벨·안내는 `mute` 토큰(4.5:1 이상)이고 `opacity`로 낮추지 않는다. 광고 근처에 클릭을 유도하는 문구를 두지 않는다.
+
+### 문서 페이지와 푸터 (`/privacy`)
+- **`/privacy`:** 읽기 폭, 경로 `~ / privacy`, h1 `개인정보처리방침`, 아래 `.doc-meta`(시행일 `<time>`, mono 13px `mute`), 본문 `div.doc.prose.prose--doc`(본문은 글과 같은 prose, **h2만** `--text-h3`·위 간격 40px로 글보다 작고 좁게). 사이드바·목차·광고·댓글·진행률 바가 없다. 외부 링크는 `target="_blank"` + `rel="noopener noreferrer"` + sr-only ` (새 창에서 열림)`. 헤더 메뉴·검색 팔레트에는 없다. 본문 글꼴 로딩 예외는 7장 "글꼴 폴백".
+- **푸터:** 링크 줄 `github linkedin email rss privacy`(`privacy`는 내부 링크로 맨 끝, 높이 44px), `<nav>` 이름은 `사이트 링크`(`rss`·`privacy`는 외부가 아니다). 모든 페이지에 같은 줄.
+
 ### 헤더 검색 팔레트
 - **버튼:** 헤더 `search ⌘K`(높이 36px, `line-strong` 테두리, hover `accent`). 768px 미만은 아이콘만(36px, 터치 영역은 `::after`로 46px). 접근 가능한 이름 `검색 (search)`(보이는 글자 `search`를 이름에 포함), `aria-keyshortcuts="Meta+K Control+K"`.
 - **여는 법:** `⌘K`/`Ctrl+K`, `/`(입력란 밖에서). 열면 입력란 포커스와 포커스 트랩, 닫으면 열기 전 위치로 복귀(단축키로 열었으면 본문).
@@ -233,7 +246,7 @@ comstering.github.io 디자인 시스템 (v1.4, Phase 2·3 반영). UI를 만들
 
 ## 10. 진행 상황
 
-PR 단위로 진행한다. 이 문서는 PR-0에서 v1.3, PR-19에서 v1.4(Phase 2 반영)로 갱신했다.
+PR 단위로 진행한다. 이 문서는 PR-0에서 v1.3, PR-19에서 v1.4(Phase 2 반영)로 갱신했고, Phase 3·PRD-006(광고 자리·문서 페이지)까지 규칙을 이어 붙였다.
 
 | PR | 내용 | 상태 |
 |---|---|---|
@@ -242,3 +255,4 @@ PR 단위로 진행한다. 이 문서는 PR-0에서 v1.3, PR-19에서 v1.4(Phase
 | Phase 1 (PR-9 ~ PR-17) | categories 다중화, 본문(코드·콜아웃·표), 글 상단 바(목차·시리즈), 관련 글, 이미지 파이프라인·확대, 글꼴 서브셋, OG 자동 생성, 읽기 진행률, 성능 게이트 | 완료. 측정은 `cowork/develop/CONTEXT.md` 6장 |
 | Phase 2 (PR-18 ~ PR-25) | 데이터 분리, About 다시 그리기, 헤더 검색, 홈 히어로·사이드바, resume.pdf, 인기글, SEO, 게이트 | 완료(검색·히어로·사이드바·resume.pdf·인기글·SEO·파비콘 반영) |
 | Phase 3 (PR-26 ~ PR-30) | 태그 목록·상세, 태그 링크, 시리즈 페이지·목록, 한글·초성 검색과 팔레트 태그 그룹, 구조화 데이터·게이트 | 완료(시리즈 38번, 태그·검색 39번, 검토 41번 반영) |
+| PRD-006 AdSense (PR-AD1 ~ AD3) | `/privacy`·푸터 링크(AD1), 글 상세 광고 자리(AD2), 광고 자리·문서 페이지 규칙 반영(AD3) | AD1·AD2 완료, 라이브 측정(AD-3)은 별도(디자인 40번 반영) |
