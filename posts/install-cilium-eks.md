@@ -19,23 +19,23 @@ Cilium에는 Networking Mode가 2가지로 구분된다.
 
 ### AWS VPC CNI Chaining
 
-AWS VPC CNI와 Chaining을 할 때는 위 두 모드 중에서 Native routing mode를 사용해야한다.
+AWS VPC CNI와 Chaining을 할 때는 위 두 모드 중에서 Native routing mode를 사용해야 한다.
 
-Native Routing에능 아래와 같은 내용이 적혀있다.
+Native routing에는 아래와 같은 내용이 적혀 있다.
 
-When to use this mode: This mode is for advanced users and requires some awareness of the underlying networking infrastructure. This mode works well with:
+> When to use this mode: This mode is for advanced users and requires some awareness of the underlying networking infrastructure. This mode works well with:
+>
+> - Native IPv6 networks
+> - In conjunction with cloud network routers
+> - If you are already running routing daemons
 
-- Native IPv6 networks
-- In conjunction with cloud network routers
-- If you are already running routing daemons
-
-AWS VPC CNI를 사용하면 routing daemon을 AWS VPC CNI가 담당하기 때문에 overlay mode가 아닌 Native routing mode로 네트워킹을 선택해야한다.
+AWS VPC CNI를 사용하면 routing daemon을 AWS VPC CNI가 담당하기 때문에 overlay mode가 아닌 Native routing mode로 네트워킹을 선택해야 한다.
 
 ## Install Cilium CNI in EKS
 
 ### helm values
 
-```yaml
+```yaml title="values.yaml"
 # Kube-Proxy를 삭제할 경우 반드시 필요
 k8sServiceHost: { eks-api-endpoint }
 k8sServicePort: 443
@@ -58,7 +58,7 @@ bpf:
 #  # 이 설정은 cni chaining을 하고 있다면 사용 불가
 #  hostLegacyRouting: false   # host network에서 발생하는 트래픽에 대해 legacy routing(iptables)를 사용하지 않도록 설정, eBPF를 사용하여 처리
 
-# bpf.masquerade 설정: eBPF 기반 SNAT 활성화(NodePort 활설화 필수)
+# bpf.masquerade 설정: eBPF 기반 SNAT 활성화(NodePort 활성화 필수)
 nodePort:
   enabled: true # NodePort 서비스에 대한 eBPF 기반 처리 활성화
 
@@ -80,7 +80,7 @@ endpointRoutes:
 egressGateway:
   enabled: true # 특정 목적지에만 SNAT을 적용하고 싶을 때 true
 
-# Cilum 설정: Pod ip 대역
+# Cilium 설정: Pod ip 대역
 ipv4NativeRoutingCIDR: "100.64.0.0/18" # Pod Custom Networking CIDR 설정
 
 # Cilium 설정: IP Masquerade Agent
@@ -137,13 +137,13 @@ helm upgrade --install cilium cilium/cilium -f values.yaml -n kube-system
 
 ### Node taint 설정
 
-Cilium을 설치하면서 networking은 Cilium이 담당하게 된다. 즉, Cilium Pod가 정상적으로 Running되기 전에는 Node에 다른 Pod들이 설치되거나 실행되면 안되다.
+Cilium을 설치하면서 networking은 Cilium이 담당하게 된다. 즉, Cilium Pod가 정상적으로 Running되기 전에는 Node에 다른 Pod들이 설치되거나 실행되면 안 된다.
 
 그래서 이러한 설정을 해주기 위해 taint를 설정한다.
 
 #### default node group
 
-```
+```hcl
 resource "aws_eks_node_group" "default_node_group" {
   # 중략
 
@@ -162,7 +162,7 @@ resource "aws_eks_node_group" "default_node_group" {
 apiVersion: karpenter.sh/v1
 kind: NodePool
 metadata:
-  name: { { .Values.nodePool.name } }
+  name: {{ .Values.nodePool.name }}
 spec:
   template:
     # 중략
@@ -180,7 +180,7 @@ Cilium을 이용해서 kube-proxy를 대체하고 있기 때문에 EKS의 kube-p
 
 나는 terraform으로 관리하고 있었기 때문에 eks addon에서 kube-proxy만 제거했다.
 
-```
+```hcl
 resource "aws_eks_addon" "kube_proxy" {
   cluster_name  = aws_eks_cluster.main.name
   addon_name    = "kube-proxy"
@@ -194,7 +194,7 @@ resource "aws_eks_addon" "kube_proxy" {
 
 ![installed-cilium](/images/posts/contents/install-cilium-eks/installed-cilium.png)
 
-AWS VPC CNI의 DaemonSet이 aws-node pod와 Cilium CNI의 DaemonSet이 Cilium pod가 동시에 실행되서 정상적으로 동작중인 것을 볼 수 있다.
+AWS VPC CNI의 DaemonSet이 aws-node pod와 Cilium CNI의 DaemonSet이 Cilium pod가 동시에 실행돼서 정상적으로 동작 중인 것을 볼 수 있다.
 
 ![cilium-status](/images/posts/contents/install-cilium-eks/cilium-status.png)
 
@@ -202,8 +202,8 @@ Cilium pod에 접속해서 cilium status 명령어를 실행해보면 AWS CNI와
 
 #### Hubble monitor
 
-hubble UI를 통해서 k8s의 namespace별 network를 볼 수 있다.
+Hubble UI를 통해서 k8s의 namespace별 network를 볼 수 있다.
 
 ![hubble-ui](/images/posts/contents/install-cilium-eks/hubble-ui.png)
 
-hubble ui를 보면 어떤 components들 간에 네트워크 통신을 하고 있는지 ingress, egress, ip, port, identity까지 확인할 수 있다.
+Hubble UI를 보면 어떤 components들 간에 네트워크 통신을 하고 있는지 ingress, egress, ip, port, identity까지 확인할 수 있다.
