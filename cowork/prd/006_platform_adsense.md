@@ -8,6 +8,7 @@ created: 2026-12-06
 updated: 2026-12-23
 related: [PRD-001, PRD-005]
 changelog:
+  - 2026-12-23 광고 자리 요소를 `aside`에서 `section aria-label="광고"`(region)로 정정(디자인 40번, PR #114): main 안의 aside가 axe `landmark-complementary-is-top-level`에 걸릴 수 있음. 3.1·4.1·8.2의 표기와 E2E 선택자를 `section[aria-label="광고"]`로
   - 2026-12-23 콘솔 설정 완료 반영(W3 자동 광고 끔, W4 유럽 규정 메시지 "게시됨", 작성자 확인). PR-AD1 머지(#108). **작성자 결정(2026-12-23): PR-AD2·노출 스위치·`/privacy` 유럽 문장을 한 PR로 합쳐 바로 내보낸다.** PR-AD2 = `AdSlot` + `deploy.yaml`의 `NEXT_PUBLIC_ADS_LIVE=1` + `/privacy` 유럽 동의 문장·시행일, **머지 = 광고 노출**. 3.2·5.1에 되돌리는 법(`ads.enabled: false` 한 줄 PR)과 "라이브 CLS는 CI에서 안 잡히고 AD-3 배포 후 측정"을 적음. (노출 분리안은 쓰지 않음) 9.2 유럽 동의 문장 지침을 "켬 확인"으로 고침
   - 2026-12-21 작성자 결정 반영: 광고 계속 진행(S1), 디자인 40번 확정·PR-AD1 착수(P1~P5), `/privacy` 문의처는 GitHub 링크만(S2), 광고 라벨 `광고` 사용 가능(S3, 한국어 정책 페이지 근거, PR-AD3에서 재확인). 9.2를 최종 문안으로 확정하고 GoatCounter 문장을 안내 페이지(2025-06-08) 근거 범위로 고침. 시행일·콘솔 동의 메시지 문장만 남음
   - 2026-12-14 qa 질문 4건에 답해 4.1(광고 켜는 기준 `NEXT_PUBLIC_ADS_LIVE`, 확인 방법, `check:output` 변경)을 추가하고 8.2 끄기 줄을 정정
@@ -63,8 +64,8 @@ changelog:
 | --- | --- |
 | 위치 | 글 상세에서 본문(`PostContent`) 끝 → **광고** → 태그 → 저자 박스 → 이전/다음 글 → 관련 글 → 댓글 |
 | 단위 | AdSense 반응형 디스플레이 광고 1개 **`post-bottom`**(작성자 2026-12-06 생성): `data-ad-client="ca-pub-2657417531473772"`, `data-ad-slot="4759556285"`, `data-ad-format="auto"`, `data-full-width-responsive="true"`. 값은 `content/site.yaml`의 `ads` 항목에 둔다(두 값 모두 페이지 HTML에 공개되는 값이라 비밀 아님). **콘솔이 준 코드를 그대로 `<head>`에 붙이지 않는다**: 스크립트는 3.2대로 광고 자리에 가까워질 때 불러오고, `<ins>`와 `push({})`는 `AdSlot` 컴포넌트가 만든다 |
-| 표시 | 프레임 바깥 위에 작은 라벨 `광고`(mono 12px, mute, `aria-hidden`, 이름은 `aside aria-label="광고"`가 맡음). 프레임(`--line` 테두리, `--surface` 배경) 안에는 사이트 링크·버튼이 없고 `#tag` 행과 48px 떨어진다. 모바일(<640px)은 코드 블록처럼 화면 끝까지. 라벨 문구 `광고`는 **정책상 사용 가능**(S3 닫힘 2026-12-21: AdSense 광고 게재위치 정책 한국어 페이지 `support.google.com/adsense/answer/1346295?hl=ko`에 "게시자는 Google 광고에 '광고' 또는 '스폰서 링크'라는 문구만 표시할 수 있습니다"라고 적혀 있다. 근거의 한계: 그 한국어 페이지에는 AI 번역 안내가 있고, 영문 정책("Advertisements"/"Sponsored Links")에는 다른 언어를 명시한 곳이 없다. **PR-AD3에서 정책 원문을 한 번 더 확인**한다). 모양은 [디자인 40번](../design/40-ad-slot-privacy-design.md) |
-| 높이 예약 | 프레임 안쪽 **`280px`**(모바일·데스크톱 같은 값, 디자인 40번 제안을 채택, CSS 변수 `--ad-h` 한 곳). `aside`·프레임·높이는 **서버 렌더 HTML에 이미 있어야 하고** 스크립트와 `push({})`만 지연 로드한다. 광고가 더 크면 아래로 자란다. 값은 PR-AD3 라이브 측정으로 조정한다 |
+| 표시 | 프레임 바깥 위에 작은 라벨 `광고`(mono 12px, mute, `aria-hidden`, 이름은 `section aria-label="광고"`(region)가 맡음). 프레임(`--line` 테두리, `--surface` 배경) 안에는 사이트 링크·버튼이 없고 `#tag` 행과 48px 떨어진다. 모바일(<640px)은 코드 블록처럼 화면 끝까지. 라벨 문구 `광고`는 **정책상 사용 가능**(S3 닫힘 2026-12-21: AdSense 광고 게재위치 정책 한국어 페이지 `support.google.com/adsense/answer/1346295?hl=ko`에 "게시자는 Google 광고에 '광고' 또는 '스폰서 링크'라는 문구만 표시할 수 있습니다"라고 적혀 있다. 근거의 한계: 그 한국어 페이지에는 AI 번역 안내가 있고, 영문 정책("Advertisements"/"Sponsored Links")에는 다른 언어를 명시한 곳이 없다. **PR-AD3에서 정책 원문을 한 번 더 확인**한다). 모양은 [디자인 40번](../design/40-ad-slot-privacy-design.md) |
+| 높이 예약 | 프레임 안쪽 **`280px`**(모바일·데스크톱 같은 값, 디자인 40번 제안을 채택, CSS 변수 `--ad-h` 한 곳). `section`·프레임·높이는 **서버 렌더 HTML에 이미 있어야 하고** 스크립트와 `push({})`만 지연 로드한다. 광고가 더 크면 아래로 자란다. 값은 PR-AD3 라이브 측정으로 조정한다 |
 | unfilled | `data-ad-status="unfilled"`가 되면 **프레임이 화면 아래(`top > innerHeight`)에 있을 때만 접는다**(`hidden`). 보고 있거나 지나쳤으면 접지 않고 프레임에 `표시할 광고가 없습니다`만 둔다(`ad-slot--empty`). 접으면 아래가 끌려 올라와 CLS로 잡히기 때문 |
 | 제외 | 홈, About, `resume.pdf`(인쇄 스타일에서도 숨김), 태그·시리즈 페이지, 404, draft 글. 글 frontmatter `ads: false`(A3)나 `ads.enabled: false`면 라벨·프레임을 **통째로 렌더하지 않는다**(자리 표시도 없음) |
 | 테마 | 다크/라이트 어느 쪽이든 광고 자리 배경은 사이트 토큰. 광고 내용 색은 통제하지 않는다 |
@@ -122,11 +123,11 @@ changelog:
 
 | 조건 | 기본 빌드(변수 없음) | 라이브 빌드(`NEXT_PUBLIC_ADS_LIVE=1`) |
 | --- | --- | --- |
-| 공개 글 상세(`ads !== false`, `ads.enabled`) | `aside[aria-label="광고"]` 1개, 안은 `ad-slot--dev` 점선 자리 표시. `ins`·스크립트 없음 | `aside[aria-label="광고"]` 1개 + `ins.adsbygoogle` 1개, 스크립트는 지연 로드 |
-| 그 밖의 모든 페이지, `ads: false` 글, draft | `aside` 0개 | `aside` 0개 |
+| 공개 글 상세(`ads !== false`, `ads.enabled`) | `section[aria-label="광고"]` 1개, 안은 `ad-slot--dev` 점선 자리 표시. `ins`·스크립트 없음 | `section[aria-label="광고"]` 1개 + `ins.adsbygoogle` 1개, 스크립트는 지연 로드 |
+| 그 밖의 모든 페이지, `ads: false` 글, draft | `section` 0개 | `section` 0개 |
 | `adsbygoogle.js` 요청 | 0 | 자리에 가까워질 때 1회 |
 
-**AD-1:** 위 표의 `aside[aria-label="광고"]` 개수를 센다. **개발 환경 점선 자리 표시도 "광고 자리 1개"로 센다**(기본 빌드에서 공개 글 1개, 그 밖 0개). 라이브 빌드에서는 `ins.adsbygoogle` 개수도 같이 센다. 인쇄는 `page.emulateMedia({ media: "print" })`에서 `aside`가 보이지 않는지(`display: none`)로 본다.
+**AD-1:** 위 표의 `section[aria-label="광고"]` 개수를 센다. **개발 환경 점선 자리 표시도 "광고 자리 1개"로 센다**(기본 빌드에서 공개 글 1개, 그 밖 0개). 라이브 빌드에서는 `ins.adsbygoogle` 개수도 같이 센다. 인쇄는 `page.emulateMedia({ media: "print" })`에서 `section`가 보이지 않는지(`display: none`)로 본다.
 
 **AD-2:** 라이브 빌드를 Playwright로 열고 `adsbygoogle.js` 요청을 `route`로 모의한다. ① 첫 화면 로드와 네트워크 안정 뒤 요청 0 ② 자리 위쪽이 뷰포트 아래 **1 화면 높이 안**에 들어오게 스크롤하면 요청 1 ③ 더 스크롤해도 총 1회. 경계는 오차를 두고 본다(자리가 1 화면보다 확실히 멀면 0, 반 화면 안이면 1). 라이브 빌드는 기본 `out/`과 달라서 **별도 산출물이 필요하다**. CI 정규 단계에 한 번 더 빌드를 넣을지는 개발이 빌드 시간(5.2 ≤ 3분)과 비교해 정한다. 넣지 않으면 PR마다 qa가 라이브 변수로 빌드해 확인하고 결과를 PR에 기록한다.
 
@@ -221,10 +222,10 @@ ads: false        # 이 글에서 광고 숨김. 없으면 true
 
 | 항목 | 기준 |
 | --- | --- |
-| 렌더 | `<aside aria-label="광고">` 안에 라벨 `광고` + `<ins class="adsbygoogle" style="display:block" data-ad-client data-ad-slot data-ad-format="auto" data-full-width-responsive="true">` |
+| 렌더 | `<section aria-label="광고">` 안에 라벨 `광고` + `<ins class="adsbygoogle" style="display:block" data-ad-client data-ad-slot data-ad-format="auto" data-full-width-responsive="true">` |
 | 스크립트 | `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=<client>`를 `crossorigin="anonymous"`로, **자리가 뷰포트 아래 1 화면 높이 안에 들어올 때** 한 번만 삽입. 삽입 뒤 `(window.adsbygoogle = window.adsbygoogle || []).push({})` |
 | 높이 | 디자인 A-D1의 최소 높이를 CSS로 예약. `data-ad-status="unfilled"`면 자리를 접는다(화면 밖일 때만 접히도록 3.1) |
-| 끄기 | `site.ads.enabled === false`, 글 `ads === false`, draft면 `aside`를 렌더하지 않는다. **`NEXT_PUBLIC_ADS_LIVE=1`이 아닌 빌드(로컬·CI·미리보기)**에서는 `ins`·스크립트 없이 같은 크기의 점선 자리 표시만(4.1) |
+| 끄기 | `site.ads.enabled === false`, 글 `ads === false`, draft면 `section`를 렌더하지 않는다. **`NEXT_PUBLIC_ADS_LIVE=1`이 아닌 빌드(로컬·CI·미리보기)**에서는 `ins`·스크립트 없이 같은 크기의 점선 자리 표시만(4.1) |
 | 인쇄 | `@media print`에서 숨김 |
 | 쓰지 않는 것 | 콘솔 코드의 `<head>` 즉시 로드, AMP(`amp-ad`) 코드 |
 
