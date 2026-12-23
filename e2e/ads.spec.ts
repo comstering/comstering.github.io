@@ -1,5 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { getAdsMode, shouldRenderAd } from "../src/lib/ads";
+import fs from "node:fs";
+import path from "node:path";
+import { parse } from "yaml";
 import { adExpected, anyAdPost } from "./ads-config";
 
 // PRD-006 AD-1·AD-5(기본 빌드), 디자인 40번 A-D1: 광고 자리. 기본 빌드(NEXT_PUBLIC_ADS_LIVE 없음)는 점선 자리 표시만 그린다.
@@ -124,4 +127,16 @@ test("글마다 광고 자리 수가 설정과 같다: site.yaml ads.enabled·�
     await page.goto(`/posts/${id}`);
     await expect(page.locator('aside[aria-label="광고"]'), id).toHaveCount(adExpected(id) ? 1 : 0);
   }
+});
+
+// 배포 변수는 job env 한 곳(Build·check:output이 같이 읽음)에만 있다. 단계마다 따로 두면 "광고만 끄기"가 어긋나 배포가 막힌다(PR-AD2 리뷰 R2-1)
+test("deploy.yaml: NEXT_PUBLIC_ADS_LIVE는 build job env 한 곳에만 있고 값은 0 또는 1, ci.yaml에는 없다", () => {
+  const read = (name: string) => parse(fs.readFileSync(path.resolve(".github", "workflows", name), "utf8"));
+  const deploy = read("deploy.yaml");
+  expect(["0", "1"]).toContain(String(deploy.jobs.build.env.NEXT_PUBLIC_ADS_LIVE));
+  for (const step of deploy.jobs.build.steps as { name?: string; env?: Record<string, string> }[]) {
+    expect(step.env?.NEXT_PUBLIC_ADS_LIVE, step.name).toBeUndefined();
+  }
+  expect(JSON.stringify(read("ci.yaml"))).not.toContain("NEXT_PUBLIC_ADS_LIVE=");
+  expect(JSON.stringify(read("ci.yaml").jobs)).not.toMatch(/"NEXT_PUBLIC_ADS_LIVE"\s*:/);
 });
