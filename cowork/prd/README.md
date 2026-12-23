@@ -19,7 +19,7 @@ comstering.github.io를 발전시키기 위한 기획서를 모아 두는 곳이
 | 영역 | 상태 |
 | --- | --- |
 | PRD-005 Phase 3 | **개발 완료**(PR-29 #85, PR-26 #86, PR-27 #88, PR-28 #94, PR-30 #98). 요약은 [archive/phase-3_summary.md](./archive/phase-3_summary.md). 한글 별칭은 12-21 확정(W6 ✅). 작성자 대기 W15(G3-6)가 끝나면 `done`·원문 삭제 |
-| PRD-006 AdSense | approved. **PR-AD1 `/privacy` 머지(#108).** 콘솔 자동 광고 끄기·유럽 규정 메시지 완료(12-23). 다음: `/privacy` 유럽 동의 문장 PR(dev) → PR-AD2(코드) → **PR-AD2b(노출 켜기, 작성자 확인 S4)** → PR-AD3. PRD-006 5.1 |
+| PRD-006 AdSense | approved. **PR-AD1 `/privacy` 머지(#108).** 콘솔 자동 광고 끄기·유럽 규정 메시지 완료(12-23). **다음 PR-AD2 한 개**(AdSlot + 노출 스위치 + `/privacy` 유럽 문장·시행일, 작성자 결정 12-23, 머지 = 광고 노출) → PR-AD3(라이브 측정). PRD-006 5.1
 
 ### 작성자 확인 대기 (2026-12-23 갱신)
 
@@ -30,7 +30,7 @@ comstering.github.io를 발전시키기 위한 기획서를 모아 두는 곳이
 | W1 | ✅ 2026-12-21 **PRD-006 광고 계속 진행(S1).** 순서 AD1 → AD2 → AD3, 디자인 40번(P1~P5) 확정 | AD1 착수 | PRD-006 5.1 |
 | W2 | ✅ 2026-12-21 **`/privacy` 문의처는 GitHub 링크만(S2).** 문안은 9.2 최종본. 작성자는 PR-AD1 리뷰 때 읽고 머지. 5번 호스팅 문장(GitHub Pages 접속 기록)은 GitHub 정책 원문 대조를 못 했다 | PR-AD1 머지 | PRD-006 9.2 |
 | W3 | ✅ 2026-12-23 **AdSense 콘솔: 자동 광고 끄기** → 사이트에 적용(작성자, 12-23 전 완료) | 닫음 | PRD-006 3.5 |
-| W4 | ✅ 2026-12-23 **AdSense 콘솔: 유럽 규정(Google 동의) 메시지 켜기** — "게시됨" 확인. `/privacy` 유럽 동의 문장은 한 줄 PR로 반영 중(dev). Google 정책 최신 내용 확인은 PR-AD2b 머지 전 권장 | 닫음(정책 확인만 권장) | PRD-006 3.3(A4) |
+| W4 | ✅ 2026-12-23 **AdSense 콘솔: 유럽 규정(Google 동의) 메시지 켜기** — "게시됨" 확인. `/privacy` 유럽 동의 문장은 PR-AD2에 함께 넣는다. Google 정책 최신 내용 확인은 PR-AD2 머지 전 권장 | 닫음(정책 확인만 권장) | PRD-006 3.3(A4) |
 | W4b | ✅ 2026-12-21 **광고 라벨 `광고` 사용 가능(S3).** 한국어 정책 페이지(`support.google.com/adsense/answer/1346295?hl=ko`)에 "'광고' 또는 '스폰서 링크'만 표시"로 적혀 있다(AI 번역 안내가 있고 영문엔 다른 언어 명시 없음). PR-AD3에서 원문 재확인 | PR-AD3 | PRD-006 3.1 |
 | W5 | GoatCounter 대시보드에서 평균 체류 시간·두 번째 페이지 조회율 지표가 있는지 확인(없으면 대체 지표를 AD3에서 정함) | PR-AD3 | PRD-006 3.4 |
 | W6 | ✅ 2026-12-21 **한글 별칭 초안 확정**(`content/tags.yaml` 현재 내용 그대로) | 닫음 | PRD-005 4.1 |
@@ -43,7 +43,7 @@ comstering.github.io를 발전시키기 위한 기획서를 모아 두는 곳이
 | W13 | branch protection(PR CI 통과 필수) 켤 시점 결정. 추천: **지금**(PR-30이 머지돼 Phase 3 기능이 끝났고 광고는 아직 안 나감) | 개발 STATUS는 "사이트 1차 완성 후" | 개발 STATUS |
 | W14 | SAA 후기 글(#81, 머지됨) 확인 3건: Terraform 발급처 표기(`IBM Professional Certification`)가 의도인지, Credly 배지 이미지의 이름 노출 허용, 준비 과정의 "IAM, VPC, EKS 등" 표현. **답이 기록돼 있지 않아 아직 열린 것으로 둔다** | 라이브 About·글 | 개발 STATUS 세션 기록(2026-12-06) |
 | W15 | **G3-6**: 배포 후 GoatCounter에서 `/tags/…`·`/series/…` 경로 조회수가 보이는지 확인(이벤트 추가 없음, 다음 분기 KPI 기준치) | **PRD-005 `done`·원문 삭제 조건**(작성자가 나중에 확인, 2026-12-21) | PRD-005 G3-6, 루트 `CONTEXT.md` |
-| W16 | **PRD-006 노출 스위치 분리 확인(S4).** 추천: PR-AD2(코드, 노출 없음) → PR-AD2b(`deploy.yaml`에 `NEXT_PUBLIC_ADS_LIVE=1` 한 줄 = 광고 노출 시작). 합치자고 하면 합친다. 그리고 **AD2b 머지 시점이 곧 광고가 처음 나가는 시점**이다 | PR-AD2 착수 전(합칠지 정함) | PRD-006 5.1 |
+| W16 | ✅ 2026-12-23 **PRD-006 노출 순서(S4).** 작성자: PR-AD2·노출 스위치·`/privacy` 유럽 문장을 한 PR로 합쳐 바로 내보냄. **PR-AD2 머지 = 광고 노출 시작.** 되돌리기는 `content/site.yaml` `ads.enabled: false` 한 줄 PR. 라이브 CLS는 노출 뒤 AD-3으로만 확인 | 닫음 | PRD-006 3.2·5.1 |
 
 ### 보관 (archive)
 
