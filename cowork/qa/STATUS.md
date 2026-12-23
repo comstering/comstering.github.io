@@ -13,7 +13,7 @@
 | PRD-006 AdSense | AD-1~AD-5 | 계획(AD-4 2026-12-21, AD-1·AD-2·AD-5와 S-1~S-5 2026-12-23, 선택자 `[aria-label="광고"]`) | [03](./03-plan-adsense.md) | 2026-12-23 |
 | PR-AD1 `/privacy` (`5131c42`, 검수 게이트) | PRD-006 AD-4 | approve. 뒤에 리눅스 CI CLS 0.112로 수정분이 생김(07) | [06](./06-ad1-privacy.md) | 2026-12-21 |
 | PR-AD1 수정분 `/privacy` 글꼴 optional (`daaca93`, 사후 확인) | AD-4 CLS, 디자인 Q26 | 조건부 통과. 리눅스 CI CLS 0.000, 작성자가 예외 허용(2026-12-22) | [07](./07-ad1-font-optional.md) | 2026-12-22 |
-| PR-AD2 `AdSlot` + 노출 스위치 + `/privacy` 유럽 문장 (`54611eb` → `aced35d`, 검수 게이트) | PRD-006 AD-1·AD-2·AD-5, S-1~S-5 | `54611eb` 수정 필요 → `aced35d` approve → `3e9ca41`(section) 제품 통과·QA-9 테스트 수정 필요(PR #116 CI 실패). 라이브 CLS는 QA 모의가 유일한 사전 근거 | [08](./08-ad2-adslot.md) | 2026-12-23 |
+| PR-AD2 `AdSlot` + 노출 스위치 + `/privacy` 유럽 문장 (`54611eb` → `aced35d`, 검수 게이트) | PRD-006 AD-1·AD-2·AD-5, S-1~S-5 | `54611eb` 수정 필요 → `aced35d` approve → `3e9ca41`(section) 제품 통과·QA-9 → `d7a8183`(테스트) approve, 리눅스 CI 확인 대기. 라이브 CLS는 QA 모의가 유일한 사전 근거 | [08](./08-ad2-adslot.md) | 2026-12-23 |
 
 ## 열린 버그
 
@@ -52,6 +52,7 @@
 
 | 날짜 | 내용 |
 | --- | --- |
+| 2026-12-23 | 08 라운드 4(`d7a8183`, 테스트만): approve, QA-9 닫음. |
 | 2026-12-23 | 08 라운드 3(`3e9ca41`, aside→section): 랜드마크·선택자 재확인, QA-8 닫음, QA-9(테스트) 보고. |
 | 2026-12-23 | 08(PR-AD2 검수 게이트: `54611eb` 수정 필요 QA-6·QA-7, `aced35d` approve, 제안 QA-8). 03에 AD-1·AD-2·AD-5와 범위 변경 S-1~S-5, 선택자 변경 반영. |
 | 2026-12-22 | 07(PR-AD1 수정분 `daaca93` 사후 확인, 조건부 통과). 리눅스 CI `/privacy` CLS 0.112 → 0.000, 작성자가 글꼴 optional 예외 허용·preload 없음 결정으로 QA-5 닫음. CSS 커밋이 QA 승인 전에 push된 건은 dev가 밝힘. |
