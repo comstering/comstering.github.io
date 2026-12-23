@@ -6,7 +6,7 @@ import { adExpected, anyAdPost } from "./ads-config";
 const AD_POST = anyAdPost();
 const POST = `/posts/${AD_POST ?? "karpenter"}`;
 const SCRIPT = "**/pagead2.googlesyndication.com/pagead/js/adsbygoogle.js**";
-const ASIDE = 'aside[aria-label="광고"]';
+const ASIDE = 'section[aria-label="광고"]';
 
 // 광고 스크립트 요청 URL을 모으고 실제 광고 대신 아무것도 하지 않는 스크립트로 응답한다
 const mockAdScript = async (page: Page) => {
@@ -21,11 +21,11 @@ const mockAdScript = async (page: Page) => {
 // 광고 자리의 위쪽이 뷰포트 위쪽에서 `ratio` 화면 높이만큼 아래에 오도록 스크롤한다(ratio 1.5 = 접힌 화면 아래 반 화면)
 const scrollAsideTo = (page: Page, ratio: number) =>
   page.evaluate((r) => {
-    const top = document.querySelector('aside[aria-label="광고"]')!.getBoundingClientRect().top + scrollY;
+    const top = document.querySelector('section[aria-label="광고"]')!.getBoundingClientRect().top + scrollY;
     window.scrollTo(0, top - innerHeight * r);
   }, ratio);
 
-test("AD-1 라이브: 공개 글 상세에 aside 1개와 ins.adsbygoogle 1개, 그 밖의 페이지에는 둘 다 0", async ({ page }) => {
+test("AD-1 라이브: 공개 글 상세에 광고 자리(section) 1개와 ins.adsbygoogle 1개, 그 밖의 페이지에는 둘 다 0", async ({ page }) => {
   test.skip(!AD_POST, "광고가 모두 꺼져 있다(content/site.yaml ads.enabled: false 또는 모든 글 ads: false)");
   await page.goto(POST);
   await expect(page.locator(ASIDE)).toHaveCount(1);
@@ -145,7 +145,7 @@ test("글마다 광고 자리·ins 수가 설정과 같다(라이브): 켬이면
   for (const id of ids) {
     await page.goto(`/posts/${id}`);
     const n = adExpected(id) ? 1 : 0;
-    await expect(page.locator('aside[aria-label="광고"]'), id).toHaveCount(n);
+    await expect(page.locator('section[aria-label="광고"]'), id).toHaveCount(n);
     await expect(page.locator("ins.adsbygoogle"), id).toHaveCount(n);
   }
 });

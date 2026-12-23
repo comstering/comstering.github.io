@@ -200,7 +200,7 @@ checkXml("sitemap.xml", (xml) => {
 
 // 3) 광고(PRD-006 4.1). 모드는 빌드와 같은 환경 변수 NEXT_PUBLIC_ADS_LIVE로 정한다(`1` live, `0` off, 없음 dev).
 //    컴포넌트 JS 청크에는 광고 로더 코드(adsbygoogle 문자열)가 들어 있어도 되므로 "문자열 0건"이 아니라 HTML을 본다:
-//    - 광고 자리(`aside[aria-label="광고"]`)는 off 모드에 0개, 그 밖에는 `ads: false`가 아닌 공개 글 상세에만 1개
+//    - 광고 자리(`section[aria-label="광고"]`)는 off 모드에 0개, 그 밖에는 `ads: false`가 아닌 공개 글 상세에만 1개
 //    - `<ins class="adsbygoogle">`는 live 모드의 그 글에만 1개, dev·off에는 0개(dev 자리는 `ad-slot--dev` 점선 자리)
 //    - 어느 HTML에도 `adsbygoogle.js` <script> 태그가 직접 들어 있지 않다(첫 로드 요청 0, 스크립트는 지연 로드)
 const walk = (dir) =>
@@ -228,9 +228,9 @@ for (const file of walk(OUT)) {
   const postId = /^posts\/([^/]+)\.html$/.exec(rel)?.[1];
   const wantAside = adsMode !== "off" && adsEnabled && postId !== undefined && !adsOffPosts.has(postId) ? 1 : 0;
   const wantIns = adsMode === "live" ? wantAside : 0;
-  const asides = countIn(html, /<aside class="ad-slot[^"]*" aria-label="광고"/g);
+  const slots = countIn(html, /<section class="ad-slot[^"]*" aria-label="광고"/g);
   const inses = countIn(html, /<ins class="adsbygoogle"/g);
-  if (asides !== wantAside) fail(`${rel}: 광고 자리 ${asides}개(${adsMode} 빌드는 ${wantAside}개여야 합니다)`);
+  if (slots !== wantAside) fail(`${rel}: 광고 자리 ${slots}개(${adsMode} 빌드는 ${wantAside}개여야 합니다)`);
   if (inses !== wantIns) fail(`${rel}: <ins class="adsbygoogle"> ${inses}개(${adsMode} 빌드는 ${wantIns}개여야 합니다)`);
   if (adsMode === "dev" && wantAside === 1 && !html.includes("ad-slot--dev")) {
     fail(`${rel}: dev 빌드의 광고 자리는 점선 자리(ad-slot--dev)여야 합니다`);

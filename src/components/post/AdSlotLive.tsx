@@ -17,22 +17,22 @@ interface AdSlotLiveProps {
 // 라이브 빌드의 광고 자리. 프레임·높이·`ins`는 서버 렌더 HTML에 있고, 이 컴포넌트는 스크립트를 자리가 가까워질 때 한 번만 불러
 // `push({})`하고 unfilled를 처리한다(PRD-006 3.1·3.2). 첫 화면에서는 광고 스크립트를 요청하지 않는다.
 export const AdSlotLive = ({ client, slot }: AdSlotLiveProps) => {
-  const asideRef = useRef<HTMLElement>(null);
+  const slotRef = useRef<HTMLElement>(null);
   const insRef = useRef<HTMLModElement>(null);
   const noteRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
-    const aside = asideRef.current;
+    const slot = slotRef.current;
     const ins = insRef.current;
-    if (!aside || !ins) return;
+    if (!slot || !ins) return;
 
     // unfilled(또는 스크립트 로드 실패): 접으면 아래가 끌려 올라와 CLS가 되므로 화면 아래에 있을 때만 접고,
     // 보고 있거나 지나쳤으면 안내만 둔다
     const collapse = () => {
-      if (aside.getBoundingClientRect().top > window.innerHeight) {
-        aside.hidden = true;
+      if (slot.getBoundingClientRect().top > window.innerHeight) {
+        slot.hidden = true;
       } else {
-        aside.classList.add("ad-slot--empty");
+        slot.classList.add("ad-slot--empty");
         ins.style.display = "none";
         if (noteRef.current) noteRef.current.textContent = ADS_EMPTY_NOTE;
       }
@@ -75,7 +75,7 @@ export const AdSlotLive = ({ client, slot }: AdSlotLiveProps) => {
       },
       { rootMargin: ADS_LOAD_MARGIN },
     );
-    intersections.observe(aside);
+    intersections.observe(slot);
 
     return () => {
       mutations.disconnect();
@@ -84,7 +84,7 @@ export const AdSlotLive = ({ client, slot }: AdSlotLiveProps) => {
   }, [client]);
 
   return (
-    <aside ref={asideRef} className="ad-slot" aria-label="광고">
+    <section ref={slotRef} className="ad-slot" aria-label="광고">
       <p className="ad-slot__label" aria-hidden="true">
         광고
       </p>
@@ -100,6 +100,6 @@ export const AdSlotLive = ({ client, slot }: AdSlotLiveProps) => {
         />
         <p ref={noteRef} className="ad-slot__note" />
       </div>
-    </aside>
+    </section>
   );
 };

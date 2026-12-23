@@ -35,40 +35,40 @@ test.describe("광고 규칙 (순수 함수)", () => {
 test("AD-1 공개 글 상세에 광고 자리가 1개이고 본문 끝 → 광고 → 태그 순서다", async ({ page }) => {
   test.skip(!AD_POST, "광고가 모두 꺼져 있다(content/site.yaml ads.enabled: false 또는 모든 글 ads: false)");
   await page.goto(POST);
-  const slots = page.locator('aside[aria-label="광고"]');
+  const slots = page.locator('section[aria-label="광고"]');
   await expect(slots).toHaveCount(1);
   // footer의 첫 항목(태그 목록 앞)
   const order = await page.locator("article > footer").evaluate((footer) =>
     [...footer.children].slice(0, 2).map((el) => el.tagName),
   );
-  expect(order).toEqual(["ASIDE", "UL"]);
-  const [aside, tags, content] = await Promise.all([
+  expect(order).toEqual(["SECTION", "UL"]);
+  const [slot, tags, content] = await Promise.all([
     slots.boundingBox(),
     page.locator("article > footer ul").first().boundingBox(),
     page.locator(".prose").first().boundingBox(),
   ]);
-  expect(aside!.y).toBeGreaterThan(content!.y + content!.height - 1);
-  expect(tags!.y).toBeGreaterThan(aside!.y + aside!.height);
+  expect(slot!.y).toBeGreaterThan(content!.y + content!.height - 1);
+  expect(tags!.y).toBeGreaterThan(slot!.y + slot!.height);
   // 프레임과 #tag 행은 48px 떨어진다(디자인 40번)
-  expect(Math.round(tags!.y - (aside!.y + aside!.height))).toBe(48);
+  expect(Math.round(tags!.y - (slot!.y + slot!.height))).toBe(48);
 });
 
 test("개발 빌드의 자리: 점선 프레임, 안내 문구, 280px 예약, ins·스크립트 없음", async ({ page }) => {
   test.skip(!AD_POST, "광고가 모두 꺼져 있다(content/site.yaml ads.enabled: false 또는 모든 글 ads: false)");
   await page.goto(POST);
-  const aside = page.locator('aside[aria-label="광고"]');
-  await expect(aside).toHaveClass(/ad-slot--dev/);
-  await expect(aside.locator("ins")).toHaveCount(0);
-  await expect(aside.locator(".ad-slot__note")).toHaveText("광고 자리 · 개발 환경에서는 광고를 불러오지 않습니다");
-  // 라벨 `광고`는 장식(aria-hidden), 이름은 aside가 맡는다
-  await expect(aside.locator(".ad-slot__label")).toHaveAttribute("aria-hidden", "true");
-  await expect(aside.locator(".ad-slot__label")).toHaveText("광고");
-  const box = aside.locator(".ad-slot__box");
+  const slot = page.locator('section[aria-label="광고"]');
+  await expect(slot).toHaveClass(/ad-slot--dev/);
+  await expect(slot.locator("ins")).toHaveCount(0);
+  await expect(slot.locator(".ad-slot__note")).toHaveText("광고 자리 · 개발 환경에서는 광고를 불러오지 않습니다");
+  // 라벨 `광고`는 장식(aria-hidden), 이름은 section이 맡는다
+  await expect(slot.locator(".ad-slot__label")).toHaveAttribute("aria-hidden", "true");
+  await expect(slot.locator(".ad-slot__label")).toHaveText("광고");
+  const box = slot.locator(".ad-slot__box");
   expect(await box.evaluate((el) => getComputedStyle(el).borderTopStyle)).toBe("dashed");
   // 프레임 안쪽 280px + 테두리 2px가 서버 렌더 HTML 때부터 예약돼 있다(CLS 0)
   expect((await box.boundingBox())!.height).toBeGreaterThanOrEqual(282);
   const ssr = await (await page.request.get(POST)).text();
-  expect(ssr).toContain('<aside class="ad-slot ad-slot--dev" aria-label="광고">');
+  expect(ssr).toContain('<section class="ad-slot ad-slot--dev" aria-label="광고">');
   expect(ssr).not.toContain('<ins class="adsbygoogle"');
   expect(ssr).not.toMatch(/<script[^>]+adsbygoogle\.js/);
 });
@@ -92,13 +92,13 @@ test("인쇄에서는 숨겨진다", async ({ page }) => {
   test.skip(!AD_POST, "광고가 모두 꺼져 있다(content/site.yaml ads.enabled: false 또는 모든 글 ads: false)");
   await page.goto(POST);
   await page.emulateMedia({ media: "print" });
-  await expect(page.locator('aside[aria-label="광고"]')).toBeHidden();
+  await expect(page.locator('section[aria-label="광고"]')).toBeHidden();
 });
 
 test("AD-1 홈·About·태그·시리즈·privacy·404에는 광고 자리가 없다", async ({ page }) => {
   for (const route of OTHER_PAGES) {
     await page.goto(route);
-    await expect(page.locator('aside[aria-label="광고"]'), route).toHaveCount(0);
+    await expect(page.locator('section[aria-label="광고"]'), route).toHaveCount(0);
     await expect(page.locator(".ad-slot"), route).toHaveCount(0);
   }
 });
@@ -125,7 +125,7 @@ test("글마다 광고 자리 수가 설정과 같다: site.yaml ads.enabled·�
   expect(ids.length).toBeGreaterThan(10);
   for (const id of ids) {
     await page.goto(`/posts/${id}`);
-    await expect(page.locator('aside[aria-label="광고"]'), id).toHaveCount(adExpected(id) ? 1 : 0);
+    await expect(page.locator('section[aria-label="광고"]'), id).toHaveCount(adExpected(id) ? 1 : 0);
   }
 });
 
