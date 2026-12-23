@@ -86,5 +86,6 @@ node cowork/design/tools/measure-about-first.mjs                # About 첫 화�
 | 2026-12-21 | **Phase 3 종료·보관.** `archive/phase3-summary.md` 작성(38~41번 확정 결정·구현 검토·함정·못 한 것·넘기는 것). 38~41번 원문은 이동하지 않음(번호 인용, 40번 확정 전). 아래 12-14 세 행은 38~41번 작업 기록 |
 | 2026-12-21 | **디자인 40번 확정(작성자).** P1~P5·S2 결정 기록, 라벨 근거(AdSense 한국어 정책 페이지, AI 번역 안내 있음), 문의처 GitHub만, `DESIGN.md` 반영 목록 추가. CONTEXT 4장 "제안"을 확정으로 |
 | 2026-12-22 | 개발 Q26: 40번 부록 A에 추천·대안 비교 → **작성자 허용 확정**(`/privacy` 본문만 `optional`, preload 안 함, CI CLS 0.000). CONTEXT 4장 글꼴 로딩 행에 예외, `DESIGN.md` 최종 문구 확정, 후속(CI 폴백 확인) 다음 작업 |
+| 2026-12-23 | 개발 질문(PR-AD2): 광고 자리 요소를 `aside`에서 **`section aria-label="광고"`**로(axe `landmark-complementary-is-top-level`, PC 목차가 aside가 아닌 것과 같은 이유). 40번 부록 B·마크업 예시·시안 `post.html` 수정 |
 | 2026-11-08 | `.claude/rules` 점검: 링크·참조 이상 없음, 경로 지정 규칙은 Read·Write·Edit 때 불려오고 Bash는 `cat`·`head`만 해당(공식 문서). 작성자 지시로 PRD-001·004의 옛 문구 "씁니다"를 "기록합니다"로 정정(#73) |
 | 2026-11-08 | **Phase 2 종료·보관(작성자 요청).** `archive/phase2-summary.md` 작성, 25·31·32·36번을 `archive/`로 이동하고 안의 링크를 고침, 나머지 13개 번호 삭제(복구는 `archive/README.md`). README·CONTEXT·STATUS 갱신. 기획의 PRD 정리(004 보관, 005 추가, 001·README 갱신)는 기획이 끝낸 작업이라 이 PR에 함께 담음. 개발 STATUS의 25번 링크 경로 1곳 수정 |
