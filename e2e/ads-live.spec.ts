@@ -102,30 +102,56 @@ test("unfilled: 화면 아래에 있으면 접고(hidden), 보고 있으면 접�
   expect(Math.round(after.height)).toBe(Math.round(before.height));
 });
 
-test("광고가 채워져도(280px) 아래 내용이 밀리지 않는다(CLS 0)", async ({ page }) => {
-  test.skip(!AD_POST, "광고가 모두 꺼져 있다(content/site.yaml ads.enabled: false 또는 모든 글 ads: false)");
+// 광고를 채우기 "전후 차이"만 잰다. 페이지 전체 CLS에는 광고와 무관한 기존 이동(글꼴 교체 등, 리눅스 CI에서 글 상세 ~0.03)이 섞인다
+// (PR #116 첫 CI: 전체 CLS 0.0197이었지만 태그 위치는 그대로였고 이동은 채우기 이전의 것이었다). 채운 시각 이후의 이동만 합친다.
+const fillAndMeasure = async (page: Page, adHeight: number) => {
   await mockAdScript(page);
   await page.addInitScript(() => {
-    (window as unknown as { __cls: number }).__cls = 0;
+    const w = window as unknown as { __shifts: { value: number; at: number; nodes: string[] }[] };
+    w.__shifts = [];
     new PerformanceObserver((list) => {
-      for (const entry of list.getEntries() as unknown as { value: number; hadRecentInput: boolean }[]) {
-        if (!entry.hadRecentInput) (window as unknown as { __cls: number }).__cls += entry.value;
+      for (const entry of list.getEntries() as unknown as { value: number; startTime: number; hadRecentInput: boolean; sources?: { node?: Element }[] }[]) {
+        if (entry.hadRecentInput) continue;
+        w.__shifts.push({
+          value: entry.value,
+          at: entry.startTime,
+          nodes: (entry.sources ?? []).map((src) => `${src.node?.nodeName}.${(src.node as HTMLElement | undefined)?.className ?? ""}`.slice(0, 80)),
+        });
       }
     }).observe({ type: "layout-shift", buffered: true });
   });
   await page.goto(POST);
   await scrollAsideTo(page, 0.3);
   await expect.poll(() => page.evaluate(() => window.adsbygoogle?.length)).toBe(1);
+  await page.waitForTimeout(800); // 기존 이동(글꼴 교체 등)이 끝나도록
   const tagsBefore = (await page.locator("article > footer ul").first().boundingBox())!;
-  // 336×280 광고가 채워진 모습을 흉내 낸다(실제 광고는 불러오지 않는다)
-  await page.locator(`${ASIDE} ins`).evaluate((ins) => {
-    ins.innerHTML = '<div style="width:336px;height:280px;margin:auto;background:#888"></div>';
+  const filledAt = await page.evaluate(() => performance.now());
+  // 광고가 채워진 모습을 흉내 낸다(실제 광고는 불러오지 않는다)
+  await page.locator(`${ASIDE} ins`).evaluate((ins, h) => {
+    ins.innerHTML = `<div style="width:336px;height:${h}px;margin:auto;background:#888"></div>`;
     ins.setAttribute("data-ad-status", "filled");
-  });
-  await page.waitForTimeout(300);
+  }, adHeight);
+  await page.waitForTimeout(400);
   const tagsAfter = (await page.locator("article > footer ul").first().boundingBox())!;
-  expect(Math.round(tagsAfter.y)).toBe(Math.round(tagsBefore.y));
-  expect(await page.evaluate(() => (window as unknown as { __cls: number }).__cls)).toBeLessThan(0.01);
+  const shifts = await page.evaluate(
+    (t0) => (window as unknown as { __shifts: { value: number; at: number; nodes: string[] }[] }).__shifts.filter((entry) => entry.at >= t0),
+    filledAt,
+  );
+  return { moved: Math.round(tagsAfter.y - tagsBefore.y), after: shifts.reduce((sum, entry) => sum + entry.value, 0), shifts };
+};
+
+test("광고가 채워져도(280px) 아래 내용이 밀리지 않는다(채운 뒤 CLS 0)", async ({ page }) => {
+  test.skip(!AD_POST, "광고가 모두 꺼져 있다(content/site.yaml ads.enabled: false 또는 모든 글 ads: false)");
+  const { moved, after, shifts } = await fillAndMeasure(page, 280);
+  expect(moved).toBe(0);
+  expect(after, JSON.stringify(shifts)).toBeLessThan(0.001);
+});
+
+test("측정이 유효한지: 280px보다 큰 광고가 채워지면 프레임이 자라 이동이 잡힌다", async ({ page }) => {
+  test.skip(!AD_POST, "광고가 모두 꺼져 있다(content/site.yaml ads.enabled: false 또는 모든 글 ads: false)");
+  const { moved, after } = await fillAndMeasure(page, 600);
+  expect(moved).toBeGreaterThan(0);
+  expect(after).toBeGreaterThan(0);
 });
 
 test("모바일 360px에서 가로 넘침 0, 프레임은 화면 끝까지", async ({ page }) => {
