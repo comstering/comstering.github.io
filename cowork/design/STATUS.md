@@ -2,7 +2,11 @@
 
 _최종 갱신: 2026-12-21 · 디자인 v1.4 확정 · Phase 0~3 종료(보관) · 40번 광고·`/privacy` 디자인 확정(작성자 12-21) · 배경과 규칙은 [CONTEXT.md](./CONTEXT.md)_
 
-## 최신 (2026-12-21, 이어서): 디자인 40번 확정
+## 최신 (2026-12-22): 개발 Q26 — `/privacy` 본문 `font-display: optional` 예외 확정
+
+작성자가 **허용**했다(범위: `/privacy` 본문 `.doc`만, 첫 방문의 두 글꼴 혼합 감수, preload 시도 안 함). 근거: CI(run 50971401053, `daaca93`) `/privacy` CLS 0.112 → 0.000, 성능 98·접근성 100·SEO 100. [40번 부록 A](./40-ad-slot-privacy-design.md)에 결정 기록과 `DESIGN.md` 7장 최종 문구(개발이 반영), `CONTEXT.md` 4장 글꼴 로딩 행에 예외를 추가했다. **다음 작업(후속):** CI에서 `CSS.getPlatformFontsForNode`로 본문이 실제 쓴 폴백 글꼴을 확인하고 전역 `size-adjust` 폴백 보정이 맞는지 검증한다(맞으면 예외를 되돌릴 수 있음).
+
+## 이전 (2026-12-21, 이어서): 디자인 40번 확정
 
 작성자가 [40번](./40-ad-slot-privacy-design.md)을 **확정**했다: 라벨 `광고`(근거: AdSense 한국어 정책 페이지가 `광고`·`스폰서 링크`만 허용. 그 페이지에 AI 번역 안내가 붙어 있다), 시행일 상단, unfilled 문구 `표시할 광고가 없습니다`, 예약 높이 280px, 문안 PRD-006 9.2, **문의처는 GitHub 링크만**. `CONTEXT.md` 4장을 확정으로 바꿨고 `DESIGN.md` 반영 목록은 40번 맨 아래에 적었다(반영은 PRD-006 PR-AD3, 개발). `site/privacy.html` 문안은 기획의 9.2 최종본(PR #107, `6f43d7f`)에 맞췄다(2번 GoatCounter·4번 변경). **다음: PR-AD1·AD2가 올라오면 `out/`으로 대조해 42번.** 38~41번 `archive/` 이동은 그 뒤.
 
@@ -50,7 +54,7 @@ node cowork/design/tools/measure-about-first.mjs                # About 첫 화�
 
 ## 다음 작업 (위에서부터)
 
-0. **PRD-006 구현 대기.** 40번(광고 자리·`/privacy`)은 확정돼 개발(PR-AD1·AD2)에 넘겼다. `DESIGN.md` 반영은 PR-AD3(목록은 40번 맨 아래). PR-AD1·AD2가 올라오면 `out/`으로 40번 시안과 대조해 42번에 적는다.
+0. **(후속) CI 폴백 글꼴 확인·전역 `size-adjust` 검증**(위 최신 절). 0-1. **PRD-006 구현 대기.** 40번(광고 자리·`/privacy`)은 확정돼 개발(PR-AD1·AD2)에 넘겼다. `DESIGN.md` 반영은 PR-AD3(목록은 40번 맨 아래). PR-AD1·AD2가 올라오면 `out/`으로 40번 시안과 대조해 42번에 적는다.
 1. **(보류) 그 밖의 요청을 기다린다.** 요청이 오면 `CONTEXT.md` 4장의 확정 결정을 먼저 확인한다.
 2. 개발이 화면이 바뀌는 PR을 올리면 `yarn build` → `tools/review-impl.mjs` → 실제 Chrome으로 검토한다.
 3. 시안용 `site/og/*.png`(16개, 약 0.7MB)는 대표만 남기고 정리할 수 있다(급하지 않음).
@@ -81,5 +85,6 @@ node cowork/design/tools/measure-about-first.mjs                # About 첫 화�
 | 2026-12-14 | qa의 PR-28 관찰 3건 판단(41번): ① 허용 ② 초성 1자 안내 문구 변경(시안 반영) ③ 모바일 태그 행 `N편`을 이름 줄 오른쪽에(시안 수정, 구현에도 권장) |
 | 2026-12-21 | **Phase 3 종료·보관.** `archive/phase3-summary.md` 작성(38~41번 확정 결정·구현 검토·함정·못 한 것·넘기는 것). 38~41번 원문은 이동하지 않음(번호 인용, 40번 확정 전). 아래 12-14 세 행은 38~41번 작업 기록 |
 | 2026-12-21 | **디자인 40번 확정(작성자).** P1~P5·S2 결정 기록, 라벨 근거(AdSense 한국어 정책 페이지, AI 번역 안내 있음), 문의처 GitHub만, `DESIGN.md` 반영 목록 추가. CONTEXT 4장 "제안"을 확정으로 |
+| 2026-12-22 | 개발 Q26: 40번 부록 A에 추천·대안 비교 → **작성자 허용 확정**(`/privacy` 본문만 `optional`, preload 안 함, CI CLS 0.000). CONTEXT 4장 글꼴 로딩 행에 예외, `DESIGN.md` 최종 문구 확정, 후속(CI 폴백 확인) 다음 작업 |
 | 2026-11-08 | `.claude/rules` 점검: 링크·참조 이상 없음, 경로 지정 규칙은 Read·Write·Edit 때 불려오고 Bash는 `cat`·`head`만 해당(공식 문서). 작성자 지시로 PRD-001·004의 옛 문구 "씁니다"를 "기록합니다"로 정정(#73) |
 | 2026-11-08 | **Phase 2 종료·보관(작성자 요청).** `archive/phase2-summary.md` 작성, 25·31·32·36번을 `archive/`로 이동하고 안의 링크를 고침, 나머지 13개 번호 삭제(복구는 `archive/README.md`). README·CONTEXT·STATUS 갱신. 기획의 PRD 정리(004 보관, 005 추가, 001·README 갱신)는 기획이 끝낸 작업이라 이 PR에 함께 담음. 개발 STATUS의 25번 링크 경로 1곳 수정 |
