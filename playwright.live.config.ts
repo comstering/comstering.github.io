@@ -10,8 +10,11 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
-  reporter: process.env.CI ? [["list"]] : "list",
-  use: { baseURL: `http://localhost:${PORT}` },
+  // 실패하면 CI 아티팩트(e2e-lighthouse-reports)에 리포트와 trace가 남게 한다(PR #116: 어느 요소가 움직였는지 확인하지 못했다)
+  reporter: process.env.CI
+    ? [["list"], ["html", { open: "never", outputFolder: "playwright-report-live" }]]
+    : "list",
+  use: { baseURL: `http://localhost:${PORT}`, trace: "retain-on-failure" },
   projects: [
     { name: "desktop", use: { viewport: { width: 1280, height: 720 } } },
     { name: "mobile", use: { viewport: { width: 360, height: 640 } } },

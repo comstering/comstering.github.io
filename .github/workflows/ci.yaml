@@ -112,6 +112,7 @@ jobs:
           include-hidden-files: true # .lighthouseci는 점으로 시작해서 기본으로는 올라가지 않는다
           path: |
             playwright-report
+            playwright-report-live
             .lighthouseci
             lighthouse-summary.md
           retention-days: 7
