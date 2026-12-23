@@ -17,7 +17,7 @@ jobs:
   quality:
     name: Quality
     runs-on: ubuntu-latest
-    timeout-minutes: 20 # 관측 Lighthouse(페이지당 약 1분 20초 × 6페이지)와 Playwright 의존성 설치(최대 4분)가 겹쳐도 넉넉하게
+    timeout-minutes: 25 # 관측 Lighthouse(페이지당 약 1분 20초 × 8페이지, 실측 약 13분)와 Playwright 의존성 설치(최대 4분), 광고 라이브 빌드·E2E(약 1~2분)가 겹쳐도 넉넉하게
 
     steps:
       - name: Checkout

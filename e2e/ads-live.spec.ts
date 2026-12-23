@@ -1,8 +1,10 @@
 import { expect, test, type Page } from "@playwright/test";
+import { adExpected, anyAdPost } from "./ads-config";
 
 // PRD-006 AD-1(라이브)·AD-2, 디자인 40번: 광고 라이브 빌드(`yarn build:live` → out-live/)의 광고 자리.
 // 실제 광고는 불러오지 않는다: 광고 스크립트 요청은 route로 모의한다. `yarn test:e2e:live`.
-const POST = "/posts/karpenter";
+const AD_POST = anyAdPost();
+const POST = `/posts/${AD_POST ?? "karpenter"}`;
 const SCRIPT = "**/pagead2.googlesyndication.com/pagead/js/adsbygoogle.js**";
 const ASIDE = 'aside[aria-label="광고"]';
 
@@ -24,6 +26,7 @@ const scrollAsideTo = (page: Page, ratio: number) =>
   }, ratio);
 
 test("AD-1 라이브: 공개 글 상세에 aside 1개와 ins.adsbygoogle 1개, 그 밖의 페이지에는 둘 다 0", async ({ page }) => {
+  test.skip(!AD_POST, "광고가 모두 꺼져 있다(content/site.yaml ads.enabled: false 또는 모든 글 ads: false)");
   await page.goto(POST);
   await expect(page.locator(ASIDE)).toHaveCount(1);
   const ins = page.locator(`${ASIDE} ins.adsbygoogle`);
@@ -41,6 +44,7 @@ test("AD-1 라이브: 공개 글 상세에 aside 1개와 ins.adsbygoogle 1개, �
 });
 
 test("AD-2: 첫 화면에서는 광고 스크립트 요청이 0, 자리가 1 화면 안으로 오면 1회, 더 내려도 1회", async ({ page }) => {
+  test.skip(!AD_POST, "광고가 모두 꺼져 있다(content/site.yaml ads.enabled: false 또는 모든 글 ads: false)");
   const urls = await mockAdScript(page);
   const html = await (await page.request.get(POST)).text();
   expect(html).not.toMatch(/<script[^>]+adsbygoogle\.js/);
@@ -74,6 +78,7 @@ test("AD-2: 첫 화면에서는 광고 스크립트 요청이 0, 자리가 1 화
 });
 
 test("unfilled: 화면 아래에 있으면 접고(hidden), 보고 있으면 접지 않고 안내만 둔다", async ({ page }) => {
+  test.skip(!AD_POST, "광고가 모두 꺼져 있다(content/site.yaml ads.enabled: false 또는 모든 글 ads: false)");
   await mockAdScript(page);
 
   // ① 화면 아래(자리가 아직 보이지 않음)에서 unfilled → 접는다
@@ -98,6 +103,7 @@ test("unfilled: 화면 아래에 있으면 접고(hidden), 보고 있으면 접�
 });
 
 test("광고가 채워져도(280px) 아래 내용이 밀리지 않는다(CLS 0)", async ({ page }) => {
+  test.skip(!AD_POST, "광고가 모두 꺼져 있다(content/site.yaml ads.enabled: false 또는 모든 글 ads: false)");
   await mockAdScript(page);
   await page.addInitScript(() => {
     (window as unknown as { __cls: number }).__cls = 0;
@@ -123,10 +129,36 @@ test("광고가 채워져도(280px) 아래 내용이 밀리지 않는다(CLS 0)"
 });
 
 test("모바일 360px에서 가로 넘침 0, 프레임은 화면 끝까지", async ({ page }) => {
+  test.skip(!AD_POST, "광고가 모두 꺼져 있다(content/site.yaml ads.enabled: false 또는 모든 글 ads: false)");
   await page.goto(POST);
   const width = page.viewportSize()!.width;
   const box = (await page.locator(".ad-slot__box").boundingBox())!;
   if (width < 640) expect(Math.round(box.width)).toBe(width);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
+});
+
+test("글마다 광고 자리·ins 수가 설정과 같다(라이브): 켬이면 1·1, 끔이면 0·0", async ({ page, request }) => {
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  const ids = [...sitemap.matchAll(/<loc>https:\/\/comstering\.github\.io\/posts\/([^<]+)<\/loc>/g)].map((m) => m[1]);
+  expect(ids.length).toBeGreaterThan(10);
+  for (const id of ids) {
+    await page.goto(`/posts/${id}`);
+    const n = adExpected(id) ? 1 : 0;
+    await expect(page.locator('aside[aria-label="광고"]'), id).toHaveCount(n);
+    await expect(page.locator("ins.adsbygoogle"), id).toHaveCount(n);
+  }
+});
+
+test("스크립트를 못 받으면(광고 차단 등) 빈 상자를 남기지 않는다: 화면 아래면 접고 보고 있으면 안내", async ({ page }) => {
+  test.skip(!AD_POST, "광고가 모두 꺼져 있다");
+  await page.route(SCRIPT, (route) => route.abort());
+  await page.goto(POST);
+  await scrollAsideTo(page, 1.5); // 1 화면 안(스크립트 요청은 실패)
+  await expect(page.locator(ASIDE)).toBeHidden();
+
+  await page.goto(POST);
+  await scrollAsideTo(page, 0.3);
+  await expect(page.locator(ASIDE)).toHaveClass(/ad-slot--empty/);
+  await expect(page.locator(`${ASIDE} .ad-slot__note`)).toHaveText("표시할 광고가 없습니다");
 });

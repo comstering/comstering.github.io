@@ -26,9 +26,9 @@ export const AdSlotLive = ({ client, slot }: AdSlotLiveProps) => {
     const ins = insRef.current;
     if (!aside || !ins) return;
 
-    // unfilled: 접으면 아래가 끌려 올라와 CLS가 되므로 화면 아래에 있을 때만 접고, 보고 있거나 지나쳤으면 안내만 둔다
-    const onStatus = () => {
-      if (ins.getAttribute("data-ad-status") !== "unfilled") return;
+    // unfilled(또는 스크립트 로드 실패): 접으면 아래가 끌려 올라와 CLS가 되므로 화면 아래에 있을 때만 접고,
+    // 보고 있거나 지나쳤으면 안내만 둔다
+    const collapse = () => {
       if (aside.getBoundingClientRect().top > window.innerHeight) {
         aside.hidden = true;
       } else {
@@ -36,6 +36,9 @@ export const AdSlotLive = ({ client, slot }: AdSlotLiveProps) => {
         ins.style.display = "none";
         if (noteRef.current) noteRef.current.textContent = ADS_EMPTY_NOTE;
       }
+    };
+    const onStatus = () => {
+      if (ins.getAttribute("data-ad-status") === "unfilled") collapse();
     };
     const mutations = new MutationObserver(onStatus);
     mutations.observe(ins, {
@@ -50,6 +53,8 @@ export const AdSlotLive = ({ client, slot }: AdSlotLiveProps) => {
         script.crossOrigin = "anonymous";
         script.src = `${ADS_SCRIPT_URL}?client=${encodeURIComponent(client)}`;
         script.dataset.adsLoader = "";
+        // 광고 차단 등으로 스크립트를 못 받으면 data-ad-status가 오지 않으니 같은 방식으로 빈 칸을 정리한다
+        script.onerror = collapse;
         document.head.append(script);
       }
       if (!ins.dataset.adPushed) {
