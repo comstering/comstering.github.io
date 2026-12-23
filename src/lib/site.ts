@@ -21,6 +21,9 @@ export const AUTHOR = {
 // About 데이터(content/profile.yaml, experience.yaml)를 수정하면 이 날짜도 함께 갱신한다. (sitemap lastModified)
 export const ABOUT_LAST_MODIFIED = "2026-11-08";
 
+// 개인정보처리방침 시행일(PR-AD1 배포일). 문안을 바꾸면 이 날짜를 함께 갱신한다(페이지 표시, sitemap lastModified)
+export const PRIVACY_EFFECTIVE_DATE = "2026-12-21";
+
 export const DEFAULT_OG_IMAGE = "/og.png";
 
 export const RSS_PATH = "/rss.xml";

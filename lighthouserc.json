@@ -9,7 +9,8 @@
         "/series/eks-from-scratch.html",
         "/series.html",
         "/tags.html",
-        "/tags/kubernetes.html"
+        "/tags/kubernetes.html",
+        "/privacy.html"
       ],
       "numberOfRuns": 3,
       "settings": {
