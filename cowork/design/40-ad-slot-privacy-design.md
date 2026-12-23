@@ -14,7 +14,7 @@
 | 항목 | 확정 내용 |
 | --- | --- |
 | 광고 위치 | 글 본문 끝 → **광고** → 태그 → 저자 박스. `footer.post-foot`의 **첫 항목**(8.3과 같다). 본문 안·목차 옆·헤더 아래에는 두지 않는다 |
-| 라벨 | 프레임 **바깥 위**에 mono 12px `광고`(mute). 장식이라 `aria-hidden`, 이름은 `<aside aria-label="광고">`가 맡는다. 라벨 문구 `광고`는 작성자 확정(P1) |
+| 라벨 | 프레임 **바깥 위**에 mono 12px `광고`(mute). 장식이라 `aria-hidden`, 이름은 `<section aria-label="광고">`(region)가 맡는다(`aside`가 아니다, 부록 B). 라벨 문구 `광고`는 작성자 확정(P1) |
 | 구분 | 위 64px(`post-foot` 기본 간격) · 아래 48px, `--line` 테두리 + `--surface` 배경의 프레임. 프레임 안에 사이트 링크·버튼이 없고 `#tag` 행과 48px 떨어져 헷갈리지 않는다. 광고 근처에 "눌러 달라" 문구 없음 |
 | 예약 높이 | 모바일·데스크톱 **같은 값 `280px`**(프레임 안쪽). 반응형 디스플레이의 가장 큰 흔한 크기가 336×280이고 300×250·320×100은 그 안에 들어간다. 값은 `.ad-slot { --ad-h }` 한 곳. 광고가 더 크면 아래로 자라고(`min-height`), 가로만 자른다 |
 | 프레임 모양 | 데스크톱: 읽기 폭 720px, `--r-md` 둥근 테두리, 광고는 가로 가운데. **모바일(<640px)은 코드 블록처럼 화면 끝까지**(테두리는 위아래만, 둥근 모서리 없음). `data-full-width-responsive="true"`가 광고 폭을 화면 폭에 맞추기 때문이다 |
@@ -32,21 +32,21 @@
 
 ```html
 <footer class="post-foot">
-  <aside class="ad-slot" aria-label="광고">
+  <section class="ad-slot" aria-label="광고">
     <p class="ad-slot__label" aria-hidden="true">광고</p>
     <div class="ad-slot__box">
       <ins class="adsbygoogle" style="display:block" data-ad-client="…" data-ad-slot="…"
            data-ad-format="auto" data-full-width-responsive="true"></ins>
       <p class="ad-slot__note"></p>   <!-- 개발·empty 상태에서만 보임 -->
     </div>
-  </aside>
+  </section>
   <div class="tags">…</div>
   …
 </footer>
 ```
 
-- 정적 export라 **`aside`·프레임·높이 예약은 서버 렌더 HTML에 이미 있어야 한다**(JS가 늦게 만들면 예약이 소용없다). 스크립트와 `push({})`만 지연 로드 대상이다.
-- `aside`는 `aria-label="광고"`로 이름을 갖고, 눈에 보이는 `광고` 라벨은 `aria-hidden`이라 낭독이 두 번 되지 않는다(PRD 8.2의 `aria-label="광고"`와 같다).
+- 정적 export라 **`section`·프레임·높이 예약은 서버 렌더 HTML에 이미 있어야 한다**(JS가 늦게 만들면 예약이 소용없다). 스크립트와 `push({})`만 지연 로드 대상이다.
+- `section`은 `aria-label="광고"`로 이름을 갖고(region landmark), 눈에 보이는 `광고` 라벨은 `aria-hidden`이라 낭독이 두 번 되지 않는다. 처음에는 `aside`였으나 부록 B로 바꿨다.
 - `ins`는 UA 기본이 밑줄이라 `text-decoration: none`을 CSS에서 준다.
 
 ### 상태 4가지 (시안: `post.html`, `post.html?ad=dev`, `?ad=empty`, `?ad=none`)
@@ -59,7 +59,7 @@
 | unfilled, 화면 아래 | `hidden` 속성 | 라벨·프레임 모두 사라지고 **태그 위 간격이 64px로 복귀**(`.post-foot > .ad-slot[hidden] + * { margin-top: 0 }`) |
 | 끔(`ads: false` 등) | 렌더 안 함 | 해당 글은 광고 이전 레이아웃 그대로 |
 
-**unfilled 처리 규칙(개발):** `ins[data-ad-status="unfilled"]`가 되면 `aside.getBoundingClientRect().top > innerHeight`일 때만 `aside.hidden = true`, 아니면 `classList.add("ad-slot--empty")`. 접을 때 화면 안에 있으면 그 아래 내용이 끌려 올라와 CLS로 잡힌다. `--empty`의 안내 문구는 CSS가 `.ad-slot--empty .ad-slot__note`로 보이게 하므로 문구 `<p>`는 기본 마크업에 비워 두고 개발이 채운다(시안 `post.html` 하단 스크립트 참고).
+**unfilled 처리 규칙(개발):** `ins[data-ad-status="unfilled"]`가 되면 `slot.getBoundingClientRect().top > innerHeight`일 때만 `slot.hidden = true`, 아니면 `classList.add("ad-slot--empty")`. 접을 때 화면 안에 있으면 그 아래 내용이 끌려 올라와 CLS로 잡힌다. `--empty`의 안내 문구는 CSS가 `.ad-slot--empty .ad-slot__note`로 보이게 하므로 문구 `<p>`는 기본 마크업에 비워 두고 개발이 채운다(시안 `post.html` 하단 스크립트 참고).
 
 ### 높이 280px을 고른 이유와 한계
 
@@ -144,7 +144,7 @@ PR-AD3 (라이브 측정)
 
 ## DESIGN.md 반영 목록 (PR-AD3에서 개발이 옮긴다. 디자인은 쓰지 않는다)
 
-1. **광고 자리 규칙:** 글 상세 `post-foot` 첫 항목, 프레임 바깥 위 라벨 `광고`(mono 12px mute, `aria-hidden`, `aside aria-label="광고"`), 예약 높이 `--ad-h: 280px`(테두리 2px 별도), 모바일(<640px) 화면 끝까지, 상태 4종(광고 있음·개발 환경 점선·unfilled 빈 프레임/화면 아래면 `hidden`·끔=렌더 없음), 인쇄 숨김, 광고 근처에 클릭 유도 문구 금지, 프레임·높이는 SSR HTML에 둠.
+1. **광고 자리 규칙:** 글 상세 `post-foot` 첫 항목, 프레임 바깥 위 라벨 `광고`(mono 12px mute, `aria-hidden`, `section aria-label="광고"`), 예약 높이 `--ad-h: 280px`(테두리 2px 별도), 모바일(<640px) 화면 끝까지, 상태 4종(광고 있음·개발 환경 점선·unfilled 빈 프레임/화면 아래면 `hidden`·끔=렌더 없음), 인쇄 숨김, 광고 근처에 클릭 유도 문구 금지, 프레임·높이는 SSR HTML에 둠.
 2. **문서 페이지 패턴:** `/privacy`의 `.doc-meta`(시행일 mono 13px mute)와 `.prose--doc`(제목을 글보다 작고 간격 좁게).
 3. **푸터:** 링크 줄 `github linkedin email rss privacy`, nav 이름 `사이트 링크`.
 4. **접근성 메모:** 라벨은 mute 토큰(4.5:1 이상), `opacity`로 낮추지 않음.
@@ -192,3 +192,10 @@ PR-AD3 (라이브 측정)
 ### 못 한 것
 
 - 실제 리눅스 CI 환경의 폴백 글꼴 확인(다음 작업), 실제 네트워크·실기기에서의 첫 방문 모습. CI 값(0.112 → 0.000)은 작성자가 전달한 것이고 디자인이 다시 재지 않았다. 위 측정값은 QA 것이고 디자인이 다시 재지 않았다. 문서만 썼고 개발의 `5d8a150`은 읽기만 했다.
+
+## 부록 B. 광고 자리 요소는 `aside`가 아니라 `section` (개발 질문, 2026-12-23)
+
+- **결정(디자인 판단): `<section class="ad-slot" aria-label="광고">`로 한다.** 개발이 `aside`로 구현하다 axe 규칙 `landmark-complementary-is-top-level`(best-practice: `aside`(complementary landmark)는 `main` 같은 다른 landmark 안에 두지 않는다)에 걸릴 수 있다고 알려 왔다. 광고 자리는 `main` 안의 글 `article`에 있어 해당한다. 이 사이트는 같은 이유로 PC 목차도 `aside`가 아니다(E2E "PC 목차는 aside가 아니다")라 같은 규칙을 따르는 것이다.
+- **접근성 차이는 없다.** `section` + `aria-label`은 region landmark라 이름 "광고"가 그대로 읽히고, 보이는 라벨은 `aria-hidden`이다. 광고를 상위 landmark(complementary)로 올릴 필요는 없다(글의 부록이 아니라 본문 사이의 끼워 넣기).
+- **바뀌는 곳:** 마크업 한 곳(`aside` → `section`), 시안 `site/post.html`, E2E 선택자(광고 자리는 `section.ad-slot`). CSS는 `.ad-slot` 클래스라 바뀌지 않는다. PRD-006 4.1·8.2, qa 기준의 `aside` 표기는 기획·QA가 `section`으로 고친다.
+- 확인한 것: 시안 변경 후 360·1280 렌더 동일. 못 한 것: 실제 axe 실행, 스크린 리더 낭독.
