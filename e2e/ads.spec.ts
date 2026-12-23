@@ -1,0 +1,110 @@
+import { expect, test } from "@playwright/test";
+import { getAdsMode, shouldRenderAd } from "../src/lib/ads";
+
+// PRD-006 AD-1·AD-5(기본 빌드), 디자인 40번 A-D1: 광고 자리. 기본 빌드(NEXT_PUBLIC_ADS_LIVE 없음)는 점선 자리 표시만 그린다.
+// 라이브 빌드(AD-1의 ins, AD-2 지연 로드, unfilled)는 `yarn test:e2e:live`(e2e/ads-live.spec.ts).
+const POST = "/posts/karpenter";
+const OTHER_PAGES = ["/", "/about", "/tags", "/tags/kubernetes", "/series", "/series/eks-from-scratch", "/privacy", "/no-such-page"];
+
+test.describe("광고 규칙 (순수 함수)", () => {
+  test("NEXT_PUBLIC_ADS_LIVE: 1 live, 0 off, 없음 dev", () => {
+    expect(getAdsMode("1")).toBe("live");
+    expect(getAdsMode("0")).toBe("off");
+    expect(getAdsMode(undefined)).toBe("dev");
+    expect(getAdsMode("")).toBe("dev");
+  });
+
+  test("설정 끔·draft·`ads: false`·off 모드는 광고 자리를 렌더하지 않는다", () => {
+    const base = { mode: "dev", enabled: true, draft: false, postAds: undefined } as const;
+    expect(shouldRenderAd(base)).toBe(true);
+    expect(shouldRenderAd({ ...base, mode: "live" })).toBe(true);
+    expect(shouldRenderAd({ ...base, postAds: true })).toBe(true);
+    expect(shouldRenderAd({ ...base, postAds: false })).toBe(false);
+    expect(shouldRenderAd({ ...base, enabled: false })).toBe(false);
+    expect(shouldRenderAd({ ...base, draft: true })).toBe(false);
+    expect(shouldRenderAd({ ...base, mode: "off" })).toBe(false);
+  });
+});
+
+test("AD-1 공개 글 상세에 광고 자리가 1개이고 본문 끝 → 광고 → 태그 순서다", async ({ page }) => {
+  await page.goto(POST);
+  const slots = page.locator('aside[aria-label="광고"]');
+  await expect(slots).toHaveCount(1);
+  // footer의 첫 항목(태그 목록 앞)
+  const order = await page.locator("article > footer").evaluate((footer) =>
+    [...footer.children].slice(0, 2).map((el) => el.tagName),
+  );
+  expect(order).toEqual(["ASIDE", "UL"]);
+  const [aside, tags, content] = await Promise.all([
+    slots.boundingBox(),
+    page.locator("article > footer ul").first().boundingBox(),
+    page.locator(".prose").first().boundingBox(),
+  ]);
+  expect(aside!.y).toBeGreaterThan(content!.y + content!.height - 1);
+  expect(tags!.y).toBeGreaterThan(aside!.y + aside!.height);
+  // 프레임과 #tag 행은 48px 떨어진다(디자인 40번)
+  expect(Math.round(tags!.y - (aside!.y + aside!.height))).toBe(48);
+});
+
+test("개발 빌드의 자리: 점선 프레임, 안내 문구, 280px 예약, ins·스크립트 없음", async ({ page }) => {
+  await page.goto(POST);
+  const aside = page.locator('aside[aria-label="광고"]');
+  await expect(aside).toHaveClass(/ad-slot--dev/);
+  await expect(aside.locator("ins")).toHaveCount(0);
+  await expect(aside.locator(".ad-slot__note")).toHaveText("광고 자리 · 개발 환경에서는 광고를 불러오지 않습니다");
+  // 라벨 `광고`는 장식(aria-hidden), 이름은 aside가 맡는다
+  await expect(aside.locator(".ad-slot__label")).toHaveAttribute("aria-hidden", "true");
+  await expect(aside.locator(".ad-slot__label")).toHaveText("광고");
+  const box = aside.locator(".ad-slot__box");
+  expect(await box.evaluate((el) => getComputedStyle(el).borderTopStyle)).toBe("dashed");
+  // 프레임 안쪽 280px + 테두리 2px가 서버 렌더 HTML 때부터 예약돼 있다(CLS 0)
+  expect((await box.boundingBox())!.height).toBeGreaterThanOrEqual(282);
+  const ssr = await (await page.request.get(POST)).text();
+  expect(ssr).toContain('<aside class="ad-slot ad-slot--dev" aria-label="광고">');
+  expect(ssr).not.toContain('<ins class="adsbygoogle"');
+  expect(ssr).not.toMatch(/<script[^>]+adsbygoogle\.js/);
+});
+
+test("모바일은 프레임이 화면 끝까지, 가로 넘침 0", async ({ page }) => {
+  await page.goto(POST);
+  const width = page.viewportSize()!.width;
+  const box = (await page.locator(".ad-slot__box").boundingBox())!;
+  if (width < 640) {
+    expect(Math.round(box.x)).toBe(0);
+    expect(Math.round(box.width)).toBe(width);
+  } else {
+    expect(box.width).toBeLessThanOrEqual(720);
+  }
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+});
+
+test("인쇄에서는 숨겨진다", async ({ page }) => {
+  await page.goto(POST);
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator('aside[aria-label="광고"]')).toBeHidden();
+});
+
+test("AD-1 홈·About·태그·시리즈·privacy·404에는 광고 자리가 없다", async ({ page }) => {
+  for (const route of OTHER_PAGES) {
+    await page.goto(route);
+    await expect(page.locator('aside[aria-label="광고"]'), route).toHaveCount(0);
+    await expect(page.locator(".ad-slot"), route).toHaveCount(0);
+  }
+});
+
+test("AD-5 모든 페이지에서 광고 서버(googlesyndication) 요청과 광고 스크립트 태그가 0이다", async ({ page, request }) => {
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  const routes = [...sitemap.matchAll(/<loc>https:\/\/comstering\.github\.io([^<]*)<\/loc>/g)].map((m) => m[1] || "/");
+  expect(routes.length).toBeGreaterThan(20);
+  const requests: string[] = [];
+  page.on("request", (req) => {
+    if (/googlesyndication|adsbygoogle|doubleclick|googleads/.test(req.url())) requests.push(req.url());
+  });
+  for (const route of routes) {
+    await page.goto(route);
+    await expect(page.locator('script[src*="adsbygoogle"], ins.adsbygoogle'), route).toHaveCount(0);
+  }
+  await page.waitForTimeout(500);
+  expect(requests).toEqual([]);
+});

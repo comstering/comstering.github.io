@@ -47,6 +47,7 @@ tags: [kubernetes, eks]   # content/tags.yaml에 등록된 정규 태그만
 series: eks-from-scratch  # 선택. content/series.yaml에 등록된 slug
 seriesOrder: 1            # series를 쓰면 필수. 1부터 빠짐없이
 draft: true               # 선택. 기본 false
+ads: false                # 선택. false면 이 글에는 광고 자리를 두지 않는다(기본: 광고 자리 있음)
 ---
 ```
 

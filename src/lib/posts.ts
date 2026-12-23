@@ -32,6 +32,8 @@ export interface PostMetadata {
   seriesLabel?: string;
   seriesTotal?: number;
   draft: boolean;
+  /** false면 이 글에는 광고 자리를 두지 않는다 */
+  ads?: boolean;
   contentHtml: string;
   readingTime: number;
   headings: PostHeading[];
@@ -112,6 +114,7 @@ const toMetadata = (
     : undefined,
   seriesTotal: data.series ? seriesCounts().get(data.series) : undefined,
   draft: data.draft,
+  ads: data.ads,
   contentHtml,
   readingTime: estimateReadingTime(content),
   headings,

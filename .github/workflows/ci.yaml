@@ -65,6 +65,17 @@ jobs:
       - name: E2E
         run: yarn test:e2e
 
+      # 광고 라이브 빌드(PRD-006 4.1): NEXT_PUBLIC_ADS_LIVE=1로 out-live/에 한 번 더 빌드해 `ins` 개수·광고 스크립트 지연 로드(AD-2)·unfilled를 본다.
+      # 광고 스크립트는 테스트가 모의한다(실제 광고는 불러오지 않는다). Lighthouse는 위 기본 빌드(광고 자리 점선 표시)로 잰다.
+      - name: Build (ads live)
+        run: yarn build:live
+
+      - name: Check build output (ads live)
+        run: yarn check:output:live
+
+      - name: E2E (ads live)
+        run: yarn test:e2e:live
+
       # PRD-003 "성능 측정 기준"(Q12, 2026-10-30): 실제 Chrome 관측(devtools throttling), 3회 중앙값. 접근성·SEO·성능·LCP·CLS·TBT 차단선은 모두 error(PR-17). 단 About은 성능·CLS·TBT만 warn(기획 Q13 예외, Phase 2 PR-19에서 해제). lighthouserc.json의 assertMatrix 참고
       - name: Lighthouse CI
         run: yarn lhci

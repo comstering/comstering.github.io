@@ -12,11 +12,38 @@ const period = z.union([range, z.array(range).min(1)]);
 const url = z.url();
 const text = z.string().min(1);
 
+// 광고(PRD-006 8.1). 두 값 모두 페이지 HTML에 공개되는 값이라 비밀이 아니다. client는 public/ads.txt의 게시자 ID와 같아야 한다.
+export const adsSchema = z.strictObject({
+  /** false면 모든 페이지에서 광고 자리·스크립트 없음 */
+  enabled: z.boolean(),
+  client: z.string().regex(/^ca-pub-\d+$/, '게시자 ID는 "ca-pub-" 뒤에 숫자여야 합니다'),
+  slots: z.strictObject({
+    postBottom: z.string().regex(/^\d+$/, "광고 단위 ID는 숫자 문자열이어야 합니다"),
+  }),
+});
+export type AdsConfig = z.infer<typeof adsSchema>;
+
 export const siteSchema = z.strictObject({
   title: text,
   command: text,
   tagline: text,
+  ads: adsSchema,
 });
+
+// public/ads.txt의 게시자 ID(`pub-…`)가 site.yaml의 ads.client(`ca-pub-…`)와 같은지 본다. 어긋나면 빌드 실패.
+export const checkAdsTxt = (client: string, adsTxt: string): string[] => {
+  const ids = adsTxt
+    .split("\n")
+    .map((line) => line.split("#")[0].split(",").map((part) => part.trim()))
+    .filter((parts) => parts.length >= 2 && parts[0] === "google.com")
+    .map((parts) => parts[1]);
+  const expected = client.replace(/^ca-/, "");
+  return ids.includes(expected)
+    ? []
+    : [
+        `content/site.yaml: ads.client "${client}"의 게시자 ID가 public/ads.txt(${ids.join(", ") || "google.com 줄 없음"})에 없습니다`,
+      ];
+};
 export type SiteConfig = z.infer<typeof siteSchema>;
 
 const activity = z.strictObject({

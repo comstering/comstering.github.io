@@ -7,6 +7,8 @@
     "dev": "next dev --turbopack",
     "prebuild": "node scripts/optimize-images.mjs && node scripts/subset-font.mjs",
     "build": "next build",
+    "build:live": "NEXT_PUBLIC_ADS_LIVE=1 NEXT_DIST_DIR=out-live yarn build",
+    "check:output:live": "NEXT_PUBLIC_ADS_LIVE=1 OUT_DIR=out-live node scripts/check-build-output.mjs",
     "postbuild": "node scripts/prune-output.mjs",
     "start": "next start",
     "lint": "eslint .",
@@ -15,6 +17,7 @@
     "build:resume": "node scripts/build-resume-pdf.mjs",
     "check:output": "node scripts/check-build-output.mjs",
     "test:e2e": "playwright test",
+    "test:e2e:live": "playwright test -c playwright.live.config.ts",
     "lhci": "lhci autorun"
   },
   "dependencies": {

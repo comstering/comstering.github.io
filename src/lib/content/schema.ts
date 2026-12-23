@@ -31,6 +31,8 @@ export const frontmatterSchema = z
     series: z.string().min(1).optional(),
     seriesOrder: z.number().int().positive().optional(),
     draft: z.boolean().default(false),
+    // false면 이 글에서 광고 자리를 렌더하지 않는다(PRD-006 A3). 없으면 광고 있음
+    ads: z.boolean().optional(),
   })
   .superRefine((data, ctx) => {
     if (data.series && data.seriesOrder === undefined) {

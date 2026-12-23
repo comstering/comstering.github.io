@@ -3,6 +3,7 @@ import path from "path";
 import { parse } from "yaml";
 import type { z } from "zod";
 import {
+  checkAdsTxt,
   checkExperience,
   experienceSchema,
   formatIssues,
@@ -32,7 +33,15 @@ const load = <T extends z.ZodType>(fileName: string, schema: T): z.infer<T> => {
   return parsed.data;
 };
 
-export const loadSite = (): SiteConfig => load("site.yaml", siteSchema);
+export const loadSite = (): SiteConfig => {
+  const site = load("site.yaml", siteSchema);
+  const issues = checkAdsTxt(
+    site.ads.client,
+    fs.readFileSync(path.join(process.cwd(), "public", "ads.txt"), "utf8"),
+  );
+  if (issues.length > 0) fail(issues);
+  return site;
+};
 
 export const loadProfile = (): Profile => load("profile.yaml", profileSchema);
 

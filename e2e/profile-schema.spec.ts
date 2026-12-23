@@ -137,9 +137,11 @@ test("기간 형식은 YYYY-MM", () => {
   expect(problems(experience({ companies: [company({ projects: [bad] })] })).length).toBeGreaterThan(0);
 });
 
-test("site.yaml은 title·command·tagline 필수", () => {
-  expect(siteSchema.safeParse({ title: "a", command: "b", tagline: "c" }).success).toBe(true);
-  expect(siteSchema.safeParse({ title: "a", command: "b" }).success).toBe(false);
+test("site.yaml은 title·command·tagline·ads 필수", () => {
+  const ads = { enabled: true, client: "ca-pub-1", slots: { postBottom: "2" } };
+  expect(siteSchema.safeParse({ title: "a", command: "b", tagline: "c", ads }).success).toBe(true);
+  expect(siteSchema.safeParse({ title: "a", command: "b", ads }).success).toBe(false);
+  expect(siteSchema.safeParse({ title: "a", command: "b", tagline: "c" }).success).toBe(false);
 });
 
 test("기간 표시와 경력 연차", () => {
