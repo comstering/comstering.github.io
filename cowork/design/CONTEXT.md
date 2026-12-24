@@ -96,6 +96,7 @@ node cowork/design/tools/check-site.mjs <스크린샷 저장 폴더>
 
 8개 화면 × PC(1280)·모바일(360)에서 가로 넘침, h1 수, alt 누락, 깨진 이미지, 썸네일 수, `.ph` 수, `updated` 표시, 24px 미만 터치 대상을 출력하고 스크린샷을 저장한다. 구현된 사이트를 볼 때는 `yarn build` 후 `out/`을 `python3 -m http.server`로 띄운다.
 
+- **높이가 바뀌는 상태(필터·접힘·빈 상태)는 그 상태로 바꿔 보고 위쪽 요소의 `top`이 그대로인지 잰다.** 홈 2열 그리드에서 `aside`가 걸친 행의 높이가 분배돼 칩 줄이 내려간 적이 있다(STATUS 함정, 시안 `.home`의 `grid-template-rows: auto 1fr`).
 - **실제 Chrome(Claude in Chrome) 확인은 규칙**(메모리 `feedback-verify-in-chrome`). 도구가 세션에 없으면 못 했다고 적는다. 지금까지는 Playwright Chromium으로만 확인했고, Safari·Firefox는 미확인.
 - 스크린샷은 PR마다 PC·Mobile을 `pr-screenshots` 브랜치로 올려 본문에 넣는 것이 규칙(메모리 `feedback-pr-screenshots`, 개발 쪽 `cowork/develop/tools/publish-shots.sh`).
 
