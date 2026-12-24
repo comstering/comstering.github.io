@@ -90,6 +90,9 @@ test("카테고리 필터를 바꿔도 hero 높이와 칩 줄 위치는 변하�
       chips: Math.round(document.querySelector('[aria-label="카테고리 필터"]')!.getBoundingClientRect().top + window.scrollY),
       hero: Math.round(document.querySelector(".home__hero")!.getBoundingClientRect().height),
     }));
+  // 기준값은 글꼴 교체(한글 줄 높이 변화)가 끝난 뒤에 잰다(리눅스 CI는 글꼴 타이밍이 다르다)
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(300);
   const baseline = await top();
   for (const name of [...order, "all", order[0], "all"]) {
     await page.getByRole("button", { name: new RegExp(`^${name}\\b`) }).click();
