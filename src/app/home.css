@@ -15,6 +15,10 @@
     max-width: var(--w-container);
     grid-template-columns: minmax(0, var(--w-read)) minmax(0, 1fr);
     grid-template-areas: "hero aside" "list aside";
+    /* 사이드바가 두 행에 걸치므로 hero 행은 내용 높이로 고정하고 남는 높이는 list 행(1fr)이 가져간다.
+       안 그러면 글 목록이 짧아져(글 수가 적은 카테고리) 사이드바가 더 클 때, 걸친 항목의 추가 높이를 두 auto 행에 나눠 주어서
+       hero 행이 늘고 칩 줄과 목록이 아래로 밀린다(frontend·oss·note 선택 시 200~285px). */
+    grid-template-rows: auto 1fr;
   }
   .home__aside {
     padding-top: 56px;

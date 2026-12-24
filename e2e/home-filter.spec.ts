@@ -71,3 +71,29 @@ test("글 상세 헤더의 카테고리는 필터 링크다", async ({ page }) =
   await links.nth(1).click();
   await expect(page).toHaveURL(/\?category=oss$/);
 });
+
+// 회귀: 데스크톱(≥1024px) 홈에서 글이 적은 카테고리를 고르면 칩 줄과 글 목록이 아래로 밀렸다(사이드바가 두 그리드 행에 걸쳐
+// hero 행이 늘어남, 라이브 1280px에서 200~285px). 필터를 바꿔도 위쪽 레이아웃(hero 높이, 칩 줄 위치)은 그대로여야 한다.
+// 기대값은 칩의 글 수에서 읽는다(글 수가 가장 적은 칩부터 고른다. 특정 카테고리·수치에 고정하지 않는다).
+test("카테고리 필터를 바꿔도 hero 높이와 칩 줄 위치는 변하지 않는다(글 수가 적은 칩 포함)", async ({ page }) => {
+  await page.goto("/");
+  const chips = page.getByRole("group", { name: "카테고리 필터" }).getByRole("button");
+  await expect(chips.first()).toBeVisible();
+  const entries = (await chips.allTextContents())
+    .map((text) => ({ name: text.trim().split(/\s+/)[0], count: Number(text.trim().match(/(\d+)$/)?.[1] ?? 0) }))
+    .filter((chip) => chip.name !== "all");
+  expect(entries.length).toBeGreaterThan(1);
+  const order = [...entries].sort((a, b) => a.count - b.count).map((chip) => chip.name);
+
+  const top = () =>
+    page.evaluate(() => ({
+      chips: Math.round(document.querySelector('[aria-label="카테고리 필터"]')!.getBoundingClientRect().top + window.scrollY),
+      hero: Math.round(document.querySelector(".home__hero")!.getBoundingClientRect().height),
+    }));
+  const baseline = await top();
+  for (const name of [...order, "all", order[0], "all"]) {
+    await page.getByRole("button", { name: new RegExp(`^${name}\\b`) }).click();
+    await expect(page.getByRole("button", { name: new RegExp(`^${name}\\b`) })).toHaveAttribute("aria-pressed", "true");
+    expect(await top(), `${name} 선택 후`).toEqual(baseline);
+  }
+});
