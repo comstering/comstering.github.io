@@ -8,7 +8,7 @@
 
 ## 1. 판정
 
-**`approve @210d576`.** 중요·제안 0건.
+**`approve @210d576`** → 최종 **`approve @84fa26e`**(테스트 3줄: 기준값 측정 전 `fonts.ready` 대기, `src` 변경 없음). 그 위 `2bb0a5b`(DESIGN.md 1줄)도 문서라 같은 판정. 중요·제안 0건.
 
 ## 2. 결과
 
@@ -31,7 +31,7 @@
 
 ## 3. 시안
 
-dev 요청서에 따르면 시안 `system/components.css`의 `.home`도 같은 `"hero aside" "list aside"` 구조라 시안에도 같은 잠복 버그가 있다. designer에게 알렸다(판단은 designer).
+dev 요청서에 따르면 시안 `system/components.css`의 `.home`도 같은 `"hero aside" "list aside"` 구조라 시안에도 같은 잠복 버그가 있다. designer에게 알렸다. designer가 PR #121로 시안에 `grid-template-rows: auto 1fr`을 반영했고, 시안 필터로 note를 눌러 칩 줄 이동이 1280 +132·1100 +142·1024 +244px에서 모두 0이 된 것을 쟀다고 한다(인용).
 
 ## 4. 못 한 것
 

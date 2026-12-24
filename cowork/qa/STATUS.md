@@ -14,7 +14,7 @@
 | PR-AD1 `/privacy` (`5131c42`, 검수 게이트) | PRD-006 AD-4 | approve. 뒤에 리눅스 CI CLS 0.112로 수정분이 생김(07) | [06](./06-ad1-privacy.md) | 2026-12-21 |
 | PR-AD1 수정분 `/privacy` 글꼴 optional (`daaca93`, 사후 확인) | AD-4 CLS, 디자인 Q26 | 조건부 통과. 리눅스 CI CLS 0.000, 작성자가 예외 허용(2026-12-22) | [07](./07-ad1-font-optional.md) | 2026-12-22 |
 | PR-AD2 `AdSlot` + 노출 스위치 + `/privacy` 유럽 문장 (`54611eb` → `aced35d`, 검수 게이트) | PRD-006 AD-1·AD-2·AD-5, S-1~S-5 | `54611eb` 수정 필요 → `aced35d` approve → `3e9ca41`(section) 제품 통과·QA-9 → `d7a8183`(테스트) approve → **`2c4ee93` 최종 approve**(리눅스 CI run 51230794554 통과, 라이브 E2E 16·Lighthouse 8페이지). 라이브 CLS는 QA 모의가 유일한 사전 근거 | [08](./08-ad2-adslot.md) | 2026-12-23 |
-| 홈 카테고리 필터 레이아웃 이동 수정 (`210d576`, 검수 게이트) | 버그 수정, 디자인 25·28·32번 홈 | approve | [10](./10-home-filter-grid.md) | 2026-12-24 |
+| 홈 카테고리 필터 레이아웃 이동 수정 (`210d576` → `84fa26e`, 검수 게이트) | 버그 수정, 디자인 25·28·32번 홈 | approve(최종 `84fa26e`, 문서 `2bb0a5b` 포함) | [10](./10-home-filter-grid.md) | 2026-12-24 |
 | PR-AD3 라이브 측정(PSI) | PRD-006 AD-3 | 못 함: PSI API(키 없음) 429 쿼터, 12-23 17:05 KST 재시도도 429. 작성자 pagespeed.web.dev 결과(②) 대기 | (09 예정) | 2026-12-23 |
 
 ## 열린 버그
