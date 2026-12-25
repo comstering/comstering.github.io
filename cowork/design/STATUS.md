@@ -1,8 +1,12 @@
 # 디자인 세션 STATUS
 
-_최종 갱신: 2026-12-21 · 디자인 v1.4 확정 · Phase 0~3 종료(보관) · 40번 광고·`/privacy` 디자인 확정(작성자 12-21) · 배경과 규칙은 [CONTEXT.md](./CONTEXT.md)_
+_최종 갱신: 2026-12-25 · 디자인 v1.4 확정 · Phase 0~3 종료(보관) · 40번 광고·`/privacy` 디자인 확정(작성자 12-21) · 배경과 규칙은 [CONTEXT.md](./CONTEXT.md)_
 
-## 최신 (2026-12-22): 개발 Q26 — `/privacy` 본문 `font-display: optional` 예외 확정
+## 최신 (2026-12-25): 실제 Chrome 구현 검토 [42번](./42-chrome-impl-review.md)
+
+main `431cd63` 기본 빌드를 시안과 대조했다. **개발이 고칠 것 5건**(R1 본문 글자 크기가 `DESIGN.md` 4장과 다름, R2 mono `→`·`←` 글리프, R3 헤더 현재 위치 밑줄, R4 404 검색 버튼, R5 칩 테두리). **작성자 선택:** 글 상세 본문 열 72px 차이는 구현 유지를 권장한다(동의하면 `site/post.html`을 맞춘다). 광고 자리 대조는 하지 않았다(43번 이후).
+
+## 이전 (2026-12-22): 개발 Q26 — `/privacy` 본문 `font-display: optional` 예외 확정
 
 작성자가 **허용**했다(범위: `/privacy` 본문 `.doc`만, 첫 방문의 두 글꼴 혼합 감수, preload 시도 안 함). 근거: CI(run 50971401053, `daaca93`) `/privacy` CLS 0.112 → 0.000, 성능 98·접근성 100·SEO 100. [40번 부록 A](./40-ad-slot-privacy-design.md)에 결정 기록과 `DESIGN.md` 7장 최종 문구(개발이 반영), `CONTEXT.md` 4장 글꼴 로딩 행에 예외를 추가했다. **다음 작업(후속):** CI에서 `CSS.getPlatformFontsForNode`로 본문이 실제 쓴 폴백 글꼴을 확인하고 전역 `size-adjust` 폴백 보정이 맞는지 검증한다(맞으면 예외를 되돌릴 수 있음).
 
@@ -49,13 +53,13 @@ node cowork/design/tools/measure-about-first.mjs                # About 첫 화�
 | 항목 | 상태 |
 |---|---|
 | Phase 0·1·2 | **종료·보관.** 요약 [phase0](./archive/phase0-summary.md), [phase1](./archive/phase1-summary.md), [phase2](./archive/phase2-summary.md). 삭제한 번호는 [archive/README.md](./archive/README.md) |
-| Phase 3 | **종료·보관.** 요약 [phase3](./archive/phase3-summary.md). D-16~D-19는 38·39번, 구현 검토는 41번(원문은 이 폴더에 둠). PRD-006 광고·`/privacy`는 40번(**확정 12-21**). 다음 번호 **42** |
+| Phase 3 | **종료·보관.** 요약 [phase3](./archive/phase3-summary.md). D-16~D-19는 38·39번, 구현 검토는 41번(원문은 이 폴더에 둠). PRD-006 광고·`/privacy`는 40번(**확정 12-21**). 다음 번호 **43** |
 | 열린 질문 | 없음 |
 | 지금 막힌 것 | 없음 |
 
 ## 다음 작업 (위에서부터)
 
-0. **(후속) CI 폴백 글꼴 확인·전역 `size-adjust` 검증**(위 최신 절). 0-1. **PRD-006 구현 대기.** 40번(광고 자리·`/privacy`)은 확정돼 개발(PR-AD1·AD2)에 넘겼다. `DESIGN.md` 반영은 PR-AD3(목록은 40번 맨 아래). PR-AD1·AD2가 올라오면 `out/`으로 40번 시안과 대조해 42번에 적는다.
+0. **(후속) CI 폴백 글꼴 확인·전역 `size-adjust` 검증**(12-22 절). 0-1. **PRD-006 구현 대기.** 40번(광고 자리·`/privacy`)은 확정돼 개발(PR-AD1·AD2)에 넘겼다. `DESIGN.md` 반영은 PR-AD3(목록은 40번 맨 아래). PR-AD1·AD2가 올라오면 `out/`으로 40번 시안과 대조해 43번에 적는다(광고 자리, 아직 안 함).
 1. **(보류) 그 밖의 요청을 기다린다.** 요청이 오면 `CONTEXT.md` 4장의 확정 결정을 먼저 확인한다.
 2. 개발이 화면이 바뀌는 PR을 올리면 `yarn build` → `tools/review-impl.mjs` → 실제 Chrome으로 검토한다.
 3. 시안용 `site/og/*.png`(16개, 약 0.7MB)는 대표만 남기고 정리할 수 있다(급하지 않음).
