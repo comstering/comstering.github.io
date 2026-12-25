@@ -33,6 +33,7 @@ _최종 갱신: 2026-12-25 · 기준 커밋 `431cd63`(main, #126 머지) · PRD-
 - About은 `content/*.yaml`에서 그려지고 `resume.pdf`(A4 5쪽)가 빌드마다 생성된다. JSON-LD(글 `BlogPosting`, 홈 `WebSite`, About `ProfilePage > Person`)
 - Phase 3: 태그 목록·상세(`/tags`, `/tags/[tag]`)와 시리즈 목록·상세(`/series`, `/series/[slug]`), 홈 사이드바·글 상세의 태그·시리즈 링크, 한글·초성 검색과 팔레트 `tags` 그룹, 태그·시리즈 `CollectionPage`/`BreadcrumbList` 구조화 데이터, 모든 태그·시리즈 페이지 sitemap 포함(`noindex` 없음)
 - 광고: 글 상세 하단에 AdSense 광고 1개(자리 `section[aria-label="광고"]`, 280px 예약, 지연 로드, `ads: false`·`ads.enabled: false`로 끔), `/privacy`(개인정보처리방침)와 푸터 `privacy` 링크, 푸터 nav 이름 `사이트 링크`
+- 조회 집계(QA-10): `next/link` 이동도 GoatCounter가 경로마다 한 번 센다(`?category=`·해시 이동은 제외, 뒤로가기는 셈). 이 PR이 배포된 날부터 수치가 늘어 전후 비교가 끊긴다(기획 확인: 머지일 기록)
 - 접근성 100·SEO 100(CI `error`), 본문 이미지 WebP(≤ 200KB), 글꼴 서브셋, 주간 링크 체커(`Links` 워크플로)
 
 ## 현재 성능 기준값 (Lighthouse, 리눅스 CI, 실제 Chrome 관측, 3회 중앙값, PR #74)

@@ -4,7 +4,7 @@ import { ReactNode } from "react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ThemeProvider } from "@/context/ThemeContext";
-import Script from "next/script";
+import { Analytics } from "@/components/Analytics";
 import { JetBrains_Mono } from "next/font/google";
 import {
   AUTHOR,
@@ -50,11 +50,7 @@ const RootLayout: React.FC<{ children: ReactNode }> = ({ children }) => (
         </main>
         <Footer />
       </ThemeProvider>
-      <Script
-        src="//gc.zgo.at/count.js"
-        data-goatcounter="https://comstering.goatcounter.com/count"
-        strategy="lazyOnload"
-      />
+      <Analytics />
     </body>
   </html>
 );
