@@ -22,7 +22,7 @@ comstering.github.io(Next.js 16 App Router, 정적 export, GitHub Pages)의 **�
 
 ## 작업 순서
 
-`.claude/rules/pr-workflow.md` 1~4(브랜치 → 읽기 → 구현 → 검증: lint → tokens → content → build → output → build:resume → test:e2e, 화면이 바뀌면 PC·Mobile 스크린샷)를 한 뒤 **검수 게이트**로 간다.
+`.claude/rules/pr-workflow.md` 1~4(브랜치 → 읽기 → 구현 → 검증: lint → tokens → content → build → output → build:resume → test:e2e, 화면이 바뀌면 PC·Mobile 스크린샷)를 한 뒤 **검수 게이트**로 간다. 화면이 바뀌면 검수 요청 전에 Claude in Chrome으로 직접 확인한다(`agent-team.md` "실제 브라우저 검사").
 
 ## 검수 게이트 (push·PR 전)
 
