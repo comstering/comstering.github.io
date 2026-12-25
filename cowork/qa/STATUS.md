@@ -1,6 +1,6 @@
 # QA STATUS
 
-최종 갱신: 2026-12-25 (PR-AD3 라이브 측정 기록)
+최종 갱신: 2026-12-25 (사이트 전체 실제 Chrome 검수)
 
 ## 검증 현황
 
@@ -16,11 +16,16 @@
 | PR-AD2 `AdSlot` + 노출 스위치 + `/privacy` 유럽 문장 (`54611eb` → `aced35d`, 검수 게이트) | PRD-006 AD-1·AD-2·AD-5, S-1~S-5 | `54611eb` 수정 필요 → `aced35d` approve → `3e9ca41`(section) 제품 통과·QA-9 → `d7a8183`(테스트) approve → **`2c4ee93` 최종 approve**(리눅스 CI run 51230794554 통과, 라이브 E2E 16·Lighthouse 8페이지). 라이브 CLS는 QA 모의가 유일한 사전 근거 | [08](./08-ad2-adslot.md) | 2026-12-23 |
 | 홈 카테고리 필터 레이아웃 이동 수정 (`210d576` → `84fa26e`, 검수 게이트) | 버그 수정, 디자인 25·28·32번 홈 | approve(최종 `84fa26e`, 문서 `2bb0a5b` 포함) | [10](./10-home-filter-grid.md) | 2026-12-24 |
 | PR-AD3 라이브 측정(PSI, 작성자 측정 6건) | PRD-006 AD-3 | 초기 로드 기준 통과(6건 모두 차단선 통과, 성능 100), **광고 충원 뒤 CLS 미확인**(1회 측정, 스크롤 없음, 광고 요청 미확인). 충원 여부 작성자 확인 대기 | [09](./09-ad3-live.md) | 2026-12-25 |
+| 사이트 전체 실제 Chrome 검수 (`main` `431cd63`) | PRD-005 G3-6, 과거 Chrome 미확인 항목 | **수정 필요**(QA-10·QA-12 주요, QA-11·QA-13 사소). G3-6 실패, 그 밖의 기능은 Chrome 통과 | [11](./11-chrome-sweep.md) | 2026-12-25 |
 
 ## 열린 버그
 
 | # | 심각도 | 요약 | 발견한 곳 | 담당 | 상태 |
 | --- | --- | --- | --- | --- | --- |
+| QA-10 | 주요 | 사이트 안에서 링크로 이동하면 GoatCounter에 집계되지 않음(G3-6, 글 조회수, popular에 영향) | [11](./11-chrome-sweep.md) | developer·planner | 열림 |
+| QA-12 | 주요 | 글자 200%에서 시리즈 글 7편이 가로로 넘침(360px 117~119, 406px 71~87) | [11](./11-chrome-sweep.md) | developer | 열림: 수정 중 |
+| QA-11 | 사소 | 검색 팔레트 첫 열기에 약 310ms가 걸려 바로 친 글자가 사라짐 | [11](./11-chrome-sweep.md) | developer | 열림 |
+| QA-13 | 사소(제안) | 터치 영역 44px 미달: 작성자 상자 `about` 43.5, 칩·복사 버튼 약 42, 글 머리 카테고리 링크 17 | [11](./11-chrome-sweep.md) | developer·web-designer | 열림 |
 | QA-1 | 사소 | 경로(breadcrumb) 링크 높이 43.5px(44px 미달), Phase 1부터 | [01](./01-phase3-tags-series.md) | developer | 닫음: PR #98에서 44px 확인([05](./05-pr30.md)) |
 | QA-2 | 사소 | Lighthouse CI 댓글 범례가 `lighthouserc.json` 차단선과 다름 | [01](./01-phase3-tags-series.md) | developer | 닫음: PR #98([05](./05-pr30.md)) |
 | QA-3 | 사소 | G3-3의 `/series`가 Lighthouse CI 대상에 없음 | [01](./01-phase3-tags-series.md) | developer | 닫음: PR #98([05](./05-pr30.md)) |
@@ -41,11 +46,11 @@
 
 ## 못 한 확인 (환경 한계)
 
-- 실제 Chrome(Claude in Chrome): 이 세션에 도구가 없어 못 했다. Playwright Chromium으로만 확인.
+- 실제 Chrome: 2026-12-25에 확인함([11](./11-chrome-sweep.md)). 실제 Chrome 창의 360px은 못 한다(iframe·Playwright로 대신).
 - Safari·Firefox·실기기, 스크린 리더 낭독.
 - 리눅스 CI 측정은 머지된 PR의 CI 댓글을 인용(QA가 직접 돌리지 않음). `/series` 목록은 맥 로컬 Lighthouse만.
-- G3-6 GoatCounter 조회(배포 후 작성자).
-- 라이브 Rich Results Test(배포 후 작성자). QA는 정적 JSON-LD를 필수 속성 규칙으로만 검사.
+- G3-6 GoatCounter: 2026-12-25 조회 결과 `/tags`만 집계됨. QA-10을 고친 뒤 다시 확인한다.
+- 라이브 Rich Results Test: `/`·`/about`·`/tags/eks`는 확인함([11](./11-chrome-sweep.md)). 글 상세와 시리즈는 정적 JSON-LD만 검사. OG 미리보기 도구는 못 함.
 - PR-AD1: 리눅스 CI Lighthouse는 `daaca93`에서 확인됨(07). 리눅스 폴백 글꼴은 로컬에서 재현 못 함. 외부 링크는 QA가 직접 열지 않음(dev curl 인용).
 - PR-AD3: QA 직접 측정 못 함(PSI API 키 없는 호출 429, 로컬 라이브 측정은 실제 광고 요청이 생겨 하지 않음). 작성자 PSI 6건은 1회·스크롤 전이라 광고 충원 뒤 CLS는 미확인(보완: Timespan 측정, CrUX, 며칠 뒤 재측정).
 - PR-AD2: 실제 광고 로드·라이브 광고 CLS(AD-3, 배포 뒤 PSI). 리눅스 CI는 통과, 채우기 전 이동(desktop 0.0197)의 글꼴 원인은 추정.
@@ -55,6 +60,7 @@
 
 | 날짜 | 내용 |
 | --- | --- |
+| 2026-12-25 | 11(사이트 전체 실제 Chrome 검수 @431cd63: 수정 필요, QA-10~13, G3-6 실패). |
 | 2026-12-25 | 09(PR-AD3: 작성자 pagespeed.web.dev 6건 기록. 초기 로드 기준 통과, 광고 충원 뒤 CLS 미확인, 보완 방법). |
 | 2026-12-24 | 10(홈 필터 그리드 수정 approve @210d576). PR-AD3 PSI는 쿼터 429로 측정 0건(09는 결과가 오면 씀). |
 | 2026-12-23 | 08 최종 `2c4ee93` approve(CI 통과), R5-2 annotation(채우기 전 이동 0.019694, 글 머리 요소, desktop만) 기록. |
