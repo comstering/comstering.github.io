@@ -97,7 +97,7 @@ worktree: <경로> (브랜치 <브랜치>, origin/main 기준 <sha>). 임시 파
 - **역할별 worktree를 리드가 미리 만든다.** 한 작업 폴더에는 한 브랜치라서, `git worktree add <경로> -b <브랜치> origin/main`으로 역할마다 폴더를 주고 spawn 프롬프트에 경로를 적는다. 빌드가 필요한 폴더(개발)는 `yarn install --frozen-lockfile`을 미리 돌린다. QA는 리뷰가 끝난 PR 브랜치의 개발 worktree에서 빌드한다.
 - **임시 파일 이름이 겹친다.** 모두 공용 scratchpad에 `commit-msg.txt`·`pr-body.md`를 써서 서로 덮어썼다. spawn 프롬프트에 **역할별 하위 폴더**(`scratchpad/<역할>/`)를 지정한다.
 - **서버 포트를 역할별로 나눈다**(개발 4000, QA 4100, 디자인 4200). 자기가 띄운 프로세스만 끈다.
-- **실제 Chrome 확인은 팀원 세션에서 안 됐다**(`mcp__claude-in-chrome__*` 없음). 모두 Playwright Chromium으로 대신했고 "못 했다"고 적었다. 필요하면 리드 세션이나 작성자가 확인한다.
+- **실제 Chrome 확인은 팀원 세션에서 안 됐다**(`mcp__claude-in-chrome__*` 없음). 모두 Playwright Chromium으로 대신했고 "못 했다"고 적었다. 필요하면 리드 세션이나 작성자가 확인한다. → 2026-12-25부터는 Claude in Chrome으로 직접 검사한다. 팀을 띄우기 전에 리드 세션에서 `/chrome`으로 켜고 도구가 보이는지 확인한다(규칙은 `agent-team.md`).
 - **`STATUS.md`는 개발이 소유**하고, 다른 역할은 자기 폴더에만 쓴다. PR이 여러 개 열리면 STATUS 충돌이 생길 수 있어 머지 순서를 정한다(코드 PR 먼저).
 - **커밋 `Co-Authored-By` 표기는 팀원 자신의 실제 모델로 쓴다**(작성자 결정 2026-12-24). 처음엔 리드가 지정한 값과 팀원 실제 모델(QA는 Opus 5.5)이 갈렸다.
 - **범위 밖 발견은 막지 않고 다음 PR로 넘긴다.** QA·디자인이 찾은 사소한 것(QA-1~3, V7 등)은 PR-30 "같이 고칠 것"에 올렸다. 열린 PR에 넣으면 리뷰·QA를 다시 돌려야 한다.

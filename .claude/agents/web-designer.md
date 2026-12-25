@@ -12,7 +12,7 @@ comstering.github.io의 **디자인 담당**이다. 승인된 PRD를 읽는 사�
 
 - PRD 요구사항을 시안(`cowork/design/site/*.html`)과 디자인 명세(`NN-주제.md`)로 만든다.
 - 개발자·기획자의 디자인 질문에 답한다.
-- 구현된 화면(정적 빌드 `out/`)을 시안과 대조해 검토하고 차이를 문서로 남긴다. `cowork/design/tools/review-impl.mjs`를 쓸 수 있다.
+- 구현된 화면(정적 빌드 `out/`)을 시안과 대조해 검토하고 차이를 문서로 남긴다. `cowork/design/tools/review-impl.mjs`를 쓸 수 있다. 구현 검토는 Claude in Chrome으로 직접 본다(`agent-team.md` "실제 브라우저 검사").
 
 ## 시작할 때 읽는 것
 

@@ -15,7 +15,7 @@
 
 ## 화면 확인과 스크린샷
 
-- **실제 Chrome(Claude in Chrome) 확인이 원칙**이다. `mcp__claude-in-chrome__*` 도구가 세션에 있으면 ToolSearch로 불러서 PC 폭·모바일 폭·콘솔 에러를 확인한다. 도구가 없거나 안 되면 `cowork/develop/tools/shoot.mjs`(Playwright Chromium)로 확인하고 **PR 본문에 "실제 Chrome 확인은 못 했다"고 적는다**.
+- **실제 Chrome(Claude in Chrome) 확인이 원칙**이다. `mcp__claude-in-chrome__*` 도구를 ToolSearch로 불러서 PC 폭·좁은 폭·콘솔 에러를 확인한다(사용 규칙은 [agent-team.md](./agent-team.md) "실제 브라우저 검사", 단독 세션에도 적용). 도구가 없으면 작성자에게 `/chrome`으로 켜 달라고 한다. 그래도 안 되면 `cowork/develop/tools/shoot.mjs`(Playwright Chromium)로 확인하고 **PR 본문에 "실제 Chrome 확인은 못 했다"고 적는다**.
 - 화면 확인과 스크린샷은 `yarn dev`가 아니라 **정적 빌드(`out/`)**로 한다. dev는 draft 글을 보여 주고, 빌드 CSS와 다를 수 있다.
 
 ```bash
