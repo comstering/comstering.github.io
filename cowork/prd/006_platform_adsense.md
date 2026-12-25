@@ -5,9 +5,10 @@ title: Google AdSense 재도입 (글 상세 하단 광고)
 status: approved
 owner: comstering
 created: 2026-12-06
-updated: 2026-12-23
+updated: 2026-12-25
 related: [PRD-001, PRD-005]
 changelog:
+  - 2026-12-25 3.4에 GoatCounter 집계 변경(#131) 기록: 광고 전후 4주 비교가 끊김. 대체 방법은 결정 대기 W17. 요구사항 변경 없음
   - 2026-12-23 광고 자리 요소를 `aside`에서 `section aria-label="광고"`(region)로 정정(디자인 40번, PR #114): main 안의 aside가 axe `landmark-complementary-is-top-level`에 걸릴 수 있음. 3.1·4.1·8.2의 표기와 E2E 선택자를 `section[aria-label="광고"]`로
   - 2026-12-23 콘솔 설정 완료 반영(W3 자동 광고 끔, W4 유럽 규정 메시지 "게시됨", 작성자 확인). PR-AD1 머지(#108). **작성자 결정(2026-12-23): PR-AD2·노출 스위치·`/privacy` 유럽 문장을 한 PR로 합쳐 바로 내보낸다.** PR-AD2 = `AdSlot` + `deploy.yaml`의 `NEXT_PUBLIC_ADS_LIVE=1` + `/privacy` 유럽 동의 문장·시행일, **머지 = 광고 노출**. 3.2·5.1에 되돌리는 법(`ads.enabled: false` 한 줄 PR)과 "라이브 CLS는 CI에서 안 잡히고 AD-3 배포 후 측정"을 적음. (노출 분리안은 쓰지 않음) 9.2 유럽 동의 문장 지침을 "켬 확인"으로 고침
   - 2026-12-21 작성자 결정 반영: 광고 계속 진행(S1), 디자인 40번 확정·PR-AD1 착수(P1~P5), `/privacy` 문의처는 GitHub 링크만(S2), 광고 라벨 `광고` 사용 가능(S3, 한국어 정책 페이지 근거, PR-AD3에서 재확인). 9.2를 최종 문안으로 확정하고 GoatCounter 문장을 안내 페이지(2025-06-08) 근거 범위로 고침. 시행일·콘솔 동의 메시지 문장만 남음
@@ -96,6 +97,7 @@ changelog:
 | --- | --- |
 | 수익 | AdSense 콘솔에서 월 1회 확인. PRD-001 5.3 KPI에는 넣지 않는다(목표 없음) |
 | 부작용 감시 | 광고 도입 전후 4주의 글 평균 체류·두 번째 페이지 조회율(GoatCounter), Search Console 실사용 CWV를 비교. 눈에 띄게 나빠지면 광고를 끄고 다시 기획 |
+| 비교 끊김 (2026-12-25) | #131로 2026-12-25 16:10 KST부터 사이트 안 이동도 집계해 조회수가 늘었다. **위 GoatCounter 전후 4주 비교는 그대로 할 수 없다**(노출 전은 옛 집계, 노출 뒤는 12-25부터 새 집계). 대체 방법은 결정 대기 W17([README](./README.md)의 "조회 집계 변경"). 결정 전까지 요구사항은 바꾸지 않는다 |
 | 지표 확인 (미확인) | **GoatCounter가 "평균 체류 시간"과 "두 번째 페이지 조회율"을 주는지 기획이 확인하지 못했다.** 주지 않으면 경로별 조회·방문 수와 Search Console 지표로 대체한다. 작성자가 GoatCounter 대시보드에서 어떤 지표가 있는지 확인하고, 없으면 PR-AD3에서 비교 지표를 확정한다 |
 
 ### 3.5 AdSense 콘솔 설정 (작성자)

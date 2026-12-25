@@ -5,9 +5,11 @@ title: comstering.github.io 전체 기획서 (마스터 PRD)
 status: active
 owner: comstering
 created: 2026-10-27
-updated: 2026-12-21
+updated: 2026-12-25
 related: [PRD-005, PRD-006]
 changelog:
+  - 2026-12-25 G3-6 통과로 PRD-005 done, 원문 삭제. 2장·4.2·4.4를 요약 링크로 바꿈
+  - 2026-12-25 5.3에 GoatCounter 집계 방식 변경(#131) 기록
   - 2026-12-21 Phase 3 개발 완료(PR-26~30 머지)를 2장·4.2·7장에 반영, 요약 archive/phase-3_summary.md 추가. PRD-005 원문은 작성자 확인 2건(G3-6, 한글 별칭) 뒤 삭제
   - 2026-12-14 2장 현재 상태를 Phase 3 진행(PR-26·27·29 머지)과 PRD-006 대기에 맞춤, 4.2에 진행 표시, 7장에 AdSense 순서 안내. PRD-005 `in-progress`. 작성자 확인 목록은 PRD README로 모음
   - 2026-12-12 6.1 콘텐츠 스키마의 description 기준을 "80–160자 권장"에서 "제목에 덧붙이는 짧은 첨언(제목과 비슷하거나 조금 길게)"으로 정정(작성자 결정). 스키마 검증(min 1)은 그대로
@@ -73,7 +75,7 @@ changelog:
 | 항목 | 상태 |
 | --- | --- |
 | 완료 | Phase 0 안정화, Phase 1 읽기 경험, Phase 2 포트폴리오(2026-11-08). 상세는 archive 요약본 |
-| 진행 중 | Phase 3 탐색 **개발 완료**([PRD-005](./005_discovery_search-and-tags.md) `in-progress`, 요약 [phase-3_summary.md](./archive/phase-3_summary.md)): 시리즈 #85, 태그 #86·#88, 한글 검색 #94, SEO·게이트 #98 머지. 작성자 확인 2건(G3-6 GoatCounter 조회수, 한글 별칭) 뒤 `done` |
+| 완료 | Phase 3 탐색(PRD-005, 2026-12-25 done): 시리즈 #85, 태그 #86·#88, 한글 검색 #94, SEO·게이트 #98. 요약 [phase-3_summary.md](./archive/phase-3_summary.md) |
 | 대기 | [PRD-006](./006_platform_adsense.md) AdSense(approved, 구현 전). 선행인 Phase 3가 끝나 다음은 `/privacy`(PR-AD1) → 광고 자리 → 라이브 측정(PRD-006 5.1, 작성자 확인 대기) |
 | 작성자 확인 대기 | [PRD README](./README.md)의 "작성자 확인 대기" 표 |
 | 스택 | Next.js 16 App Router 정적 export, React 19, Tailwind v4, GitHub Pages, GitHub Actions(CI 품질 게이트 + 자동 배포) |
@@ -115,7 +117,7 @@ flowchart TD
 
 Phase 0~2에서 끝난 기능(F-GL-01~04, F-HM-01~04·06, F-PO-01~12, F-SE-01~08, F-PJ-01, F-AB-01~04, F-SR-01·02 등)은 archive에 있다. 아래는 아직 만들지 않은 기능이다. 우선순위는 P0(그 기능을 만들 때 필수)·P1(권장)·P2(여유 있을 때)이고, 언제 만드는지는 7장 Phase가 정한다.
 
-### 4.2 Phase 3 ([PRD-005](./005_discovery_search-and-tags.md)에서 상세화)
+### 4.2 Phase 3 (PRD-005, 완료. 요약 [phase-3_summary.md](./archive/phase-3_summary.md))
 
 | ID | 기능 | 요약 | 우선 |
 | --- | --- | --- | --- |
@@ -139,7 +141,7 @@ Phase 0~2에서 끝난 기능(F-GL-01~04, F-HM-01~04·06, F-PO-01~12, F-SE-01~08
 
 ### 4.4 Phase 3 수용 기준
 
-PRD-005 1장 게이트 G3-1~G3-6.
+PRD-005의 게이트 G3-1~G3-6. 결과는 [phase-3_summary.md](./archive/phase-3_summary.md) 5장.
 
 ## 5. 품질 기준 (모든 Phase 공통)
 
@@ -178,6 +180,8 @@ PRD-005 1장 게이트 G3-1~G3-6.
 | 발행 빈도 | 월 2편 | Git 로그 |
 | RSS 구독 요청 | 기준치 측정 | `/rss.xml` 조회수 |
 | 채용 관련 연락 | 분기 1건 이상 | 메일·LinkedIn 수신 |
+
+GoatCounter 수치는 2026-12-25 16:10 KST(#131)부터 사이트 안 이동까지 센다. 그 전 수치와 비교하지 않고, 기준치는 이 시점 이후 데이터로 잡는다.
 
 ## 6. 운영 규칙 (계속 유효)
 
