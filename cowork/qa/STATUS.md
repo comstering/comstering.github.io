@@ -1,6 +1,6 @@
 # QA STATUS
 
-최종 갱신: 2026-12-25 (사이트 전체 실제 Chrome 검수)
+최종 갱신: 2026-12-25 (G3-6 라이브 재확인 통과)
 
 ## 검증 현황
 
@@ -19,17 +19,18 @@
 | 사이트 전체 실제 Chrome 검수 (`main` `431cd63`) | PRD-005 G3-6, 과거 Chrome 미확인 항목 | **수정 필요**(QA-10·QA-12 주요, QA-11·QA-13 사소). G3-6 실패, 그 밖의 기능은 Chrome 통과 | [11](./11-chrome-sweep.md) | 2026-12-25 |
 | 시리즈 박스 200% 넘침 수정 (`1510eb5` → `81014bc`, 검수 게이트) | QA-12·14·15 | `1510eb5` 수정 필요(approve 뒤 철회, 회귀 QA-15) → **approve @81014bc** | [11](./11-chrome-sweep.md) 6장 | 2026-12-25 |
 | GoatCounter 사이트 안 이동 집계 (`e396d4f` → `d46fc93`, 검수 게이트) | QA-10·16, PRD-005 G3-6 | **approve @d46fc93**(`e396d4f`도 approve, QA-16을 고쳐 재검수). G3-6은 배포 뒤 재확인 | [11](./11-chrome-sweep.md) 7장 | 2026-12-25 |
+| G3-6 라이브 재확인 (#131 배포, `53a62ca`) | PRD-005 G3-6, QA-10 | **통과**. 이동마다 1건, 대시보드에 태그·시리즈 경로 4개 확인 | [12](./12-g3-6-live.md) | 2026-12-25 |
 
 ## 열린 버그
 
 | # | 심각도 | 요약 | 발견한 곳 | 담당 | 상태 |
 | --- | --- | --- | --- | --- | --- |
-| QA-10 | 주요 | 사이트 안에서 링크로 이동하면 GoatCounter에 집계되지 않음(G3-6, 글 조회수, popular에 영향) | [11](./11-chrome-sweep.md) | developer·planner | 수정 확인(`d46fc93` approve), 배포 뒤 G3-6까지 보고 닫음 |
-| QA-12 | 주요 | 글자 200%에서 시리즈 글 7편이 가로로 넘침(360px 117~119, 406px 71~87) | [11](./11-chrome-sweep.md) | developer | 수정 확인(`81014bc` approve), 머지되면 닫음 |
+| QA-10 | 주요 | 사이트 안에서 링크로 이동하면 GoatCounter에 집계되지 않음(G3-6, 글 조회수, popular에 영향) | [11](./11-chrome-sweep.md) | developer·planner | 닫음: #131, 라이브 확인([12](./12-g3-6-live.md)) |
+| QA-12 | 주요 | 글자 200%에서 시리즈 글 7편이 가로로 넘침(360px 117~119, 406px 71~87) | [11](./11-chrome-sweep.md) | developer | 닫음: #130 머지(`81014bc`) |
 | QA-11 | 사소 | 검색 팔레트 첫 열기에 약 310ms가 걸려 바로 친 글자가 사라짐 | [11](./11-chrome-sweep.md) | developer | 열림 |
-| QA-16 | 사소 | 느린 연결에서 이동 집계의 제목이 가끔 빔(경로·건수는 맞음) | [11](./11-chrome-sweep.md) 7장 | developer | 수정 확인(`d46fc93` approve), 머지되면 닫음 |
-| QA-15 | 주요 | `1510eb5` 회귀: 1280px 이상에서 시리즈 없는 글 7편의 본문이 32px 아래로 밀림(`main`에는 없음) | [11](./11-chrome-sweep.md) 6장 | developer | 수정 확인(`81014bc` approve), 머지되면 닫음 |
-| QA-14 | 사소 | 640px 이상에서 글자를 키우고 목차를 펼치면 시리즈 박스가 가로로 넘침(200%·640px 최대 403px) | [11](./11-chrome-sweep.md) 6장 | developer | 수정 확인(`81014bc` approve), 머지되면 닫음 |
+| QA-16 | 사소 | 느린 연결에서 이동 집계의 제목이 가끔 빔(경로·건수는 맞음) | [11](./11-chrome-sweep.md) 7장 | developer | 닫음: #131 머지(`d46fc93`) |
+| QA-15 | 주요 | `1510eb5` 회귀: 1280px 이상에서 시리즈 없는 글 7편의 본문이 32px 아래로 밀림(`main`에는 없음) | [11](./11-chrome-sweep.md) 6장 | developer | 닫음: #130 머지(`81014bc`) |
+| QA-14 | 사소 | 640px 이상에서 글자를 키우고 목차를 펼치면 시리즈 박스가 가로로 넘침(200%·640px 최대 403px) | [11](./11-chrome-sweep.md) 6장 | developer | 닫음: #130 머지(`81014bc`) |
 | QA-13 | 사소(제안) | 터치 영역 44px 미달: 작성자 상자 `about` 43.5, 칩·복사 버튼 약 42, 글 머리 카테고리 링크 17 | [11](./11-chrome-sweep.md) | developer·web-designer | 열림 |
 | QA-1 | 사소 | 경로(breadcrumb) 링크 높이 43.5px(44px 미달), Phase 1부터 | [01](./01-phase3-tags-series.md) | developer | 닫음: PR #98에서 44px 확인([05](./05-pr30.md)) |
 | QA-2 | 사소 | Lighthouse CI 댓글 범례가 `lighthouserc.json` 차단선과 다름 | [01](./01-phase3-tags-series.md) | developer | 닫음: PR #98([05](./05-pr30.md)) |
@@ -54,7 +55,7 @@
 - 실제 Chrome: 2026-12-25에 확인함([11](./11-chrome-sweep.md)). 실제 Chrome 창의 360px은 못 한다(iframe·Playwright로 대신).
 - Safari·Firefox·실기기, 스크린 리더 낭독.
 - 리눅스 CI 측정은 머지된 PR의 CI 댓글을 인용(QA가 직접 돌리지 않음). `/series` 목록은 맥 로컬 Lighthouse만.
-- G3-6 GoatCounter: 2026-12-25 조회 결과 `/tags`만 집계됨. QA-10을 고친 뒤 다시 확인한다.
+- G3-6 GoatCounter: 라이브에서 확인함([12](./12-g3-6-live.md)). 글 상세로의 이동은 라이브에서 못 함(광고).
 - 라이브 Rich Results Test: `/`·`/about`·`/tags/eks`는 확인함([11](./11-chrome-sweep.md)). 글 상세와 시리즈는 정적 JSON-LD만 검사. OG 미리보기 도구는 못 함.
 - PR-AD1: 리눅스 CI Lighthouse는 `daaca93`에서 확인됨(07). 리눅스 폴백 글꼴은 로컬에서 재현 못 함. 외부 링크는 QA가 직접 열지 않음(dev curl 인용).
 - PR-AD3: QA 직접 측정 못 함(PSI API 키 없는 호출 429, 로컬 라이브 측정은 실제 광고 요청이 생겨 하지 않음). 작성자 PSI 6건은 1회·스크롤 전이라 광고 충원 뒤 CLS는 미확인(보완: Timespan 측정, CrUX, 며칠 뒤 재측정).
@@ -65,6 +66,7 @@
 
 | 날짜 | 내용 |
 | --- | --- |
+| 2026-12-25 | 12(G3-6 라이브 재확인 통과). QA-10과 머지된 QA-12·14·15·16 닫음. |
 | 2026-12-25 | 11 7장(`d46fc93` approve: QA-16 수정 확인). |
 | 2026-12-25 | 11 6장(`81014bc` approve: QA-12·14·15 수정 확인). |
 | 2026-12-25 | 11 7장(QA-10 수정 approve @e396d4f, QA-16 추가). |
