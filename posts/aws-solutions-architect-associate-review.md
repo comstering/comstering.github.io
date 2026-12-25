@@ -47,9 +47,13 @@ AWS를 사용한 지 5년이 넘었고 DevOps로 일한 지도 2년 반이 넘�
 
 ### 일정 예약
 
-[AWS Certification SAA](https://aws.amazon.com/ko/certification/certified-solutions-architect-associate) 페이지에서 시험 예약을 시작한다. AWS Training Center 로그인 화면이 나오고, 로그인한 뒤 검색창에 solutions를 입력하면 SAA 시험을 찾을 수 있다.
+[AWS Certification SAA](https://aws.amazon.com/ko/certification/certified-solutions-architect-associate) 페이지에서 시험 예약을 시작한다.
 
 ![aws-saa-certificate-page](/images/posts/contents/aws-solutions-architect-associate-review/aws-saa-certificate-page.png)
+
+AWS Training Center 로그인 화면이 나오고, 로그인한 뒤 검색창에 solutions를 입력하면 SAA 시험을 찾을 수 있다.
+
+![AWS Training and Certification의 로그인 또는 계정 생성 화면](/images/posts/contents/aws-solutions-architect-associate-review/aws-training-center-login.png)
 
 응시 방식은 세 가지다.
 
@@ -60,6 +64,8 @@ AWS를 사용한 지 5년이 넘었고 DevOps로 일한 지도 2년 반이 넘�
 ![exam-schedule-2](/images/posts/contents/aws-solutions-architect-associate-review/exam-schedule-2.png)
 
 온라인은 간편하지만 독립된 공간이 필요하고 노트북 원격 제어를 허용하는 등 챙길 것이 많아서, 센터에 가서 보기로 했다. 응시 가능한 센터는 많았다. 강남에서만 6곳이 넘게 보였다.
+
+시험 언어는 한국어로 선택할 수 있었다.
 
 ![exam-schedule-3](/images/posts/contents/aws-solutions-architect-associate-review/exam-schedule-3.png)
 
