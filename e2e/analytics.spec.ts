@@ -31,31 +31,57 @@ test("조회 집계: 첫 로드는 한 번, 링크 이동·뒤로가기는 페�
   await page.goto("/");
   await expect.poll(async () => (await hits(page)).map((h) => h.path)).toEqual(["/"]);
 
-  await page.locator('a[href="/posts/karpenter"]').first().click();
+  const link = page.locator('main article a[href^="/posts/"]').first();
+  const href = (await link.getAttribute("href"))!;
+  const homeTitle = await page.title();
+  await link.click();
   await expect
     .poll(async () => (await hits(page)).map((h) => h.path))
-    .toEqual(["/", "/posts/karpenter"]);
+    .toEqual(["/", href]);
   const post = (await hits(page))[1];
   expect(post.referrer).toBe(`${baseURL}/`);
   // 보낼 때 문서 제목이 이미 새 페이지의 것이어야 한다
-  expect(post.title).toContain("Karpenter");
+  expect(post.title).not.toBe(homeTitle);
+  expect(post.title).toBe(await page.title());
 
   await page.goBack();
   await expect
     .poll(async () => (await hits(page)).map((h) => h.path))
-    .toEqual(["/", "/posts/karpenter", "/"]);
+    .toEqual(["/", href, "/"]);
 });
 
 test("조회 집계: 카테고리 필터와 해시 이동은 세지 않는다", async ({ page }) => {
   await page.goto("/");
   await expect.poll(async () => (await hits(page)).length).toBe(1);
 
-  await page.getByRole("button", { name: /^oss/ }).click();
-  await expect(page).toHaveURL(/category=oss$/);
+  // "all"이 아닌 첫 칩
+  await page.locator('main button[aria-pressed="false"]').first().click();
+  await expect(page).toHaveURL(/category=/);
   await page.evaluate(() => (location.hash = "x"));
   // 다음 실제 이동이 바로 두 번째여야 그 사이에 보낸 것이 없다
   await page.locator('header a[href="/about"]').click();
   await expect
     .poll(async () => (await hits(page)).map((h) => h.path))
     .toEqual(["/", "/about"]);
+});
+
+test("조회 집계: <title>이 늦게 채워지면 기다렸다가 보낸다", async ({ page }) => {
+  await page.goto("/");
+  await expect.poll(async () => (await hits(page)).length).toBe(1);
+  // 느린 연결처럼 이동 직후 600ms 동안 제목이 비어 있게 한다
+  await page.evaluate(() => {
+    const real = Object.getOwnPropertyDescriptor(Document.prototype, "title")!;
+    let until = 0;
+    Object.defineProperty(document, "title", {
+      get: () => (performance.now() < until ? "" : real.get!.call(document)),
+    });
+    const push = history.pushState.bind(history);
+    history.pushState = (...args) => {
+      until = performance.now() + 600;
+      push(...args);
+    };
+  });
+  await page.locator('header a[href="/about"]').click();
+  await expect.poll(async () => (await hits(page)).length).toBe(2);
+  expect((await hits(page))[1].title).not.toBe("");
 });
