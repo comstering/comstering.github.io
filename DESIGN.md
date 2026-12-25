@@ -138,6 +138,7 @@ comstering.github.io 디자인 시스템 (v1.4, Phase 2·3 반영). UI를 만들
   - `series`: `N편 · slug · 시리즈 제목`(`content/series.yaml` 전체).
   - `tags`: 글 수 상위 10개, `#tag` + 글 수(11px).
   - 배치: **1024px 이상** 오른쪽 열(`sticky`, 헤더 아래 32px, 블록 사이 48px, 열 위쪽 여백 56px). **1024px 미만**은 **글 목록 아래**에 위쪽 `line` 구분선과 함께 두고 블록 사이 40px. 모바일 첫 화면을 글로 채우려는 의도된 결정이다.
+  - **2열 그리드 함정(구현):** 1024px 이상에서 사이드바가 hero·list 두 행에 걸치므로 `grid-template-rows: auto 1fr`로 남는 높이를 list 행이 받게 한다(필터로 글이 적어져도 칩 줄이 내려가지 않게). 없으면 사이드바가 더 클 때 걸친 높이가 두 auto 행에 나뉘어 hero 행이 늘어난다(디자인 시안 `components.css`에도 같은 한 줄이 들어갔다).
 
 ### 시리즈 (PRD-005, 디자인 38번)
 - **시리즈 페이지 `/series/[slug]`:** 읽기 폭(사이드바 없음). 경로 `~ / series / <slug>` → h1 시리즈 제목 → 소개(`series.yaml`의 `description`, 없으면 줄을 그리지 않는다) → 메타 줄(`N편 · 첫 글 날짜 → 마지막 글 날짜 · 1편부터 읽기 →`) → 편 목록(`ol.ep-list`) → `// other series`.
