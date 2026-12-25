@@ -1,6 +1,6 @@
 # QA STATUS
 
-최종 갱신: 2026-12-23 (PR-AD2 검수 게이트 추가)
+최종 갱신: 2026-12-24 (홈 필터 그리드 수정 검수, PR-AD3 PSI 대기)
 
 ## 검증 현황
 
@@ -14,6 +14,8 @@
 | PR-AD1 `/privacy` (`5131c42`, 검수 게이트) | PRD-006 AD-4 | approve. 뒤에 리눅스 CI CLS 0.112로 수정분이 생김(07) | [06](./06-ad1-privacy.md) | 2026-12-21 |
 | PR-AD1 수정분 `/privacy` 글꼴 optional (`daaca93`, 사후 확인) | AD-4 CLS, 디자인 Q26 | 조건부 통과. 리눅스 CI CLS 0.000, 작성자가 예외 허용(2026-12-22) | [07](./07-ad1-font-optional.md) | 2026-12-22 |
 | PR-AD2 `AdSlot` + 노출 스위치 + `/privacy` 유럽 문장 (`54611eb` → `aced35d`, 검수 게이트) | PRD-006 AD-1·AD-2·AD-5, S-1~S-5 | `54611eb` 수정 필요 → `aced35d` approve → `3e9ca41`(section) 제품 통과·QA-9 → `d7a8183`(테스트) approve → **`2c4ee93` 최종 approve**(리눅스 CI run 51230794554 통과, 라이브 E2E 16·Lighthouse 8페이지). 라이브 CLS는 QA 모의가 유일한 사전 근거 | [08](./08-ad2-adslot.md) | 2026-12-23 |
+| 홈 카테고리 필터 레이아웃 이동 수정 (`210d576` → `84fa26e`, 검수 게이트) | 버그 수정, 디자인 25·28·32번 홈 | approve(최종 `84fa26e`, 문서 `2bb0a5b` 포함) | [10](./10-home-filter-grid.md) | 2026-12-24 |
+| PR-AD3 라이브 측정(PSI) | PRD-006 AD-3 | 못 함: PSI API(키 없음) 429 쿼터, 12-23 17:05 KST 재시도도 429. 작성자 pagespeed.web.dev 결과(②) 대기 | (09 예정) | 2026-12-23 |
 
 ## 열린 버그
 
@@ -45,6 +47,7 @@
 - G3-6 GoatCounter 조회(배포 후 작성자).
 - 라이브 Rich Results Test(배포 후 작성자). QA는 정적 JSON-LD를 필수 속성 규칙으로만 검사.
 - PR-AD1: 리눅스 CI Lighthouse는 `daaca93`에서 확인됨(07). 리눅스 폴백 글꼴은 로컬에서 재현 못 함. 외부 링크는 QA가 직접 열지 않음(dev curl 인용).
+- PR-AD3: PSI API 키 없는 호출이 429(일일 쿼터)라 라이브 측정 0건. 로컬 Lighthouse·Playwright로 라이브 URL을 여는 것은 실제 광고 요청이 생겨 하지 않는다.
 - PR-AD2: 실제 광고 로드·라이브 광고 CLS(AD-3, 배포 뒤 PSI). 리눅스 CI는 통과, 채우기 전 이동(desktop 0.0197)의 글꼴 원인은 추정.
 - PR-28: 실제 IME 조합 입력(macOS·iOS 한글 입력기). `fill`로만 넣어 봤다.
 
@@ -52,6 +55,7 @@
 
 | 날짜 | 내용 |
 | --- | --- |
+| 2026-12-24 | 10(홈 필터 그리드 수정 approve @210d576). PR-AD3 PSI는 쿼터 429로 측정 0건(09는 결과가 오면 씀). |
 | 2026-12-23 | 08 최종 `2c4ee93` approve(CI 통과), R5-2 annotation(채우기 전 이동 0.019694, 글 머리 요소, desktop만) 기록. |
 | 2026-12-23 | 08 라운드 4(`d7a8183`, 테스트만): approve, QA-9 닫음. |
 | 2026-12-23 | 08 라운드 3(`3e9ca41`, aside→section): 랜드마크·선택자 재확인, QA-8 닫음, QA-9(테스트) 보고. |
