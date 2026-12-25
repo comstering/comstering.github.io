@@ -1,6 +1,6 @@
 # 개발 진행 현황
 
-_최종 갱신: 2026-12-25 · 기준 커밋 `431cd63`(main, #126 머지) · PRD-006 AD-3 초기 로드 통과(광고 충원 뒤 CLS 미확인), 시리즈 글 200% 넘침 수정 검수 중_
+_최종 갱신: 2026-12-25 · 기준 커밋 `8cc48ef`(main, #134 머지) · PRD-005 `done`, 디자인 42번 R1~R5와 QA-11 수정 진행 중(각각 별도 PR, 검수 게이트)_
 
 이 문서는 **지금 진행 중인 Phase의 상태와 다음 작업**만 담는다. 끝난 Phase는 [archive](./archive/README.md)에 요약돼 있다(Phase 0 안정화, Phase 1 읽기 경험, Phase 2 포트폴리오, Phase 3 탐색·확장).
 
@@ -11,7 +11,7 @@ _최종 갱신: 2026-12-25 · 기준 커밋 `431cd63`(main, #126 머지) · PRD-
 | Phase 0 안정화 (PRD-002) | 완료. [요약](./archive/phase0-summary.md) |
 | Phase 1 읽기 경험 (PRD-003) | 완료. [요약](./archive/phase1-summary.md) |
 | Phase 2 포트폴리오 (PRD-004) | **개발 완료(PR-18~25, #60~#76).** [요약](./archive/phase2-summary.md). 게이트 G2-2~G2-8 통과, **G2-1(5초 테스트)은 작성자 몫으로 대기** |
-| Phase 3 탐색·확장 (PRD-005) | **개발 완료(PR-26~30, #85~#98).** [요약](./archive/phase3-summary.md). 게이트 G3-1~G3-5 통과(G3-5 링크 체커는 이월), **G3-6(GoatCounter 조회)은 배포 후 작성자 확인 대기** |
+| Phase 3 탐색·확장 (PRD-005) | **`done`(2026-12-25).** 개발 PR-26~30(#85~#98), G3-6 라이브 통과(QA 12번, #134). 기획 원문 PRD-005는 삭제, 요약은 [기획 archive](../prd/archive/phase-3_summary.md)와 [개발 요약](./archive/phase3-summary.md). G3-5 링크 체커는 이월 |
 | PRD-006 AdSense (`approved`) | **PR-AD1(`/privacy`) ✅ #108, PR-AD2(`AdSlot`+노출 스위치+`/privacy` 동의 문장) ✅ #116 머지·배포(광고 노출 중).** 리뷰 4라운드(핵심 교훈: 끄기 스위치 경로, CI에서만 보이는 값)·QA 통과·CI 통과. **PR-AD3:** 문서(DESIGN.md 광고 자리 규칙, 이 PR) 완료, **라이브 측정(#126, [QA 09번](../qa/09-ad3-live.md)):** 작성자가 잰 PageSpeed Insights 6건(글 3편 × 모바일·데스크톱, 각 1회) 차단선 모두 통과. **초기 로드(스크롤 전)만이라 광고가 충원된 뒤의 CLS는 미확인** |
 | 지금 막힌 것 | 없음. 작성자가 확인할 것: `content/tags.yaml` 한글 별칭 초안(#94 본문 목록, 확인 기록 없음), PRD-006 AD-3의 광고 충원 뒤 CLS 확인([QA 09번](../qa/09-ad3-live.md)의 보완 방법), 아래 "사용자(작성자) 작업" |
 
@@ -23,7 +23,8 @@ _최종 갱신: 2026-12-25 · 기준 커밋 `431cd63`(main, #126 머지) · PRD-
    - **Chrome:** 새 세션은 시작하자마자 `tabs_context_mcp {createIfEmpty:true}`로 탭을 열고, **눈에 보이는 변경은 실제 Chrome으로 매번 확인**한다(메모리 `feedback-verify-in-chrome`). 실제 Chrome 창은 406px 아래로 줄지 않으니 360px은 Playwright Chromium으로 잰다
    - **규칙 위치:** 코드·접근성 규칙, PR 순서, 함정은 `.claude/rules/`(`rules/README.md` 표). 새 함정은 거기에 한 줄 추가한다
    - **PR 규칙:** 작업이 끝나면 커밋·push·PR까지 바로 올리고 후속은 같은 브랜치에 커밋한다. 눈에 보이는 결과물이 있으면 PC·Mobile 스크린샷을 PR 본문에 넣는다(`tools/shoot.mjs`·`publish-shots.sh`). 새 의존성·CI 액션은 먼저 알린다
-2. **PRD-006(AdSense):** PR-AD1(#108)·PR-AD2(#116)가 머지·배포돼 **광고가 노출 중이다.** PR 전 검수 게이트(`code-reviewer`·`qa` 같은 SHA approve 후 push·PR, [agent-team.md](../../.claude/rules/agent-team.md))가 적용된다. **남은 일:** ① AD-3 남은 확인: 초기 로드는 통과(#126), 광고 충원 뒤 CLS는 미확인([QA 09번](../qa/09-ad3-live.md), 작성자 확인 대기). 차단선(성능 ≥ 90·CLS ≤ 0.1)을 넘으면 광고를 끈다(`content/site.yaml` `ads.enabled: false` 한 줄 PR, README "광고 끄는 방법") ② 작은 후속 PR(코드, 게이트): `AdSlotLive` effect 안 `const slot`이 광고 단위 ID prop `slot`을 가려 `slotEl` 등으로 이름 정리(리뷰어 참고), 글꼴 폴백 스택 토큰 분리(`--font-sans-fallback`, 리뷰어 R1-1, 급하지 않음) ③ **규칙 제안 두 건(작성자 결정 대기):** E2E 기대값을 콘텐츠 수치·특정 글에 고정하지 않기(리뷰어 B-4, `.claude/rules/e2e.md` 한 줄), 끄기 스위치(되돌리기) 경로는 CI 순서 그대로 증명하기(PR-AD2에서 두 번 놓침, 새 규칙 한 줄) ④ Phase 3 이월: G3-6, G3-5 링크 체커(`Links` 워크플로)
+2. **PRD-006(AdSense):** PR-AD1(#108)·PR-AD2(#116)가 머지·배포돼 **광고가 노출 중이다.** PR 전 검수 게이트(`code-reviewer`·`qa` 같은 SHA approve 후 push·PR, [agent-team.md](../../.claude/rules/agent-team.md))가 적용된다. **남은 일:** ① AD-3 남은 확인: 초기 로드는 통과(#126), 광고 충원 뒤 CLS는 미확인([QA 09번](../qa/09-ad3-live.md), 작성자 확인 대기). 차단선(성능 ≥ 90·CLS ≤ 0.1)을 넘으면 광고를 끈다(`content/site.yaml` `ads.enabled: false` 한 줄 PR, README "광고 끄는 방법") ② 작은 후속 PR(코드, 게이트): `AdSlotLive` effect 안 `const slot`이 광고 단위 ID prop `slot`을 가려 `slotEl` 등으로 이름 정리(리뷰어 참고), 글꼴 폴백 스택 토큰 분리(`--font-sans-fallback`, 리뷰어 R1-1, 급하지 않음) ③ **규칙 제안 두 건(작성자 결정 대기):** E2E 기대값을 콘텐츠 수치·특정 글에 고정하지 않기(리뷰어 B-4, `.claude/rules/e2e.md` 한 줄), 끄기 스위치(되돌리기) 경로는 CI 순서 그대로 증명하기(PR-AD2에서 두 번 놓침, 새 규칙 한 줄) ④ Phase 3 이월: G3-5 링크 체커(`Links` 워크플로). G3-6은 2026-12-25 통과
+3-0. **2026-12-25 머지:** #130(시리즈 박스 200% 넘침, QA-12·14·15), #131(GoatCounter가 `next/link` 이동도 집계, QA-10·16). **진행 중:** 디자인 42번 R1~R5(`fix/chrome-review-42`: 본문 글자 크기 토큰, mono 화살표, 헤더 현재 위치 밑줄, 404 검색 버튼, 칩 테두리), QA-11(검색 팔레트 첫 열기 입력 유실, 별도 PR)
 3. **작성자 확인 대기:** ① G2-1 5초 테스트 3명(루트 `CONTEXT.md` "G2-1 5초 테스트 방법과 결과" 표에 기록, 보여 줄 화면은 PR #76 본문 스크린샷) ② PR-24 라이브 Rich Results Test(`/`, `/about`, 오류 0) ③ 이월: 카카오·LinkedIn OG 미리보기(LinkedIn Post Inspector는 로그인 필요), Search Console·네이버 sitemap 재제출, 사이트 1차 완성 후 branch protection
 4. 열린 질문: 없음(REQUESTS Q26 디자인 글꼴 예외·Q27 노출 분리는 작성자 답으로 closed). 다음 번호 Q28
 
@@ -33,7 +34,7 @@ _최종 갱신: 2026-12-25 · 기준 커밋 `431cd63`(main, #126 머지) · PRD-
 - About은 `content/*.yaml`에서 그려지고 `resume.pdf`(A4 5쪽)가 빌드마다 생성된다. JSON-LD(글 `BlogPosting`, 홈 `WebSite`, About `ProfilePage > Person`)
 - Phase 3: 태그 목록·상세(`/tags`, `/tags/[tag]`)와 시리즈 목록·상세(`/series`, `/series/[slug]`), 홈 사이드바·글 상세의 태그·시리즈 링크, 한글·초성 검색과 팔레트 `tags` 그룹, 태그·시리즈 `CollectionPage`/`BreadcrumbList` 구조화 데이터, 모든 태그·시리즈 페이지 sitemap 포함(`noindex` 없음)
 - 광고: 글 상세 하단에 AdSense 광고 1개(자리 `section[aria-label="광고"]`, 280px 예약, 지연 로드, `ads: false`·`ads.enabled: false`로 끔), `/privacy`(개인정보처리방침)와 푸터 `privacy` 링크, 푸터 nav 이름 `사이트 링크`
-- 조회 집계(QA-10): `next/link` 이동도 GoatCounter가 경로마다 한 번 센다(`?category=`·해시 이동은 제외, 뒤로가기는 셈). 이 PR이 배포된 날부터 수치가 늘어 전후 비교가 끊긴다(기획 확인: 머지일 기록)
+- 조회 집계(QA-10): `next/link` 이동도 GoatCounter가 경로마다 한 번 센다(`?category=`·해시 이동은 제외, 뒤로가기는 셈). 2026-12-25 머지(#131)부터 수치가 늘어 전후 비교가 끊긴다. 다음 분기 KPI 기준치는 2026-12-25 16:10 KST 이후부터 센다(W15)
 - 접근성 100·SEO 100(CI `error`), 본문 이미지 WebP(≤ 200KB), 글꼴 서브셋, 주간 링크 체커(`Links` 워크플로)
 
 ## 현재 성능 기준값 (Lighthouse, 리눅스 CI, 실제 Chrome 관측, 3회 중앙값, PR #74)
