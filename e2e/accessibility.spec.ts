@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { expect, test } from "@playwright/test";
 
 // 디자인 19번 Q9 새 규칙: 제목 단계를 건너뛰지 않고, 버튼 이름은 보이는 글자를 포함하며,
@@ -69,6 +71,87 @@ for (const route of ["/", "/about", CODE_POST]) {
     expect(overflow).toBeLessThanOrEqual(0);
   });
 }
+
+// 시리즈 글의 도구 줄(목차·시리즈)은 좁은 폭에서만 넘친다. 위 루프는 데스크톱 1280 폭에서 돌아 못 잡는다.
+// 댓글(giscus) iframe은 로딩 중에 320px에서 잠깐 넘쳐, 외부 요청을 막고 잰다.
+const SERIES_POSTS = fs
+  .readdirSync(path.resolve("out/posts"))
+  .filter((name) => name.endsWith(".html"))
+  .filter((name) =>
+    fs.readFileSync(path.resolve("out/posts", name), "utf8").includes("series__toggle"),
+  )
+  .map((name) => name.replace(/\.html$/, ""));
+
+for (const width of [320, 360, 406]) {
+  test(`글자 200%·폭 ${width}에서 시리즈 글의 도구 줄이 넘치지 않는다`, async ({ page }) => {
+    await page.route(/giscus\.app/, (route) => route.abort());
+    await page.setViewportSize({ width, height: 800 });
+    expect(SERIES_POSTS.length).toBeGreaterThan(0);
+    const measure = () =>
+      page.evaluate(() => {
+        const root = document.documentElement;
+        const toggle = document.querySelector(".series__toggle")!.getBoundingClientRect();
+        return {
+          page: root.scrollWidth - root.clientWidth,
+          toggle: Math.ceil(toggle.right - root.clientWidth),
+        };
+      });
+    for (const slug of SERIES_POSTS) {
+      await page.goto(`/posts/${slug}`);
+      await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+      for (const state of ["접힘", "펼침"]) {
+        if (state === "펼침") {
+          await page.locator(".series__toggle").click();
+          await expect(page.locator(".series__toggle")).toHaveAttribute("aria-expanded", "true");
+        }
+        const overflow = await measure();
+        expect.soft(overflow.page, `${slug} ${state}: 페이지`).toBeLessThanOrEqual(0);
+        expect.soft(overflow.toggle, `${slug} ${state}: 시리즈 버튼`).toBeLessThanOrEqual(0);
+      }
+    }
+  });
+}
+
+// 목차를 펼치면 시리즈 박스가 다음 줄로 가는데, 640px 이상에서는 현재 글 제목(nowrap)이 보여 따로 잰다.
+for (const width of [640, 768]) {
+  test(`글자 200%·폭 ${width}에서 목차를 펼쳐도 넘치지 않는다`, async ({ page }) => {
+    await page.route(/giscus\.app/, (route) => route.abort());
+    await page.setViewportSize({ width, height: 800 });
+    for (const slug of SERIES_POSTS) {
+      await page.goto(`/posts/${slug}`);
+      await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+      const summary = page.locator(".toc-inline > summary");
+      if ((await summary.count()) === 0) continue;
+      await summary.click();
+      await expect(page.locator(".toc-inline")).toHaveAttribute("open", "");
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect.soft(overflow, slug).toBeLessThanOrEqual(0);
+    }
+  });
+}
+
+// 1280px 이상에서 시리즈 없는 글의 도구 줄은 비어 있다. 비어 있으면 자리를 차지하지 않아야 한다.
+test("1280px: 빈 도구 줄은 본문을 밀지 않는다", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  // 시리즈가 아니면서 목차가 있는 글이면 도구 줄이 그려지지만 1280px에서는 비어 있다
+  const slug = fs
+    .readdirSync(path.resolve("out/posts"))
+    .filter((name) => name.endsWith(".html"))
+    .map((name) => name.replace(/\.html$/, ""))
+    .find((name) => {
+      const html = fs.readFileSync(path.resolve("out/posts", `${name}.html`), "utf8");
+      return html.includes("post-tools") && !html.includes("series__toggle");
+    });
+  expect(slug).toBeDefined();
+  await page.goto(`/posts/${slug}`);
+  const prose = page.locator(".prose");
+  await expect(page.locator(".post-tools")).toHaveCount(1);
+  const before = (await prose.boundingBox())!.y;
+  await page.addStyleTag({ content: ".post-tools { display: none !important; }" });
+  expect((await prose.boundingBox())!.y).toBe(before);
+});
 
 test("히트 영역: 헤더 링크·로고·칩은 위아래로 넓혀 44px가 된다", async ({ page }) => {
   await page.goto("/");

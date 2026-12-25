@@ -763,6 +763,8 @@ body {
     grid-template-columns: auto minmax(0, 1fr);
     gap: 0.5rem;
     align-items: start;
+    /* 아래 @container용. 1280px 이상의 블록에 걸면 빈 도구 줄(시리즈 없는 글)의 여백이 겹치지 않아 본문이 32px 밀린다 */
+    container-type: inline-size;
   }
   .post-tools > details[open],
   .post-tools > .series.is-expanded {
@@ -770,6 +772,14 @@ body {
   }
   .post-tools > details[open] {
     order: -1;
+  }
+  /* 목차를 펼치면 시리즈 박스는 다음 줄로 간다. auto 열에 두면 글자를 키웠을 때 nowrap 제목만큼 넘치므로
+     줄 전체를 주되 폭은 내용만큼만 쓴다 */
+  .post-tools > details[open] ~ .series:not(.is-expanded) {
+    grid-column: 1 / -1;
+    justify-self: start;
+    min-width: 0;
+    max-width: 100%;
   }
   .toc-inline > summary {
     gap: 0.75rem;
@@ -791,6 +801,21 @@ body {
 /* 목차가 없으면 시리즈 버튼이 한 줄 전체를 쓴다 */
 .post-tools > :only-child {
   grid-column: 1 / -1;
+}
+/* 글자를 키워(200%) 두 버튼이 한 줄에 못 들어가면 각각 한 줄씩 쓴다. 안 그러면 시리즈 칸이 2px까지 줄어 넘친다.
+   rem은 글자 크기를 따라간다: 기본 16px에서 가장 좁은 도구 줄(320px 화면의 240px)은 14rem(224px)보다 넓다 */
+@container (max-width: 14rem) {
+  .post-tools > * {
+    grid-column: 1 / -1;
+  }
+  /* 펼친 목록: "← 지금 글"을 제목 아래로 내리고 제목 열은 긴 단어를 끊을 수 있게 줄인다 */
+  .series__list a,
+  .series__list span.is-current {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .series__list .is-current::after {
+    grid-column: 2;
+  }
 }
 
 /* 이미지 확대: 변환본이 본문 폭보다 넓은 이미지에만 .zoomable (디자인 12번 E3, 시안 dialog.lightbox) */
