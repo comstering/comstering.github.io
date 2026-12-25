@@ -673,7 +673,8 @@ body {
 .series__list a,
 .series__list span.is-current {
   display: grid;
-  grid-template-columns: 28px 1fr auto;
+  /* 번호 열은 28px이되 글자를 키우면(200%에서 `01` 28.8px) 번호 폭만큼 늘어난다(QA-17) */
+  grid-template-columns: minmax(28px, max-content) 1fr auto;
   gap: 0.5rem;
   align-items: baseline;
   padding: 12px 1rem;
