@@ -27,7 +27,7 @@ export const AuthorBox = () => (
     </div>
     <Link
       href="/about"
-      className="col-span-2 -my-3 inline-flex items-center gap-1.5 py-3 font-mono text-meta text-accent sm:col-span-1 sm:justify-self-end"
+      className="col-span-2 -my-[13px] inline-flex items-center gap-1.5 py-[13px] font-mono text-meta text-accent sm:col-span-1 sm:justify-self-end"
     >
       about
       <ArrowRight aria-hidden size={14} />

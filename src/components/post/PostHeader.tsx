@@ -28,7 +28,8 @@ export const PostHeader = ({ post }: PostHeaderProps) => (
             )}
             <Link
               href={`/?category=${category}`}
-              className="text-accent hover:underline"
+              // 터치 영역 44px(QA-13). 보이는 크기는 그대로고 가운데에서 ::after만 넓힌다
+              className="relative text-accent after:absolute after:top-1/2 after:left-1/2 after:h-11 after:w-full after:min-w-11 after:-translate-x-1/2 after:-translate-y-1/2 after:content-[''] hover:underline"
             >
               {category}
             </Link>
