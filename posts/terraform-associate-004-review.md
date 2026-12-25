@@ -36,11 +36,17 @@ Terraform Associate 시험은 계속 고민하고 있었다. Terraform을 사용
 
 ![hashicorp-certificate-page](/images/posts/contents/terraform-associate-004-review/hashicorp-certificate-page.png)
 
+![HashiCorp Certification Portal의 Dashboard 화면](/images/posts/contents/terraform-associate-004-review/exam-main-page.png)
+
 그다음 SCHEDULE/TAKE EXAM에 접속해서 시험 스케줄을 잡는다.
 
 ![exam-schedule-page](/images/posts/contents/terraform-associate-004-review/exam-schedule-page.png)
 
-`GO TO CERTIVERSE EXAM PLATFORM`을 하면 CERTIVERSE 페이지로 넘어가게 된다. 여기서 응시할 시험을 고르고 Get Started를 클릭하면 시험 스케줄을 잡을 수 있다.
+`GO TO CERTIVERSE EXAM PLATFORM`을 하면 CERTIVERSE 페이지로 넘어가게 된다.
+
+![CERTIVERSE의 HashiCorp 시험 목록 화면](/images/posts/contents/terraform-associate-004-review/certiverse-page.png)
+
+여기서 응시할 시험을 고르고 Get Started를 클릭하면 시험 스케줄을 잡을 수 있다.
 
 ![get-started](/images/posts/contents/terraform-associate-004-review/get-started.png)
 
