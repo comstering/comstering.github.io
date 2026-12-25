@@ -4,7 +4,7 @@ _최종 갱신: 2026-12-25 · 디자인 v1.4 확정 · Phase 0~3 종료(보관) 
 
 ## 최신 (2026-12-25): 실제 Chrome 구현 검토 [42번](./42-chrome-impl-review.md)
 
-main `431cd63` 기본 빌드를 시안과 대조했다. **개발이 고칠 것 5건**(R1 본문 글자 크기가 `DESIGN.md` 4장과 다름, R2 mono `→`·`←` 글리프, R3 헤더 현재 위치 밑줄, R4 404 검색 버튼, R5 칩 테두리). **작성자 선택:** 글 상세 본문 열 72px 차이는 구현 유지를 권장한다(동의하면 `site/post.html`을 맞춘다). 광고 자리 대조는 하지 않았다(43번 이후).
+main `431cd63` 기본 빌드를 시안과 대조했다. **개발이 고칠 것 5건**(R1 본문 글자 크기가 `DESIGN.md` 4장과 다름, R2 mono `→`·`←` 글리프, R3 헤더 현재 위치 밑줄, R4 404 검색 버튼, R5 칩 테두리). **작성자 결정(12-25):** 글 상세 본문 열 72px 차이는 **구현 유지**, 시안(`system/components.css`의 `.article`)을 맞췄다. R1~R5는 개발이 시안대로 고친다(재검토 대기). 광고 자리 대조는 하지 않았다(43번 이후).
 
 ## 이전 (2026-12-22): 개발 Q26 — `/privacy` 본문 `font-display: optional` 예외 확정
 
@@ -53,7 +53,7 @@ node cowork/design/tools/measure-about-first.mjs                # About 첫 화�
 | 항목 | 상태 |
 |---|---|
 | Phase 0·1·2 | **종료·보관.** 요약 [phase0](./archive/phase0-summary.md), [phase1](./archive/phase1-summary.md), [phase2](./archive/phase2-summary.md). 삭제한 번호는 [archive/README.md](./archive/README.md) |
-| Phase 3 | **종료·보관.** 요약 [phase3](./archive/phase3-summary.md). D-16~D-19는 38·39번, 구현 검토는 41번(원문은 이 폴더에 둠). PRD-006 광고·`/privacy`는 40번(**확정 12-21**). 다음 번호 **43** |
+| Phase 3 | **종료·보관.** 요약 [phase3](./archive/phase3-summary.md). D-16~D-19는 38·39번, 구현 검토는 41번(원문은 이 폴더에 둠). PRD-006 광고·`/privacy`는 40번(**확정 12-21**). 다음 번호 **43**(42번은 실제 Chrome 구현 검토) |
 | 열린 질문 | 없음 |
 | 지금 막힌 것 | 없음 |
 
@@ -61,7 +61,7 @@ node cowork/design/tools/measure-about-first.mjs                # About 첫 화�
 
 0. **(후속) CI 폴백 글꼴 확인·전역 `size-adjust` 검증**(12-22 절). 0-1. **PRD-006 구현 대기.** 40번(광고 자리·`/privacy`)은 확정돼 개발(PR-AD1·AD2)에 넘겼다. `DESIGN.md` 반영은 PR-AD3(목록은 40번 맨 아래). PR-AD1·AD2가 올라오면 `out/`으로 40번 시안과 대조해 43번에 적는다(광고 자리, 아직 안 함).
 1. **(보류) 그 밖의 요청을 기다린다.** 요청이 오면 `CONTEXT.md` 4장의 확정 결정을 먼저 확인한다.
-2. 개발이 화면이 바뀌는 PR을 올리면 `yarn build` → `tools/review-impl.mjs` → 실제 Chrome으로 검토한다.
+2. **42번 R1~R5 PR이 올라오면 다시 대조한다.** 그 밖에도 개발이 화면이 바뀌는 PR을 올리면 `yarn build` → `tools/review-impl.mjs` → 실제 Chrome으로 검토한다.
 3. 시안용 `site/og/*.png`(16개, 약 0.7MB)는 대표만 남기고 정리할 수 있다(급하지 않음).
 4. 작성자 확인 대기(디자인 몫 아님): 실제 Chrome 탭 줄의 파비콘(옛 아이콘이 보이면 `⌘⇧R`), G2-1 5초 테스트.
 
@@ -93,5 +93,6 @@ node cowork/design/tools/measure-about-first.mjs                # About 첫 화�
 | 2026-12-22 | 개발 Q26: 40번 부록 A에 추천·대안 비교 → **작성자 허용 확정**(`/privacy` 본문만 `optional`, preload 안 함, CI CLS 0.000). CONTEXT 4장 글꼴 로딩 행에 예외, `DESIGN.md` 최종 문구 확정, 후속(CI 폴백 확인) 다음 작업 |
 | 2026-12-23 | 개발 질문(PR-AD2): 광고 자리 요소를 `aside`에서 **`section aria-label="광고"`**로(axe `landmark-complementary-is-top-level`, PC 목차가 aside가 아닌 것과 같은 이유). 40번 부록 B·마크업 예시·시안 `post.html` 수정 |
 | 2026-12-24 | 홈 필터 버그의 시안 쪽 수정: `.home` ≥1024px에 `grid-template-rows: auto 1fr`. 시안 필터로 `note`를 눌러 칩 줄 위치를 쟀다(1280 +132 → 0, 1100 +142 → 0, 1024 +244 → 0, 360은 원래 0). 함정 한 줄 추가 |
+| 2026-12-25 | 디자인 42번(실제 Chrome 구현 검토). 작성자 결정: 글 상세 본문 열은 구현 유지, 시안 `.article`·`.article__toc`를 가운데 720 + 오른쪽 40px 목차로 수정 |
 | 2026-11-08 | `.claude/rules` 점검: 링크·참조 이상 없음, 경로 지정 규칙은 Read·Write·Edit 때 불려오고 Bash는 `cat`·`head`만 해당(공식 문서). 작성자 지시로 PRD-001·004의 옛 문구 "씁니다"를 "기록합니다"로 정정(#73) |
 | 2026-11-08 | **Phase 2 종료·보관(작성자 요청).** `archive/phase2-summary.md` 작성, 25·31·32·36번을 `archive/`로 이동하고 안의 링크를 고침, 나머지 13개 번호 삭제(복구는 `archive/README.md`). README·CONTEXT·STATUS 갱신. 기획의 PRD 정리(004 보관, 005 추가, 001·README 갱신)는 기획이 끝낸 작업이라 이 PR에 함께 담음. 개발 STATUS의 25번 링크 경로 1곳 수정 |

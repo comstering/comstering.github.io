@@ -420,14 +420,12 @@ a.tag:hover { color: var(--accent); }
 .feat-list--stack .feat-row { grid-template-columns: 44px 1fr; }
 .feat-list--stack .feat-row__metric { grid-column: 2; text-align: left; }
 
-/* article: [margin][720][toc] ≥1280 */
-.article { display: grid; grid-template-columns: minmax(0, 1fr); max-width: calc(var(--w-read) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
+/* article: 720 열은 항상 화면 가운데, 목차는 그 오른쪽 40px (≥1280, 디자인 42번: 구현 유지) */
+.article { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); max-width: calc(var(--w-read) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
 .article__toc { display: none; }
 @media (min-width: 1280px) {
-  .article { max-width: var(--w-container); grid-template-columns: minmax(0, 1fr) minmax(0, var(--w-read)) var(--w-toc); column-gap: var(--s-12); }
-  .article > * { grid-column: 2; }
-  .article__toc { display: block; grid-column: 3; grid-row: 2 / span 10; }
-  .article__toc-inner { position: sticky; top: calc(var(--header-h) + var(--s-10)); max-width: var(--w-toc); }
+  .article__toc { display: block; position: absolute; top: 0; bottom: 0; left: calc(100% - var(--gutter) + var(--s-10)); width: var(--w-toc); overflow-wrap: break-word; }
+  .article__toc-inner { position: sticky; top: calc(var(--header-h) + var(--s-8)); max-height: calc(100vh - var(--header-h) - var(--s-16)); overflow-y: auto; padding-top: var(--s-10); }
   .toc-inline { display: none; }
 }
 .post-head { padding-top: var(--s-6); }
