@@ -133,6 +133,7 @@
   --text-small: 0.9375rem;
   --text-meta: 0.8125rem;
   --text-cap: 0.75rem;
+  --text-micro: 0.6875rem;
 
   --leading-body: 1.8;
   --leading-heading: 1.3;
@@ -309,7 +310,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  height: 40px;
+  min-height: 40px;
   padding-inline: 14px 4px;
   border-bottom: 1px solid var(--code-line);
   background: var(--code-bar);
@@ -336,7 +337,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 32px;
+  min-height: 32px;
   padding-inline: 10px;
   border-radius: var(--radius-sm);
   color: inherit;
@@ -527,7 +528,7 @@ body {
 }
 .side-tags small {
   margin-left: 3px;
-  font-size: 11px;
+  font-size: var(--text-micro);
 }
 
 /* 글 상단 바: 목차(sticky/inline) + 시리즈 박스 (시안 components.css .toc / .series / .post-tools) */
@@ -1024,14 +1025,14 @@ html[data-scroll-locked] {
   align-items: center;
   justify-content: center;
   min-width: 20px;
-  height: 20px;
+  min-height: 20px;
   padding-inline: 5px;
   border: 1px solid var(--line-strong);
   border-bottom-width: 2px;
   border-radius: 5px;
   background: var(--surface);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--text-micro);
   line-height: 1;
   color: var(--mute);
 }
@@ -1042,7 +1043,7 @@ html[data-scroll-locked] {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 36px;
+  min-height: 36px;
   padding: 0 8px 0 10px;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-md);
@@ -1167,7 +1168,7 @@ dialog.palette::backdrop {
 .palette__group {
   padding: 12px 12px 4px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--text-micro);
   color: var(--mute);
 }
 .palette__item {
@@ -1204,7 +1205,7 @@ dialog.palette::backdrop {
 .palette__item-sub {
   overflow: hidden;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--text-micro);
   color: var(--mute);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1216,7 +1217,7 @@ dialog.palette::backdrop {
 }
 .palette__item-meta {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--text-micro);
   color: var(--mute);
 }
 .palette__empty {
@@ -1231,7 +1232,7 @@ dialog.palette::backdrop {
   padding: 10px 16px;
   border-top: 1px solid var(--line);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--text-micro);
   color: var(--mute);
 }
 .palette__foot span {

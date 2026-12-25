@@ -59,7 +59,7 @@ const SeriesIndexPage = () => {
                 <DateRange first={series.firstDate} last={series.lastDate} />
               </span>
             </p>
-            <h2 className="mt-2 break-keep text-xl font-semibold leading-snug tracking-tight text-fg transition-colors group-hover:text-accent sm:text-[22px]">
+            <h2 className="mt-2 break-keep text-xl font-semibold leading-snug tracking-tight text-fg transition-colors group-hover:text-accent sm:text-[1.375rem]">
               <Link
                 href={`/series/${series.slug}`}
                 className="post-link -my-2.5 block py-2.5 before:absolute before:inset-0 before:content-['']"
@@ -68,7 +68,7 @@ const SeriesIndexPage = () => {
               </Link>
             </h2>
             {series.description && (
-              <p className="mt-2 line-clamp-2 break-keep text-[15px] leading-relaxed text-mute">
+              <p className="mt-2 line-clamp-2 break-keep text-small leading-relaxed text-mute">
                 {series.description}
               </p>
             )}
