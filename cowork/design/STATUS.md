@@ -99,5 +99,6 @@ node cowork/design/tools/measure-about-first.mjs                # About 첫 화�
 | 2026-12-24 | 홈 필터 버그의 시안 쪽 수정: `.home` ≥1024px에 `grid-template-rows: auto 1fr`. 시안 필터로 `note`를 눌러 칩 줄 위치를 쟀다(1280 +132 → 0, 1100 +142 → 0, 1024 +244 → 0, 360은 원래 0). 함정 한 줄 추가 |
 | 2026-12-25 | 디자인 42번(실제 Chrome 구현 검토). 작성자 결정: 글 상세 본문 열은 구현 유지, 시안 `.article`·`.article__toc`를 가운데 720 + 오른쪽 40px 목차로 수정 |
 | 2026-12-25 | 디자인 43번(QA-18): px 글자 크기를 rem으로 바꾸는 범위·예외·32px 확인 화면을 개발에 넘김 |
+| 2026-12-26 | QA-13 시안 맞춤: `.code__copy::after`가 코드 블록에 잘려 44px에 못 미치던 것을 `inset: -3px -2px -9px`로(구현 `71b4a6d`와 같음). 보이는 모양은 그대로 |
 | 2026-11-08 | `.claude/rules` 점검: 링크·참조 이상 없음, 경로 지정 규칙은 Read·Write·Edit 때 불려오고 Bash는 `cat`·`head`만 해당(공식 문서). 작성자 지시로 PRD-001·004의 옛 문구 "씁니다"를 "기록합니다"로 정정(#73) |
 | 2026-11-08 | **Phase 2 종료·보관(작성자 요청).** `archive/phase2-summary.md` 작성, 25·31·32·36번을 `archive/`로 이동하고 안의 링크를 고침, 나머지 13개 번호 삭제(복구는 `archive/README.md`). README·CONTEXT·STATUS 갱신. 기획의 PRD 정리(004 보관, 005 추가, 001·README 갱신)는 기획이 끝낸 작업이라 이 PR에 함께 담음. 개발 STATUS의 25번 링크 경로 1곳 수정 |

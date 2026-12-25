@@ -253,7 +253,8 @@ a.tag:hover { color: var(--accent); }
 .code__tools { display: flex; align-items: center; gap: 2px; }
 .code__lang { padding-inline: 8px; text-transform: lowercase; }
 .code__copy { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding-inline: 10px; border-radius: var(--r-sm); color: inherit; font-family: var(--font-mono); font-size: var(--text-cap); transition: color var(--dur) var(--ease), background var(--dur) var(--ease); }
-.code__copy::after { content: ""; position: absolute; inset: -6px -2px; }
+/* 터치 44px. 위는 .code(overflow: hidden)가 3.5px만 남겨 아래로 더 넓힌다 (QA-13) */
+.code__copy::after { content: ""; position: absolute; inset: -3px -2px -9px; }
 .code__copy:hover { color: var(--code-fg); background: rgb(255 255 255 / 0.06); }
 .code__copy svg { width: 14px; height: 14px; }
 .code__copy[data-copied="true"] { color: var(--syntax-keyword); }
