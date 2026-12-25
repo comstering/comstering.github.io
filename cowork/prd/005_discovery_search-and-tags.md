@@ -5,9 +5,10 @@ title: Phase 3 탐색 (태그·시리즈 페이지, 한글 검색)
 status: in-progress
 owner: comstering
 created: 2026-11-08
-updated: 2026-12-21
+updated: 2026-12-25
 related: [PRD-001]
 changelog:
+  - 2026-12-25 G3-6 확인 기준 시점 추가(#131 GoatCounter 집계 수정). qa가 라이브 확인 중, 확인 전까지 `in-progress` 유지
   - 2026-12-21 작성자가 한글 별칭 초안을 확정했다(`content/tags.yaml` 현재 내용 그대로). 남은 작성자 확인은 G3-6(배포 후 GoatCounter 조회)이고 라이브 Rich Results Test(PRD-004 잔여)와 함께 나중에 확인한다. 상태는 `in-progress` 유지, G3-6이 끝나면 `done`·원문 삭제
   - 2026-12-21 개발 완료(PR-26~30 머지, 마지막 #98), 요약 보관(archive/phase-3_summary.md). 상태는 `in-progress` 유지: G3-6(배포 후 GoatCounter)과 한글 별칭 확인이 작성자 대기라 이 두 가지가 끝난 뒤 `done`으로 올리고 원문을 삭제한다
   - 2026-12-14 G3-2 초성 예시의 통과 기준을 "후기 글이 모두 포함, 같은 초성의 다른 글은 허용"으로 명확히 함(qa 질문)
@@ -46,7 +47,7 @@ changelog:
 | G3-3 | `/tags`, `/tags/kubernetes`, `/series`, `/series/eks-from-scratch`가 PRD-001 5.1 차단선 통과, 접근성 100, SEO 100 | Lighthouse CI(페이지 3개 추가) |
 | G3-4 | 검색 인덱스 ≤ 50KB gzip(글 100편 가정 fixture), 인덱스 로드 후 첫 결과 ≤ 100ms(Phase 2 기준 그대로, archive/phase-2_summary.md) | 빌드 산출물 검사, 성능 테스트 |
 | G3-5 | 모든 정규 태그·시리즈에 페이지가 있고 **모두 sitemap에 있다**(D2). 사이트 안 태그·시리즈 링크가 깨지지 않는다. 글이 0편인 태그(draft 전용 포함)는 페이지·링크 모두 없다 | 빌드 검사 + 링크 체커 |
-| G3-6 | 태그·시리즈 페이지 조회수를 GoatCounter에서 볼 수 있다(목표 수치 없음, 다음 분기 KPI 기준치) | 배포 후 GoatCounter 확인 |
+| G3-6 | 태그·시리즈 페이지 조회수를 GoatCounter에서 볼 수 있다(목표 수치 없음, 다음 분기 KPI 기준치) | 배포 후 GoatCounter 확인 (#131 배포 2026-12-25 16:10 KST 이후 조회로 확인한다. 그 전에는 사이트 안 이동이 집계되지 않았다) |
 
 ## 2. 현재 상태 (2026-11-08, Phase 2 완료 시점 — 출발점 기록)
 

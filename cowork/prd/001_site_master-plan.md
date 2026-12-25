@@ -5,9 +5,10 @@ title: comstering.github.io 전체 기획서 (마스터 PRD)
 status: active
 owner: comstering
 created: 2026-10-27
-updated: 2026-12-21
+updated: 2026-12-25
 related: [PRD-005, PRD-006]
 changelog:
+  - 2026-12-25 5.3에 GoatCounter 집계 방식 변경(#131) 기록
   - 2026-12-21 Phase 3 개발 완료(PR-26~30 머지)를 2장·4.2·7장에 반영, 요약 archive/phase-3_summary.md 추가. PRD-005 원문은 작성자 확인 2건(G3-6, 한글 별칭) 뒤 삭제
   - 2026-12-14 2장 현재 상태를 Phase 3 진행(PR-26·27·29 머지)과 PRD-006 대기에 맞춤, 4.2에 진행 표시, 7장에 AdSense 순서 안내. PRD-005 `in-progress`. 작성자 확인 목록은 PRD README로 모음
   - 2026-12-12 6.1 콘텐츠 스키마의 description 기준을 "80–160자 권장"에서 "제목에 덧붙이는 짧은 첨언(제목과 비슷하거나 조금 길게)"으로 정정(작성자 결정). 스키마 검증(min 1)은 그대로
@@ -178,6 +179,8 @@ PRD-005 1장 게이트 G3-1~G3-6.
 | 발행 빈도 | 월 2편 | Git 로그 |
 | RSS 구독 요청 | 기준치 측정 | `/rss.xml` 조회수 |
 | 채용 관련 연락 | 분기 1건 이상 | 메일·LinkedIn 수신 |
+
+GoatCounter 수치는 2026-12-25 16:10 KST(#131)부터 사이트 안 이동까지 센다. 그 전 수치와 비교하지 않고, 기준치는 이 시점 이후 데이터로 잡는다.
 
 ## 6. 운영 규칙 (계속 유효)
 
