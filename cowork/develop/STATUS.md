@@ -1,6 +1,6 @@
 # 개발 진행 현황
 
-_최종 갱신: 2026-12-23 · 기준 커밋 `c47abbc`(main, #117 머지) · PRD-006 PR-AD1·AD2 머지·배포, 남은 것 PR-AD3 측정_
+_최종 갱신: 2026-12-25 · 기준 커밋 `431cd63`(main, #126 머지) · PRD-006 AD-3 초기 로드 통과(광고 충원 뒤 CLS 미확인), 시리즈 글 200% 넘침 수정 검수 중_
 
 이 문서는 **지금 진행 중인 Phase의 상태와 다음 작업**만 담는다. 끝난 Phase는 [archive](./archive/README.md)에 요약돼 있다(Phase 0 안정화, Phase 1 읽기 경험, Phase 2 포트폴리오, Phase 3 탐색·확장).
 
@@ -12,8 +12,8 @@ _최종 갱신: 2026-12-23 · 기준 커밋 `c47abbc`(main, #117 머지) · PRD-
 | Phase 1 읽기 경험 (PRD-003) | 완료. [요약](./archive/phase1-summary.md) |
 | Phase 2 포트폴리오 (PRD-004) | **개발 완료(PR-18~25, #60~#76).** [요약](./archive/phase2-summary.md). 게이트 G2-2~G2-8 통과, **G2-1(5초 테스트)은 작성자 몫으로 대기** |
 | Phase 3 탐색·확장 (PRD-005) | **개발 완료(PR-26~30, #85~#98).** [요약](./archive/phase3-summary.md). 게이트 G3-1~G3-5 통과(G3-5 링크 체커는 이월), **G3-6(GoatCounter 조회)은 배포 후 작성자 확인 대기** |
-| PRD-006 AdSense (`approved`) | **PR-AD1(`/privacy`) ✅ #108, PR-AD2(`AdSlot`+노출 스위치+`/privacy` 동의 문장) ✅ #116 머지·배포(광고 노출 중).** 리뷰 4라운드(핵심 교훈: 끄기 스위치 경로, CI에서만 보이는 값)·QA 통과·CI 통과. **PR-AD3:** 문서(DESIGN.md 광고 자리 규칙, 이 PR) 완료, **라이브 측정(PageSpeed Insights 모바일, 라이브 글 3편)은 `qa`가 진행·기록**(차단선을 넘으면 숫자를 낮추지 않고 광고를 끈다, README "광고 끄는 방법") |
-| 지금 막힌 것 | 없음. 작성자가 확인할 것: `content/tags.yaml` 한글 별칭 초안(#94 본문 목록, 확인 기록 없음), PRD-006 AD-3 측정 결과 확인, 아래 "사용자(작성자) 작업" |
+| PRD-006 AdSense (`approved`) | **PR-AD1(`/privacy`) ✅ #108, PR-AD2(`AdSlot`+노출 스위치+`/privacy` 동의 문장) ✅ #116 머지·배포(광고 노출 중).** 리뷰 4라운드(핵심 교훈: 끄기 스위치 경로, CI에서만 보이는 값)·QA 통과·CI 통과. **PR-AD3:** 문서(DESIGN.md 광고 자리 규칙, 이 PR) 완료, **라이브 측정(#126, [QA 09번](../qa/09-ad3-live.md)):** 작성자가 잰 PageSpeed Insights 6건(글 3편 × 모바일·데스크톱, 각 1회) 차단선 모두 통과. **초기 로드(스크롤 전)만이라 광고가 충원된 뒤의 CLS는 미확인** |
+| 지금 막힌 것 | 없음. 작성자가 확인할 것: `content/tags.yaml` 한글 별칭 초안(#94 본문 목록, 확인 기록 없음), PRD-006 AD-3의 광고 충원 뒤 CLS 확인([QA 09번](../qa/09-ad3-live.md)의 보완 방법), 아래 "사용자(작성자) 작업" |
 
 ## 다음 작업 (새 세션은 여기서 시작)
 
@@ -23,7 +23,7 @@ _최종 갱신: 2026-12-23 · 기준 커밋 `c47abbc`(main, #117 머지) · PRD-
    - **Chrome:** 새 세션은 시작하자마자 `tabs_context_mcp {createIfEmpty:true}`로 탭을 열고, **눈에 보이는 변경은 실제 Chrome으로 매번 확인**한다(메모리 `feedback-verify-in-chrome`). 실제 Chrome 창은 406px 아래로 줄지 않으니 360px은 Playwright Chromium으로 잰다
    - **규칙 위치:** 코드·접근성 규칙, PR 순서, 함정은 `.claude/rules/`(`rules/README.md` 표). 새 함정은 거기에 한 줄 추가한다
    - **PR 규칙:** 작업이 끝나면 커밋·push·PR까지 바로 올리고 후속은 같은 브랜치에 커밋한다. 눈에 보이는 결과물이 있으면 PC·Mobile 스크린샷을 PR 본문에 넣는다(`tools/shoot.mjs`·`publish-shots.sh`). 새 의존성·CI 액션은 먼저 알린다
-2. **PRD-006(AdSense):** PR-AD1(#108)·PR-AD2(#116)가 머지·배포돼 **광고가 노출 중이다.** PR 전 검수 게이트(`code-reviewer`·`qa` 같은 SHA approve 후 push·PR, [agent-team.md](../../.claude/rules/agent-team.md))가 적용된다. **남은 일:** ① PR-AD3 라이브 측정(AD-3): `qa`가 PageSpeed Insights 모바일로 라이브 글 3편을 재고 날짜·URL과 함께 기록, 성능 ≥ 90·CLS ≤ 0.1 차단선 초과 시 광고를 끈다(`content/site.yaml` `ads.enabled: false` 한 줄 PR, README "광고 끄는 방법") ② 작은 후속 PR(코드, 게이트): `AdSlotLive` effect 안 `const slot`이 광고 단위 ID prop `slot`을 가려 `slotEl` 등으로 이름 정리(리뷰어 참고), 글꼴 폴백 스택 토큰 분리(`--font-sans-fallback`, 리뷰어 R1-1, 급하지 않음) ③ **규칙 제안 두 건(작성자 결정 대기):** E2E 기대값을 콘텐츠 수치·특정 글에 고정하지 않기(리뷰어 B-4, `.claude/rules/e2e.md` 한 줄), 끄기 스위치(되돌리기) 경로는 CI 순서 그대로 증명하기(PR-AD2에서 두 번 놓침, 새 규칙 한 줄) ④ Phase 3 이월: G3-6, G3-5 링크 체커(`Links` 워크플로)
+2. **PRD-006(AdSense):** PR-AD1(#108)·PR-AD2(#116)가 머지·배포돼 **광고가 노출 중이다.** PR 전 검수 게이트(`code-reviewer`·`qa` 같은 SHA approve 후 push·PR, [agent-team.md](../../.claude/rules/agent-team.md))가 적용된다. **남은 일:** ① AD-3 남은 확인: 초기 로드는 통과(#126), 광고 충원 뒤 CLS는 미확인([QA 09번](../qa/09-ad3-live.md), 작성자 확인 대기). 차단선(성능 ≥ 90·CLS ≤ 0.1)을 넘으면 광고를 끈다(`content/site.yaml` `ads.enabled: false` 한 줄 PR, README "광고 끄는 방법") ② 작은 후속 PR(코드, 게이트): `AdSlotLive` effect 안 `const slot`이 광고 단위 ID prop `slot`을 가려 `slotEl` 등으로 이름 정리(리뷰어 참고), 글꼴 폴백 스택 토큰 분리(`--font-sans-fallback`, 리뷰어 R1-1, 급하지 않음) ③ **규칙 제안 두 건(작성자 결정 대기):** E2E 기대값을 콘텐츠 수치·특정 글에 고정하지 않기(리뷰어 B-4, `.claude/rules/e2e.md` 한 줄), 끄기 스위치(되돌리기) 경로는 CI 순서 그대로 증명하기(PR-AD2에서 두 번 놓침, 새 규칙 한 줄) ④ Phase 3 이월: G3-6, G3-5 링크 체커(`Links` 워크플로)
 3. **작성자 확인 대기:** ① G2-1 5초 테스트 3명(루트 `CONTEXT.md` "G2-1 5초 테스트 방법과 결과" 표에 기록, 보여 줄 화면은 PR #76 본문 스크린샷) ② PR-24 라이브 Rich Results Test(`/`, `/about`, 오류 0) ③ 이월: 카카오·LinkedIn OG 미리보기(LinkedIn Post Inspector는 로그인 필요), Search Console·네이버 sitemap 재제출, 사이트 1차 완성 후 branch protection
 4. 열린 질문: 없음(REQUESTS Q26 디자인 글꼴 예외·Q27 노출 분리는 작성자 답으로 closed). 다음 번호 Q28
 
@@ -57,6 +57,7 @@ _최종 갱신: 2026-12-23 · 기준 커밋 `c47abbc`(main, #117 머지) · PRD-
 
 | 날짜 | 한 일 | 남은 일 / 다음 첫 명령 |
 | --- | --- | --- |
+| 2026-12-25 | **시리즈 글 상세 200% 글자 넘침 수정**(브랜치 `fix/post-series-box-zoom`). 406px 이하에서 도구 줄의 시리즈 칸이 2~48px로 줄어 71~119px 넘쳤다(시리즈 글 7편). `.post-tools`를 size container로 두고 14rem 이하에서 두 버튼을 한 줄씩, 펼친 목록은 "← 지금 글"을 제목 아래로. 좁은 폭 200% E2E 추가(수정 전 실패 확인). 기본 글자 크기의 도구 줄은 246개 상태에서 위치·크기가 같음. 320px도 8편 모두 0(giscus iframe은 로딩 중에 잠깐 20px 넘칠 수 있어 E2E는 차단하고 잰다) | 검수 게이트 → PR |
 | 2026-12-23 | **PRD-006 PR-AD3 문서 부분.** `DESIGN.md`에 광고 자리 규칙(위치·`section` 마크업·280px 예약·모바일 끝까지·상태 4종·지연 로드·인쇄 숨김·접근성·정책)과 문서 페이지(`/privacy`)·푸터 규칙 반영(디자인 40번 반영 목록 1~5, 6번 글꼴 예외는 이미 반영). `README.md` "광고 끄는 방법"은 현재 `deploy.yaml` build job env 구조와 맞아 그대로. STATUS 정리(PR-AD2 행·다음 작업, 오래된 세션 행 4개를 `archive/session-log-2026-11-to-12.md`로 이동). 코드 변경 없음 | 라이브 측정은 `qa` |
 | 2026-12-23 | **PRD-006 PR-AD2(`AdSlot`) 구현·검수·머지(#116), 광고 노출 시작.** 작성자 결정으로 `AdSlot`·`/privacy` 유럽 동의 문장(시행일 2026-12-23)·노출 스위치(`deploy.yaml` build job env `NEXT_PUBLIC_ADS_LIVE: "1"`)를 한 PR로 냈다. 구현: `src/lib/ads.ts`(모드 1 live·0 off·없음 dev), `AdSlot`(서버)·`AdSlotLive`(클라이언트 지연 로드·push 1회·unfilled·스크립트 실패 정리), `ad-slot.css`, `site.yaml` `ads`+`ads.txt` 검증, 글 `ads`, `check:output` 모드별 개수 검사, `yarn build:live`·`check:output:live`·`test:e2e:live`와 CI 3단계. 마크업은 디자인 40번 부록 B로 `aside` → `section[aria-label="광고"]`. **리뷰 4라운드:** ① 범위(노출 분리 안 → 작성자가 한 PR로) ② **끄기 스위치 경로를 두 번 놓침**(`ads.enabled: false`에서 `check:output`·광고 E2E가 실패, README의 deploy 끄기가 Build·check 값이 달라 배포 실패) → job env 한 곳 + 광고 E2E가 설정을 읽음 + 세 경로를 CI·deploy 순서대로 증명(48단계) ③ **CI에서만 보이는 값:** 첫 CI에서 라이브 E2E가 전체 CLS 0.0197로 실패(맥 통과) → 광고와 무관한 기존 이동(글 상세 헤더, annotation으로 확인, 글꼴 교체 추정)이라 측정을 "채운 뒤 이동"으로 좁힘, 실패 시 리포트·trace 보존. QA 통과(`qa` 로컬 모의: 600px 광고 CLS 0.026/0.069). 리눅스 CI 통과(Quality 14분 16초, Lighthouse 8페이지 ✅, `/privacy` CLS 0.000). **못 한 것:** 실제 광고 로드·라이브 CLS·성능(AD-3), 실제 Chrome | PR-AD3 라이브 측정(`qa`), 후속 작은 PR(`slot` 변수명, 폴백 토큰), 규칙 제안 두 건(작성자 결정) |
 | 2026-12-21 | **PRD-006 PR-AD1(`/privacy`) 구현·검수·머지(#108, 검수 게이트 첫 적용).** `/privacy`(읽기 폭, h1, 시행일, 6개 절), 푸터 `privacy` 링크·nav `사이트 링크`, sitemap·`check:output`·Lighthouse 대상 추가. 첫 CI에서 `/privacy` Lighthouse CLS 0.1123(맥 로컬 0)로 실패 → 글꼴 교체가 원인이라 본문(`.doc`)만 `font-display: optional` 예외(작성자 허용 2026-12-22, DESIGN.md 7장, `css.md`), 수정 뒤 CLS 0.000. **교훈:** CLS는 리눅스 CI에서만 보일 수 있고(폴백 글꼴 차이), 코드 변경은 `qa` 승인 뒤 push | 이월 없음 |

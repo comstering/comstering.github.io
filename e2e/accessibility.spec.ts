@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { expect, test } from "@playwright/test";
 
 // 디자인 19번 Q9 새 규칙: 제목 단계를 건너뛰지 않고, 버튼 이름은 보이는 글자를 포함하며,
@@ -67,6 +69,43 @@ for (const route of ["/", "/about", CODE_POST]) {
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );
     expect(overflow).toBeLessThanOrEqual(0);
+  });
+}
+
+// 시리즈 글의 도구 줄(목차·시리즈)은 좁은 폭에서만 넘친다. 위 루프는 데스크톱 1280 폭에서 돌아 못 잡는다.
+// 댓글(giscus) iframe은 로딩 중에 320px에서 잠깐 넘쳐, 외부 요청을 막고 잰다.
+const SERIES_POSTS = fs
+  .readdirSync(path.resolve("out/posts"))
+  .filter((name) => name.endsWith(".html"))
+  .filter((name) =>
+    fs.readFileSync(path.resolve("out/posts", name), "utf8").includes("series__toggle"),
+  )
+  .map((name) => name.replace(/\.html$/, ""));
+
+for (const width of [320, 360, 406]) {
+  test(`글자 200%·폭 ${width}에서 시리즈 글의 도구 줄이 넘치지 않는다`, async ({ page }) => {
+    await page.route(/giscus\.app/, (route) => route.abort());
+    await page.setViewportSize({ width, height: 800 });
+    expect(SERIES_POSTS.length).toBeGreaterThan(0);
+    const measure = () =>
+      page.evaluate(() => {
+        const root = document.documentElement;
+        const toggle = document.querySelector(".series__toggle")!.getBoundingClientRect();
+        return {
+          page: root.scrollWidth - root.clientWidth,
+          toggle: Math.ceil(toggle.right - root.clientWidth),
+        };
+      });
+    for (const slug of SERIES_POSTS) {
+      await page.goto(`/posts/${slug}`);
+      await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+      for (const state of ["접힘", "펼침"]) {
+        if (state === "펼침") await page.locator(".series__toggle").click();
+        const overflow = await measure();
+        expect.soft(overflow.page, `${slug} ${state}: 페이지`).toBeLessThanOrEqual(0);
+        expect.soft(overflow.toggle, `${slug} ${state}: 시리즈 버튼`).toBeLessThanOrEqual(0);
+      }
+    }
   });
 }
 
