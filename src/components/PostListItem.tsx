@@ -70,7 +70,7 @@ export const PostListItem = ({
       <h3
         className={cn(
           "mt-2 break-keep font-semibold leading-snug tracking-tight text-fg transition-colors group-hover:text-accent",
-          compact ? "text-lead" : "text-xl sm:text-[22px]",
+          compact ? "text-lead" : "text-xl sm:text-[1.375rem]",
         )}
       >
         <Link
@@ -82,7 +82,7 @@ export const PostListItem = ({
       </h3>
       <p
         className={cn(
-          "mt-2 break-keep text-[15px] leading-relaxed text-mute",
+          "mt-2 break-keep text-small leading-relaxed text-mute",
           compact ? "line-clamp-1" : "line-clamp-2",
         )}
       >

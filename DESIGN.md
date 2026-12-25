@@ -73,14 +73,16 @@ comstering.github.io 디자인 시스템 (v1.4, Phase 2·3 반영). UI를 만들
 | display | Pretendard 700, -0.04em | 48 → 32 | `text-display` |
 | title (h1) | Pretendard 700, -0.03em | 40 → 30 | `text-title` |
 | h2 / h3 | Pretendard 700 / 600 | 26 / 20 → 22 / 18 | `text-h2` / `text-h3` |
-| list title | Pretendard 600 | 22 → 20 | `text-item` |
+| list title | Pretendard 600 | 22 → 20 | 640px 이상 `text-[1.375rem]`, 미만 `text-xl` |
 | lead | Pretendard 400 | 18 | `text-lead` |
 | body | Pretendard 400, 행간 1.8 | 17 → 16 | `text-body` |
 | small | Pretendard 400 | 15 | `text-small` |
 | meta, nav | JetBrains Mono 400 | 13 | `text-meta` |
 | caption, tag | JetBrains Mono 400 | 12 | `text-cap` |
+| micro(키 표시·팔레트 보조·배지) | JetBrains Mono | 11 | `text-micro` |
 | metric | JetBrains Mono 600, tabular-nums | 32 | |
 
+- 글자 크기는 rem 또는 rem 토큰으로 쓴다(px 금지, 인쇄 pt와 OG 이미지는 예외). 글자를 담는 상자는 `height` 대신 `min-height`.
 - `font-sans`는 Pretendard Variable, `font-mono`는 JetBrains Mono(`next/font`).
 - 한글 폴백 글꼴의 폭을 보정한다. Pretendard 바로 뒤에 `Pretendard Fallback`을 둔다(7장 "글꼴 폴백").
 - 시안의 `--text-sm`, `--leading-tight`는 Tailwind 기본 `text-sm`, `leading-tight`와 이름이 겹쳐 기존 화면이 바뀌므로 `--text-small`, `--leading-heading`으로 바꿔 구현했다. 그 외 `--leading-body`, `--tracking-title`, `--tracking-display`도 제공한다.

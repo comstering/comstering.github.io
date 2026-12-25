@@ -19,7 +19,7 @@ export const EpisodeItem = ({ post, no }: { post: EpisodePost; no: number }) => 
         <span className="text-fg">{post.categories.join(", ")}</span>
         {post.draft && <span className="text-warn">draft</span>}
       </p>
-      <h3 className="mt-2 break-keep text-xl font-semibold leading-snug tracking-tight text-fg transition-colors group-hover:text-accent sm:text-[22px]">
+      <h3 className="mt-2 break-keep text-xl font-semibold leading-snug tracking-tight text-fg transition-colors group-hover:text-accent sm:text-[1.375rem]">
         <Link
           href={`/posts/${post.id}`}
           className="post-link -my-2.5 block py-2.5 before:absolute before:inset-0 before:content-['']"
@@ -28,7 +28,7 @@ export const EpisodeItem = ({ post, no }: { post: EpisodePost; no: number }) => 
           {post.title}
         </Link>
       </h3>
-      <p className="mt-2 line-clamp-2 break-keep text-[15px] leading-relaxed text-mute">
+      <p className="mt-2 line-clamp-2 break-keep text-small leading-relaxed text-mute">
         {post.description}
       </p>
     </div>
