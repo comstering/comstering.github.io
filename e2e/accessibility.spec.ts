@@ -135,7 +135,17 @@ for (const width of [640, 768]) {
 // 1280px 이상에서 시리즈 없는 글의 도구 줄은 비어 있다. 비어 있으면 자리를 차지하지 않아야 한다.
 test("1280px: 빈 도구 줄은 본문을 밀지 않는다", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
-  await page.goto("/posts/bitnami-helm-chart-contribute");
+  // 시리즈가 아니면서 목차가 있는 글이면 도구 줄이 그려지지만 1280px에서는 비어 있다
+  const slug = fs
+    .readdirSync(path.resolve("out/posts"))
+    .filter((name) => name.endsWith(".html"))
+    .map((name) => name.replace(/\.html$/, ""))
+    .find((name) => {
+      const html = fs.readFileSync(path.resolve("out/posts", `${name}.html`), "utf8");
+      return html.includes("post-tools") && !html.includes("series__toggle");
+    });
+  expect(slug).toBeDefined();
+  await page.goto(`/posts/${slug}`);
   const prose = page.locator(".prose");
   await expect(page.locator(".post-tools")).toHaveCount(1);
   const before = (await prose.boundingBox())!.y;
