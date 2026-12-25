@@ -41,6 +41,7 @@ node cowork/design/tools/measure-about-first.mjs                # About 첫 화�
 - 실제 Chrome 창은 폭 406px 아래로 줄지 않는다. 360px 수치는 Playwright Chromium으로 잰다(문서에 도구를 같이 적는다). 화면에 보이는 것은 실제 Chrome으로도 확인한다.
 - Chrome 확인은 `tabs_context_mcp {createIfEmpty:true}`로 연 탭 그룹(작성자가 열어 둔 그룹)을 쓰고, 내가 연 탭만 닫는다.
 - 백그라운드 세션은 Write/Edit 전에 worktree에 들어가야 한다. 격리 worktree에서는 훅이 `git`을 `rtk git`으로 바꿔 가드가 거부하므로 `/usr/bin/git`을 직접 쓰고, 복잡한 명령은 단순한 명령으로 나눈다.
+- **2열 그리드에서 높은 `aside`가 두 행에 걸치면 남는 높이가 위 행으로 간다.** 홈 `.home`은 `"hero aside" "list aside"`인데, 카테고리 필터로 글이 줄면 aside가 더 높아져 그 차이가 hero 행에 분배되고 칩 줄·목록이 200~285px 내려갔다(개발 `home.css`에서 발견). 시안도 같아서 ≥1024px에 `grid-template-rows: auto 1fr`을 넣었다(`system/components.css`). 높이가 바뀌는 상태(필터·접힘·빈 상태)는 그 상태로 바꿔 보고 위쪽 요소가 안 움직이는지 잰다.
 - 삭제(`git rm`)는 자동 모드 분류기가 거부할 수 있다. 그때는 우회하지 않고 작성자에게 맡긴다.
 
 ## 한눈에 보기
@@ -87,5 +88,6 @@ node cowork/design/tools/measure-about-first.mjs                # About 첫 화�
 | 2026-12-21 | **디자인 40번 확정(작성자).** P1~P5·S2 결정 기록, 라벨 근거(AdSense 한국어 정책 페이지, AI 번역 안내 있음), 문의처 GitHub만, `DESIGN.md` 반영 목록 추가. CONTEXT 4장 "제안"을 확정으로 |
 | 2026-12-22 | 개발 Q26: 40번 부록 A에 추천·대안 비교 → **작성자 허용 확정**(`/privacy` 본문만 `optional`, preload 안 함, CI CLS 0.000). CONTEXT 4장 글꼴 로딩 행에 예외, `DESIGN.md` 최종 문구 확정, 후속(CI 폴백 확인) 다음 작업 |
 | 2026-12-23 | 개발 질문(PR-AD2): 광고 자리 요소를 `aside`에서 **`section aria-label="광고"`**로(axe `landmark-complementary-is-top-level`, PC 목차가 aside가 아닌 것과 같은 이유). 40번 부록 B·마크업 예시·시안 `post.html` 수정 |
+| 2026-12-24 | 홈 필터 버그의 시안 쪽 수정: `.home` ≥1024px에 `grid-template-rows: auto 1fr`. 시안 필터로 `note`를 눌러 칩 줄 위치를 쟀다(1280 +132 → 0, 1100 +142 → 0, 1024 +244 → 0, 360은 원래 0). 함정 한 줄 추가 |
 | 2026-11-08 | `.claude/rules` 점검: 링크·참조 이상 없음, 경로 지정 규칙은 Read·Write·Edit 때 불려오고 Bash는 `cat`·`head`만 해당(공식 문서). 작성자 지시로 PRD-001·004의 옛 문구 "씁니다"를 "기록합니다"로 정정(#73) |
 | 2026-11-08 | **Phase 2 종료·보관(작성자 요청).** `archive/phase2-summary.md` 작성, 25·31·32·36번을 `archive/`로 이동하고 안의 링크를 고침, 나머지 13개 번호 삭제(복구는 `archive/README.md`). README·CONTEXT·STATUS 갱신. 기획의 PRD 정리(004 보관, 005 추가, 001·README 갱신)는 기획이 끝낸 작업이라 이 PR에 함께 담음. 개발 STATUS의 25번 링크 경로 1곳 수정 |

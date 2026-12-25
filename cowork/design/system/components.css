@@ -405,7 +405,7 @@ a.tag:hover { color: var(--accent); }
 /* home: main 720 + aside 320 (≥1024) — keeps first post above the fold at 1280×720 */
 .home { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "hero" "list" "aside"; column-gap: var(--s-20); max-width: calc(var(--w-read) + var(--gutter) * 2); }
 @media (min-width: 1024px) {
-  .home { max-width: var(--w-container); grid-template-columns: minmax(0, var(--w-read)) minmax(0, 1fr); grid-template-areas: "hero aside" "list aside"; }
+  .home { max-width: var(--w-container); grid-template-columns: minmax(0, var(--w-read)) minmax(0, 1fr); grid-template-areas: "hero aside" "list aside"; grid-template-rows: auto 1fr; } /* 41번 후속: aside가 걸친 두 행 중 남는 높이를 list 행(1fr)이 받게 한다. 안 그러면 글이 적을 때 늘어난 높이가 hero 행으로 가 칩 줄이 내려간다 */
   .home__aside { padding-top: var(--s-14); }
   .home__aside-inner { position: sticky; top: calc(var(--header-h) + var(--s-8)); }
 }
