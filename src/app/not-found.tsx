@@ -1,4 +1,5 @@
 import { PostListItem } from "@/components/PostListItem";
+import { SearchOpenButton } from "@/components/search/SearchOpenButton";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { buttonClass } from "@/components/ui/Button";
 import { getSortedPostsData } from "@/lib/posts";
@@ -41,12 +42,14 @@ const NotFound = () => {
           없어요
         </h1>
         <p className="mt-4 text-lead leading-relaxed text-mute">
-          주소가 바뀌었거나 삭제된 글일 수 있어요. 최신 글에서 찾아보세요.
+          주소가 바뀌었거나 삭제된 글일 수 있어요. 검색하거나 최신 글에서
+          찾아보세요.
         </p>
-        <div className="mt-6">
+        <div className="mt-6 flex flex-wrap gap-3">
           <Link href="/" className={buttonClass("primary")}>
             cd ~
           </Link>
+          <SearchOpenButton />
         </div>
       </section>
 

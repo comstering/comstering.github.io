@@ -109,8 +109,9 @@
 
   --font-sans: "Pretendard Variable", Pretendard, "Pretendard Fallback", system-ui, -apple-system,
     "Segoe UI", sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SF Mono", Menlo,
-    monospace;
+  /* var(--font-jetbrains-mono)를 쓰지 않는다: 그 값에 든 Arial 보정 폴백이 latin 서브셋에 없는 `→` `←`를
+     받아 두 배 폭으로 그린다(디자인 42번 R2). Turbopack은 adjustFontFallback: false를 따르지 않는다. */
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
   --radius-sm: 6px;
   --radius-md: 10px;
@@ -200,7 +201,15 @@ body {
   --tw-prose-pre-bg: var(--code-bg);
   --tw-prose-th-borders: var(--line);
   --tw-prose-td-borders: var(--line);
+  /* prose-lg의 18·30·24px 대신 DESIGN.md 4장의 글자 크기를 쓴다(디자인 42번 R1) */
+  font-size: var(--text-body);
   line-height: 1.8;
+}
+.prose :where(h2) {
+  font-size: var(--text-h2);
+}
+.prose :where(h3) {
+  font-size: var(--text-h3);
 }
 .prose :where(pre):not(:where([class~="not-prose"] *)) {
   border: 1px solid var(--line);

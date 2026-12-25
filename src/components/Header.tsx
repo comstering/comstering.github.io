@@ -25,7 +25,7 @@ export const Header: React.FC = () => {
           ~/<span className="max-[479px]:sr-only">comstering</span>
           <span className="text-accent">_</span>
         </Link>
-        <nav aria-label="주요 메뉴" className="flex flex-wrap items-center gap-x-5 gap-y-1">
+        <nav aria-label="주요 메뉴" className="flex flex-wrap items-center gap-x-5 gap-y-1 text-meta">
           {NAV_ITEMS.map(({ href, label, match }) => {
             const active = match(pathname);
             return (
@@ -35,7 +35,10 @@ export const Header: React.FC = () => {
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "relative transition-colors after:absolute after:-inset-x-2 after:-inset-y-3 after:content-[''] hover:text-fg",
-                  active ? "text-fg" : "text-mute",
+                  // 현재 위치 밑줄은 ::before (::after는 터치 영역)
+                  active
+                    ? "text-fg before:absolute before:inset-x-0 before:-bottom-1.5 before:h-0.5 before:rounded-full before:bg-accent"
+                    : "text-mute",
                 )}
               >
                 {label}
