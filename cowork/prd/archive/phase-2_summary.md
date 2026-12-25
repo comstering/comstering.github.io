@@ -29,6 +29,7 @@ sources: prd/004(done, 원문 삭제), prd/001 v2.1~v2.2, design 18·22~37번, d
 | 이력서 | `/resume` 페이지 없음. 빌드 때 `/about`을 인쇄 스타일(A4, 라이트 고정)로 `resume.pdf` 생성. About 전체, 축약 없음(5쪽) |
 | 작성자 표기 | CJ 올리브영 `DevOps · Cloud Native Engineer`, 클래스101 **`Software Engineer`**(11-05 변경). About 첫 화면에 현재 회사를 두지 않고, JSON-LD에 `worksFor`를 넣지 않는다 |
 | 검색 | 헤더 `search ⌘K` 팔레트(모든 페이지). 글만 검색(제목·설명·태그·카테고리·소제목), 빌드 타임 `/search-index.json`을 처음 열 때 불러옴. Pagefind 쓰지 않음. 홈 글 검색창 제거 |
+| 검색 예외 (작성자 결정 2026-12-25) | **404 페이지에서는 검색 팔레트 코드를 미리 받는다.** PRD-004 5.7 "처음 열 때 불러온다"의 404 한정 예외이고, 다른 페이지는 그대로다 |
 | 인기글 | GoatCounter 통계 API(토큰은 GitHub Secrets `GOATCOUNTER_TOKEN`)를 배포 때 받아 최근 30일 상위 5편. 실패하면 직전 캐시 → 빈 목록(블록 숨김), 빌드는 실패하지 않음. 브라우저에서 통계 API를 부르지 않음 |
 | 합산 수치 | 성과를 합쳐 하나의 숫자로 만들지 않는다 |
 | 구조화 데이터 | 홈 `WebSite`, About `ProfilePage > mainEntity: Person`(`worksFor` 없음). description "실행해 본 것만 기록합니다. DevOps · Cloud Native 개발 블로그. …"(97자). 개발 Q24 승인(2026-12-06, PRD-005 10장) |
