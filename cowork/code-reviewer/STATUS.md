@@ -1,11 +1,12 @@
 # 코드 리뷰 STATUS
 
-최종 갱신: 2026-12-23 (PR #116 PR-AD2 검수)
+최종 갱신: 2026-12-24 (홈 필터 그리드 버그 검수)
 
 ## 리뷰 기록
 
 | PR | 판정 | 지적 수(중요 / 기타) | 요약 | 날짜 |
 | --- | --- | --- | --- | --- |
+| 홈 필터 그리드 버그(fix/home-filter-grid-rows, PR 전) | approve @210d576 → approve @84fa26e | 0 / 1 | 데스크톱 홈에서 사이드바가 두 행에 걸쳐 글이 적은 카테고리 선택 시 hero 행이 늘던 것을 `grid-template-rows: auto 1fr`(≥1024px)로 고정. 모바일·sticky·all/infra 영향 없음(읽고 확인). 회귀 테스트는 칩 글 수로 순서를 정하고 첫 측정값과 비교(콘텐츠 수치에 안 묶임). 제안 R1-1 기준값 전 `document.fonts.ready` → 반영. 시안 `.home`의 같은 구조는 dev가 designer에게 전달. 실행·리눅스 CI 못 봄 | 2026-12-24 |
 | #116 PR-AD2 AdSlot·노출 스위치·`/privacy` 유럽 문장 (머지 = 광고 노출) | 수정 필요 @54611eb → @9d3269c → @3f01938 → approve @3e9ca41(4라운드) | R1: 2 / 3, R2: 1(+R1-2 이어짐) / 0, R3: 1 / 0, R4: 0 | R1-1(중요) 범위가 작성자 결정(12-23, 한 PR)과 다름·W4 확인 필요 → 반영(W4 작성자 확인 2026-12-23). R1-2(중요) `ads.enabled: false`(되돌리기)에서 check:output·광고 E2E 실패 → check:output(9d3269c)·E2E `ads-config.ts`(3f01938)로 해결, 임시 실행 증명. R2-1(중요) deploy.yaml Build·check 단계가 변수를 따로 가져 README의 "광고만 끔"(Build만 `0`)을 따르면 배포 실패 → 3f01938에서 빠졌다가 3e9ca41에서 build job `env` 한 곳으로. 제안 R1-3 timeout 25분, R1-4 script.onerror 정리, R1-5 짧은 글 즉시 로드 기록 → 모두 처리. 마지막 SHA에서 aside → section(디자인 40번 부록 B) 확인. 작성자 요청으로 게이트를 한 번 풀고 approve 전에 PR을 열었다. PR 뒤 CI에서 라이브 E2E CLS 테스트 실패(desktop 0.0197, 페이지 전체 CLS를 잼) → 테스트 측정을 "채운 뒤 이동"으로 좁힘·600px 대조 테스트(d7a8183), 실패 시 리포트·trace 보존(c09d51b), 제안 R5-1 `document.fonts.ready`·R5-2 채우기 전 이동 annotation 반영(2c4ee93) → approve @2c4ee93. 리눅스 CI 재실행·실제 광고·라이브 CLS 못 봄 | 2026-12-23 |
 | #108 PR-AD1 `/privacy` (검수 게이트, PR 전) | approve @5131c42 → CLS 수정분 approve @5d8a150 → approve @daaca93 → 문서 확정 approve @4b121a1 | 본편: 0 / 2, CLS 수정: 0 / 2 | 본편: 문안을 PRD-006 9.2(기획 PR #107 최종본)와 빌드 HTML로 대조, 차이는 1번 EEA 동의 문장 뺀 것뿐(PRD 지침대로). 저장·쿠키 단정은 코드와 일치(`localStorage`는 테마 하나), 광고 코드 0건, 푸터 nav 이름 변경은 E2E 영향 없음. 제안 R1-1 근거 PRD가 main에 없음(#107 다음 머지), R1-2 시행일 상수는 배포일. CLS 수정(리눅스 CI CLS 0.112, 글꼴 swap): `.doc`만 `font-display: optional` 별도 면, 스택에서 swap 면을 뺀 것 확인. 제안 R1-1 폴백 스택 리터럴 복제 → 반박 수용(승인 뒤 정리), R1-2 css.md 처방을 Q26 전 잠정으로 → 반영. CI(daaca93) `/privacy` CLS 0.000·성능 98·접근성 100·SEO 100을 PR 댓글·run으로 확인. 4b121a1(문서만): DESIGN.md 문구가 디자인 40번 부록 A(#111)와 정확히 일치, 날짜·범위가 문서 간 일치. 실제 Chrome 못 봄 | 2026-12-22 |
 | #98 PR-30 SEO·게이트·문서 | 머지 가능(라운드 2, 9da2841) | R1: 2 / 2, R2: 0 / 0 | R1-1(중요) CONTEXT.md G3-3에 자리표시자 `G3_3_RESULT` 커밋 → CI Lighthouse 댓글 값으로 채움(4페이지 값 대조 확인). R1-2(중요) G3-5를 링크 체커 없이 "통과"로 기록, develop STATUS와 불일치 → "빌드 검사 통과, 링크 체커는 이월"로 통일. R1-3 README 시리즈 slug 규칙, R1-4 G3-2 초성 E2E를 "모두" 기준으로 → 반영. 구조화 데이터(PRD-005 6장)·`ul/li`·README 별칭 안내와 `search.ts` 일치·B-2/3/5/6 반영 확인. 9da2841 CI·전체 E2E 재실행은 못 봄 | 2026-12-21 |
@@ -43,6 +44,7 @@
 
 | 날짜 | 내용 |
 | --- | --- |
+| 2026-12-24 | 홈 필터 그리드 버그 수정 approve @84fa26e(중요 0, 제안 1 반영). |
 | 2026-12-23 | PR #116(PR-AD2) 4라운드로 approve @3e9ca41. 중요 3건(범위, 되돌리기 시 CI 실패, deploy 변수 이중화) 모두 해결. 반복 지적 1건 추가(끄기 스위치와 검사 불일치). |
 | 2026-12-22 | PR #108(PR-AD1) 첫 검수 게이트(PR 전, 메시지로 판정). 본편·CLS 수정·문서 한 줄·문서 확정 네 번 approve, 중요 0. |
 | 2026-12-21 | PR #98(PR-30) 리뷰 루프 2라운드로 머지 가능. 중요 2건 모두 게이트 기록(G3-3 자리표시자, G3-5 근거 없는 통과). 기준선 B-2·B-3·B-5·B-6 닫힘, B-4는 작성자 결정 대기. |
