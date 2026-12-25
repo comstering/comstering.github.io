@@ -1,13 +1,14 @@
 # 코드 리뷰 STATUS
 
-최종 갱신: 2026-12-25 (#138·QA-11 리뷰 기록)
+최종 갱신: 2026-12-25 (404 선로딩·QA-17 리뷰 기록)
 
 ## 리뷰 기록
 
 | PR | 판정 | 지적 수(중요 / 기타) | 요약 | 날짜 |
 | --- | --- | --- | --- | --- |
-| QA-11 검색 팔레트 첫 열기(`fix/search-palette-first-open`, PR 전) | approve @2cb6afe | 0 / 2 | `next/dynamic` 대신 `import()` 결과를 state에 담아 첫 열기 지연(약 300ms)을 없애고, 버튼 hover·focus에서 미리 받는다. 청크 실패(연결 끊김·503) 뒤 닫힌 채 남고 다시 ⌘K로 열리는 것, 느린 청크에서 두 번 누르면 닫힌 채인 것, Esc 뒤 포커스 복귀를 실행해 확인(로컬 Playwright Chromium). 제안 R1-1 실패 → 재시도 E2E 없음 → 이번에는 안 넣음(새 SHA가 생기면 추가). R1-2 develop STATUS 갱신 없음 → PR 본문 초안에 적음(developer 답, 초안은 다시 안 봄). 남는 한계: 청크가 도착하기 전에 친 글자는 키보드·클릭 모두 사라진다. 300ms의 원인(Suspense)은 따로 검증 안 함. 리눅스에서 첫 열기 200ms 미만은 CI 확인 대기. 실제 Chrome·Safari·실기기 못 봄 | 2026-12-25 |
-| #138 디자인 42번 R1~R5(본문 글자 크기, mono 화살표, 헤더 밑줄, 404 검색 버튼, 칩 테두리) | approve @119b099 | 0 / 1 | 360·768·1280px에서 본문·h2·h3 크기, `/privacy` h2, 밑줄, 404 버튼(44px, 포커스 이동·복귀), 가로 넘침 0을 실행해 확인(로컬 Playwright Chromium). R2는 권장안(`adjustFontFallback: false`)과 달리 `--font-mono`가 글꼴 이름을 직접 가리킴 → 빌드 CSS의 이름과 일치, E2E가 지킴. 제안 R1-1 E2E가 `/posts/karpenter`에 고정 → 이번에는 안 고침(새 SHA가 생기면 고침). 기록 시점에 PR CI 진행 중이라 CLS와 리눅스 화살표 폭은 CI 확인 대기. 화살표 폭은 직접 안 쟀고 실제 Chrome·Safari·실기기 못 봄 | 2026-12-25 |
+| 404 팔레트 선로딩·QA-17 시리즈 번호 열(`fix/404-preload-series-zoom`, PR 전) | approve @57aea84 | 0 / 0 | 404의 `SearchOpenButton`이 마운트될 때 팔레트 코드를 미리 받는다. PRD-004 5.7("처음 열 때")의 예외이고 작성자 지시(2026-12-25, 리드 확인, PRD 기록은 planner). `.series__list` 번호 열은 `28px` → `minmax(28px, max-content)`. 실행해 확인(로컬 Playwright Chromium): 클릭 직후 친 글자가 남음, 인덱스는 열 때만 받음, 선로딩이 실패해도 누르면 다시 받아 열림, 번호 열 100%에서 28px·200%에서 28.8px(360·640·1280px), 가로 넘침 0. 새 E2E의 리눅스 결과는 CI 확인 대기. 실제 Chrome·Safari·실기기 못 봄 | 2026-12-25 |
+| #139 QA-11 검색 팔레트 첫 열기 | approve @2cb6afe | 0 / 2 | `next/dynamic` 대신 `import()` 결과를 state에 담아 첫 열기 지연(약 300ms)을 없애고, 버튼 hover·focus에서 미리 받는다. 청크 실패(연결 끊김·503) 뒤 닫힌 채 남고 다시 ⌘K로 열리는 것, 느린 청크에서 두 번 누르면 닫힌 채인 것, Esc 뒤 포커스 복귀를 실행해 확인(로컬 Playwright Chromium). 제안 R1-1 실패 → 재시도 E2E 없음 → 이번에는 안 넣음(새 SHA가 생기면 추가). R1-2 develop STATUS 갱신 없음 → PR 본문 초안에 적음(developer 답, 초안은 다시 안 봄). 남는 한계: 청크가 도착하기 전에 친 글자는 키보드·클릭 모두 사라진다. 300ms의 원인(Suspense)은 따로 검증 안 함. PR CI(Quality) 통과(첫 열기 200ms 미만 E2E 포함). 실제 Chrome·Safari·실기기 못 봄 | 2026-12-25 |
+| #138 디자인 42번 R1~R5(본문 글자 크기, mono 화살표, 헤더 밑줄, 404 검색 버튼, 칩 테두리) | approve @119b099 | 0 / 1 | 360·768·1280px에서 본문·h2·h3 크기, `/privacy` h2, 밑줄, 404 버튼(44px, 포커스 이동·복귀), 가로 넘침 0을 실행해 확인(로컬 Playwright Chromium). R2는 권장안(`adjustFontFallback: false`)과 달리 `--font-mono`가 글꼴 이름을 직접 가리킴 → 빌드 CSS의 이름과 일치, E2E가 지킴. 제안 R1-1 E2E가 `/posts/karpenter`에 고정 → 이번에는 안 고침(새 SHA가 생기면 고침). PR CI(Quality) 통과(리눅스 화살표 폭 E2E 포함), Lighthouse 댓글의 CLS는 8개 페이지 모두 0.030 이하(`/privacy` 0.000). 화살표 폭은 직접 안 쟀고 실제 Chrome·Safari·실기기 못 봄 | 2026-12-25 |
 | #131 GoatCounter 이동 집계(QA-10) | approve @e396d4f → approve @d46fc93 | R1: 0 / 2, R2: 중요 0 | `next/link` 이동이 집계되지 않던 것을 `Analytics.tsx`로 옮겨 pathname이 바뀔 때만 보낸다(첫 로드는 count.js). 제안 R1-1 빠르게 연속 이동하면 앞 페이지 기록의 제목이 다음 페이지 것이 될 수 있음 → 주석에 알려진 한계로 적음(동작은 그대로). R1-2 E2E가 `/posts/karpenter`·`oss` 칩에 고정 → 화면에서 읽게 고침. d46fc93에는 QA-16(제목이 채워질 때까지 최대 2초 대기)도 들어감. PR CI(Quality) 통과. 실제 GoatCounter 대시보드 반영은 못 봄 | 2026-12-25 |
 | #130 시리즈 박스 200% 넘침(QA-12·QA-14) | 수정 필요 @1510eb5 → approve @81014bc → approve @1a590e7 | R1: 1 / 2, R2 이후: 중요 0 | R1-1(중요) `.post-tools`의 `container-type`이 모든 폭에 걸려 1280px 이상에서 시리즈 없는 글 본문이 32px 밀림(빈 도구 줄의 여백이 겹치지 않음) → `@media (max-width: 1279px)` 안으로 옮기고 1280px E2E 추가. 제안 R1-2 펼침 클릭 뒤 상태 단정 → `aria-expanded` 확인 추가. R1-3 200%·530~640px에서 시리즈 버튼이 도구 줄 밖으로 3~13px → 고치지 않음(페이지 가로 스크롤 0, 수정 전과 같음, 범위 밖). 1a590e7은 테스트만: 1280px E2E의 고정 글을 빌드 산출물에서 고르게 바꿈. PR CI(Quality) 통과. Safari·실기기는 못 봄 | 2026-12-25 |
 | 홈 필터 그리드 버그(fix/home-filter-grid-rows, PR 전) | approve @210d576 → approve @84fa26e | 0 / 1 | 데스크톱 홈에서 사이드바가 두 행에 걸쳐 글이 적은 카테고리 선택 시 hero 행이 늘던 것을 `grid-template-rows: auto 1fr`(≥1024px)로 고정. 모바일·sticky·all/infra 영향 없음(읽고 확인). 회귀 테스트는 칩 글 수로 순서를 정하고 첫 측정값과 비교(콘텐츠 수치에 안 묶임). 제안 R1-1 기준값 전 `document.fonts.ready` → 반영. 시안 `.home`의 같은 구조는 dev가 designer에게 전달. 실행·리눅스 CI 못 봄 | 2026-12-24 |
@@ -47,6 +48,7 @@
 
 | 날짜 | 내용 |
 | --- | --- |
+| 2026-12-25 | 404 팔레트 선로딩·QA-17 approve @57aea84(중요 0, 제안 0). #138·#139의 "CI 확인 대기"를 PR CI 결과로 채움. |
 | 2026-12-25 | #138(디자인 42번, 중요 0·제안 1)·QA-11 팔레트 첫 열기(중요 0, 제안 2) 리뷰 기록. E2E 콘텐츠 고정은 6회로 갱신. |
 | 2026-12-25 | #130(중요 1, 제안 2)·#131(중요 0, 제안 2) 리뷰 기록. 두 건은 이전 세션의 판정을 PR 본문·커밋 diff와 대조해 옮겼고 테스트를 다시 돌리지는 않았다. 반복 지적 정리: 끄기 스위치 건은 `.claude/rules/e2e.md`에 들어가(#125) 표에서 뺌, E2E 콘텐츠 고정은 5회로 갱신. |
 | 2026-12-24 | 홈 필터 그리드 버그 수정 approve @84fa26e(중요 0, 제안 1 반영). |
