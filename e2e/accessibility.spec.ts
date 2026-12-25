@@ -38,7 +38,8 @@ test("칩 숫자는 opacity로 흐리게 하지 않는다", async ({ page }) => 
   const total = await counts.count();
   expect(total).toBeGreaterThan(0);
   for (let i = 0; i < total; i += 1) {
-    expect(await counts.nth(i).evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
+    // 홈 칩은 하이드레이션 때 교체된다. 다시 찾아 재시도하는 단정을 쓴다(e2e.md)
+    await expect(counts.nth(i)).toHaveCSS("opacity", "1");
   }
 });
 

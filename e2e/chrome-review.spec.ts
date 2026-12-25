@@ -73,8 +73,9 @@ test("R5: 카테고리 칩 테두리는 line-strong이다", async ({ page }) => 
   const border = (locator: Locator) =>
     locator.evaluate((el) => getComputedStyle(el).borderTopColor);
   const chip = page.locator("button[aria-pressed='false']").first();
-  await expect(chip).toBeVisible();
-  expect(await border(chip)).toBe(
+  // 홈 칩은 하이드레이션 때 교체된다. 다시 찾아 재시도하는 단정으로 비교한다(e2e.md)
+  await expect(chip).toHaveCSS(
+    "border-top-color",
     await border(page.getByRole("button", { name: "검색 (search)" })),
   );
 });
