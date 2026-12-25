@@ -227,6 +227,33 @@ test("헤더 버튼: 이름 `검색 (search)`, aria-keyshortcuts, 클릭으로 �
   }).toPass({ timeout: 10000 });
 });
 
+test("처음 열 때 300ms를 기다리지 않고 입력란에 포커스가 간다(QA-11)", async ({ page }) => {
+  await page.goto("/about", { waitUntil: "networkidle" });
+  await page.evaluate(() => {
+    let pressed = 0;
+    document.addEventListener("keydown", () => (pressed ||= performance.now()), true);
+    document.addEventListener("focusin", (event) => {
+      if ((event.target as Element).matches(".palette__input"))
+        document.body.dataset.paletteMs = String(performance.now() - pressed);
+    });
+  });
+  await page.keyboard.press("ControlOrMeta+k");
+  await expect(page.locator("body")).toHaveAttribute("data-palette-ms", /\d/);
+  const ms = Number(await page.locator("body").getAttribute("data-palette-ms"));
+  expect(ms).toBeLessThan(200);
+});
+
+test("버튼에 마우스를 올리면 팔레트 코드를 미리 받고, 열자마자 친 글자가 남는다(QA-11)", async ({ page }) => {
+  await page.goto("/about", { waitUntil: "networkidle" });
+  const script = page.waitForResponse((response) => response.url().endsWith(".js"));
+  await page.getByRole("button", { name: "검색 (search)" }).hover();
+  await (await script).finished();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.keyboard.press("ControlOrMeta+k");
+  await page.keyboard.type("karp");
+  await expect(page.getByRole("combobox", { name: "글 검색" })).toHaveValue("karp");
+});
+
 test("`/`는 입력란 밖에서 열고, 입력 중에는 열지 않는다", async ({ page }) => {
   await page.goto("/");
   await page.waitForLoadState("networkidle");

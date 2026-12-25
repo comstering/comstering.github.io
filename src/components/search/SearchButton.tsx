@@ -1,12 +1,13 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useCallback, useEffect, useState } from "react";
 import { Search } from "lucide-react";
 import { SEARCH_OPEN_EVENT } from "@/lib/search";
 
-// 팔레트 코드는 처음 열 때 불러온다(초기 JS·TBT에 영향 없음, PRD-004 5.7).
-const SearchPalette = dynamic(() => import("./SearchPalette"), { ssr: false });
+// 팔레트 코드는 처음 열 때(또는 버튼에 마우스·포커스가 올 때) 불러온다(초기 JS·TBT에 영향 없음, PRD-004 5.7).
+// next/dynamic(Suspense)은 코드가 바로 와도 화면에 그리기를 약 300ms 미뤄 그동안 친 글자가 사라졌다(QA-11).
+const importPalette = () => import("./SearchPalette");
+type Palette = Awaited<ReturnType<typeof importPalette>>["default"];
 
 const isTyping = (target: EventTarget | null) => {
   const el = target as HTMLElement | null;
@@ -19,15 +20,23 @@ const isTyping = (target: EventTarget | null) => {
 // 헤더 `search ⌘K` 버튼과 전역 단축키(Cmd/Ctrl+K, 입력란 밖에서 `/`).
 export const SearchButton = () => {
   const [open, setOpen] = useState(false);
-  const [loaded, setLoaded] = useState(false);
+  const [SearchPalette, setSearchPalette] = useState<Palette | null>(null);
   // 열 때마다 새로 그려(session) 입력란을 비우거나 미리 채운다
   const [session, setSession] = useState({ id: 0, query: "" });
 
+  const load = useCallback(() => {
+    importPalette().then(
+      (module) => setSearchPalette(() => module.default),
+      // 내려받기에 실패하면 닫힌 상태로 돌려 다음에 다시 시도한다
+      () => setOpen(false),
+    );
+  }, []);
+
   const show = useCallback((query = "") => {
-    setLoaded(true);
+    load();
     setSession((prev) => ({ id: prev.id + 1, query }));
     setOpen(true);
-  }, []);
+  }, [load]);
   const close = useCallback(() => setOpen(false), []);
 
   useEffect(() => {
@@ -66,6 +75,8 @@ export const SearchButton = () => {
         aria-haspopup="dialog"
         aria-keyshortcuts="Meta+K Control+K"
         onClick={() => show()}
+        onPointerEnter={load}
+        onFocus={load}
       >
         <Search aria-hidden size={15} />
         <span className="search-trigger__label">search</span>
@@ -73,7 +84,7 @@ export const SearchButton = () => {
           ⌘K
         </span>
       </button>
-      {loaded && (
+      {SearchPalette && session.id > 0 && (
         <SearchPalette
           key={session.id}
           open={open}
