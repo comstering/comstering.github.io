@@ -1,20 +1,20 @@
 ---
 title: Phase 3 기획 정리 (요약 보관본)
-period: 2026-11-08 ~ 2026-12-21
+period: 2026-11-08 ~ 2026-12-25
 written: 2026-12-21 · 기획 세션
-sources: prd/005(in-progress, 원문 유지), prd/001 v2.3, design 38~41번, 루트 CONTEXT.md "Phase 3 게이트 기록", cowork/code-reviewer·qa STATUS, develop STATUS
+sources: prd/005(done, 2026-12-25 원문 삭제), qa 11·12번, prd/001 v2.3, design 38~41번, 루트 CONTEXT.md "Phase 3 게이트 기록", cowork/code-reviewer·qa STATUS, develop STATUS
 ---
 
 # Phase 3 기획 정리 (탐색: 태그·시리즈 페이지, 한글 검색)
 
-> 다음 Phase를 진행할 때 다시 볼 핵심만 남긴 요약이다. **PRD-005 원문은 아직 지우지 않는다**(9장의 삭제 조건). PRD-006(AdSense)은 별도 기획이라 이 요약에 넣지 않는다.
+> 다음 Phase를 진행할 때 다시 볼 핵심만 남긴 요약이다. PRD-005는 2026-12-25에 `done`이 됐고 원문은 삭제했다(9장). PRD-006(AdSense)은 별도 기획이라 이 요약에 넣지 않는다.
 
 ## 1. 한눈에
 
 | 항목 | 내용 |
 | --- | --- |
 | 기간 | 2026-11-08 기획 시작 → 12-06 작성자 결정(D1·D2)으로 approved → 12-06~12-21 개발 PR 5개 머지 |
-| 기준 문서 | PRD-005 `005_discovery_search-and-tags.md` (in-progress) |
+| 기준 문서 | PRD-005 `005_discovery_search-and-tags.md` (done, 원문은 git 기록) |
 | 결과 | 태그 목록·상세, 태그 링크 연결, 시리즈 목록·상세, 한글 별칭·초성 검색과 팔레트 태그 그룹, 태그·시리즈 구조화 데이터와 J4 E2E |
 | PR | #85 PR-29(시리즈) · #86 PR-26(태그 페이지) · #88 PR-27(태그 링크) · #94 PR-28(한글 검색) · #98 PR-30(SEO·게이트·문서). 디자인 38번 #83, 39번 #84, 40·41번 #95 |
 | 순서 | 계획은 PR-26→27→28→29→30이었으나 디자인 D-19(시리즈)가 먼저 나와 **29→26→27→28→30**으로 진행(코드 의존이 없어 무방) |
@@ -61,8 +61,8 @@ sources: prd/005(in-progress, 원문 유지), prd/001 v2.3, design 38~41번, 루
 | G3-3 Lighthouse 4페이지 | 통과. 리눅스 CI(PR #98, 커밋 `9da2841`, 3회 중앙값): 성능 99, 접근성 100, SEO 100, LCP 1.6s, CLS ≤ 0.014, TBT ≤ 48ms |
 | G3-4 인덱스 크기·응답 | 통과. 15편 9KB·gzip 3.5KB, 100편 환산 약 23KB(≤ 50KB), 100편 규모 검색 100ms 안 |
 | G3-5 모든 태그·시리즈 sitemap, 링크 안 깨짐 | **빌드 검사 통과, 링크 체커는 이월.** `check:output`: 태그 30·시리즈 2 페이지 모두 sitemap·og.png 있음, `noindex` 없음. 사이트 안 링크는 주 1회 `Links` 워크플로가 본다 |
-| G3-6 GoatCounter에서 태그·시리즈 조회수 | **작성자 확인 대기**(배포 후 `/tags/…`·`/series/…` 경로 조회수) |
-| 남은 작성자 확인 | G3-6(나중에 확인). 한글 별칭 초안은 2026-12-21 확정 |
+| G3-6 GoatCounter에서 태그·시리즈 조회수 | **통과(2026-12-25, QA 12번 PR #134).** 작성자의 실제 Chrome·대시보드에서 `/tags`·`/tags/eks`·`/series`·`/series/eks-from-scratch` 확인. 첫 검수(QA 11번)는 실패였고, 사이트 안 이동이 집계되지 않던 것을 #131에서 고쳤다. 다음 분기 KPI 기준치는 2026-12-25 16:10 KST 이후부터 |
+| 남은 작성자 확인 | 게이트 항목은 없음. 한글 별칭 초안은 2026-12-21 확정 |
 
 ## 6. 바꾸거나 철회한 결정
 
@@ -89,7 +89,7 @@ sources: prd/005(in-progress, 원문 유지), prd/001 v2.3, design 38~41번, 루
 | 항목 | 위치 |
 | --- | --- |
 | **PRD-006 AdSense**(approved, 구현 전): `/privacy` → 광고 자리 → 라이브 측정, 권장 순서와 작성자 확인 대기 | PRD-006, PRD README "작성자 확인 대기" |
-| 작성자 이월: G2-1 5초 테스트, Rich Results Test, OG 미리보기, sitemap 재제출, branch protection, SAA 글 확인 | PRD README W9~W14 |
+| 작성자 이월: G2-1 5초 테스트, OG 미리보기, sitemap 재제출, branch protection, SAA 글 확인 (Rich Results Test는 2026-12-25 qa 확인, W10) | PRD README W9~W14 |
 | 시리즈 소개 한 줄 2개(`series.yaml`, 선택), 시리즈 3개 이상일 때 `other series` 처리 | PRD README W7·W8 |
 | 알려진 한계: 받침 없는 끝 음절(`카페`)에서 결과가 한 번 빔(다음 글자에서 복구, 개발이 하지 않기로 함) | develop STATUS |
 | 디자인 41번 범위 밖 관찰: 글 본문 열 위치, 시리즈 날짜 화살표 글리프 | 디자인 41번 |
@@ -99,6 +99,6 @@ sources: prd/005(in-progress, 원문 유지), prd/001 v2.3, design 38~41번, 루
 
 | 문서 | 내용 |
 | --- | --- |
-| `prd/005_discovery_search-and-tags.md` | Phase 3 원문. **지금은 지우지 않는다.** 작성자 대기 항목 **G3-6(GoatCounter 조회수 확인)**이 끝난 뒤 `done`으로 올리고 원문을 삭제한다(원문은 git 기록). 한글 별칭 확인은 2026-12-21에 끝났다. |
+| `prd/005_discovery_search-and-tags.md` | Phase 3 원문. **2026-12-25 삭제**(git 기록에서 본다). 삭제 조건이던 G3-6과 한글 별칭 확인이 끝났다 |
 | `design/38~41번` | 시리즈·태그·광고 자리·구현 검토(디자인 세션이 정리) |
 | 루트 `CONTEXT.md` "Phase 3 게이트 기록" | 게이트 측정 상세 |
