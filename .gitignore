@@ -57,3 +57,6 @@ next-env.d.ts
 /lighthouse-summary.md
 /public/_img/
 /public/_font/
+
+# skill 스크립트 실행 산출물
+__pycache__/
