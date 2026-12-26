@@ -9,6 +9,7 @@ paths:
 # E2E·CI 함정 (겪은 것)
 
 - E2E는 `out/`을 쓴다. 코드를 고치고 `yarn build`(와 `yarn build:resume`) 없이 테스트하면 이전 결과로 돈다.
+- **E2E 서버 포트는 로컬에서 worktree마다 다르다**(`playwright.server.ts`, CI만 4173·4180). 떠 있는 서버는 재사용하지 않는다(여러 worktree가 4173을 같이 쓰면 남의 빌드를 검사한다). `serve`를 직접 띄워 검사할 때도 `--no-port-switching`을 붙인다.
 - **링크가 `::before`로 행 전체를 덮으면** Playwright `locator.click()`이 대상이 가로채였다며 30초를 기다린다. 좌표(`page.mouse.click`)로 누른다.
 - **홈 글 목록은 하이드레이션 때 정적 HTML에서 클라이언트 렌더로 교체된다**(`useSearchParams`). 교체 직전 요소를 재면 `boundingBox()`가 null이라 E2E가 간헐 실패한다(PR-21, #149, #167의 CI: 칩 스타일·행 포커스 링). 홈은 `e2e/support/home.ts`의 `gotoHome(page)`로 열어 교체가 끝난 뒤 만지고, 홈 목록·칩의 위치·크기·스타일·포커스·글자 검사는 `toPass`나 `toHaveCSS`처럼 재시도하는 단정을 쓴다(`page.goto("/")` 뒤 핸들이나 `evaluate` 한 번으로 단정하지 않는다).
 - **CI에서만 나오는 문제가 있다.** 리눅스 CI Lighthouse는 맥 로컬과 글꼴·CPU가 달라 CLS가 다르게 나온다(About 로컬 0 vs CI 0.125). Lighthouse 단계를 `error`로 올리기 전에 CI 결과를 본다. 리포트는 아티팩트 `e2e-lighthouse-reports`(`.lighthouseci`)에서 받는다(`gh run download <run> -n e2e-lighthouse-reports`).
