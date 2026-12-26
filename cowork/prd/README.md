@@ -39,7 +39,7 @@ comstering.github.io를 발전시키기 위한 기획서를 모아 두는 곳이
 | W10 | ✅ 2026-12-25 **라이브 Rich Results Test**(qa, [QA 11번](../qa/11-chrome-sweep.md)): `/about` 프로필 페이지 유효 1개, `/tags/eks` 탐색경로 유효 1개. `/`는 크롤링 성공이지만 **감지된 항목 없음**(홈 JSON-LD는 `WebSite`뿐이고 이 테스트가 보여 주는 리치 결과 유형이 아니라 qa는 버그로 보지 않음) | 닫음 | 개발 STATUS |
 | W11 | 카카오·LinkedIn OG 미리보기(LinkedIn Post Inspector는 로그인 필요) | 이월 | 개발 STATUS |
 | W12 | **일부 완료(2026-12-26 작성자 알림).** 네이버 서치어드바이저 등록 완료. **Google Search Console sitemap은 "가져올 수 없음"으로 미해결**(원인 조사 중) | 검색 색인 | 개발 STATUS |
-| W13 | **아직 적용 안 됨(2026-12-26).** branch ruleset은 만들었지만 enforcement가 disabled다. 남은 것: enforcement를 켜고 PR CI 통과가 필수 조건인지 확인. PR 머지 시 브랜치 자동 삭제는 ✅ 켬 | `main` 보호 | 개발 STATUS |
+| W13 | ✅ 2026-12-26 **`main` 보호 적용.** 작성자가 branch ruleset을 Active로 바꿨다. 규칙 3개(삭제 금지, force push 금지, 필수 상태 검사 `Quality`)를 `gh api`의 `rules/branches/main`으로 확인. PR 머지 시 브랜치 자동 삭제도 켬 | 닫음 | 개발 STATUS |
 | W14 | ⏸ **보류**(2026-12-26, 글 관련). SAA 후기 글(#81, 머지됨) 확인 3건: Terraform 발급처 표기(`IBM Professional Certification`)가 의도인지, Credly 배지 이미지의 이름 노출 허용, 준비 과정의 "IAM, VPC, EKS 등" 표현. **답이 기록돼 있지 않아 아직 열린 것으로 둔다** | 라이브 About·글 | 개발 STATUS 세션 기록(2026-12-06) |
 | W15 | ✅ 2026-12-25 **G3-6 통과**(qa, 작성자의 실제 Chrome·GoatCounter 대시보드): `/tags`·`/tags/eks`·`/series`·`/series/eks-from-scratch`가 보인다. 공개 counter API는 확인 시점에 일부 404였으니 앞으로는 대시보드로 확인한다. 다음 분기 KPI 기준치는 2026-12-25 16:10 KST 이후부터 센다 | 닫음(PRD-005 `done`) | QA 12번(PR #134) |
 | W16 | ✅ 2026-12-23 **PRD-006 노출 순서(S4).** 작성자: PR-AD2·노출 스위치·`/privacy` 유럽 문장을 한 PR로 합쳐 바로 내보냄. **PR-AD2 머지 = 광고 노출 시작.** 되돌리기는 `content/site.yaml` `ads.enabled: false` 한 줄 PR. 라이브 CLS는 노출 뒤 AD-3으로만 확인 | 닫음 | PRD-006 3.2·5.1 |
