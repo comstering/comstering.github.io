@@ -10,9 +10,9 @@ export function staticServer(dir: string, ciPort: number, localBase: number) {
   return {
     url,
     webServer: {
-      // 포트가 이미 쓰이면 `serve`는 다른 포트로 옮겨 뜬다. 옮기지 못하게 하고 떠 있는 서버도
-      // 재사용하지 않는다(해시가 겹치거나 남은 서버가 있으면 검사하지 않고 실패한다).
-      command: `yarn serve ${dir} -l ${port} --no-clipboard --no-port-switching`,
+      // 떠 있는 서버를 재사용하지 않는다. 해시가 겹치거나 남은 서버가 있으면 Playwright가 시작 전에
+      // `already used`로 실패한다. `serve`는 포트가 쓰이면 다른 포트로 옮겨 뜨므로 이 확인에 의존한다.
+      command: `yarn serve ${dir} -l ${port} --no-clipboard`,
       url,
       reuseExistingServer: false,
     },
