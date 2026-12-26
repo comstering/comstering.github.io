@@ -92,7 +92,7 @@ comstering.github.io 디자인 시스템 (v1.4, Phase 2·3 반영). UI를 만들
 
 - 간격은 Tailwind 기본 4px 스케일을 그대로 쓴다. 목록 항목 사이는 24 + 구분선, 섹션 사이는 80-96.
 - 모서리: `rounded-sm` 6(인라인 코드, 토큰), `rounded-md` 10(버튼, 칩, 코드), `rounded-lg` 16(패널, 모달), `rounded-full`은 아바타만.
-- 폭 변수(`:root`): `--w-container` 1120, `--w-read` 720, `--w-toc` 200, `--header-h` 64, `--gutter` 20(640px 이상 24), `--tap` 44. 사용 예: `max-w-(--w-read)`.
+- 폭 변수(`:root`): `--w-container` 1120, `--w-read` 720, `--w-toc` 200, `--header-h` 64(큰 글자, 곧 폭 20em 미만 또는 높이 14em 이하에서는 헤더를 고정하지 않고 0), `--gutter` 20(640px 이상 24), `--tap` 44. 사용 예: `max-w-(--w-read)`.
 - 브레이크포인트: 480(로고 축약) · 640(모바일) · 768(2단) · 1024(홈 사이드) · 1280(TOC).
 - 그림자는 쓰지 않는다. 층은 `line-strong` 테두리와 `overlay` 딤으로 구분한다.
 - z-index는 40 header · 41 progress · 50 overlay · 60 modal · 70 toast.

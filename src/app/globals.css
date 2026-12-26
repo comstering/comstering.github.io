@@ -65,6 +65,17 @@
   --ease: cubic-bezier(0.2, 0, 0, 1);
 }
 
+/* 큰 글자(또는 아주 좁거나 낮은 화면)에서는 헤더를 고정하지 않는다(디자인 44번). em은 브라우저 글자 크기 설정 기준이다.
+   relative는 z-40을 유지하려는 것이고, --header-h가 0이면 앵커 여백·진행률 바·홈 사이드바가 같이 맞는다 */
+@media (max-width: 19.99em), (max-height: 14em) {
+  :root {
+    --header-h: 0px;
+  }
+  .site-header {
+    position: relative;
+  }
+}
+
 @media (min-width: 640px) {
   :root {
     --gutter: 24px;
