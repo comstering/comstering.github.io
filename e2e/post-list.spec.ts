@@ -1,11 +1,12 @@
 import { expect, test } from "@playwright/test";
+import { gotoHome } from "./support/home";
 
 // 디자인 20번 Q10: 목록 링크 이름은 제목만, 클릭 영역은 행 전체, 섹션 제목 라벨은 굵게.
 
 test("홈 목록: 링크 이름은 제목뿐이고 행 어디를 눌러도 글로 간다", async ({
   page,
 }) => {
-  await page.goto("/");
+  await gotoHome(page);
   const rows = page.locator("article");
   const count = await rows.count();
   expect(count).toBeGreaterThan(5);
@@ -33,7 +34,7 @@ test("홈 목록: 링크 이름은 제목뿐이고 행 어디를 눌러도 글�
 });
 
 test("목록 링크에 키보드로 포커스하면 행에 포커스 링이 보인다", async ({ page }) => {
-  await page.goto("/");
+  await gotoHome(page);
   const row = page.locator("article").first();
   await row.locator("h3 a").focus();
   await page.keyboard.press("Tab");

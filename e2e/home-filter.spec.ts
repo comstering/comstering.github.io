@@ -1,11 +1,12 @@
 import { expect, test } from "@playwright/test";
+import { gotoHome } from "./support/home";
 
 const BITNAMI = "/posts/bitnami-helm-chart-contribute";
 
 test("?category=infra로 직접 들어가면 infra 칩이 선택되고 Bitnami 글이 포함된다", async ({
   page,
 }) => {
-  await page.goto("/?category=infra");
+  await gotoHome(page, "/?category=infra");
   await expect(page.getByRole("button", { name: /^infra/ })).toHaveAttribute(
     "aria-pressed",
     "true",
@@ -16,7 +17,7 @@ test("?category=infra로 직접 들어가면 infra 칩이 선택되고 Bitnami �
 test("칩을 누르면 URL이 바뀌고 뒤로가기로 이전 필터가 복원된다", async ({
   page,
 }) => {
-  await page.goto("/");
+  await gotoHome(page);
   await page.getByRole("button", { name: /^oss/ }).click();
   await expect(page).toHaveURL(/\?category=oss$/);
   await expect(page.getByRole("button", { name: /^oss/ })).toHaveAttribute(
@@ -36,7 +37,7 @@ test("칩을 누르면 URL이 바뀌고 뒤로가기로 이전 필터가 복원�
 });
 
 test("잘못된 category 값은 all로 본다", async ({ page }) => {
-  await page.goto("/?category=xyz");
+  await gotoHome(page, "/?category=xyz");
   await expect(page.getByRole("button", { name: /^all/ })).toHaveAttribute(
     "aria-pressed",
     "true",
@@ -44,7 +45,7 @@ test("잘못된 category 값은 all로 본다", async ({ page }) => {
 });
 
 test("칩 숫자는 누르면 나오는 글 수와 같다", async ({ page }) => {
-  await page.goto("/");
+  await gotoHome(page);
   const chips = page.getByRole("group", { name: "카테고리 필터" }).locator("button");
   const total = await chips.count();
   expect(total).toBeGreaterThan(1);
@@ -59,7 +60,7 @@ test("칩 숫자는 누르면 나오는 글 수와 같다", async ({ page }) => 
 });
 
 test("홈 목록에는 이미지가 없다", async ({ page }) => {
-  await page.goto("/");
+  await gotoHome(page);
   await expect(page.locator("article").first()).toBeVisible();
   await expect(page.locator("main img")).toHaveCount(0);
 });
@@ -76,7 +77,7 @@ test("글 상세 헤더의 카테고리는 필터 링크다", async ({ page }) =
 // hero 행이 늘어남, 라이브 1280px에서 200~285px). 필터를 바꿔도 위쪽 레이아웃(hero 높이, 칩 줄 위치)은 그대로여야 한다.
 // 기대값은 칩의 글 수에서 읽는다(글 수가 가장 적은 칩부터 고른다. 특정 카테고리·수치에 고정하지 않는다).
 test("카테고리 필터를 바꿔도 hero 높이와 칩 줄 위치는 변하지 않는다(글 수가 적은 칩 포함)", async ({ page }) => {
-  await page.goto("/");
+  await gotoHome(page);
   const chips = page.getByRole("group", { name: "카테고리 필터" }).getByRole("button");
   await expect(chips.first()).toBeVisible();
   const entries = (await chips.allTextContents())

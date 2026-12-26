@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { gotoHome } from "./support/home";
 
 // QA-18(디자인 43번): 브라우저 글자 크기 설정 32px. `html { font-size }`를 바꾸면 rem 미디어 쿼리가 따라오지 않는다
 const setBrowserFontSize = async (page: Page, size: number) => {
@@ -9,7 +10,7 @@ const setBrowserFontSize = async (page: Page, size: number) => {
 
 test("QA-18: 글자 크기 32px에서 홈 목록의 제목·요약과 키 표시가 커진다", async ({ page }) => {
   await setBrowserFontSize(page, 32);
-  await page.goto("/");
+  await gotoHome(page);
   // sm(40rem)은 32px에서 1280px에 걸린다
   const title = (page.viewportSize()?.width ?? 1280) >= 1280 ? "44px" : "40px";
   const item = page.locator("main article").first();

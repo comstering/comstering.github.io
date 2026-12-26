@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { gotoHome } from "./support/home";
 
 // PR-24(PRD-004 5.6): 홈 WebSite·About Person JSON-LD, 홈 description.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -11,7 +12,7 @@ const jsonLd = async (page: Page) =>
   ).map((raw) => JSON.parse(raw) as Json);
 
 test("홈: WebSite JSON-LD와 description(80~160자)", async ({ page }) => {
-  await page.goto("/");
+  await gotoHome(page);
   const webSite = (await jsonLd(page)).find((d) => d["@type"] === "WebSite");
   expect(webSite).toMatchObject({
     "@context": "https://schema.org",

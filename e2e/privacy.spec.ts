@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { gotoHome } from "./support/home";
 
 // PRD-006 AD-4·PR-AD1, 디자인 40번 A-D2: 개인정보처리방침 `/privacy`, 푸터 링크(`사이트 링크`), sitemap.
 const SECTION_IDS = ["ads", "stats", "comments", "storage", "hosting", "contact"];
@@ -88,14 +89,14 @@ test("푸터: 링크 줄 맨 끝 `privacy`, nav 이름은 `사이트 링크`, �
 });
 
 test("푸터 privacy 링크로 /privacy에 간다", async ({ page }) => {
-  await page.goto("/");
+  await gotoHome(page);
   await page.getByRole("navigation", { name: "사이트 링크" }).getByRole("link", { name: "privacy" }).click();
   await expect(page).toHaveURL(/\/privacy$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("개인정보처리방침");
 });
 
 test("헤더 메뉴·검색 팔레트에는 privacy가 없다, sitemap에는 있다", async ({ page, request }) => {
-  await page.goto("/");
+  await gotoHome(page);
   await expect(page.getByRole("banner").getByRole("link", { name: /privacy/ })).toHaveCount(0);
   const index = (await (await request.get("/search-index.json")).json()) as { posts: { u: string }[] };
   expect(index.posts.some((post) => post.u.includes("privacy"))).toBe(false);

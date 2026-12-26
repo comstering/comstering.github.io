@@ -1,4 +1,5 @@
 import { expect, test, type Locator } from "@playwright/test";
+import { gotoHome } from "./support/home";
 
 // 디자인 42번(실제 Chrome 대조) R1~R5
 
@@ -69,7 +70,7 @@ test("R4: 404의 검색 버튼이 팔레트를 연다", async ({ page }) => {
 });
 
 test("R5: 카테고리 칩 테두리는 line-strong이다", async ({ page }) => {
-  await page.goto("/");
+  await gotoHome(page);
   const border = (locator: Locator) =>
     locator.evaluate((el) => getComputedStyle(el).borderTopColor);
   const chip = page.locator("button[aria-pressed='false']").first();

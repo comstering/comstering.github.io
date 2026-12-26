@@ -3,10 +3,11 @@ import os from "node:os";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
 import { loadPopular } from "../src/lib/popular";
+import { gotoHome } from "./support/home";
 
 // PRD-004 5.2·28번 8장·32번 "홈": 히어로(`$ history`), 사이드바(popular·series·tags), 첫 화면.
 test("히어로: h1 하나(sr-only 사이트 이름), 명령 줄은 aria-hidden, 문구는 한 줄", async ({ page }) => {
-  await page.goto("/");
+  await gotoHome(page);
   await expect(page.locator("h1")).toHaveCount(1);
   await expect(page.getByRole("heading", { level: 1, name: "Comstering's Dev Notes" })).toBeVisible();
   await expect(page.locator("h1 > span[aria-hidden='true']")).toHaveText("$ history");
@@ -22,7 +23,7 @@ test("히어로: h1 하나(sr-only 사이트 이름), 명령 줄은 aria-hidden,
 });
 
 test("첫 화면: 첫 글 제목이 스크롤 없이 보이고 가로로 넘치지 않는다", async ({ page }) => {
-  await page.goto("/");
+  await gotoHome(page);
   const viewport = page.viewportSize()!;
   // 홈 목록은 하이드레이션 때 Suspense 폴백(정적 HTML)에서 클라이언트 렌더로 교체된다(useSearchParams).
   // 교체 직전의 요소를 재면 boundingBox가 null이라 간헐적으로 실패하므로, 목록이 자리 잡을 때까지
@@ -41,7 +42,7 @@ test("첫 화면: 첫 글 제목이 스크롤 없이 보이고 가로로 넘치�
 });
 
 test("커서 깜빡임: 히어로 한 곳뿐이고 prefers-reduced-motion이면 정지", async ({ page }) => {
-  await page.goto("/");
+  await gotoHome(page);
   await expect(page.locator(".cursor-blink")).toHaveCount(1);
   expect(
     await page.locator(".cursor-blink").evaluate((el) => getComputedStyle(el).animationName),
@@ -57,7 +58,7 @@ test("커서 깜빡임: 히어로 한 곳뿐이고 prefers-reduced-motion이면 
 });
 
 test("사이드바: 인기글 데이터가 없으면 popular를 숨기고 series·tags를 보인다", async ({ page }) => {
-  await page.goto("/");
+  await gotoHome(page);
   const aside = page.getByRole("complementary", { name: "사이드바" });
   await expect(aside.getByRole("heading", { level: 2 })).toHaveText(["// series", "// tags"]);
   await expect(aside.locator("ul.feat-list > li")).toHaveCount(2);
@@ -67,7 +68,7 @@ test("사이드바: 인기글 데이터가 없으면 popular를 숨기고 series
 });
 
 test("태그: 글 수 상위 10개는 태그 페이지 링크이고(44px), 블록 끝에 all tags →가 있다", async ({ page }) => {
-  await page.goto("/");
+  await gotoHome(page);
   const tags = page.locator(".side-tags a");
   await expect(tags).toHaveCount(10);
   const counts = await tags.locator("small").allTextContents();
@@ -95,7 +96,7 @@ test("태그: 글 수 상위 10개는 태그 페이지 링크이고(44px), 블�
 });
 
 test("배치: 1024px 이상은 오른쪽 열, 미만은 글 목록 아래", async ({ page }) => {
-  await page.goto("/");
+  await gotoHome(page);
   const list = (await page.locator(".home__list").boundingBox())!;
   const aside = (await page.locator(".home__aside").boundingBox())!;
   if ((page.viewportSize()?.width ?? 0) >= 1024) {
@@ -106,7 +107,7 @@ test("배치: 1024px 이상은 오른쪽 열, 미만은 글 목록 아래", asyn
 });
 
 test("글 목록: 연도별 세로 리스트와 카테고리 칩은 그대로, 검색창은 없다", async ({ page }) => {
-  await page.goto("/");
+  await gotoHome(page);
   await expect(page.getByRole("group", { name: "카테고리 필터" })).toBeVisible();
   await expect(page.locator("main input")).toHaveCount(0);
   expect(await page.locator("article").count()).toBeGreaterThan(5);

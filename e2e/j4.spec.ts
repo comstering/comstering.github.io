@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { gotoHome } from "./support/home";
 
 // PRD-005 G3-1: J4(검색으로 글 한 편에 들어온 독자가 태그·시리즈를 눌러 같은 주제 글을 이어 읽는다).
 // 기대값은 화면에서 읽은 링크로 이어 간다(특정 태그·시리즈 이름을 고정하지 않는다).
@@ -22,7 +23,7 @@ test("G3-1 ① 글 상세 끝 태그 → 태그 페이지 → 다른 글", async
 });
 
 test("G3-1 ② 홈 사이드바 태그 → 태그 페이지", async ({ page }) => {
-  await page.goto("/");
+  await gotoHome(page);
   const tag = page.locator(".side-tags a").first();
   const href = (await tag.getAttribute("href"))!;
   await tag.click();
@@ -32,7 +33,7 @@ test("G3-1 ② 홈 사이드바 태그 → 태그 페이지", async ({ page }) =
 });
 
 test("G3-1 ③ 글 메타 `series …` → 시리즈 페이지 → 다른 편", async ({ page }) => {
-  await page.goto("/");
+  await gotoHome(page);
   // 홈 목록은 하이드레이션 때 교체되므로 요소가 자리 잡을 때까지 다시 시도한다
   const meta = page.getByRole("link", { name: /^series \S+ \d+\/\d+$/ }).first();
   const href = (await meta.getAttribute("href"))!;
@@ -50,7 +51,7 @@ test("G3-1 ③ 글 메타 `series …` → 시리즈 페이지 → 다른 편", 
 });
 
 test("G3-1 ④ 홈 사이드바 `all series →` → /series → 시리즈 페이지", async ({ page }) => {
-  await page.goto("/");
+  await gotoHome(page);
   await page
     .getByRole("complementary", { name: "사이드바" })
     .getByRole("link", { name: /all series/ })
