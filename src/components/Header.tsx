@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 import { Container } from "@/components/ui/Container";
 import { cn } from "@/lib/cn";
 import { SearchButton } from "./search/SearchButton";
@@ -12,11 +13,57 @@ const NAV_ITEMS = [
   { href: "/about", label: "about", match: (path: string) => path.startsWith("/about") },
 ];
 
+const hashTarget = () => {
+  try {
+    return document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  } catch {
+    return null; // 잘못 인코딩된 해시
+  }
+};
+
+// 큰 글자에서는 헤더 줄 수에 따라 높이가 달라져 CSS 조건으로 알 수 없으므로, 고정 헤더의 실제 높이를 --header-h에 넣는다(디자인 44번 6장)
+const useHeaderHeight = () => {
+  const ref = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const header = ref.current;
+    if (!header) return;
+    const root = document.documentElement;
+    const isSticky = () => getComputedStyle(header).position === "sticky";
+    const sync = () => {
+      // clientHeight는 아래 테두리를 빼므로 16px에서 CSS의 64px과 같다. 고정이 풀리면 CSS의 0px이 적용된다
+      if (isSticky()) root.style.setProperty("--header-h", `${header.clientHeight}px`);
+      else root.style.removeProperty("--header-h");
+    };
+    sync();
+    const observer = new ResizeObserver(sync);
+    observer.observe(header);
+    // 창 높이만 바뀌면 헤더 크기는 그대로인 채 고정 여부가 바뀐다
+    window.addEventListener("resize", sync);
+
+    // #앵커로 바로 들어오면 브라우저가 64px 기준으로 이미 스크롤했다. 가려졌을 때만 다시 맞춘다
+    void document.fonts.ready.then(() => {
+      const target = hashTarget();
+      if (!target || !isSticky()) return;
+      const { top } = target.getBoundingClientRect();
+      if (top >= 0 && top < header.clientHeight) target.scrollIntoView();
+    });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", sync);
+    };
+  }, []);
+
+  return ref;
+};
+
 export const Header: React.FC = () => {
   const pathname = usePathname();
+  const ref = useHeaderHeight();
 
   return (
-    <header className="site-header sticky top-0 z-40 border-b border-line bg-canvas/90 backdrop-blur">
+    <header ref={ref} className="site-header sticky top-0 z-40 border-b border-line bg-canvas/90 backdrop-blur">
       <Container className="flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2 font-mono text-sm">
         <Link
           href="/"
