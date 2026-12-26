@@ -24,7 +24,7 @@ npx skills update    # 업데이트
 | find-skills | 필요한 skill 검색·추천 | `npx skills add vercel-labs/skills --skill find-skills --agent claude-code -y` | 프로젝트 `.claude/skills/` — 설치됨 |
 | skill-finder | 레지스트리(claude-plugins.dev)에서 skill 검색·설치·생성. find-skills와 역할이 겹친다 | `npx skills add ckorhonen/claude-skills --skill skill-finder --agent claude-code -y` | 프로젝트 `.claude/skills/` — 설치됨 (2026-12-12). 아래 "skill-finder 주의" 참고. `skills-lock.json`에는 넣지 않았다(아래) |
 | design-taste-frontend (taste-skill) | 웹 디자인 품질/반AI슬롭 | `npx skills add Leonxlnx/taste-skill --skill design-taste-frontend --agent claude-code -y` | 전역 설치됨(anthropic-skills) |
-| ui-ux-pro-max | UI/UX 가이드 DB | `npx skills add nextlevelbuilder/ui-ux-pro-max-skill --agent claude-code -y` 또는 `/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill` → `/plugin install ui-ux-pro-max@ui-ux-pro-max-skill` | 전역 설치됨(anthropic-skills) |
+| ui-ux-pro-max | UI/UX 가이드 DB와 검색 스크립트(Python 3) | `npx skills add nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max --agent claude-code -y` | 프로젝트 `.claude/skills/` — 설치됨 (2026-12-26, 작성자가 직접 실행, 커밋 `05005b8`). 전역 동기화 사본(anthropic-skills)은 `SKILL.md`만 있어 검색이 안 되므로 프로젝트 것을 쓴다. 아래 "ui-ux-pro-max 검토" 참고 |
 | impeccable | 디자인 critique/polish/audit | `npx skills add pbakaus/impeccable --agent claude-code -y` 후 `/impeccable init` | 전역 설치됨(anthropic-skills). **2026-10-31 확인: 전역 사본에는 `SKILL.md`만 있고 `scripts/`·`reference/`가 없어 `audit` 등 하위 명령을 지침대로 실행할 수 없다.** 완전한 사본(63개 파일, v0.1.18)은 위 명령으로 받을 수 있으나 `scripts/impeccable` 런처가 실행할 때 GitHub release에서 **네이티브 바이너리를 내려받아 실행**한다(체크섬은 skill에 포함). 쓰기 전에 사용자 확인 필요 |
 | agent-browser | 브라우저 테스트·자동화 | `npx skills add vercel-labs/agent-browser --agent claude-code -y` (CLI 본체 `agent-browser`도 별도 필요) | 프로젝트 `.claude/skills/` — 설치됨 |
 | vercel-react-best-practices, vercel-composition-patterns | React/Next 모범사례 (GSD 웹 팩) | `npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices --skill vercel-composition-patterns --agent claude-code -y` | 프로젝트 `.claude/skills/` — 설치됨 |
@@ -94,3 +94,11 @@ skills.sh 보안 평가(Gen Agent Trust Hub / Socket / Snyk, 페이지를 요약
 - seo-audit: https://github.com/coreyhaines31/marketingskills (skills/seo-audit)
 - webapp-testing: https://github.com/anthropics/skills (skills/webapp-testing)
 - playwright-best-practices: https://github.com/currents-dev/playwright-best-practices-skill
+
+### ui-ux-pro-max 검토 (2026-12-26, 설치 전 검토 사본과 설치본이 같음을 `diff`로 확인)
+
+- 93개 파일에 저장소 루트의 MIT `LICENSE`를 더했다. 검색은 `python3 .claude/skills/ui-ux-pro-max/scripts/search.py "<질의>" --domain ux`.
+- 설치 때 표시된 보안 평가: Gen Safe, Socket 0 alerts, Snyk Low.
+- `--persist`·`--output-dir`은 파일을 쓴다. `cowork/design/` 밖에는 쓰지 않는다.
+- 조언이 `DESIGN.md`·확정 결정과 충돌하면 `DESIGN.md`를 따른다.
+- 설치 명령은 `skills-lock.json`의 다른 항목 해시를 비우고 `version`을 지웠다(2026-12-26). 새 항목만 남기고 되돌렸으니, 다시 설치할 때도 lock의 diff를 확인한다.

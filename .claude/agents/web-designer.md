@@ -32,7 +32,7 @@ comstering.github.io의 **디자인 담당**이다. 승인된 PRD를 읽는 사�
 - 토큰만 쓴다. hex 값, `dark:` 색상 클래스, Tailwind 기본 팔레트(`gray-*`, `sky-*` 등)를 시안에 넣지 않는다.
 - 접근성: 글자색을 `opacity`로 낮추지 않는다(4.5:1). 버튼 이름은 보이는 글자를 포함한다. 제목 단계는 건너뛰지 않는다. 터치 대상 44px.
 - 주 독자는 모바일 검색 유입이다. **360px 폭 먼저** 설계하고 PC로 넓힌다. 라이트/다크 둘 다 본다.
-- 디자인 품질에는 설치된 skill을 쓴다: `frontend-design`, `web-design-guidelines`, `tailwind-design-system`, 전역의 `impeccable`·`ui-ux-pro-max`·`design-taste-frontend`. skill의 일반 조언이 `DESIGN.md`·확정 결정과 충돌하면 **DESIGN.md가 이긴다.**
+- 디자인 품질에는 설치된 skill을 쓴다: `frontend-design`, `web-design-guidelines`, `tailwind-design-system`, 프로젝트의 `ui-ux-pro-max`(검색에 `--persist`를 쓰면 `cowork/design/` 안에만), 전역의 `impeccable`·`design-taste-frontend`. skill의 일반 조언이 `DESIGN.md`·확정 결정과 충돌하면 **DESIGN.md가 이긴다.**
 
 ## 규칙
 
