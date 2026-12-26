@@ -1,6 +1,6 @@
 # QA STATUS
 
-최종 갱신: 2026-12-25 (#153 라이브 확인 통과)
+최종 갱신: 2026-12-26 (#158 검수·라이브 확인 통과)
 
 ## 검증 현황
 
@@ -25,6 +25,7 @@
 | 라이브 적용 확인 #135~#142 (`21da21c`) | 디자인 42번 R1~R5, QA-11, #142 글·이미지 | **통과**. 새 사소 1건(QA-17) | [14](./14-live-2026-12-25.md) | 2026-12-25 |
 | PR #147 404 팔레트 선로딩·시리즈 번호 (`57aea84`, 검수 게이트) | QA-17, 14번 3장 | **approve @57aea84**. 머지됨, 라이브(`80bbc5e`) 확인 통과 | [15](./15-404-preload-series-zoom.md) | 2026-12-25 |
 | PR #153 글자 크기 rem 전환 (`e2627b0`, 검수 게이트) | QA-18, 디자인 43번 | **approve @e2627b0**. 리눅스 CI 통과, 머지됨, 라이브(`582e0a0`) 확인 통과 | [16](./16-font-size-rem.md) | 2026-12-25 |
+| PR #158 터치 영역 44px (`71b4a6d`, 검수 게이트) | QA-13 | **approve @71b4a6d**. 리눅스 CI 통과, 머지됨, 라이브(`fa3396f`) 확인 통과 | [17](./17-touch-targets.md) | 2026-12-26 |
 
 ## 열린 버그
 
@@ -38,12 +39,12 @@
 | QA-16 | 사소 | 느린 연결에서 이동 집계의 제목이 가끔 빔(경로·건수는 맞음) | [11](./11-chrome-sweep.md) 7장 | developer | 닫음: #131 머지(`d46fc93`) |
 | QA-15 | 주요 | `1510eb5` 회귀: 1280px 이상에서 시리즈 없는 글 7편의 본문이 32px 아래로 밀림(`main`에는 없음) | [11](./11-chrome-sweep.md) 6장 | developer | 닫음: #130 머지(`81014bc`) |
 | QA-14 | 사소 | 640px 이상에서 글자를 키우고 목차를 펼치면 시리즈 박스가 가로로 넘침(200%·640px 최대 403px) | [11](./11-chrome-sweep.md) 6장 | developer | 닫음: #130 머지(`81014bc`) |
-| QA-13 | 사소(제안) | 터치 영역 44px 미달: 작성자 상자 `about` 43.5, 칩·복사 버튼 약 42, 글 머리 카테고리 링크 17 | [11](./11-chrome-sweep.md) | developer·web-designer | 열림 |
+| QA-13 | 사소(제안) | 터치 영역 44px 미달: 작성자 상자 `about` 43.5, 칩·복사 버튼 약 42, 글 머리 카테고리 링크 17 | [11](./11-chrome-sweep.md) | developer·web-designer | 닫음: #158 머지, 라이브 확인([17](./17-touch-targets.md)) |
 | QA-1 | 사소 | 경로(breadcrumb) 링크 높이 43.5px(44px 미달), Phase 1부터 | [01](./01-phase3-tags-series.md) | developer | 닫음: PR #98에서 44px 확인([05](./05-pr30.md)) |
 | QA-2 | 사소 | Lighthouse CI 댓글 범례가 `lighthouserc.json` 차단선과 다름 | [01](./01-phase3-tags-series.md) | developer | 닫음: PR #98([05](./05-pr30.md)) |
 | QA-3 | 사소 | G3-3의 `/series`가 Lighthouse CI 대상에 없음 | [01](./01-phase3-tags-series.md) | developer | 닫음: PR #98([05](./05-pr30.md)) |
 | QA-8 | 사소(제안) | 광고 자리가 `aside`, 디자인 40번·PRD-006 정정(PR #114·#113)은 `section[aria-label="광고"]` | [08](./08-ad2-adslot.md) | developer | 닫음: `3e9ca41` |
-| QA-9 | 주요(테스트) | `ads-live.spec` CLS 테스트가 로드 때 이동까지 세서 리눅스 CI 실패(0.0197) | [08](./08-ad2-adslot.md) | developer | 보고함 |
+| QA-9 | 주요(테스트) | `ads-live.spec` CLS 테스트가 로드 때 이동까지 세서 리눅스 CI 실패(0.0197) | [08](./08-ad2-adslot.md) | developer | 닫음: `d7a8183`, `2c4ee93` 리눅스 CI 통과([08](./08-ad2-adslot.md)) |
 | QA-7 | 중요 | `ads.enabled: false`면 `check:output`이 실패하던 되돌리기 경로 | [08](./08-ad2-adslot.md) | developer | 닫음: `9d3269c`·`3f01938`, QA 재빌드 확인 |
 | QA-6 | 중요 | `54611eb` 범위가 작성자 결정(한 PR, 머지 = 노출)과 다름 | [08](./08-ad2-adslot.md) | developer | 닫음: `9d3269c` |
 | QA-5 | 사소(제안) | `/privacy` 본문 optional 글꼴이 첫 방문에 자주 폴백(localhost 3/5). `/privacy`만 preload 검토 | [07](./07-ad1-font-optional.md) | developer·web-designer(Q26) | 닫음: 작성자가 preload 시도 없음으로 결정(2026-12-22) |
@@ -74,6 +75,7 @@
 
 | 날짜 | 내용 |
 | --- | --- |
+| 2026-12-26 | 17(PR #158 `71b4a6d` approve, 라이브 확인 통과). QA-13 닫음. 버그 표의 QA-9를 닫음으로 정정(2026-12-23에 닫았는데 표에 빠져 있었음). |
 | 2026-12-25 | 16 7장(#153 라이브 확인 통과). QA-18 닫음. |
 | 2026-12-25 | 16(PR #153 `e2627b0` approve: QA-18 수정 확인). |
 | 2026-12-25 | 15 5장(#147 라이브 확인 통과). QA-17 닫음, QA-18 추가. |
