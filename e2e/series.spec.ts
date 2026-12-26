@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { loadSeriesRegistry } from "../src/lib/content/registry";
+import { gotoHome } from "./support/home";
 
 // PRD-005 F-SR-05·D1·D2, 디자인 38번: 시리즈 페이지(/series/[slug])와 목록(/series), 들어가는 길.
 const SLUG = "eks-from-scratch";
@@ -80,7 +81,7 @@ test("시리즈 목록: 마지막 글이 최신인 시리즈가 위, 편수와 �
 });
 
 test("들어가는 길: 홈 사이드바 시리즈 이름·all series, 글 상세 시리즈 박스", async ({ page }) => {
-  await page.goto("/");
+  await gotoHome(page);
   const side = page.getByRole("complementary", { name: "사이드바" });
   await expect(side.getByRole("link", { name: SLUG })).toHaveAttribute("href", `/series/${SLUG}`);
   await side.getByRole("link", { name: /all series/ }).click();
@@ -95,7 +96,7 @@ test("들어가는 길: 홈 사이드바 시리즈 이름·all series, 글 상�
 });
 
 test("글 목록 메타의 `series eks 3/5`는 시리즈 페이지 링크이고 행 클릭보다 우선한다", async ({ page }) => {
-  await page.goto("/");
+  await gotoHome(page);
   // 홈 목록은 하이드레이션 때 교체되므로 요소가 자리 잡을 때까지 다시 시도한다
   const link = page.getByRole("link", { name: /^series eks 3\/5$/ });
   await expect(link).toHaveAttribute("href", `/series/${SLUG}`);

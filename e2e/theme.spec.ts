@@ -1,7 +1,8 @@
 import { expect, test } from "@playwright/test";
+import { gotoHome } from "./support/home";
 
 test("테마 토글: 전환하고 새로고침 후에도 유지한다", async ({ page }) => {
-  await page.goto("/");
+  await gotoHome(page);
   const html = page.locator("html");
   await expect(html).toHaveClass(/dark/);
 

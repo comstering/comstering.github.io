@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
 import { hasToc } from "../src/lib/toc";
+import { gotoHome } from "./support/home";
 
 const HEADER = 64;
 const SERIES_POST = "/posts/karpenter"; // eks-from-scratch 2/5
@@ -118,7 +119,7 @@ test("시리즈가 아닌 글: 시리즈 박스가 없다", async ({ page }) => 
 });
 
 test("홈 목록 메타에 시리즈 위치가 나온다", async ({ page }) => {
-  await page.goto("/");
+  await gotoHome(page);
   const item = page.locator("article", {
     hasText: "Custom network Karpenter ENI troubleshooting", // 글 제목 그대로
   });

@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { expect, test, type Locator } from "@playwright/test";
 import matter from "gray-matter";
+import { gotoHome } from "./support/home";
 
 // QA-13: 보이는 크기는 그대로 두고 ::after로 넓힌 터치 영역이 44px인지 좌표로 확인한다
 const posts = readdirSync("posts")
@@ -45,7 +46,7 @@ test("터치 영역: 글 머리 카테고리 링크·복사 버튼·작성자 ab
 });
 
 test("터치 영역: 홈 카테고리 칩이 44px이다", async ({ page }) => {
-  await page.goto("/");
+  await gotoHome(page);
   // 하이드레이션 때 칩이 교체되므로 매번 다시 찾는다
   await expectTouchTarget(page.getByRole("group", { name: "카테고리 필터" }).getByRole("button").first());
 });

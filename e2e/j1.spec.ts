@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { gotoHome } from "./support/home";
 
 // PRD-004 G2-4: J1(채용 담당자) 시나리오. 홈 → 상단바 `about` → 회사 바로가기 → resume.pdf 다운로드.
 // resume.pdf는 `yarn build:resume`가 만든다(CI는 E2E 전에 실행).
@@ -6,7 +7,7 @@ test("G2-4 J1: 홈 → 상단바 about → 회사 바로가기 → resume.pdf �
   page,
 }) => {
   // 1) 홈에서 시작해 상단바 about으로 간다 (마우스·키보드 모두 같은 링크)
-  await page.goto("/");
+  await gotoHome(page);
   await page.getByRole("banner").getByRole("link", { name: "about", exact: true }).click();
   await expect(page).toHaveURL(/\/about$/);
   await expect(page.getByRole("heading", { level: 1, name: /최한수/ })).toBeVisible();

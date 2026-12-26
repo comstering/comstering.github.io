@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
+import { gotoHome } from "./support/home";
 
 // 디자인 19번 Q9 새 규칙: 제목 단계를 건너뛰지 않고, 버튼 이름은 보이는 글자를 포함하며,
 // 글자색을 opacity로 낮추지 않는다(대비 4.5:1은 토큰으로).
@@ -33,7 +34,7 @@ test("코드 복사 버튼의 접근 가능한 이름은 보이는 글자(copy)�
 });
 
 test("칩 숫자는 opacity로 흐리게 하지 않는다", async ({ page }) => {
-  await page.goto("/");
+  await gotoHome(page);
   const counts = page.getByRole("group", { name: "카테고리 필터" }).locator("button > span");
   const total = await counts.count();
   expect(total).toBeGreaterThan(0);
@@ -155,7 +156,7 @@ test("1280px: 빈 도구 줄은 본문을 밀지 않는다", async ({ page }) =>
 });
 
 test("히트 영역: 헤더 링크·로고·칩은 위아래로 넓혀 44px가 된다", async ({ page }) => {
-  await page.goto("/");
+  await gotoHome(page);
   const targets = [
     page.getByRole("link", { name: /comstering/ }).first(),
     page.getByRole("navigation", { name: "주요 메뉴" }).getByRole("link", { name: "posts" }),

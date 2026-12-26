@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { gotoHome } from "./support/home";
 
 // PRD-005 F-SR-04·D2, 디자인 39번(D-16): 태그 목록(/tags)과 태그 상세(/tags/[tag]).
 const TAG = "kubernetes";
@@ -147,7 +148,7 @@ test("글 상세 끝 #tag는 태그 페이지 링크이고 터치 영역이 44px
 });
 
 test("홈 목록 항목의 #tag는 링크가 아니다(행 전체가 글 링크, 링크 안에 링크를 넣지 않는다)", async ({ page }) => {
-  await page.goto("/");
+  await gotoHome(page);
   const row = page.locator("article").first();
   await expect(row.locator("ul a")).toHaveCount(0);
 });

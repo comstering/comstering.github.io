@@ -13,6 +13,7 @@ import {
   type SearchIndex,
   type SearchTag,
 } from "../src/lib/search";
+import { gotoHome } from "./support/home";
 
 // PRD-004 5.7·G2-8, 디자인 25번 4장·31번 5장(O-8), PRD-005 5.5·G3-2·G3-4, 디자인 39번 D-18: 헤더 검색 팔레트.
 const entry = (over: Partial<SearchEntry>): SearchEntry => ({
@@ -217,7 +218,7 @@ for (const route of ["/", "/about", "/posts/karpenter"]) {
 }
 
 test("헤더 버튼: 이름 `검색 (search)`, aria-keyshortcuts, 클릭으로 열린다", async ({ page }) => {
-  await page.goto("/");
+  await gotoHome(page);
   const button = page.getByRole("button", { name: "검색 (search)" });
   await expect(button).toHaveAttribute("aria-keyshortcuts", "Meta+K Control+K");
   await page.waitForLoadState("networkidle");
@@ -306,7 +307,7 @@ test("팔레트 코드를 기다리다 Esc를 누르면 코드가 와도 열지 
 });
 
 test("`/`는 입력란 밖에서 열고, 입력 중에는 열지 않는다", async ({ page }) => {
-  await page.goto("/");
+  await gotoHome(page);
   await page.waitForLoadState("networkidle");
   await expect(async () => {
     if (!(await palette(page).isVisible())) await page.keyboard.press("/");
@@ -317,7 +318,7 @@ test("`/`는 입력란 밖에서 열고, 입력 중에는 열지 않는다", asy
 });
 
 test("Esc로 닫으면 열기 전 자리로 포커스가 돌아온다", async ({ page }) => {
-  await page.goto("/");
+  await gotoHome(page);
   const button = page.getByRole("button", { name: "검색 (search)" });
   await page.waitForLoadState("networkidle");
   await button.focus();
@@ -331,7 +332,7 @@ test("Esc로 닫으면 열기 전 자리로 포커스가 돌아온다", async ({
 });
 
 test("터치용 닫기 버튼(esc)으로 닫을 수 있다", async ({ page }) => {
-  await page.goto("/");
+  await gotoHome(page);
   await open(page);
   const close = palette(page).getByRole("button", { name: "esc 닫기" });
   // 보이는 글자: 640px 이상은 키 모양 esc, 미만(터치)은 닫기. 이름은 둘 다 포함한다
@@ -341,14 +342,14 @@ test("터치용 닫기 버튼(esc)으로 닫을 수 있다", async ({ page }) =>
 });
 
 test("Tab은 팔레트 안에 머문다(포커스 트랩)", async ({ page }) => {
-  await page.goto("/");
+  await gotoHome(page);
   await open(page);
   for (let i = 0; i < 4; i += 1) await page.keyboard.press("Tab");
   await expect(page.getByRole("combobox")).toBeFocused();
 });
 
 test("빈 입력은 최근 글 5편, 결과 수를 role=status로 알린다", async ({ page }) => {
-  await page.goto("/");
+  await gotoHome(page);
   await open(page);
   await expect(page.getByRole("option")).toHaveCount(5);
   await expect(palette(page).getByRole("status")).toHaveText("최근 글 5편");
@@ -361,7 +362,7 @@ test("빈 입력은 최근 글 5편, 결과 수를 role=status로 알린다", as
 });
 
 test("시안 예시: karpenter → 3편, ENI → 3편(소제목 일치 줄 포함)", async ({ page }) => {
-  await page.goto("/");
+  await gotoHome(page);
   await open(page);
   await page.keyboard.type("karpenter");
   // 태그 1개(`#karpenter`) + 글 3편
@@ -372,7 +373,7 @@ test("시안 예시: karpenter → 3편, ENI → 3편(소제목 일치 줄 포�
 });
 
 test("소제목에서만 맞은 글은 `# 소제목` 줄이 보인다", async ({ page }) => {
-  await page.goto("/");
+  await gotoHome(page);
   await open(page);
   await page.keyboard.type("시험 난이도");
   const row = page.getByRole("option").first();
@@ -382,7 +383,7 @@ test("소제목에서만 맞은 글은 `# 소제목` 줄이 보인다", async ({
 test("처음 열기 전에는 팔레트 코드·인덱스를 내려받지 않는다", async ({ page }) => {
   const requests: string[] = [];
   page.on("request", (request) => requests.push(request.url()));
-  await page.goto("/");
+  await gotoHome(page);
   await page.waitForLoadState("networkidle");
   expect(requests.some((url) => url.includes("search-index.json"))).toBe(false);
   await open(page);
@@ -439,14 +440,14 @@ test("O-8: 팔레트가 열린 동안 배경 스크롤이 잠기고 닫으면 �
 });
 
 test("홈에는 글 검색창이 없다(검색은 헤더 팔레트 하나)", async ({ page }) => {
-  await page.goto("/");
+  await gotoHome(page);
   await expect(page.getByRole("searchbox")).toHaveCount(0);
   await expect(page.locator('main input[type="search"]')).toHaveCount(0);
 });
 
 // G3-2, 디자인 39번 D-18: 팔레트 태그 그룹
 const typeQuery = async (page: Page, query: string) => {
-  await page.goto("/");
+  await gotoHome(page);
   await open(page);
   await page.keyboard.type(query);
 };

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { gotoHome } from "./support/home";
 
 // GoatCounter: 사이트 안 이동도 페이지마다 한 번 센다(QA-10). count.js는 모의한다.
 // 모의 스크립트는 실제처럼 로드할 때 한 번 스스로 세고, 이후는 count() 호출을 기록한다.
@@ -28,7 +29,7 @@ test("조회 집계: 첫 로드는 한 번, 링크 이동·뒤로가기는 페�
   page,
   baseURL,
 }) => {
-  await page.goto("/");
+  await gotoHome(page);
   await expect.poll(async () => (await hits(page)).map((h) => h.path)).toEqual(["/"]);
 
   const link = page.locator('main article a[href^="/posts/"]').first();
@@ -51,7 +52,7 @@ test("조회 집계: 첫 로드는 한 번, 링크 이동·뒤로가기는 페�
 });
 
 test("조회 집계: 카테고리 필터와 해시 이동은 세지 않는다", async ({ page }) => {
-  await page.goto("/");
+  await gotoHome(page);
   await expect.poll(async () => (await hits(page)).length).toBe(1);
 
   // "all"이 아닌 첫 칩
@@ -66,7 +67,7 @@ test("조회 집계: 카테고리 필터와 해시 이동은 세지 않는다", 
 });
 
 test("조회 집계: <title>이 늦게 채워지면 기다렸다가 보낸다", async ({ page }) => {
-  await page.goto("/");
+  await gotoHome(page);
   await expect.poll(async () => (await hits(page)).length).toBe(1);
   // 느린 연결처럼 이동 직후 600ms 동안 제목이 비어 있게 한다
   await page.evaluate(() => {
