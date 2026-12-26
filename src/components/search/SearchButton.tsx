@@ -18,7 +18,7 @@ const isTyping = (target: EventTarget | null) => {
   );
 };
 
-// autoFocus는 문서를 맨 위로 스크롤할 수 있다(O-8)
+// autoFocus는 문서를 스크롤할 수 있다
 const focusWithoutScroll = (input: HTMLInputElement | null) =>
   input?.focus({ preventScroll: true });
 
@@ -52,7 +52,8 @@ export const SearchButton = () => {
   // 자식(<dialog>)이 먼저 닫힌 뒤 실행된다
   useEffect(() => {
     if (open) return;
-    opener.current?.focus();
+    // <dialog>가 포커스를 돌려줄 때처럼 스크롤하지 않는다
+    opener.current?.focus({ preventScroll: true });
     opener.current = null;
   }, [open]);
 

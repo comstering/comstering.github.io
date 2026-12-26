@@ -284,14 +284,20 @@ test("팔레트 코드가 오기 전에 친 글자가 남고, Esc는 열기 전 
   await expect(page.getByRole("combobox", { name: "글 검색" })).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(button).toBeFocused();
+  expect(await page.evaluate(() => window.scrollY)).toBe(before);
 });
 
 test("팔레트 코드를 기다리다 Esc를 누르면 코드가 와도 열지 않는다", async ({ page }) => {
   await page.goto("/about", { waitUntil: "networkidle" });
   const release = await delayScripts(page);
+  const button = page.getByRole("button", { name: "검색 (search)" });
+  await page.evaluate(() => window.scrollTo(0, 300));
+  await button.evaluate((el) => el.focus({ preventScroll: true }));
   await page.keyboard.press("ControlOrMeta+k");
   await expect(page.getByRole("textbox", { name: "글 검색" })).toBeFocused();
   await page.keyboard.press("Escape");
+  await expect(button).toBeFocused();
+  expect(await page.evaluate(() => window.scrollY)).toBe(300);
   const script = page.waitForResponse((response) => response.url().endsWith(".js"));
   release();
   await (await script).finished();
