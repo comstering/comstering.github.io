@@ -2,7 +2,11 @@
 
 _최종 갱신: 2026-12-25 · 디자인 v1.4 확정 · Phase 0~3 종료(보관) · 40번 광고·`/privacy` 디자인 확정(작성자 12-21) · 배경과 규칙은 [CONTEXT.md](./CONTEXT.md)_
 
-## 최신 (2026-12-25): QA-18 글자 크기 [43번](./43-font-size-rem.md)
+## 최신 (2026-12-26): 큰 글자의 고정 헤더 [44번](./44-large-text-header.md)
+
+32px·360px에서 헤더 214px(33%), 앵커로 간 제목이 가려진다. 권장 A(좁거나 낮은 화면에서 고정 해제, 16px 화면 그대로). **작성자 결정 대기.**
+
+## 이전 (2026-12-25): QA-18 글자 크기 [43번](./43-font-size-rem.md)
 
 px 고정 글자 크기를 rem으로 바꾸는 범위를 개발에 넘겼다(글자 13곳, 상자 5종, `--text-micro` 토큰). 16px 화면은 그대로라 작성자 결정은 없다. 구현 PR이 올라오면 32px 설정으로 대조한다.
 
@@ -57,7 +61,7 @@ node cowork/design/tools/measure-about-first.mjs                # About 첫 화�
 | 항목 | 상태 |
 |---|---|
 | Phase 0·1·2 | **종료·보관.** 요약 [phase0](./archive/phase0-summary.md), [phase1](./archive/phase1-summary.md), [phase2](./archive/phase2-summary.md). 삭제한 번호는 [archive/README.md](./archive/README.md) |
-| Phase 3 | **종료·보관.** 요약 [phase3](./archive/phase3-summary.md). D-16~D-19는 38·39번, 구현 검토는 41번(원문은 이 폴더에 둠). PRD-006 광고·`/privacy`는 40번(**확정 12-21**). 다음 번호 **44**(42번 실제 Chrome 구현 검토, 43번 QA-18 글자 크기) |
+| Phase 3 | **종료·보관.** 요약 [phase3](./archive/phase3-summary.md). D-16~D-19는 38·39번, 구현 검토는 41번(원문은 이 폴더에 둠). PRD-006 광고·`/privacy`는 40번(**확정 12-21**). 다음 번호 **45**(42번 실제 Chrome 구현 검토, 43번 QA-18 글자 크기, 44번 큰 글자 헤더·**작성자 결정 대기**) |
 | 열린 질문 | 없음 |
 | 지금 막힌 것 | 없음 |
 
@@ -100,5 +104,6 @@ node cowork/design/tools/measure-about-first.mjs                # About 첫 화�
 | 2026-12-25 | 디자인 42번(실제 Chrome 구현 검토). 작성자 결정: 글 상세 본문 열은 구현 유지, 시안 `.article`·`.article__toc`를 가운데 720 + 오른쪽 40px 목차로 수정 |
 | 2026-12-25 | 디자인 43번(QA-18): px 글자 크기를 rem으로 바꾸는 범위·예외·32px 확인 화면을 개발에 넘김 |
 | 2026-12-26 | QA-13 시안 맞춤: `.code__copy::after`가 코드 블록에 잘려 44px에 못 미치던 것을 `inset: -3px -2px -9px`로(구현 `71b4a6d`와 같음). 보이는 모양은 그대로 |
+| 2026-12-26 | 디자인 44번: 큰 글자에서 고정 헤더가 화면을 가리는 문제의 안 A·B·C, 권장 A(결정 대기) |
 | 2026-11-08 | `.claude/rules` 점검: 링크·참조 이상 없음, 경로 지정 규칙은 Read·Write·Edit 때 불려오고 Bash는 `cat`·`head`만 해당(공식 문서). 작성자 지시로 PRD-001·004의 옛 문구 "씁니다"를 "기록합니다"로 정정(#73) |
 | 2026-11-08 | **Phase 2 종료·보관(작성자 요청).** `archive/phase2-summary.md` 작성, 25·31·32·36번을 `archive/`로 이동하고 안의 링크를 고침, 나머지 13개 번호 삭제(복구는 `archive/README.md`). README·CONTEXT·STATUS 갱신. 기획의 PRD 정리(004 보관, 005 추가, 001·README 갱신)는 기획이 끝낸 작업이라 이 PR에 함께 담음. 개발 STATUS의 25번 링크 경로 1곳 수정 |
