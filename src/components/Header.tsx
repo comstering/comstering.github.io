@@ -35,16 +35,26 @@ const useHeaderHeight = () => {
       if (isSticky()) root.style.setProperty("--header-h", `${header.clientHeight}px`);
       else root.style.removeProperty("--header-h");
     };
+    // CSS 값(64px 또는 고정 해제 0px). 브라우저는 #앵커 위치를 이 값으로 잡았다
+    const cssHeight = parseFloat(getComputedStyle(root).getPropertyValue("--header-h")) || 0;
     sync();
     const observer = new ResizeObserver(sync);
     observer.observe(header);
     // 창 높이만 바뀌면 헤더 크기는 그대로인 채 고정 여부가 바뀐다
     window.addEventListener("resize", sync);
 
-    // #앵커로 바로 들어오면 브라우저가 64px 기준으로 이미 스크롤했다. 가려졌을 때만 다시 맞춘다
+    // #앵커로 바로 들어오면 브라우저가 CSS 값 기준으로 이미 스크롤했다. 가려졌을 때만 다시 맞춘다.
+    // 새로고침·뒤로 가기(위치 복원)나 그사이 사용자가 움직인 경우에는 읽던 위치를 건드리지 않는다
+    let moved = false;
+    const markMoved = () => (moved = true);
+    const INPUTS = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
+    INPUTS.forEach((type) => window.addEventListener(type, markMoved, { once: true, passive: true }));
+    const [navigation] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
     void document.fonts.ready.then(() => {
       const target = hashTarget();
-      if (!target || !isSticky()) return;
+      if (!target || !isSticky() || moved || navigation?.type !== "navigate") return;
+      // 실제 높이가 CSS 값과 같으면(16px) 브라우저가 잡은 위치가 이미 맞다
+      if (header.clientHeight === cssHeight) return;
       const { top } = target.getBoundingClientRect();
       if (top >= 0 && top < header.clientHeight) target.scrollIntoView();
     });
@@ -52,6 +62,7 @@ const useHeaderHeight = () => {
     return () => {
       observer.disconnect();
       window.removeEventListener("resize", sync);
+      INPUTS.forEach((type) => window.removeEventListener(type, markMoved));
     };
   }, []);
 

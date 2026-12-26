@@ -143,3 +143,38 @@ test("32px: 글에 바로 들어와도 목차는 실제 헤더 높이를 기준�
   // 128px + 16px
   await expect.poll(() => page.evaluate(() => (window as unknown as { margins: string[] }).margins)).toContain("-144px 0px -65% 0px");
 });
+
+test("16px: #앵커에서 조금 내리고 새로고침해도 읽던 위치가 그대로다", async ({ page }) => {
+  await page.goto("/privacy");
+  const id = (await page.locator("main h2[id]").nth(1).getAttribute("id"))!;
+  await page.goto(`/privacy?reload#${id}`);
+  await expect.poll(async () => Math.abs((await headingTop(page, id)) - 88)).toBeLessThanOrEqual(1);
+  await page.mouse.move(600, 400);
+  await page.mouse.wheel(0, 40);
+  await expect.poll(async () => (await headingTop(page, id)) < 60).toBe(true);
+  const before = await page.evaluate(() => scrollY);
+  await page.reload();
+  await page.evaluate(() => document.fonts.ready.then(() => new Promise((done) => setTimeout(done, 200))));
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(before);
+});
+
+test("32px: 글꼴이 늦게 와도 그사이 사용자가 스크롤한 위치를 되돌리지 않는다", async ({ page }) => {
+  await setBrowserFontSize(page, 32);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/privacy");
+  const id = (await page.locator("main h2[id]").nth(1).getAttribute("id"))!;
+  let release = () => {};
+  const gate = new Promise<void>((resolve) => (release = resolve));
+  await page.route("**/*.woff2", async (route) => {
+    await gate;
+    await route.continue();
+  });
+  await page.goto(`/privacy?late#${id}`, { waitUntil: "domcontentloaded" });
+  await expect.poll(() => headerVar(page)).toBe("128px");
+  await page.mouse.move(600, 400);
+  await page.mouse.wheel(0, 60);
+  await expect.poll(async () => (await headingTop(page, id)) < 100).toBe(true);
+  release();
+  await page.evaluate(() => document.fonts.ready.then(() => new Promise((done) => setTimeout(done, 200))));
+  expect(await headingTop(page, id)).toBeLessThan(128);
+});
