@@ -35,14 +35,17 @@ test("홈 목록: 링크 이름은 제목뿐이고 행 어디를 눌러도 글�
 test("목록 링크에 키보드로 포커스하면 행에 포커스 링이 보인다", async ({ page }) => {
   await page.goto("/");
   const row = page.locator("article").first();
-  await row.locator("h3 a").focus();
-  await page.keyboard.press("Tab");
-  await page.keyboard.press("Shift+Tab");
-  const outline = await row.evaluate((el) => {
-    const s = getComputedStyle(el);
-    return `${s.outlineStyle} ${s.outlineWidth}`;
-  });
-  expect(outline).toMatch(/solid 2px/);
+  // 홈 목록은 하이드레이션 때 교체돼 먼저 준 포커스가 사라질 수 있으므로 처음부터 다시 시도한다
+  await expect(async () => {
+    await row.locator("h3 a").focus();
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Shift+Tab");
+    const outline = await row.evaluate((el) => {
+      const s = getComputedStyle(el);
+      return `${s.outlineStyle} ${s.outlineWidth}`;
+    });
+    expect(outline).toMatch(/solid 2px/);
+  }).toPass({ timeout: 5000 });
 });
 
 test("관련 글 목록도 링크 이름이 제목뿐이다", async ({ page }) => {

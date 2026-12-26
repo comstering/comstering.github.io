@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Search } from "lucide-react";
 import { SEARCH_OPEN_EVENT } from "@/lib/search";
 
@@ -17,12 +18,19 @@ const isTyping = (target: EventTarget | null) => {
   );
 };
 
+// autoFocus는 문서를 스크롤할 수 있다
+const focusWithoutScroll = (input: HTMLInputElement | null) =>
+  input?.focus({ preventScroll: true });
+
 // 헤더 `search ⌘K` 버튼과 전역 단축키(Cmd/Ctrl+K, 입력란 밖에서 `/`).
 export const SearchButton = () => {
   const [open, setOpen] = useState(false);
   const [SearchPalette, setSearchPalette] = useState<Palette | null>(null);
   // 열 때마다 새로 그려(session) 입력란을 비우거나 미리 채운다
   const [session, setSession] = useState({ id: 0, query: "" });
+
+  // 코드가 오기 전에 연 경우, 입력란을 대신하기 전의 포커스 자리(닫을 때 돌려준다)
+  const opener = useRef<HTMLElement | null>(null);
 
   const load = useCallback(() => {
     importPalette().then(
@@ -34,10 +42,20 @@ export const SearchButton = () => {
 
   const show = useCallback((query = "") => {
     load();
+    if (!SearchPalette) opener.current ??= document.activeElement as HTMLElement;
     setSession((prev) => ({ id: prev.id + 1, query }));
     setOpen(true);
-  }, [load]);
+  }, [load, SearchPalette]);
   const close = useCallback(() => setOpen(false), []);
+
+  const pending = open && !SearchPalette;
+  // 자식(<dialog>)이 먼저 닫힌 뒤 실행된다
+  useEffect(() => {
+    if (open) return;
+    // <dialog>가 포커스를 돌려줄 때처럼 스크롤하지 않는다
+    opener.current?.focus({ preventScroll: true });
+    opener.current = null;
+  }, [open]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -84,6 +102,28 @@ export const SearchButton = () => {
           ⌘K
         </span>
       </button>
+      {/* 팔레트 코드가 오는 동안 친 글자를 받아 둔다(선로딩 없음). 화면에는 보이지 않고, 조합 입력과 모바일 키보드를 위해 실제 입력란이다 */}
+      {pending &&
+        // 헤더의 backdrop-filter 안에서는 fixed가 헤더 기준이 돼 칠 때마다 문서가 스크롤된다
+        createPortal(
+          <input
+            ref={focusWithoutScroll}
+            className="fixed top-1/2 left-0 h-px w-px text-body opacity-0"
+            aria-label="글 검색"
+            autoComplete="off"
+            spellCheck={false}
+            value={session.query}
+            onChange={(event) => {
+              const query = event.target.value;
+              setSession((prev) => ({ ...prev, query }));
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Escape") close();
+              else if (event.key === "Tab") event.preventDefault();
+            }}
+          />,
+          document.body,
+        )}
       {SearchPalette && session.id > 0 && (
         <SearchPalette
           key={session.id}

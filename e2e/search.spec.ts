@@ -254,6 +254,57 @@ test("버튼에 마우스를 올리면 팔레트 코드를 미리 받고, 열자
   await expect(page.getByRole("combobox", { name: "글 검색" })).toHaveValue("karp");
 });
 
+// 느린 네트워크: 팔레트 코드가 도착하기 전에 친 글자(선로딩하지 않는다)
+const delayScripts = async (page: Page) => {
+  let release!: () => void;
+  const released = new Promise<void>((resolve) => (release = resolve));
+  await page.route("**/*.js", async (route) => {
+    await released;
+    await route.continue();
+  });
+  return release;
+};
+
+test("팔레트 코드가 오기 전에 친 글자가 남고, Esc는 열기 전 자리로 돌아간다", async ({ page }) => {
+  await page.goto("/about", { waitUntil: "networkidle" });
+  await page.evaluate(() => window.scrollTo(0, 300));
+  const before = await page.evaluate(() => window.scrollY);
+  const release = await delayScripts(page);
+  const button = page.getByRole("button", { name: "검색 (search)" });
+  const input = page.getByRole("textbox", { name: "글 검색" });
+  // focus()는 sticky 헤더의 버튼에서 문서를 맨 위로 스크롤한다
+  await button.evaluate((el) => el.focus({ preventScroll: true }));
+  await page.keyboard.press("Enter");
+  await expect(input).toBeFocused();
+  await page.keyboard.type("karp");
+  await expect(palette(page)).toHaveCount(0);
+  expect(await page.evaluate(() => window.scrollY)).toBe(before);
+  release();
+  await expect(page.getByRole("combobox", { name: "글 검색" })).toHaveValue("karp");
+  await expect(page.getByRole("combobox", { name: "글 검색" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(button).toBeFocused();
+  expect(await page.evaluate(() => window.scrollY)).toBe(before);
+});
+
+test("팔레트 코드를 기다리다 Esc를 누르면 코드가 와도 열지 않는다", async ({ page }) => {
+  await page.goto("/about", { waitUntil: "networkidle" });
+  const release = await delayScripts(page);
+  const button = page.getByRole("button", { name: "검색 (search)" });
+  await page.evaluate(() => window.scrollTo(0, 300));
+  await button.evaluate((el) => el.focus({ preventScroll: true }));
+  await page.keyboard.press("ControlOrMeta+k");
+  await expect(page.getByRole("textbox", { name: "글 검색" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(button).toBeFocused();
+  expect(await page.evaluate(() => window.scrollY)).toBe(300);
+  const script = page.waitForResponse((response) => response.url().endsWith(".js"));
+  release();
+  await (await script).finished();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByRole("textbox", { name: "글 검색" })).toHaveCount(0);
+});
+
 test("`/`는 입력란 밖에서 열고, 입력 중에는 열지 않는다", async ({ page }) => {
   await page.goto("/");
   await page.waitForLoadState("networkidle");
