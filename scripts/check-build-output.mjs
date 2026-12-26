@@ -12,6 +12,7 @@ import zlib from "node:zlib";
 import matter from "gray-matter";
 import { parse } from "yaml";
 import { XMLValidator } from "fast-xml-parser";
+import { findUnusedImages } from "./unused-images.mjs";
 
 const OUT = path.resolve(process.env.OUT_DIR ?? "out");
 const SITE_URL = "https://comstering.github.io";
@@ -288,6 +289,10 @@ for (const file of postFiles) {
       fail(`${where}: width·height 속성이 없습니다 (레이아웃 이동 방지)`);
     }
   }
+}
+// 안 쓰는 이미지(원본만 있거나 draft 글 전용)는 배포하지 않는다
+for (const file of findUnusedImages(OUT)) {
+  fail(`${path.relative(OUT, file)}: 어느 페이지도 쓰지 않는 파일입니다 (scripts/prune-output.mjs)`);
 }
 
 // 글꼴 서브셋: 단일 woff2가 있고 150KB 이하, 빌드 CSS가 그것을 가리킨다(조각 CSS로 되돌아가지 않았는지)
