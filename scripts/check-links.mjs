@@ -51,7 +51,9 @@ export const findBrokenLinks = (outDir, siteUrl) => {
   const idsOf = (key) => {
     if (!ids.has(key)) {
       const html = markup(fs.readFileSync(files.get(key), "utf8"));
-      ids.set(key, new Set([...html.matchAll(/\s(?:id|name)="([^"]*)"/g)].map((m) => unescapeText(m[1]).normalize("NFC"))));
+      // name은 <a>에서만 앵커다(<meta name="viewport">는 아니다)
+      const anchors = [...html.matchAll(/\sid="([^"]*)"/g), ...html.matchAll(/<a\b[^>]*?\sname="([^"]*)"/g)];
+      ids.set(key, new Set(anchors.map((m) => unescapeText(m[1]).normalize("NFC"))));
     }
     return ids.get(key);
   };
@@ -94,7 +96,7 @@ export const findBrokenLinks = (outDir, siteUrl) => {
           for (const item of values) check(from, unescapeText(item), base);
         }
       }
-      for (const [, value] of html.matchAll(/<meta property="og:(?:image|url)" content="([^"]*)"/g)) check(from, unescapeText(value), base);
+      for (const [, value] of html.matchAll(/<meta (?:property="og:(?:image|url)"|name="twitter:image") content="([^"]*)"/g)) check(from, unescapeText(value), base);
     } else if (key === "/sitemap.xml" || key === "/rss.xml") {
       for (const [, value] of fs.readFileSync(file, "utf8").matchAll(/<(?:loc|link|guid)[^>]*>([^<]+)</g)) check(from, unescapeText(value), siteUrl);
     } else if (key === "/search-index.json") {
