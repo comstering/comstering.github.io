@@ -21,7 +21,7 @@
 ```bash
 yarn build && (yarn serve out -l 4000 --no-clipboard &)
 node cowork/develop/tools/shoot.mjs /tmp/shots-<PR> home=/ post=/posts/<slug>@h1   # 이름=경로[@선택자] → <이름>-pc.png / -mobile.png
-pkill -f "serve out"
+lsof -ti tcp:4000 -sTCP:LISTEN | xargs kill   # 자기가 띄운 서버만. serve 출력 주소가 4000이 아니면 그 포트로 끈다
 cowork/develop/tools/publish-shots.sh <PR번호> /tmp/shots-<PR>   # pr-screenshots 브랜치에 올리고 raw URL 기준 출력
 ```
 
