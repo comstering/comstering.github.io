@@ -5,6 +5,7 @@
 //   4) 빌드 CSS에 무효가 된 font 단축 속성이 없음 (`font:400 var(--x),var(--y)`)
 //   5) 글 본문 이미지가 모두 변환본(/_img)이고 파일이 있으며 200KB 이하, width·height 지정 (G1-5)
 //   6) 홈 WebSite·About Person JSON-LD(worksFor 없음)와 홈 description 길이 80~160자 (PRD-004 5.6)
+//   7) 사이트 안 링크·앵커가 깨지지 않음 (G3-5, check-links.mjs)
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -13,6 +14,7 @@ import matter from "gray-matter";
 import { parse } from "yaml";
 import { XMLValidator } from "fast-xml-parser";
 import { findUnusedImages } from "./unused-images.mjs";
+import { findBrokenLinks } from "./check-links.mjs";
 
 const OUT = path.resolve(process.env.OUT_DIR ?? "out");
 const SITE_URL = "https://comstering.github.io";
@@ -350,6 +352,10 @@ if (person?.["@type"] !== "Person") {
   if ("worksFor" in person) fail("about.html: Person.worksFor는 넣지 않습니다 (PRD-004 5.6)");
 }
 
+// 7) 사이트 안 링크(G3-5)
+const links = findBrokenLinks(OUT, SITE_URL);
+for (const message of links.broken) fail(message);
+
 if (errors.length > 0) {
   console.error(`산출물 검사 실패 (${errors.length}건):`);
   for (const message of errors) console.error(`  - ${message}`);
@@ -359,5 +365,5 @@ if (errors.length > 0) {
   process.exit(1);
 }
 console.log(
-  `산출물 검사 통과: 글 ${postFiles.length}편, og:image 고유 PNG 1200×630, rss·sitemap 유효, 광고 자리 ${adsMode} 모드 일치, CSS font 단축 속성 정상, 본문 이미지 ${imageCount}개 변환본·200KB 이하, 글꼴 서브셋 단일 woff2, 홈 WebSite·About Person JSON-LD, 홈 description ${descriptionLength}자`,
+  `산출물 검사 통과: 글 ${postFiles.length}편, og:image 고유 PNG 1200×630, rss·sitemap 유효, 광고 자리 ${adsMode} 모드 일치, CSS font 단축 속성 정상, 본문 이미지 ${imageCount}개 변환본·200KB 이하, 글꼴 서브셋 단일 woff2, 홈 WebSite·About Person JSON-LD, 홈 description ${descriptionLength}자, 사이트 안 링크 ${links.checked}개`,
 );
