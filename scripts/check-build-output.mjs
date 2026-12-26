@@ -74,6 +74,17 @@ for (const [file, expected] of [["index.html", "/og.png"], ["about.html", "/abou
   else fail(`${file}: og:image 파일이 없습니다 (${url})`);
 }
 
+// 광고 자리 CSS: 글 HTML이 링크한 CSS에 `.ad-slot__box` 규칙이 있어야 한다. 없으면 280px 예약이 사라져
+// 광고가 채워질 때 본문이 밀린다(#179 뒤 Turbopack이 다른 CSS 청크를 링크한 적이 있다).
+for (const file of postFiles) {
+  const html = read("posts", file);
+  if (!html.includes("ad-slot__box")) continue;
+  const styled = [...html.matchAll(/href="(\/_next\/static\/[^"]+\.css)"/g)].some(([, href]) =>
+    read(href.slice(1)).includes(".ad-slot__box"),
+  );
+  if (!styled) fail(`posts/${file}: 광고 자리가 있는데 링크한 CSS에 .ad-slot__box 규칙이 없습니다`);
+}
+
 // 2) XML
 const countMatches = (text, regex) => (text.match(regex) ?? []).length;
 
