@@ -20,6 +20,10 @@ const useActiveHeading = (headings: PostHeading[]) => {
       .filter((el): el is HTMLElement => el !== null);
     if (elements.length === 0) return;
 
+    // 헤더 고정이 풀리면 --header-h가 0이고 앵커로 온 제목은 화면 위 24px에 있다(디자인 44번)
+    const headerHeight = parseFloat(
+      getComputedStyle(document.documentElement).getPropertyValue("--header-h"),
+    ) || 0;
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
@@ -27,7 +31,7 @@ const useActiveHeading = (headings: PostHeading[]) => {
           .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
         if (visible[0]) setActiveId(visible[0].target.id);
       },
-      { rootMargin: "-80px 0px -65% 0px" },
+      { rootMargin: `-${headerHeight + 16}px 0px -65% 0px` },
     );
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
