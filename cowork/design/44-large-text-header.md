@@ -94,13 +94,7 @@ useEffect(() => {
   // 고정 여부만 바뀌면(창 높이 변경) 헤더 크기는 그대로라 resize도 듣는다
   window.addEventListener("resize", sync);
 
-  // #앵커로 바로 들어오면 브라우저가 64px 기준으로 이미 스크롤했다. 가려졌을 때만 다시 맞춘다
-  document.fonts.ready.then(() => {
-    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    if (!target || !isSticky()) return;
-    const { top } = target.getBoundingClientRect();
-    if (top >= 0 && top < header.clientHeight) target.scrollIntoView();
-  });
+  // #앵커로 바로 연 경우의 재정렬은 아래 "재정렬 조건"을 따른다
 
   return () => {
     observer.disconnect();
@@ -110,9 +104,21 @@ useEffect(() => {
 ```
 
 - `<header ref={ref} …>`. CSS의 `--header-h: 64px`는 그대로 둔다(스크립트 전·없을 때의 값).
-- `getElementById("")`는 `null`이라 해시가 없으면 아무것도 안 한다. 잘못 인코딩된 해시에서 `decodeURIComponent`가 던지지 않게 감싼다.
 - `PostToc`(#172)는 `--header-h`를 관찰자를 만들 때 읽는다. 첫 로드에서 `Header`의 효과가 먼저 돌아 실제 값을 읽는지 확인한다. 창 크기를 바꾼 뒤 옛 값이 남는 것은 그대로 둔다.
 - `DESIGN.md` 5장 `--header-h`: `64(고정 헤더의 실제 높이를 스크립트가 넣는다. 고정이 풀리면 0)`.
+
+### 재정렬 조건 (2026-12-26 정정)
+
+`#…` 주소로 바로 열면 브라우저가 이미 64px 기준으로 스크롤해, 헤더가 더 크면 제목이 가려진다. 글꼴이 온 뒤(`document.fonts.ready`) 그 제목으로 `scrollIntoView`를 하되 **아래를 모두 만족할 때만** 한다.
+
+1. 고정 상태이고, 해시 대상이 있고, 그 `top`이 0 이상 헤더 높이 미만이다(가려졌다).
+2. 잰 헤더 높이가 첫 `sync` **전에** 읽어 둔 `--header-h`(CSS 값)와 다르다. 16px에서는 같으므로 아무것도 안 한다.
+3. 글꼴이 오기 전에 사용자의 휠·터치·클릭·키 입력이 없었다. 하이드레이션 전의 입력과 스크롤바 드래그는 잡지 못한다(감수).
+4. 새로 연 이동이다(navigation type이 `navigate`). 새로고침·뒤로 가기는 브라우저가 되돌린 읽던 위치를 둔다.
+
+해시가 없거나 잘못 인코딩돼 있으면 아무것도 안 하고, 오류를 내지 않는다.
+
+처음 예시는 1번만 봐서, 사용자가 직접 스크롤해 제목이 그 범위에 온 것도 앵커로 되돌렸다(16px 새로고침 포함, code-reviewer 지적 R1-1·R1-2). 코드 예시는 빼고 조건만 적는다. 구현은 `components/Header.tsx`(`1147fe3`, code-reviewer approve, 위 확인 항목 중 새로고침·늦은 글꼴·바로 열기·잘못된 해시를 로컬 Playwright Chromium에서 통과)가 기준이다.
 
 ### 확인
 
@@ -124,8 +130,12 @@ useEffect(() => {
 | 32px | 360×640 | 고정 해제, `--header-h` 0(3장 그대로) |
 
 - 앵커는 두 가지로 본다: 페이지 안에서 누른 것, `#…`가 붙은 주소로 바로 연 것.
+- 24px·32px의 고정 창에서 `#…` 주소로 바로 열고 손대지 않으면 제목이 헤더 아래에 온다.
+- 16px에서 `#…` 주소로 연 뒤 30px·50px 스크롤하고 새로고침하면 `scrollY`가 그대로다.
+- 16px·32px에서 글꼴이 늦게 오고 그 전에 스크롤하면, 글꼴이 온 뒤에도 위치가 그대로다.
+- 잘못 인코딩된 해시(`#%E0%A4%A`)에서 콘솔 오류가 없다.
 - 창 높이를 바꿔 고정 ↔ 해제를 오가도 값이 따라가는지.
 
 ### 조사와 한계
 
-라이브 `/privacy`에 3장의 CSS와 `sync`를 주입해 Playwright Chromium에서 16·18·20·24·28·32px × 다섯 창을 쟀다. 고정인 모든 조합에서 앵커 제목이 헤더 아래에 왔고, 16px은 `--header-h` 64px·제목 위치가 같았다. React 코드로는 만들지 않았고, 진행률 바·목차(글 상세), 주소로 바로 연 앵커, Safari·Firefox·실기기는 확인하지 못했다.
+라이브 `/privacy`에 3장의 CSS와 `sync`를 주입해 Playwright Chromium에서 16·18·20·24·28·32px × 다섯 창을 쟀다. 고정인 모든 조합에서 앵커 제목이 헤더 아래에 왔고, 16px은 `--header-h` 64px·제목 위치가 같았다. React 코드로는 만들지 않았고, 진행률 바·목차(글 상세), 주소로 바로 연 앵커, Safari·Firefox·실기기는 확인하지 못했다. 32px의 새로고침 위치 복원은 CDP 글꼴 설정에서 #172 빌드도 매번 달라 판단하지 못했다(code-reviewer). 실제 Chrome 글꼴 설정도 보지 않았다.
