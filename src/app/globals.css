@@ -107,8 +107,10 @@
   --color-code-line: var(--code-line);
   --color-code-hl: var(--code-hl);
 
-  --font-sans: "Pretendard Variable", Pretendard, "Pretendard Fallback", system-ui, -apple-system,
-    "Segoe UI", sans-serif;
+  /* 웹 글꼴 뒤의 폴백. privacy.css의 "Pretendard Doc"도 같은 목록을 쓴다 */
+  --font-sans-fallback: Pretendard, "Pretendard Fallback", system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  --font-sans: "Pretendard Variable", var(--font-sans-fallback);
   /* var(--font-jetbrains-mono)를 쓰지 않는다: 그 값에 든 Arial 보정 폴백이 latin 서브셋에 없는 `→` `←`를
      받아 두 배 폭으로 그린다(디자인 42번 R2). Turbopack은 adjustFontFallback: false를 따르지 않는다. */
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
