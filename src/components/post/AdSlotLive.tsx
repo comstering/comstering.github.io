@@ -22,17 +22,17 @@ export const AdSlotLive = ({ client, slot }: AdSlotLiveProps) => {
   const noteRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
-    const slot = slotRef.current;
+    const section = slotRef.current;
     const ins = insRef.current;
-    if (!slot || !ins) return;
+    if (!section || !ins) return;
 
     // unfilled(또는 스크립트 로드 실패): 접으면 아래가 끌려 올라와 CLS가 되므로 화면 아래에 있을 때만 접고,
     // 보고 있거나 지나쳤으면 안내만 둔다
     const collapse = () => {
-      if (slot.getBoundingClientRect().top > window.innerHeight) {
-        slot.hidden = true;
+      if (section.getBoundingClientRect().top > window.innerHeight) {
+        section.hidden = true;
       } else {
-        slot.classList.add("ad-slot--empty");
+        section.classList.add("ad-slot--empty");
         ins.style.display = "none";
         if (noteRef.current) noteRef.current.textContent = ADS_EMPTY_NOTE;
       }
@@ -75,7 +75,7 @@ export const AdSlotLive = ({ client, slot }: AdSlotLiveProps) => {
       },
       { rootMargin: ADS_LOAD_MARGIN },
     );
-    intersections.observe(slot);
+    intersections.observe(section);
 
     return () => {
       mutations.disconnect();

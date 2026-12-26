@@ -217,7 +217,7 @@ comstering.github.io 디자인 시스템 (v1.4, Phase 2·3 반영). UI를 만들
   src: local("Noto Sans CJK KR"), local("NotoSansCJKkr-Regular"), local("Noto Sans KR");
   size-adjust: 86.4%;
 }
-/* --font-sans: "Pretendard Variable", Pretendard, "Pretendard Fallback", system-ui, ... */
+/* --font-sans: "Pretendard Variable", var(--font-sans-fallback) — Pretendard, "Pretendard Fallback", system-ui, ... */
 ```
 
 **문서형 페이지의 글꼴 로딩 예외.** 글꼴은 기본적으로 `swap`이고 `optional`은 쓰지 않는다. 예외는 `/privacy`의 본문(`.doc`) 하나다. 이 본문만 같은 파일을 가리키는 별도 `@font-face`("Pretendard Doc")에 `font-display: optional`을 쓴다. 첫 화면이 문단으로 가득 차 폴백→Pretendard 교체 때 줄 수가 달라져 CLS가 차단선을 넘었기 때문이다(리눅스 CI 0.112, 예외 적용 뒤 0.000). 글꼴이 약 100ms 안에 오지 않은 방문(직접 진입 등 캐시 없는 첫 방문)에서는 본문이 시스템 글꼴로 보이고 제목·헤더는 Pretendard라 한 화면에 두 글꼴이 섞이는데, 정책 문서 한 페이지라 감수한다. 제목·헤더·`.doc-meta`와 다른 모든 페이지는 `swap`이고 `/privacy`에 글꼴 preload는 두지 않는다. 새 예외는 CLS를 측정으로 확인한 페이지에만, 디자인 승인 뒤에 추가한다.

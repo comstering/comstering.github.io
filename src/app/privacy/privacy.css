@@ -20,8 +20,7 @@
 }
 .doc {
   margin-top: 40px;
-  font-family: "Pretendard Doc", Pretendard, "Pretendard Fallback", system-ui,
-    -apple-system, "Segoe UI", sans-serif;
+  font-family: "Pretendard Doc", var(--font-sans-fallback);
 }
 /* 문서 본문의 제목은 글보다 작고 간격이 좁다 */
 .prose--doc h2 {
