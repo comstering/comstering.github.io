@@ -11,16 +11,16 @@ comstering.github.io를 발전시키기 위한 기획서를 모아 두는 곳이
 | ID | 파일 | 영역 | 제목 | 상태 |
 | --- | --- | --- | --- | --- |
 | PRD-001 | [001_site_master-plan.md](./001_site_master-plan.md) | site | 전체 기획서 (마스터 PRD) v2.3 | active |
-| PRD-006 | [006_platform_adsense.md](./006_platform_adsense.md) | platform | Google AdSense 재도입 (글 상세 하단 광고) | approved (2026-12-06) |
+| PRD-006 | [006_platform_adsense.md](./006_platform_adsense.md) | platform | Google AdSense 재도입 (글 상세 하단 광고) | in-progress (approved 2026-12-06) |
 
-### 진행 요약 (2026-12-23)
+### 진행 요약 (2026-12-26)
 
 | 영역 | 상태 |
 | --- | --- |
 | PRD-005 Phase 3 | **done(2026-12-25).** 개발 PR-29 #85, PR-26 #86, PR-27 #88, PR-28 #94, PR-30 #98, G3-6 라이브 확인(QA 12번, PR #134). 요약 [archive/phase-3_summary.md](./archive/phase-3_summary.md), 원문은 삭제 |
-| PRD-006 AdSense | approved. **PR-AD1 `/privacy` 머지(#108).** 콘솔 자동 광고 끄기·유럽 규정 메시지 완료(12-23). **다음 PR-AD2 한 개**(AdSlot + 노출 스위치 + `/privacy` 유럽 문장·시행일, 작성자 결정 12-23, 머지 = 광고 노출) → PR-AD3(라이브 측정). PRD-006 5.1
+| PRD-006 AdSense | in-progress. PR-AD1(#108)·PR-AD2(#116) 머지·배포, **광고 노출 중.** PR-AD3은 문서와 라이브 초기 로드 측정(#126, [QA 09번](../qa/09-ad3-live.md))까지 했다. **남은 것:** 광고가 채워진 뒤의 CLS·충원 여부 확인, W18, 정책·안내 원문 재확인(PRD-006 5.1) |
 
-### 작성자 확인 대기 (2026-12-25 갱신)
+### 작성자 확인 대기 (2026-12-26 갱신)
 
 흩어져 있던 작성자 몫을 한곳에 모았다. 끝난 줄은 ✅로 바꾸거나 지운다(기획이 갱신). 개발 STATUS의 "사용자(작성자) 작업"과 같은 항목은 출처를 적었다.
 
@@ -29,22 +29,22 @@ comstering.github.io를 발전시키기 위한 기획서를 모아 두는 곳이
 | W1 | ✅ 2026-12-21 **PRD-006 광고 계속 진행(S1).** 순서 AD1 → AD2 → AD3, 디자인 40번(P1~P5) 확정 | AD1 착수 | PRD-006 5.1 |
 | W2 | ✅ 2026-12-21 **`/privacy` 문의처는 GitHub 링크만(S2).** 문안은 9.2 최종본. 작성자는 PR-AD1 리뷰 때 읽고 머지. 5번 호스팅 문장(GitHub Pages 접속 기록)은 GitHub 정책 원문 대조를 못 했다 | PR-AD1 머지 | PRD-006 9.2 |
 | W3 | ✅ 2026-12-23 **AdSense 콘솔: 자동 광고 끄기** → 사이트에 적용(작성자, 12-23 전 완료) | 닫음 | PRD-006 3.5 |
-| W4 | ✅ 2026-12-23 **AdSense 콘솔: 유럽 규정(Google 동의) 메시지 켜기** — "게시됨" 확인. `/privacy` 유럽 동의 문장은 PR-AD2에 함께 넣는다. Google 정책 최신 내용 확인은 PR-AD2 머지 전 권장 | 닫음(정책 확인만 권장) | PRD-006 3.3(A4) |
+| W4 | ✅ 2026-12-23 **AdSense 콘솔: 유럽 규정(Google 동의) 메시지 켜기** — "게시됨" 확인. `/privacy` 유럽 동의 문장은 PR-AD2(#116)로 배포. Google 정책 최신 내용 확인(권장)은 한 기록이 없다 | 닫음(정책 확인만 권장) | PRD-006 3.3(A4) |
 | W4b | ✅ 2026-12-21 **광고 라벨 `광고` 사용 가능(S3).** 한국어 정책 페이지(`support.google.com/adsense/answer/1346295?hl=ko`)에 "'광고' 또는 '스폰서 링크'만 표시"로 적혀 있다(AI 번역 안내가 있고 영문엔 다른 언어 명시 없음). PR-AD3에서 원문 재확인 | PR-AD3 | PRD-006 3.1 |
 | W5 | ✅ 2026-12-25 **필요 없음(W17 결정).** GoatCounter 체류·두 번째 페이지 지표는 광고 부작용 판단에 쓰지 않는다 | 닫음 | PRD-006 3.4 |
 | W6 | ✅ 2026-12-21 **한글 별칭 초안 확정**(`content/tags.yaml` 현재 내용 그대로) | 닫음 | PRD-005 4.1 |
-| W7 | 시리즈 소개 한 줄 2개 작성(`content/series.yaml`의 `description`, 선택). 없어도 동작하지만 비어 있으면 시리즈 페이지에 소개 줄이 없다 | 선택 | Phase 3 요약 3장 |
+| W7 | ⏸ **보류**(2026-12-26, 글 관련 항목은 이번엔 보류). 시리즈 소개 한 줄(`content/series.yaml`의 `description`, 선택). 비어 있으면 시리즈 페이지에 소개 줄이 없다 | 선택 | Phase 3 요약 3장 |
 | W8 | 시리즈가 3개 이상이 될 때 `// other series` 처리 결정(디자인과 함께) | 시리즈 3번째가 생길 때 | 디자인 38번 |
 | W9 | G2-1 5초 테스트 3명(결과는 저장소 루트 `CONTEXT.md`의 표) | Phase 2 게이트 잔여(미실시) | 개발 STATUS |
 | W10 | ✅ 2026-12-25 **라이브 Rich Results Test**(qa, [QA 11번](../qa/11-chrome-sweep.md)): `/about` 프로필 페이지 유효 1개, `/tags/eks` 탐색경로 유효 1개. `/`는 크롤링 성공이지만 **감지된 항목 없음**(홈 JSON-LD는 `WebSite`뿐이고 이 테스트가 보여 주는 리치 결과 유형이 아니라 qa는 버그로 보지 않음) | 닫음 | 개발 STATUS |
 | W11 | 카카오·LinkedIn OG 미리보기(LinkedIn Post Inspector는 로그인 필요) | 이월 | 개발 STATUS |
-| W12 | Search Console·네이버 서치어드바이저 sitemap 재제출. 태그·시리즈·`/privacy`가 sitemap에 들어가므로 **PR-AD1 머지·배포 뒤 한 번에**(PR-30은 머지됨) 하는 것을 추천. **네이버 소유확인 파일**(`public/naver….html`)은 2025-09-06부터 배포돼 있다. 남은 것은 작성자가 콘솔에서 **소유확인과 sitemap 제출**을 하는 것(2026-12-25 기준 예정, 미완료) | 이월 | 개발 STATUS |
-| W13 | branch protection(PR CI 통과 필수) 켤 시점 결정. 추천: **지금**(PR-30이 머지돼 Phase 3 기능이 끝났고 광고는 아직 안 나감) | 개발 STATUS는 "사이트 1차 완성 후" | 개발 STATUS |
-| W14 | SAA 후기 글(#81, 머지됨) 확인 3건: Terraform 발급처 표기(`IBM Professional Certification`)가 의도인지, Credly 배지 이미지의 이름 노출 허용, 준비 과정의 "IAM, VPC, EKS 등" 표현. **답이 기록돼 있지 않아 아직 열린 것으로 둔다** | 라이브 About·글 | 개발 STATUS 세션 기록(2026-12-06) |
+| W12 | **일부 완료(2026-12-26 작성자 알림).** 네이버 서치어드바이저 등록 완료. **Google Search Console sitemap은 "가져올 수 없음"으로 미해결**(원인 조사 중) | 검색 색인 | 개발 STATUS |
+| W13 | ✅ 2026-12-26 **`main` 보호 적용.** 작성자가 branch ruleset을 Active로 바꿨다. 규칙 3개(삭제 금지, force push 금지, 필수 상태 검사 `Quality`)를 `gh api`의 `rules/branches/main`으로 확인. PR 머지 시 브랜치 자동 삭제도 켬 | 닫음 | 개발 STATUS |
+| W14 | ⏸ **보류**(2026-12-26, 글 관련). SAA 후기 글(#81, 머지됨) 확인 3건: Terraform 발급처 표기(`IBM Professional Certification`)가 의도인지, Credly 배지 이미지의 이름 노출 허용, 준비 과정의 "IAM, VPC, EKS 등" 표현. **답이 기록돼 있지 않아 아직 열린 것으로 둔다** | 라이브 About·글 | 개발 STATUS 세션 기록(2026-12-06) |
 | W15 | ✅ 2026-12-25 **G3-6 통과**(qa, 작성자의 실제 Chrome·GoatCounter 대시보드): `/tags`·`/tags/eks`·`/series`·`/series/eks-from-scratch`가 보인다. 공개 counter API는 확인 시점에 일부 404였으니 앞으로는 대시보드로 확인한다. 다음 분기 KPI 기준치는 2026-12-25 16:10 KST 이후부터 센다 | 닫음(PRD-005 `done`) | QA 12번(PR #134) |
 | W16 | ✅ 2026-12-23 **PRD-006 노출 순서(S4).** 작성자: PR-AD2·노출 스위치·`/privacy` 유럽 문장을 한 PR로 합쳐 바로 내보냄. **PR-AD2 머지 = 광고 노출 시작.** 되돌리기는 `content/site.yaml` `ads.enabled: false` 한 줄 PR. 라이브 CLS는 노출 뒤 AD-3으로만 확인 | 닫음 | PRD-006 3.2·5.1 |
 | W17 | ✅ 2026-12-25 **광고 부작용 판단: Search Console 실사용 CWV + AD-3 측정**(작성자). GoatCounter 전후 4주 비교는 쓰지 않음. 방문이 적으면 실사용 데이터가 안 나올 수 있다 | 닫음 | PRD-006 3.4 |
-| W18 | Search Console의 "코어 웹 바이탈" 보고서에 데이터가 있는지 확인. 있으면 노출(2026-12-23) 전 값을 날짜와 함께 남기고, 없으면 "데이터 없음"으로 남긴다 | PRD-006 3.4 판단 | PRD-006 3.4 |
+| W18 | Search Console의 "코어 웹 바이탈" 보고서에 데이터가 있는지 확인. 있으면 노출(2026-12-23) 전 값을 날짜와 함께 남기고, 없으면 "데이터 없음"으로 남긴다. 참고: 2026-12-25 PageSpeed Insights의 실사용(CrUX) 칸은 데이터 없음이었다([QA 09번](../qa/09-ad3-live.md)) | PRD-006 3.4 판단 | PRD-006 3.4 |
 
 ### 조회 집계 변경 (2026-12-25, #131)
 
