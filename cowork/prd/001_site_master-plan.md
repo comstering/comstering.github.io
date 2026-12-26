@@ -5,9 +5,10 @@ title: comstering.github.io 전체 기획서 (마스터 PRD)
 status: active
 owner: comstering
 created: 2026-10-27
-updated: 2026-12-25
+updated: 2026-12-26
 related: [PRD-005, PRD-006]
 changelog:
+  - 2026-12-26 2장·7장의 옛 상태 정리(PRD-006 광고 노출 중, Phase 3 완료). 요구사항 변경 없음
   - 2026-12-25 G3-6 통과로 PRD-005 done, 원문 삭제. 2장·4.2·4.4를 요약 링크로 바꿈
   - 2026-12-25 5.3에 GoatCounter 집계 방식 변경(#131) 기록
   - 2026-12-21 Phase 3 개발 완료(PR-26~30 머지)를 2장·4.2·7장에 반영, 요약 archive/phase-3_summary.md 추가. PRD-005 원문은 작성자 확인 2건(G3-6, 한글 별칭) 뒤 삭제
@@ -70,13 +71,13 @@ changelog:
 3. **발견성:** 검색엔진과 사이트 내부 검색 모두에서 글이 잘 찾아진다.
 4. **낮은 운영 비용:** 정적 사이트 + GitHub Pages, 서버 비용 0원.
 
-## 2. 현재 상태 (2026-12-21)
+## 2. 현재 상태 (2026-12-26)
 
 | 항목 | 상태 |
 | --- | --- |
 | 완료 | Phase 0 안정화, Phase 1 읽기 경험, Phase 2 포트폴리오(2026-11-08). 상세는 archive 요약본 |
 | 완료 | Phase 3 탐색(PRD-005, 2026-12-25 done): 시리즈 #85, 태그 #86·#88, 한글 검색 #94, SEO·게이트 #98. 요약 [phase-3_summary.md](./archive/phase-3_summary.md) |
-| 대기 | [PRD-006](./006_platform_adsense.md) AdSense(approved, 구현 전). 선행인 Phase 3가 끝나 다음은 `/privacy`(PR-AD1) → 광고 자리 → 라이브 측정(PRD-006 5.1, 작성자 확인 대기) |
+| 진행 중 | [PRD-006](./006_platform_adsense.md) AdSense(in-progress). `/privacy`(#108)와 광고 자리(#116) 배포, **광고 노출 중.** 라이브 측정은 초기 로드까지 확인(남은 것은 PRD-006 5.1) |
 | 작성자 확인 대기 | [PRD README](./README.md)의 "작성자 확인 대기" 표 |
 | 스택 | Next.js 16 App Router 정적 export, React 19, Tailwind v4, GitHub Pages, GitHub Actions(CI 품질 게이트 + 자동 배포) |
 | 페이지 | 홈(`/`), 글 상세(`/posts/[id]`), 태그(`/tags`, `/tags/[tag]`), 시리즈(`/series`, `/series/[slug]`), About(`/about`, `/resume.pdf`), 404, `/rss.xml`, `/sitemap.xml`, `/search-index.json` |
@@ -239,7 +240,7 @@ ads: false                         # 선택, 이 글에서 광고 숨김(PRD-006
 ```mermaid
 flowchart LR
     done["Phase 0~2<br/>완료 2026-11-08<br/>(archive)"] --> P3
-    subgraph P3["Phase 3 · 탐색 · PRD-005"]
+    subgraph P3["Phase 3 · 탐색 · 완료 2026-12-25 (archive)"]
         direction TB
         p3a[태그 페이지] --- p3b[태그 링크·팔레트 태그 결과] --- p3c[한글 검색 초성·별칭] --- p3d[시리즈 페이지]
     end
@@ -248,7 +249,7 @@ flowchart LR
 
 - PRD-005 사전 확인(2026-11-08): 커스텀 도메인은 `comstering.github.io` 유지, 영문 About은 나중에 결정(4.3 보류).
 - Phase 3 이후는 분기마다 5.3 KPI를 점검하며 백로그에서 골라 진행한다.
-- AdSense([PRD-006](./006_platform_adsense.md))는 Phase 3 게이트(PR-30) 뒤에 `/privacy` → 광고 자리 → 라이브 측정 순으로 한다(추천, 작성자 확인 대기). Phase 3 게이트(PR-30)는 12-21에 끝났다.
+- AdSense([PRD-006](./006_platform_adsense.md))는 `/privacy`와 광고 자리를 배포해 노출 중이다. 남은 확인은 PRD-006 5.1.
 
 ### 7.1 백로그 (후보)
 
@@ -258,7 +259,6 @@ flowchart LR
 | 글 끝 반응(Giscus reactions 활용) | 독자 피드백 | 하 |
 | 뉴스레터(Buttondown 등 무료) | 재방문 채널. 구독 수요 확인 후 | 중 |
 | Mermaid 다이어그램 본문 지원(빌드 타임 SVG) | 아키텍처 글 가독성. 글에 필요할 때만 | 중 |
-| AdSense 재도입 | PRD-006으로 기획 중 | 중 |
 
 ## 8. 리스크·열린 결정
 
