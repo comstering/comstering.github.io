@@ -1,0 +1,51 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { expect, test, type Locator } from "@playwright/test";
+import matter from "gray-matter";
+
+// QA-13: 보이는 크기는 그대로 두고 ::after로 넓힌 터치 영역이 44px인지 좌표로 확인한다
+const posts = readdirSync("posts")
+  .filter((file) => file.endsWith(".md"))
+  .map((file) => ({ id: file.replace(/\.md$/, ""), ...matter(readFileSync(`posts/${file}`, "utf8")) }))
+  .filter((post) => !post.data.draft);
+// 특정 글에 고정하지 않는다: 코드 블록이 있고 카테고리가 많은 글을 고른다
+const post = posts
+  .filter((p) => p.content.includes("\n```"))
+  .sort((a, b) => [b.data.categories].flat().length - [a.data.categories].flat().length)[0];
+
+// 보이는 상자의 가운데에서 1px씩 나가며 같은 요소가 잡히는 길이를 잰다(위아래가 비대칭일 수 있다)
+const touchSize = (target: Locator) =>
+  target.evaluate((el) => {
+    el.scrollIntoView({ block: "center", behavior: "instant" });
+    const r = el.getBoundingClientRect();
+    const run = (dx: number, dy: number) => {
+      let n = 0;
+      for (; n < 60; n++) {
+        const found = document.elementFromPoint(r.x + r.width / 2 + dx * (n + 0.5), r.y + r.height / 2 + dy * (n + 0.5));
+        if (!found || (found !== el && !el.contains(found))) break;
+      }
+      return n;
+    };
+    return { width: run(-1, 0) + run(1, 0), height: run(0, -1) + run(0, 1) };
+  });
+
+const expectTouchTarget = async (target: Locator, checkWidth = false) => {
+  await expect(async () => {
+    const size = await touchSize(target);
+    expect(size.height).toBeGreaterThanOrEqual(44);
+    if (checkWidth) expect(size.width).toBeGreaterThanOrEqual(44);
+  }).toPass({ timeout: 5000 });
+};
+
+test("터치 영역: 글 머리 카테고리 링크·복사 버튼·작성자 about이 44px이다", async ({ page }) => {
+  await page.goto(`/posts/${post.id}`);
+  const categories = page.locator("main header a[href^='/?category=']");
+  for (const link of await categories.all()) await expectTouchTarget(link, true);
+  await expectTouchTarget(page.locator(".code__copy").first());
+  await expectTouchTarget(page.getByRole("region", { name: "글쓴이" }).getByRole("link", { name: "about" }));
+});
+
+test("터치 영역: 홈 카테고리 칩이 44px이다", async ({ page }) => {
+  await page.goto("/");
+  // 하이드레이션 때 칩이 교체되므로 매번 다시 찾는다
+  await expectTouchTarget(page.getByRole("group", { name: "카테고리 필터" }).getByRole("button").first());
+});

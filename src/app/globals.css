@@ -350,7 +350,8 @@ body {
 .code__copy::after {
   content: "";
   position: absolute;
-  inset: -6px -2px;
+  /* 44px. 위는 코드 블록(overflow: hidden)이 3.5px만 남겨 아래로 더 넓힌다 */
+  inset: -3px -2px -9px;
 }
 .code__copy svg {
   width: 14px;
