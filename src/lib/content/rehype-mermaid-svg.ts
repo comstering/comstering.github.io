@@ -47,6 +47,14 @@ const mermaidSource = (node: Element): string | null => {
 // 색을 토큰으로 칠하는 종류(디자인 45번). 나머지는 Mermaid 기본 스타일을 둔다
 const isSupported = (svg: string) => /^<svg[^>]*\saria-roledescription="(flowchart|sequence)/.test(svg);
 
+// accTitle·accDescr에 `<`와 `&`가 같이 있으면 Mermaid가 두 번 이스케이프해 화면 낭독기가 `&lt;`를 읽는다
+const ENTITIES: Record<string, string> = { lt: "<", gt: ">", amp: "&", quot: '"', "#39": "'" };
+const unescapeText = (text: string) => text.replace(/&(lt|gt|amp|quot|#39);/g, (_, name) => ENTITIES[name]);
+const fixAltMarkup = (svg: string) =>
+  svg.replace(/<(title|desc)\b[^>]*>[^<]*<\/\1>/g, (node) =>
+    node.replace(/&amp;(lt|gt|amp|quot|#39);/g, "&$1;"),
+  );
+
 // 크기는 CSS가 정한다(자연 폭만 변수로 넘긴다). 지원 종류는 Mermaid의 <style>을 빼 토큰 CSS만 남긴다
 const prepare = (svg: string, width: number, supported: boolean) =>
   (supported ? svg.replace(/<style>[\s\S]*?<\/style>/g, "") : svg).replace(
@@ -101,10 +109,10 @@ export const rehypeMermaidSvg = () => async (tree: Root, file: VFile) => {
         className: ["mermaid-diagram"],
         role: "group",
         tabIndex: 0,
-        ariaLabel: title,
+        ariaLabel: unescapeText(title!),
         dataDiagram: supported ? undefined : "other",
       },
-      children: [{ type: "raw", value: prepare(svg, width, supported) } as never],
+      children: [{ type: "raw", value: prepare(fixAltMarkup(svg), width, supported) } as never],
     });
   });
 };

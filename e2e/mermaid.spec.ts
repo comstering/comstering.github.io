@@ -114,6 +114,58 @@ test("라벨이 상자를 넘지 않고, Mermaid 기본 스타일 대신 토큰 
   expect(seen[0]).not.toBe(seen[1]);
 });
 
+test("보이지 않는 연결·box·참여자 type에도 토큰 밖 색이 남지 않는다", async ({ page }) => {
+  const types = ["database", "queue", "boundary", "control", "entity", "collections"];
+  await show(
+    page,
+    fence(`flowchart TB\n${ALT}  A[위] ~~~ B[아래]\n  A --> C[다른]`) +
+      "\n" +
+      fence(
+        `sequenceDiagram\n${ALT}  box rgb(200,220,255) 묶음\n    participant A\n  end\n` +
+          types.map((type, i) => `  participant P${i}@{ "type": "${type}" }`).join("\n") +
+          "\n  A->>P0: 요청",
+      ),
+  );
+  for (const theme of ["light", "dark"]) {
+    await page.evaluate((name) => {
+      document.documentElement.classList.remove("light", "dark");
+      document.documentElement.classList.add(name);
+    }, theme);
+    const tokens = await Promise.all(
+      ["--fg", "--mute", "--surface", "--canvas", "--line-strong"].map((name) => tokenColor(page, name)),
+    );
+    const allowed = [...tokens, "none", "rgba(0, 0, 0, 0)"];
+    await expect
+      .poll(() =>
+        page.evaluate((colors) => {
+          const shapes = document.querySelectorAll(
+            ".mermaid-diagram :is(rect, path, circle, polygon, line, text)",
+          );
+          return [...shapes].flatMap((el) => {
+            const { fill, stroke } = getComputedStyle(el);
+            return [fill, stroke]
+              .filter((color) => !colors.includes(color))
+              .map((color) => `${el.tagName}.${el.getAttribute("class")} ${color}`);
+          });
+        }, allowed),
+      )
+      .toEqual([]);
+    // 보이지 않는 연결은 칠하지도 긋지도 않는다
+    const hidden = page.locator(".edge-thickness-invisible");
+    await expect(hidden).toHaveCSS("fill", "none");
+    await expect(hidden).toHaveCSS("stroke", "none");
+    // database 원통은 참여자 상자와 같은 칠이다
+    await expect(page.locator("g.actor path").first()).toHaveCSS("fill", tokens[2]);
+  }
+});
+
+test("accTitle의 `<`·`&`는 한 번만 이스케이프된다", async ({ page }) => {
+  await show(page, fence("flowchart LR\n  accTitle: 지연 < 5초 & 재시도\n  accDescr: 설명 < 1 & 2\n  A-->B"));
+  await expect(page.getByRole("group", { name: "지연 < 5초 & 재시도" })).toHaveCount(1);
+  await expect(page.locator(".mermaid-diagram svg > title")).toHaveText("지연 < 5초 & 재시도");
+  await expect(page.locator(".mermaid-diagram svg > desc")).toHaveText("설명 < 1 & 2");
+});
+
 test("이름·설명이 있고, 넓으면 자기 상자 안에서만 스크롤하며 글자는 12px 이상이다", async ({ page }) => {
   await show(page, fence(WIDE));
   const box = page.getByRole("group", { name: "이름" });
