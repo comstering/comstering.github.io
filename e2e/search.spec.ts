@@ -306,6 +306,28 @@ test("팔레트 코드를 기다리다 Esc를 누르면 코드가 와도 열지 
   await expect(page.getByRole("textbox", { name: "글 검색" })).toHaveCount(0);
 });
 
+test("팔레트 코드를 못 받으면 닫힌 상태로 돌아가고, 다시 열면 받아서 열린다", async ({ page }) => {
+  await page.goto("/about", { waitUntil: "networkidle" });
+  let failed = 0;
+  await page.route("**/*.js", (route) => {
+    failed += 1;
+    return route.abort();
+  });
+  const input = page.getByRole("textbox", { name: "글 검색" });
+  await page.keyboard.press("ControlOrMeta+k");
+  await expect.poll(() => failed).toBeGreaterThan(0);
+  await expect(input).toHaveCount(0);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  await page.unroute("**/*.js");
+  await page.keyboard.press("ControlOrMeta+k");
+  const combobox = page.getByRole("combobox", { name: "글 검색" });
+  await expect(combobox).toBeFocused();
+  await page.keyboard.type("karp");
+  await expect(combobox).toHaveValue("karp");
+  await expect(palette(page).getByRole("option").first()).toBeVisible();
+});
+
 test("`/`는 입력란 밖에서 열고, 입력 중에는 열지 않는다", async ({ page }) => {
   await gotoHome(page);
   await page.waitForLoadState("networkidle");

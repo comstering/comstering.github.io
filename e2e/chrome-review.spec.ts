@@ -1,4 +1,7 @@
+import fs from "node:fs";
+import path from "node:path";
 import { expect, test, type Locator } from "@playwright/test";
+import matter from "gray-matter";
 import { gotoHome } from "./support/home";
 
 // 디자인 42번(실제 Chrome 대조) R1~R5
@@ -6,9 +9,23 @@ import { gotoHome } from "./support/home";
 const px = (locator: Locator) =>
   locator.evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
 
+// 본문에 h2가 있는 공개 글 아무거나. 코드 블록 안의 `## `는 제목이 아니다
+const postWithH2 = () => {
+  const file = fs
+    .readdirSync(path.resolve("posts"))
+    .filter((name) => name.endsWith(".md"))
+    .find((name) => {
+      const { data, content } = matter(fs.readFileSync(path.resolve("posts", name), "utf8"));
+      return !data.draft && /^## /m.test(content.replace(/^\s*(```|~~~)[\s\S]*?^\s*\1/gm, ""));
+    });
+  if (!file) throw new Error("h2가 있는 공개 글이 없습니다");
+  return `/posts/${file.replace(/\.md$/, "")}`;
+};
+
 test("R1: 본문 글자는 DESIGN.md 크기이고 h2는 h1보다 작다", async ({ page }) => {
-  await page.goto("/posts/karpenter");
-  const body = await px(page.locator(".prose p").first());
+  await page.goto(postWithH2());
+  // 콜아웃·표 안의 문단은 크기가 다를 수 있어 본문 바로 아래 문단을 잰다
+  const body = await px(page.locator(".prose > p").first());
   expect(body).toBeGreaterThanOrEqual(16);
   expect(body).toBeLessThanOrEqual(17);
   const h2 = await px(page.locator(".prose h2").first());
