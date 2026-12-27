@@ -15,6 +15,7 @@ related: [PRD-001, PRD-007]
 
 - 글의 ` ```mermaid ` 코드 펜스를 **빌드 때 SVG로 바꿔** 넣는다. 방문자 브라우저에서는 Mermaid를 실행하지 않는다.
 - 작성자 결정(2026-12-27): PRD-007 후보 E를 진행한다. 이 문서는 아직 `draft`이며 `approved`는 작성자가 정한다.
+- 패키지 추천: `mermaid-isomorphic` + 기존 Playwright(5장, 설치 전 작성자 승인).
 - 순서: 패키지 확정 → 디자인 색·상자 규칙 → 개발 1 PR → 첫 다이어그램을 넣는 글 1 PR.
 
 ## 1. 문제와 목표
@@ -55,10 +56,23 @@ related: [PRD-001, PRD-007]
 
 ## 5. 패키지 선택
 
-**아직 정하지 않았다(developer-2 조사 대기).** 조사에서 확인할 것: 빌드에 브라우저가 필요한지, 새 의존성과 설치 크기, 빌드 시간, 테마 색 처리, `accTitle`·`accDescr` 반영, 문법 오류가 실패로 전달되는지, 리눅스에서의 글꼴(한글 라벨 폭).
+developer-2 조사(2026-12-27). **npm·README·GitHub만 확인했고 설치와 실제 렌더는 하지 않았다.**
 
-- 브라우저가 필요하면 `.github/workflows/deploy.yaml`은 지금 `yarn build` **뒤에** Playwright를 설치하므로 순서를 바꿔야 한다. 매일 도는 배포도 영향을 받는다.
-- 새 의존성은 **작성자 승인 뒤** 설치한다.
+| 후보 | 요지 | 판단 |
+| --- | --- | --- |
+| **`mermaid-isomorphic` 3.1.0 + 기존 Playwright** | 공식 Mermaid 문법, 방문자 JS 0, 렌더 때 글꼴 지정 가능. 새 의존성은 빌드용 `mermaid` ^11(압축 해제 약 84MB), `katex`(4MB), `fontawesome-free`(18MB), 본체(46KB). 마지막 릴리스 2026-02-19, 최신 Mermaid 메이저(13)를 따라가지 못함, 작은 라이브러리 | **추천** |
+| `rehype-mermaid` 3.0.0 | 위를 감싼 플러그인. 인라인 SVG에서는 다크·글꼴 옵션이 안 되고, `<picture>` 다크는 OS 설정을 따라 사이트 테마 토글과 맞지 않음 | 비추천 |
+| `@mermaid-js/mermaid-cli` 12.2.0 | puppeteer(브라우저 하나 더, 수백 MB)가 필요, 이점 없음 | 제외 |
+| `beautiful-mermaid` 1.1.3 | 브라우저 불필요, CSS 변수 테마. 지원 종류 제한, 공식 문법·모양과 다를 수 있음, SVG의 Google Fonts `@import` 제거 필요 | 대안(브라우저 의존을 원치 않을 때) |
+| 브라우저에서 렌더 | 방문자 JS 증가, CLS·TBT 위험 | 비추천(4장과 어긋남) |
+
+추천안에 따라오는 일:
+
+- **빌드 전에 SVG를 만든다(prebuild).** Next 빌드 워커 안에서 Playwright가 도는지는 확인하지 않았다. `yarn dev`에서도 F-PO-13대로 보여야 한다.
+- `ci.yaml`·`deploy.yaml`은 지금 Chromium을 빌드 **뒤에** 설치하므로 앞으로 옮긴다. 매일 도는 배포도 영향을 받는다. 로컬 `dev`·`build`에도 브라우저가 필요해지니 README에 적는다(다이어그램이 없을 때 브라우저 없이 통과하는지는 개발이 정해 PR에 적는다).
+- 한글 라벨 폭은 Pretendard를 로드하고 재야 한다(SC-1). `mermaid` 펜스는 `rehype-highlight` 전에 뺀다(F-PO-13e).
+- 색: Mermaid 테마는 hex 값이 필요하다. `DESIGN.md` 토큰과 어긋나지 않게(토큰 값을 한 곳에서 읽거나 CSS 변수로 치환) 하고 `check:tokens`를 통과시킨다.
+- **미확인:** 렌더 시간, 한글 라벨 잘림, 실제 설치 총용량, 빌드 워커 동작. PR-M1에서 먼저 확인하고, 안 되면 `beautiful-mermaid`를 다시 검토한다.
 
 ## 6. Success Criteria
 
@@ -76,7 +90,7 @@ related: [PRD-001, PRD-007]
 
 | 순서 | 담당 | 내용 |
 | --- | --- | --- |
-| 0 | developer | 패키지 조사 → 5장 갱신(기획) → 작성자 `approved`·설치 승인 |
+| 0 | 작성자 | `approved`, 의존성 설치 승인(5장 조사 완료) |
 | 1 | web-designer | 다이어그램 색(토큰 대응), 상자 여백·스크롤 표시, 라이트·다크 시안 |
 | PR-M1 | developer | 파이프라인, 오류·대체 텍스트 검사, 스타일, E2E(시험용 다이어그램은 공개 글을 건드리지 않는 방법으로), README |
 | PR-M2 | 작성자 + post-editor | 첫 다이어그램을 넣는 글. 대상 글은 작성자가 고른다 |
@@ -85,4 +99,4 @@ related: [PRD-001, PRD-007]
 
 1. `accTitle`·`accDescr`를 **필수(없으면 빌드 실패)**로 해도 되는가? (권장: 필수)
 2. 첫 다이어그램을 넣을 글은 무엇인가?
-3. 패키지와 새 의존성 설치 승인(5장 조사 뒤).
+3. 추천안(`mermaid-isomorphic`, 새 빌드 의존성 약 100MB 이상)의 설치를 승인하는가? (대안: `beautiful-mermaid`)
