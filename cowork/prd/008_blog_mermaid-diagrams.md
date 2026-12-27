@@ -2,7 +2,7 @@
 id: PRD-008
 area: blog
 title: 글 본문 Mermaid 다이어그램 (빌드 타임 SVG)
-status: draft
+status: approved
 owner: comstering
 created: 2026-12-27
 updated: 2026-12-27
@@ -14,9 +14,9 @@ related: [PRD-001, PRD-007]
 ## 0. 요약
 
 - 글의 ` ```mermaid ` 코드 펜스를 **빌드 때 SVG로 바꿔** 넣는다. 방문자 브라우저에서는 Mermaid를 실행하지 않는다.
-- 작성자 결정(2026-12-27): PRD-007 후보 E를 진행한다. 이 문서는 아직 `draft`이며 `approved`는 작성자가 정한다.
-- 패키지 추천: `mermaid-isomorphic` + 기존 Playwright(5장, 설치 전 작성자 승인).
-- 순서: 패키지 확정 → 디자인 색·상자 규칙 → 개발 1 PR → 첫 다이어그램을 넣는 글 1 PR.
+- 작성자 결정(2026-12-27): PRD-007 후보 E를 진행한다. **`approved`(작성자, 2026-12-27).** `accTitle`·`accDescr` 필수, `mermaid-isomorphic` 설치 승인, 첫 대상 글 없음(기능만 만든다).
+- 패키지 추천: `mermaid-isomorphic` + 기존 Playwright(5장, 설치 승인됨. 대안으로 바꾸려면 다시 묻는다).
+- 범위: 개발 PR-M1(기능만). 글에 넣는 것은 이번에 하지 않는다.
 
 ## 1. 문제와 목표
 
@@ -93,13 +93,15 @@ developer-2 조사(2026-12-27). **npm·README·GitHub만 확인했고 설치와 
 
 | 순서 | 담당 | 내용 |
 | --- | --- | --- |
-| 0 | 작성자 | `approved`, 의존성 설치 승인(5장 조사 완료) |
+| 0 | 작성자 | ✅ 2026-12-27 `approved`, 의존성 설치 승인 |
 | 1 | web-designer | 다이어그램 색(토큰 대응), 상자 여백·스크롤 표시, 라이트·다크 시안 |
 | PR-M1 | developer | 파이프라인, 오류·대체 텍스트 검사, 스타일, E2E(시험용 다이어그램은 공개 글을 건드리지 않는 방법으로), README |
-| PR-M2 | 작성자 + post-editor | 첫 다이어그램을 넣는 글. 대상 글은 작성자가 고른다 |
+| (보류) | 작성자 + post-editor | 글에 다이어그램 넣기. 대상 글이 정해지면 별도 PR |
 
-## 8. 결정 대기 (작성자)
+## 8. 결정 (작성자, 2026-12-27)
 
-1. `accTitle`·`accDescr`를 **필수(없으면 빌드 실패)**로 해도 되는가? (권장: 필수)
-2. 첫 다이어그램을 넣을 글은 무엇인가?
-3. 추천안(`mermaid-isomorphic`, 새 빌드 의존성 약 100MB 이상)의 설치를 승인하는가? (대안: `beautiful-mermaid`)
+| 질문 | 결정 |
+| --- | --- |
+| `accTitle`·`accDescr` 필수 | 필수. 없으면 빌드 실패(F-PO-13c) |
+| 패키지·의존성 설치 | `mermaid-isomorphic` 설치 승인 |
+| 첫 대상 글 | 없음. 기능만 만든다 |
