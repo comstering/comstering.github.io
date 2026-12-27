@@ -125,7 +125,7 @@ test("보이지 않는 연결·box·참여자 type에도 토큰 밖 색이 남�
       fence(
         `sequenceDiagram\n${ALT}  box rgb(200,220,255) 묶음\n    participant A\n  end\n` +
           types.map((type, i) => `  participant P${i}@{ "type": "${type}" }`).join("\n") +
-          "\n  A->>P0: 요청",
+          "\n  rect rgb(200, 220, 255)\n    A->>P0: 요청\n  end\n  P0->>A: 응답",
       ),
   );
   for (const theme of ["light", "dark"]) {
@@ -152,6 +152,9 @@ test("보이지 않는 연결·box·참여자 type에도 토큰 밖 색이 남�
         }, allowed),
       )
       .toEqual([]);
+    // box 제목은 subgraph 제목처럼 mute, 색 영역 뒤의 메시지 글자는 fg 그대로다
+    await expect(page.locator(".mermaid-diagram g > rect.rect ~ text").first()).toHaveCSS("fill", tokens[1]);
+    await expect(page.locator(".mermaid-diagram .messageText").last()).toHaveCSS("fill", tokens[0]);
     // 보이지 않는 연결은 칠하지도 긋지도 않는다
     const hidden = page.locator(".edge-thickness-invisible");
     await expect(hidden).toHaveCSS("fill", "none");
