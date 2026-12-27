@@ -10,6 +10,7 @@ Kubernetes, AWS, 오픈소스 기여, 일하는 방식을 기록합니다.
 
 ```bash
 yarn install
+yarn playwright install chromium  # 다이어그램이 있는 글을 dev·build할 때와 E2E에 필요
 yarn dev       # http://localhost:3000 (Turbopack)
 yarn lint      # ESLint
 yarn build     # 정적 사이트를 out/ 에 생성
@@ -75,6 +76,19 @@ ads: false                # 선택. false면 이 글에는 광고 자리를 두�
   > [!WARNING]
   > 이 설정은 노드를 재시작합니다.
   ```
+- **다이어그램**: ` ```mermaid ` 펜스는 빌드 때 SVG가 됩니다(방문자 브라우저에서는 Mermaid를 실행하지 않습니다). 모양을 맞춘 것은 `flowchart`와 `sequenceDiagram`입니다. `accTitle`과 `accDescr`는 필수이고, 없거나 문법이 틀리면 빌드가 실패합니다.
+
+  ````md
+  ```mermaid
+  flowchart TB
+    accTitle: 요청 경로
+    accDescr: 사용자의 요청이 로드 밸런서를 거쳐 파드에 도착한다
+    A[사용자] --> B[로드 밸런서] --> C[파드]
+  ```
+  ````
+
+  - `style`, `classDef`, `linkStyle`, `%%{init}%%`로 색·글꼴을 바꾸지 않습니다(테마가 깨집니다). `rect`·`box`에 적은 색은 쓰이지 않고 점선 틀로 그려집니다. `click` 링크는 쓸 수 없습니다.
+  - 휴대폰에서 덜 스크롤하려면 `flowchart TB`를 먼저 쓰고 라벨은 짧게 씁니다.
 - **표**: 그대로 GFM 표를 쓰면 됩니다. 폭이 넘치면 가로 스크롤되고 가장자리가 흐려집니다.
 - **이미지**: `![alt](/images/posts/contents/<slug>/파일.png "캡션")`. alt는 필수에 가깝습니다(비면 빌드 경고). title을 쓰면 캡션이 됩니다. 원본은 PNG/JPG로 두면 빌드가 WebP로 변환하고(최대 폭 1440px, 200KB 이하), 화면보다 큰 이미지는 눌러서 확대됩니다.
 - **목차**: 본문 `h2`가 3개 이상이면 자동으로 만들어집니다(`h3`까지).

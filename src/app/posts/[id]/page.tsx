@@ -29,6 +29,7 @@ import {
   pageAlternates,
   pageOpenGraph,
 } from "@/lib/site";
+import "@/components/post/mermaid.css";
 
 export const dynamicParams = false;
 

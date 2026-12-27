@@ -11,6 +11,7 @@ import { hcl } from "./hljs-hcl";
 import { rehypeCodeMeta } from "./content/rehype-code-meta";
 import { rehypeArticleBlocks } from "./content/rehype-article-blocks";
 import { rehypeImages } from "./content/rehype-images";
+import { rehypeMermaidSvg } from "./content/rehype-mermaid-svg";
 import rehypeExternalLinks from "rehype-external-links";
 import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
@@ -137,6 +138,8 @@ export const getPostData = cache(async (id: string): Promise<PostMetadata> => {
   const processedContent = await remark()
     .use(remarkGfm)
     .use(remarkRehype)
+    // 코드 하이라이트·복사 버튼보다 먼저 `mermaid` 펜스를 SVG로 바꾼다
+    .use(rehypeMermaidSvg)
     .use(rehypeImages)
     .use(rehypeSlug)
     .use(rehypeAutolinkHeadings, {
@@ -150,7 +153,8 @@ export const getPostData = cache(async (id: string): Promise<PostMetadata> => {
     .use(rehypeHighlight, { detect: true, languages: { ...common, hcl } })
     .use(rehypeCodeMeta)
     .use(rehypeArticleBlocks)
-    .use(rehypeStringify)
+    // 마크다운의 원시 HTML은 remarkRehype에서 이미 버려진다. 여기의 raw는 위에서 만든 SVG뿐이다
+    .use(rehypeStringify, { allowDangerousHtml: true })
     .use(rehypeExternalLinks, {
       target: "_blank",
       rel: ["nofollow", "noopener", "noreferrer"],

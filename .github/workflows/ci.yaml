@@ -48,15 +48,16 @@ jobs:
       - name: Check hardcoded profile data
         run: yarn check:content
 
+      # 빌드가 글의 mermaid 다이어그램을 SVG로 그릴 때도 이 브라우저를 쓴다(PRD-008)
+      - name: Install Playwright browser
+        run: yarn playwright install --with-deps chromium
+
       # frontmatter 검증(content/*.yaml, posts/*.md)도 이 단계에서 수행된다.
       - name: Build
         run: yarn build
 
       - name: Check build output
         run: yarn check:output
-
-      - name: Install Playwright browser
-        run: yarn playwright install --with-deps chromium
 
       # About을 print 미디어 A4로 인쇄해 out/resume.pdf를 만든다(크기·쪽 수·글자 검색 검사 포함, 실패하면 CI 실패). E2E가 이 파일을 쓴다
       - name: Build resume.pdf

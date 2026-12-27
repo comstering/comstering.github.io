@@ -1,0 +1,172 @@
+/* 빌드 타임 mermaid(PRD-008, 디자인 45번). flowchart·sequence는 Mermaid의 <style>을 빼고 여기서만 칠해
+   토큰이 테마 토글을 그대로 따른다. 다이어그램 안에는 accent·surface-2를 쓰지 않는다. */
+.mermaid-diagram {
+  overflow-x: auto;
+  margin-block: 1.5em;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  /* 오른쪽에 더 있다는 표시(.table-scroll과 같음) */
+  background:
+    linear-gradient(to left, var(--canvas) 40%, transparent) right center / 48px 100% no-repeat local,
+    linear-gradient(to left, color-mix(in srgb, var(--fg) 14%, transparent), transparent) right center / 16px 100%
+      no-repeat scroll;
+}
+@media (max-width: 639px) {
+  .mermaid-diagram {
+    margin-inline: calc(var(--gutter) * -1);
+    border-inline: 0;
+    border-radius: 0;
+  }
+}
+/* 자연 폭의 75%(글자 12px)까지만 줄고 그보다 좁으면 상자 안에서 스크롤한다. rem이라 큰 글자 설정을 따라간다 */
+.mermaid-diagram > svg {
+  display: block;
+  margin-inline: auto;
+  width: calc(var(--diagram-width) * 0.0625rem);
+  min-width: calc(var(--diagram-width) * 0.046875rem);
+  max-width: 100%;
+  height: auto;
+}
+/* 지원 밖 종류: Mermaid 기본색을 두고 두 테마에서 밝은 배경을 깐다(모양은 보증하지 않는다) */
+.mermaid-diagram[data-diagram="other"] {
+  background: var(--code-fg);
+}
+
+.mermaid-diagram:not([data-diagram]) > svg {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  fill: var(--fg);
+}
+.mermaid-diagram:not([data-diagram]) {
+  & .node rect,
+  & .node polygon,
+  & .node path,
+  & .node circle,
+  & rect.actor,
+  & .note,
+  & .labelBox,
+  & [class^="activation"],
+  & .actor-man circle,
+  /* 참여자 type(database·queue·entity 등)은 클래스 없는 도형이다 */
+  & g.actor :is(rect, path, circle) {
+    fill: var(--surface);
+    stroke: var(--line-strong);
+    stroke-width: 1px;
+  }
+  & .node rect {
+    rx: 6px;
+  }
+  /* 라벨은 가운데 정렬(Mermaid 스타일이 하던 일) */
+  & .node .label text,
+  & .cluster-label text {
+    text-anchor: middle;
+  }
+  & text,
+  & tspan {
+    fill: var(--fg);
+    stroke: none;
+  }
+  & .flowchart-link,
+  & .messageLine0,
+  & .messageLine1 {
+    fill: none;
+    stroke: var(--mute);
+    stroke-width: 1.5px;
+  }
+  /* 점선 종류(flowchart -.->)와 굵은 선(==>) */
+  & .edge-pattern-dotted {
+    stroke-dasharray: 2;
+  }
+  & .edge-thickness-thick {
+    stroke-width: 3.5px;
+  }
+  /* 연결선은 칠하지 않는다. 보이지 않는 연결(~~~)은 flowchart-link 클래스가 없다 */
+  & .edgePaths path {
+    fill: none;
+  }
+  & .edge-thickness-invisible {
+    stroke: none;
+  }
+  /* sequence의 box와 `rect 색 … end` 영역은 글에 적은 색을 쓰지 않고 subgraph와 같은 점선 틀로 그린다(디자인 45번) */
+  & rect.rect {
+    fill: none;
+    stroke: var(--line-strong);
+    stroke-width: 1px;
+    stroke-dasharray: 4 4;
+  }
+  & marker path,
+  & marker circle,
+  & marker polygon {
+    fill: var(--mute);
+    stroke: var(--mute);
+  }
+  & marker.cross path {
+    fill: none;
+  }
+  /* 노드 라벨 뒤 사각형은 칠하지 않고, 연결선 라벨은 선을 가린다 */
+  & rect.background {
+    fill: none;
+  }
+  & .edgeLabel rect {
+    fill: var(--canvas);
+    stroke: none;
+    opacity: 1;
+  }
+  & .cluster rect {
+    fill: none;
+    stroke: var(--line-strong);
+    stroke-width: 1px;
+    stroke-dasharray: 4 4;
+  }
+  & .cluster-label text,
+  & .cluster-label tspan,
+  /* box 제목. 색 영역의 rect는 svg 바로 아래라 g 안만 고른다(안 그러면 뒤따르는 메시지 글자까지 바뀐다) */
+  & g > rect.rect ~ text,
+  & g > rect.rect ~ text tspan,
+  & .labelText,
+  & .labelText tspan {
+    fill: var(--mute);
+  }
+  & .actor-line,
+  & .actor-man line,
+  & g.actor line {
+    fill: none;
+    stroke: var(--line-strong) !important; /* 요소의 style 속성을 덮는다 */
+    stroke-width: 1px;
+  }
+  & .labelBox {
+    fill: var(--surface);
+  }
+  & .loopLine {
+    fill: none;
+    stroke: var(--line-strong);
+    stroke-width: 1px;
+    stroke-dasharray: 4 4;
+  }
+  & [id$="-sequencenumber"] circle {
+    fill: var(--fg);
+    stroke: none;
+  }
+  /* Mermaid는 번호를 12px로 둔다. 75%로 줄어도 12px 아래로 가지 않게 다른 글자와 같은 16px로 그린다 */
+  & .sequenceNumber {
+    fill: var(--canvas);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    dominant-baseline: auto;
+  }
+  /* 번호 원은 선의 marker라 굵기가 0이면 크기도 0이다(반지름 = 6 × 굵기, 두 자리 번호가 들어가는 크기) */
+  & line[marker-start$="-sequencenumber)"] {
+    stroke-width: 2px;
+  }
+}
+
+@media print {
+  .mermaid-diagram {
+    overflow: visible;
+    break-inside: avoid;
+  }
+  .mermaid-diagram > svg {
+    min-width: 0;
+  }
+}
