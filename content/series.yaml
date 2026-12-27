@@ -5,6 +5,8 @@
 eks-from-scratch:
   label: eks
   title: EKS를 처음부터 구축하고 운영하기
+  description: EKS 클러스터를 만들고 Karpenter와 Custom Networking을 적용한 기록
 cilium-on-eks:
   label: cilium
   title: EKS에 Cilium CNI 적용하기
+  description: Cilium CNI를 알아보고 EKS에 설치한 뒤 생긴 문제를 해결한 기록
