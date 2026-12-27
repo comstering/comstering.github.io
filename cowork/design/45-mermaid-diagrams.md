@@ -3,7 +3,7 @@
 - 대상: 개발(developer-2), qa
 - 날짜: 2026-12-27
 - 기획: PRD-008(PR #193, 작성자 승인 12-27). F-PO-13a·13b, SC-2·SC-3의 모양을 정한다
-- 상태: **확정.** 작성자가 정할 것은 없다. 시안 HTML은 만들지 않는다. **렌더해 본 것은 아니다**(3장 값은 계산, 모양은 구현 뒤 대조)
+- 상태: **확정.** 작성자가 정할 것은 없다. 시안 HTML은 만들지 않는다. **렌더해 본 것은 아니다**(3장 대비 값은 계산, 모양은 구현 뒤 대조). 12-27 개발 PR-M1의 실측 전제(인라인 SVG, `htmlLabels` 끔, 16px)에 맞춰 2·4장을 고치고 7장을 더했다
 - 대상: `flowchart`, `sequenceDiagram`
 
 ## 1. 상자
@@ -23,8 +23,7 @@
 
 ## 2. 좁은 화면과 스크롤
 
-- **SVG를 상자에 맞춰 줄이지 않는다.** Mermaid 기본값 `useMaxWidth: true`는 `width: 100%`를 넣어 글자가 줄어드니 `flowchart`·`sequence` 둘 다 `false`로 둔다.
-- SVG의 `width`·`height`는 **렌더된 px ÷ 16 rem**으로 쓴다(`viewBox` 유지). 16px 설정에서는 원래 크기 그대로이고, 큰 글자 설정에서는 글자와 함께 커진다(43번).
+- **자연 폭의 75%(글자 12px)까지만 줄고, 그보다 좁으면 상자 안에서 가로 스크롤한다.** SVG에 `width: W/16 rem; max-width: 100%; min-width: (W×0.75)/16 rem; height: auto`(W는 렌더된 px 폭, `viewBox` 유지). Mermaid의 `useMaxWidth`는 `flowchart`·`sequence` 둘 다 `false`로 둔다(`width: 100%`는 한없이 줄인다). rem이라 큰 글자 설정에서는 함께 커진다(43번).
 - 상자에 `overflow-x: auto`. 페이지에는 가로 스크롤이 생기지 않는다. 가운데 정렬은 `margin-inline: auto`로 한다(flex `justify-content: center`는 넘칠 때 왼쪽이 잘린다).
 - 오른쪽에 더 있다는 표시는 표(`.table-scroll`)의 흐림 배경을 그대로 쓴다.
 - 상자는 `tabindex="0"`, `role="group"`, `aria-label`은 `accTitle` 값. 넘치지 않아도 같게 둔다(스크립트 없이). 포커스 링은 사이트 공통(`accent` 2px).
@@ -51,9 +50,9 @@
 
 ## 4. 글꼴과 간격
 
-- 글꼴은 `--font-sans`(Pretendard) 400, **14px**(2장의 rem 환산 전). 코드처럼 보이는 라벨도 같은 글꼴이다. 렌더할 때 Pretendard를 로드하고 폭을 잰다(PRD-008 5장).
-- 노드 안 여백 12px 안팎, `nodeSpacing`·`rankSpacing` 40, 사각 노드 모서리 6px. sequence의 나머지 간격은 Mermaid 기본값.
-- `.prose`의 문단 여백·링크 색·이미지 테두리가 SVG 안(`foreignObject` 라벨 포함)에 새지 않게 한다. `zoomable` 대상도 아니다.
+- 글꼴은 `--font-sans`(Pretendard) 400, **16px**(2장의 rem 환산 전, 가장 줄어도 12px). 코드처럼 보이는 라벨도 같은 글꼴이다. 렌더할 때 Pretendard를 로드하고 폭을 잰다(PRD-008 5장).
+- 글자는 SVG `text`(`htmlLabels` 끔). 노드 안 여백 12px 안팎, `nodeSpacing`·`rankSpacing` 40, 사각 노드 모서리 6px. sequence의 나머지 간격은 Mermaid 기본값.
+- `.prose`의 문단 여백·링크 색·이미지 테두리가 SVG 안에 새지 않게 한다. `zoomable` 대상도 아니다.
 
 ## 5. 글 쓸 때 (README에 넣을 것)
 
@@ -62,6 +61,28 @@
 
 ## 6. 구현 뒤 확인
 
+- 360px에서 가장 줄어든 글자가 12px 이상인지.
 - 360px·1280px, 라이트·다크: 라벨이 상자를 넘지 않는지, 3장에 없는 Mermaid 기본색(연보라·노랑)이 남지 않았는지.
 - 넓은 다이어그램: 상자 안에서만 스크롤, 키보드 화살표로 움직임, 왼쪽 끝이 잘리지 않음.
 - 32px 글자 설정: 글자가 같이 커지고 페이지 가로 넘침 0.
+
+## 7. 선택자, 인쇄, 지원 밖 종류
+
+색은 Mermaid가 SVG에 넣는 스타일을 사이트 CSS가 덮고 토큰 `var()`를 쓴다(개발 방식). 3장 표를 선택자로 옮기면 아래와 같다. 이름은 렌더 결과에 맞춰 고쳐도 되고, 색 배정은 바꾸지 않는다.
+
+| 선택자 | 값 |
+| --- | --- |
+| `.node rect, .node polygon, .node path, .node circle, rect.actor` | `fill: surface; stroke: line-strong; stroke-width: 1px` |
+| `.label text, .label tspan, text.actor tspan, .messageText, .noteText, .loopText, .edgeLabel text` | `fill: fg; stroke: none` |
+| `.flowchart-link, .messageLine0, .messageLine1` | `stroke: mute; stroke-width: 1.5px; fill: none` (점선은 Mermaid 값 유지) |
+| `.marker`와 sequence 화살촉 `marker path` | `fill: mute; stroke: mute` |
+| `.edgeLabel rect` | `fill: canvas; opacity: 1` |
+| `.cluster rect` | `fill: none; stroke: line-strong; stroke-dasharray: 4 4` |
+| `.cluster-label text, .labelText` | `fill: mute` |
+| `.actor-line` | `stroke: line-strong; stroke-width: 1px` |
+| `.note, .labelBox, [class^="activation"]` | `fill: surface; stroke: line-strong` |
+| `.loopLine` | `stroke: line-strong; stroke-dasharray: 4 4` |
+| `autonumber` 원 / 숫자(`.sequenceNumber`) | `fg` / `canvas` |
+
+- **인쇄:** `globals.css`의 `@media print`가 이미 토큰을 라이트로 바꾸므로 색은 따로 하지 않는다. SVG는 `max-width: 100%; min-width: 0`(종이에는 스크롤이 없다), 상자는 `break-inside: avoid`.
+- **지원 밖 종류**(`flowchart`·`sequenceDiagram` 외): 위 색 덮어쓰기를 걸지 않고 Mermaid 기본색을 둔다. 상자에 표시(예: `data-diagram="other"`)를 달고 **배경만 `var(--code-fg)`**로 칠한다. 두 테마에서 같은 밝은 값이라 Mermaid의 어두운 글자가 다크에서도 보인다. hex는 쓰지 않는다. 모양은 보증하지 않는다(PRD-008 2장).
