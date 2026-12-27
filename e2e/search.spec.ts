@@ -323,9 +323,10 @@ test("팔레트 코드를 못 받으면 닫힌 상태로 돌아가고, 다시 �
   await page.keyboard.press("ControlOrMeta+k");
   const combobox = page.getByRole("combobox", { name: "글 검색" });
   await expect(combobox).toBeFocused();
+  // 빈 입력은 최근 글을 보여 준다(특정 검색어에 묶지 않는다)
+  await expect(palette(page).getByRole("option").first()).toBeVisible();
   await page.keyboard.type("karp");
   await expect(combobox).toHaveValue("karp");
-  await expect(palette(page).getByRole("option").first()).toBeVisible();
 });
 
 test("`/`는 입력란 밖에서 열고, 입력 중에는 열지 않는다", async ({ page }) => {
