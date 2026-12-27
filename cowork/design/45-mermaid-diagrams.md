@@ -85,7 +85,7 @@
 | `.note, .labelBox, [class^="activation"]` | `fill: surface; stroke: line-strong` |
 | `.loopLine` | `stroke: line-strong; stroke-dasharray: 4 4` |
 | `rect.rect` (`box`와 `rect` 영역 둘 다) | `fill: none; stroke: line-strong; stroke-width: 1px; stroke-dasharray: 4 4` |
-| `rect.rect ~ text`, 그 `tspan` (`box` 제목) | `fill: mute` |
+| `g > rect.rect ~ text`, 그 `tspan` (`box` 제목. `g >`를 빼면 `rect` 영역 뒤의 메시지까지 걸린다) | `fill: mute` |
 | `autonumber` 원 / 숫자(`.sequenceNumber`) / 번호가 붙는 선 | `fg` / `canvas`, `font-size: 16px` / `stroke-width: 2px`(원 반지름 = 6 × 굵기) |
 
 - **인쇄:** `globals.css`의 `@media print`가 이미 토큰을 라이트로 바꾸므로 색은 따로 하지 않는다. SVG는 `max-width: 100%; min-width: 0`(종이에는 스크롤이 없다), 상자는 `break-inside: avoid`.
@@ -109,3 +109,5 @@
 - **고칠 것(중요):** `rect rgb()` 영역이 글에 적은 색 그대로라 다크에서 안의 `fg` 글자가 안 보인다. 7장의 `rect.rect`(속성 선택자 없이)로 덮는다.
 - `box` 제목은 아직 `fg`다. 7장대로 `mute`(제안).
 - 참고: 자기 자신에게 보내는 메시지의 라벨 아래 끝이 번호 원에 살짝 닿는다. 그대로 둔다.
+
+**`ff96f95` 재확인(2026-12-27): 고칠 것 없음.** `rect` 영역은 점선 틀로, `box` 제목은 `mute`, 영역 뒤 메시지는 `fg`(1280px 라이트·다크, 로컬 Playwright Chromium). 자기 호출 라벨 아래가 번호 원과 2~3px 겹치는 것(QA-26)은 글자가 읽히므로 **그대로 둔다.**
