@@ -2,7 +2,11 @@
 
 _최종 갱신: 2026-12-27 · 디자인 v1.4 확정 · Phase 0~3 종료(보관) · 40번 광고·`/privacy` 디자인 확정(작성자 12-21) · 배경과 규칙은 [CONTEXT.md](./CONTEXT.md)_
 
-## 최신 (2026-12-27): 44번 구현 대조
+## 최신 (2026-12-27): Mermaid 표시 명세 [45번](./45-mermaid-diagrams.md)
+
+PRD-008 다이어그램의 상자·스크롤·색·글꼴을 정해 개발에 넘겼다(확정, 작성자 결정 없음, 렌더 확인 전). 구현 PR이 올라오면 45번 6장으로 대조한다.
+
+## 이전 (2026-12-27): 44번 구현 대조
 
 PR #172·#177을 [44번](./44-large-text-header.md) 4·6장과 대조했다. **차이 없음**(7장). 디자인 쪽에서 44번으로 열린 일은 없다.
 
@@ -65,7 +69,7 @@ node cowork/design/tools/measure-about-first.mjs                # About 첫 화�
 | 항목 | 상태 |
 |---|---|
 | Phase 0·1·2 | **종료·보관.** 요약 [phase0](./archive/phase0-summary.md), [phase1](./archive/phase1-summary.md), [phase2](./archive/phase2-summary.md). 삭제한 번호는 [archive/README.md](./archive/README.md) |
-| Phase 3 | **종료·보관.** 요약 [phase3](./archive/phase3-summary.md). D-16~D-19는 38·39번, 구현 검토는 41번(원문은 이 폴더에 둠). PRD-006 광고·`/privacy`는 40번(**확정 12-21**). 다음 번호 **45**(42번 실제 Chrome 구현 검토, 43번 QA-18 글자 크기, 44번 큰 글자 헤더) |
+| Phase 3 | **종료·보관.** 요약 [phase3](./archive/phase3-summary.md). D-16~D-19는 38·39번, 구현 검토는 41번(원문은 이 폴더에 둠). PRD-006 광고·`/privacy`는 40번(**확정 12-21**). 다음 번호 **46**(42번 실제 Chrome 구현 검토, 43번 QA-18 글자 크기, 44번 큰 글자 헤더) |
 | 열린 질문 | 없음 |
 | 지금 막힌 것 | 없음 |
 
