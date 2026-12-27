@@ -1,0 +1,148 @@
+/* 빌드 타임 mermaid(PRD-008, 디자인 45번). flowchart·sequence는 Mermaid의 <style>을 빼고 여기서만 칠해
+   토큰이 테마 토글을 그대로 따른다. 다이어그램 안에는 accent·surface-2를 쓰지 않는다. */
+.mermaid-diagram {
+  overflow-x: auto;
+  margin-block: 1.5em;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  /* 오른쪽에 더 있다는 표시(.table-scroll과 같음) */
+  background:
+    linear-gradient(to left, var(--canvas) 40%, transparent) right center / 48px 100% no-repeat local,
+    linear-gradient(to left, color-mix(in srgb, var(--fg) 14%, transparent), transparent) right center / 16px 100%
+      no-repeat scroll;
+}
+@media (max-width: 639px) {
+  .mermaid-diagram {
+    margin-inline: calc(var(--gutter) * -1);
+    border-inline: 0;
+    border-radius: 0;
+  }
+}
+/* 자연 폭의 75%(글자 12px)까지만 줄고 그보다 좁으면 상자 안에서 스크롤한다. rem이라 큰 글자 설정을 따라간다 */
+.mermaid-diagram > svg {
+  display: block;
+  margin-inline: auto;
+  width: calc(var(--diagram-width) * 0.0625rem);
+  min-width: calc(var(--diagram-width) * 0.046875rem);
+  max-width: 100%;
+  height: auto;
+}
+/* 지원 밖 종류: Mermaid 기본색을 두고 두 테마에서 밝은 배경을 깐다(모양은 보증하지 않는다) */
+.mermaid-diagram[data-diagram="other"] {
+  background: var(--code-fg);
+}
+
+.mermaid-diagram:not([data-diagram]) > svg {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  fill: var(--fg);
+}
+.mermaid-diagram:not([data-diagram]) {
+  & .node rect,
+  & .node polygon,
+  & .node path,
+  & .node circle,
+  & rect.actor,
+  & .note,
+  & .labelBox,
+  & [class^="activation"],
+  & .actor-man circle {
+    fill: var(--surface);
+    stroke: var(--line-strong);
+    stroke-width: 1px;
+  }
+  & .node rect {
+    rx: 6px;
+  }
+  /* 라벨은 가운데 정렬(Mermaid 스타일이 하던 일) */
+  & .node .label text,
+  & .cluster-label text {
+    text-anchor: middle;
+  }
+  & text,
+  & tspan {
+    fill: var(--fg);
+    stroke: none;
+  }
+  & .flowchart-link,
+  & .messageLine0,
+  & .messageLine1 {
+    fill: none;
+    stroke: var(--mute);
+    stroke-width: 1.5px;
+  }
+  /* 점선 종류(flowchart -.->)와 굵은 선(==>) */
+  & .edge-pattern-dotted {
+    stroke-dasharray: 2;
+  }
+  & .edge-thickness-thick {
+    stroke-width: 3.5px;
+  }
+  & marker path,
+  & marker circle,
+  & marker polygon {
+    fill: var(--mute);
+    stroke: var(--mute);
+  }
+  & marker.cross path {
+    fill: none;
+  }
+  /* 노드 라벨 뒤 사각형은 칠하지 않고, 연결선 라벨은 선을 가린다 */
+  & rect.background {
+    fill: none;
+  }
+  & .edgeLabel rect {
+    fill: var(--canvas);
+    stroke: none;
+    opacity: 1;
+  }
+  & .cluster rect {
+    fill: none;
+    stroke: var(--line-strong);
+    stroke-width: 1px;
+    stroke-dasharray: 4 4;
+  }
+  & .cluster-label text,
+  & .cluster-label tspan,
+  & .labelText,
+  & .labelText tspan {
+    fill: var(--mute);
+  }
+  & .actor-line,
+  & .actor-man line {
+    stroke: var(--line-strong) !important; /* 요소의 style 속성을 덮는다 */
+    stroke-width: 1px;
+  }
+  & .labelBox {
+    fill: var(--surface);
+  }
+  & .loopLine {
+    fill: none;
+    stroke: var(--line-strong);
+    stroke-width: 1px;
+    stroke-dasharray: 4 4;
+  }
+  & [id$="-sequencenumber"] circle {
+    fill: var(--fg);
+    stroke: none;
+  }
+  & .sequenceNumber {
+    fill: var(--canvas);
+    font-family: var(--font-sans);
+  }
+  /* 번호 원은 선의 marker라 굵기가 0이면 크기도 0이다 */
+  & line[marker-start$="-sequencenumber)"] {
+    stroke-width: 1.5px;
+  }
+}
+
+@media print {
+  .mermaid-diagram {
+    overflow: visible;
+    break-inside: avoid;
+  }
+  .mermaid-diagram > svg {
+    min-width: 0;
+  }
+}
