@@ -57,7 +57,9 @@ jobs:
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           # lychee-action v2.9는 args의 --output과 output 입력을 함께 쓰면 실패한다. 출력 경로는 output 입력으로만 지정한다
-          args: --config lychee.toml --no-progress --format markdown --files-from files.txt
+          # 글의 `/images/...` 같은 루트 상대 링크는 --root-dir이 없으면 lychee가 오류로 센다(#80). `public/`의 file 링크로 풀면
+          # lychee.toml의 `scheme`(http·https)에서 걸러진다. 이미지·사이트 안 링크는 `yarn check:output`이 본다
+          args: --config lychee.toml --root-dir ${{ github.workspace }}/public --no-progress --format markdown --files-from files.txt
           output: lychee-report.md
           fail: false
           jobSummary: true
