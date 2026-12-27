@@ -72,6 +72,9 @@ developer-2 조사(2026-12-27). **npm·README·GitHub만 확인했고 설치와 
 - `ci.yaml`·`deploy.yaml`은 지금 Chromium을 빌드 **뒤에** 설치하므로 앞으로 옮긴다. 매일 도는 배포도 영향을 받는다. 로컬 `dev`·`build`에도 브라우저가 필요해지니 README에 적는다(다이어그램이 없을 때 브라우저 없이 통과하는지는 개발이 정해 PR에 적는다).
 - 한글 라벨 폭은 Pretendard를 로드하고 재야 한다(SC-1). `mermaid` 펜스는 `rehype-highlight` 전에 뺀다(F-PO-13e).
 - 색: Mermaid 테마는 hex 값이 필요하다. `DESIGN.md` 토큰과 어긋나지 않게(토큰 값을 한 곳에서 읽거나 CSS 변수로 치환) 하고 `check:tokens`를 통과시킨다.
+- `mermaid-isomorphic`은 렌더 실패를 다이어그램별 rejected 결과로 돌려준다(`Promise.allSettled`). 우리 코드가 던지지 않으면 조용히 빠지므로 F-PO-13d를 직접 구현한다. `accTitle`·`accDescr`는 결과의 `title`·`description`으로 읽힌다(README·소스 확인, 실행 안 함).
+- `beautiful-mermaid`는 `accTitle` 처리를 코드 검색으로 찾지 못했다. 대안으로 갈 때는 F-PO-13c부터 확인한다.
+- OS마다 렌더가 조금 다를 수 있으므로 스크린샷 픽셀 비교를 완료 기준으로 두지 않는다.
 - **미확인:** 렌더 시간, 한글 라벨 잘림, 실제 설치 총용량, 빌드 워커 동작. PR-M1에서 먼저 확인하고, 안 되면 `beautiful-mermaid`를 다시 검토한다.
 
 ## 6. Success Criteria
