@@ -12,6 +12,8 @@ comstering.github.io를 발전시키기 위한 기획서를 모아 두는 곳이
 | --- | --- | --- | --- | --- |
 | PRD-001 | [001_site_master-plan.md](./001_site_master-plan.md) | site | 전체 기획서 (마스터 PRD) v2.3 | active |
 | PRD-006 | [006_platform_adsense.md](./006_platform_adsense.md) | platform | Google AdSense 재도입 (글 상세 하단 광고) | in-progress (approved 2026-12-06) |
+| PRD-007 | [007_site_next-candidates.md](./007_site_next-candidates.md) | site | Phase 3 이후 다음 작업 후보(검토용) | draft |
+| PRD-008 | [008_blog_mermaid-diagrams.md](./008_blog_mermaid-diagrams.md) | blog | 글 본문 Mermaid 다이어그램(빌드 타임 SVG) | approved (2026-12-27) |
 
 ### 진행 요약 (2026-12-26)
 
