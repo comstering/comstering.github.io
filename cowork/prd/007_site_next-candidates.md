@@ -6,7 +6,7 @@ status: draft
 owner: comstering
 created: 2026-12-27
 updated: 2026-12-27
-related: [PRD-001, PRD-006]
+related: [PRD-001, PRD-006, PRD-008]
 ---
 
 # 다음 작업 후보 (검토용)
@@ -19,6 +19,8 @@ related: [PRD-001, PRD-006]
 
 - **추천: A(글 쓰기 먼저) + B(검증 환경 표시).** 개발은 B의 1~2 PR로 끝내고 나머지 시간은 글에 쓴다.
 - 새 화면·채널을 늘리는 것보다 지금 가장 벌어진 차이는 발행이다.
+
+> **2026-12-27 작성자 결정:** E(Mermaid)를 진행한다 → [PRD-008](./008_blog_mermaid-diagrams.md). 위 추천(A + B)과 다른 선택이며, **A~D는 미결정**이다.
 
 ## 1. 지금 상태 (저장소에서 확인한 것)
 
