@@ -44,6 +44,8 @@
 | 메모(Note) | `surface` | `line-strong` 1px | `fg` |
 | 활성 구간 | `surface` | `line-strong` 1px | - |
 | loop·alt·opt 틀 | 없음 | `line-strong` 1px 점선 | 종류 라벨 `mute`(칠 `surface`), 조건 `fg` |
+| `box` 묶음 | 없음 | `line-strong` 1px 점선(4 4) | 제목 `mute` |
+| `rect` 색 영역 | 없음(글에 적은 색은 쓰지 않는다) | `line-strong` 1px 점선(4 4) | - |
 | 순서 번호(`autonumber`) | `fg` | 없음 | `canvas` |
 
 계산한 대비(라이트 / 다크): `fg` 글자 canvas 17.0 / 16.2, surface 18.5 / 15.3. `mute` canvas 5.19 / 6.53. `line-strong` canvas 3.17 / 3.49, surface 3.45 / 3.29.
@@ -82,6 +84,8 @@
 | `.actor-line` | `stroke: line-strong; stroke-width: 1px` |
 | `.note, .labelBox, [class^="activation"]` | `fill: surface; stroke: line-strong` |
 | `.loopLine` | `stroke: line-strong; stroke-dasharray: 4 4` |
+| `rect.rect` (`box`와 `rect` 영역 둘 다) | `fill: none; stroke: line-strong; stroke-width: 1px; stroke-dasharray: 4 4` |
+| `rect.rect ~ text`, 그 `tspan` (`box` 제목) | `fill: mute` |
 | `autonumber` 원 / 숫자(`.sequenceNumber`) | `fg` / `canvas` |
 
 - **인쇄:** `globals.css`의 `@media print`가 이미 토큰을 라이트로 바꾸므로 색은 따로 하지 않는다. SVG는 `max-width: 100%; min-width: 0`(종이에는 스크롤이 없다), 상자는 `break-inside: avoid`.
@@ -96,3 +100,5 @@
 - 개발 보충: `autonumber` 원이 보이도록 번호가 붙는 선에 `stroke-width: 1.5px`. 3장의 메시지 선 굵기와 같아 그대로 받는다.
 - 참고: 바깥과 연결이 없는 `subgraph`만 있는 `flowchart TB`는 가로로 놓일 수 있다(Mermaid 배치). 글을 쓸 때 볼 것.
 - **못 한 것:** Safari·Firefox·실기기, 스크린 리더, 리눅스 CI 빌드의 글자 폭, 실제 Chrome의 큰 글자 설정, 종이 인쇄.
+
+**정정(2026-12-27, code-reviewer R1-2·qa QA-23):** 처음 3장에 `box`가 빠져 다크에서 테두리가 거의 안 보였다(1.04:1). 8장의 미리보기 글에도 `box`·`rect`가 없어 놓쳤다. 3·7장에 더했다. `line-strong` on `canvas` 3.17 / 3.49, 제목 `mute` 5.19 / 6.53(계산). `rect` 색 영역은 글에 적은 색이 다크에서 `fg` 글자를 가릴 수 있어 같은 점선 틀로 그린다. 이 두 요소의 화면은 아직 대조하지 않았다.
