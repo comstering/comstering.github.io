@@ -86,3 +86,13 @@
 
 - **인쇄:** `globals.css`의 `@media print`가 이미 토큰을 라이트로 바꾸므로 색은 따로 하지 않는다. SVG는 `max-width: 100%; min-width: 0`(종이에는 스크롤이 없다), 상자는 `break-inside: avoid`.
 - **지원 밖 종류**(`flowchart`·`sequenceDiagram` 외): 위 색 덮어쓰기를 걸지 않고 Mermaid 기본색을 둔다. 상자에 표시(예: `data-diagram="other"`)를 달고 **배경만 `var(--code-fg)`**로 칠한다. 두 테마에서 같은 밝은 값이라 Mermaid의 어두운 글자가 다크에서도 보인다. hex는 쓰지 않는다. 모양은 보증하지 않는다(PRD-008 2장).
+
+## 8. 구현 대조 (2026-12-27, 개발 `9f6fc5c`, PR 전)
+
+**결과: 고칠 것 없음.** 개발 worktree는 건드리지 않고 같은 커밋의 사본에 미리보기 글(지원 2종 + `stateDiagram`)을 넣어 `yarn build`했다.
+
+- 환경: 로컬 Playwright Chromium 1280·360px, 라이트·다크, 글자 16·32px, 인쇄 미디어. 실제 Chrome은 16px PC 다크만(콘솔 오류 없음).
+- 맞음: 상자(1·2장), 75% 축소(360px에서 0.75배, 글자 12px)와 상자 안 스크롤, 키보드 화살표 스크롤·`accent` 포커스 링, 페이지 가로 넘침 0, 3·7장 색, 32px에서 함께 커짐, 인쇄 라이트 색·줄임, 지원 밖 종류의 밝은 배경.
+- 개발 보충: `autonumber` 원이 보이도록 번호가 붙는 선에 `stroke-width: 1.5px`. 3장의 메시지 선 굵기와 같아 그대로 받는다.
+- 참고: 바깥과 연결이 없는 `subgraph`만 있는 `flowchart TB`는 가로로 놓일 수 있다(Mermaid 배치). 글을 쓸 때 볼 것.
+- **못 한 것:** Safari·Firefox·실기기, 스크린 리더, 리눅스 CI 빌드의 글자 폭, 실제 Chrome의 큰 글자 설정, 종이 인쇄.
