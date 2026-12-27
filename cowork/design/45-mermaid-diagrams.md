@@ -38,7 +38,7 @@
 | 연결선·화살촉 | - | `mute` 1.5px | - |
 | 연결선 라벨 | `canvas` (선을 가린다, 불투명) | 없음 | `fg` |
 | subgraph | 없음 | `line-strong` 1px 점선(4 4) | 제목 `mute` |
-| sequence 참여자 상자 | `surface` | `line-strong` 1px | `fg` |
+| sequence 참여자 상자(database·queue·collections·entity·boundary·control 도형 포함) | `surface` | `line-strong` 1px | `fg` |
 | 생명선 | - | `line-strong` 1px | - |
 | 메시지 선·화살촉 | - | `mute` 1.5px (점선 종류는 점선 유지) | `fg` |
 | 메모(Note) | `surface` | `line-strong` 1px | `fg` |
@@ -46,7 +46,7 @@
 | loop·alt·opt 틀 | 없음 | `line-strong` 1px 점선 | 종류 라벨 `mute`(칠 `surface`), 조건 `fg` |
 | `box` 묶음 | 없음 | `line-strong` 1px 점선(4 4) | 제목 `mute` |
 | `rect` 색 영역 | 없음(글에 적은 색은 쓰지 않는다) | `line-strong` 1px 점선(4 4) | - |
-| 순서 번호(`autonumber`) | `fg` | 없음 | `canvas` |
+| 순서 번호(`autonumber`) | `fg` 원(반지름 12px) | 없음 | `canvas` 16px(75%에서 12px) |
 
 계산한 대비(라이트 / 다크): `fg` 글자 canvas 17.0 / 16.2, surface 18.5 / 15.3. `mute` canvas 5.19 / 6.53. `line-strong` canvas 3.17 / 3.49, surface 3.45 / 3.29.
 
@@ -86,7 +86,7 @@
 | `.loopLine` | `stroke: line-strong; stroke-dasharray: 4 4` |
 | `rect.rect` (`box`와 `rect` 영역 둘 다) | `fill: none; stroke: line-strong; stroke-width: 1px; stroke-dasharray: 4 4` |
 | `rect.rect ~ text`, 그 `tspan` (`box` 제목) | `fill: mute` |
-| `autonumber` 원 / 숫자(`.sequenceNumber`) | `fg` / `canvas` |
+| `autonumber` 원 / 숫자(`.sequenceNumber`) / 번호가 붙는 선 | `fg` / `canvas`, `font-size: 16px` / `stroke-width: 2px`(원 반지름 = 6 × 굵기) |
 
 - **인쇄:** `globals.css`의 `@media print`가 이미 토큰을 라이트로 바꾸므로 색은 따로 하지 않는다. SVG는 `max-width: 100%; min-width: 0`(종이에는 스크롤이 없다), 상자는 `break-inside: avoid`.
 - **지원 밖 종류**(`flowchart`·`sequenceDiagram` 외): 위 색 덮어쓰기를 걸지 않고 Mermaid 기본색을 둔다. 상자에 표시(예: `data-diagram="other"`)를 달고 **배경만 `var(--code-fg)`**로 칠한다. 두 테마에서 같은 밝은 값이라 Mermaid의 어두운 글자가 다크에서도 보인다. hex는 쓰지 않는다. 모양은 보증하지 않는다(PRD-008 2장).
@@ -102,3 +102,10 @@
 - **못 한 것:** Safari·Firefox·실기기, 스크린 리더, 리눅스 CI 빌드의 글자 폭, 실제 Chrome의 큰 글자 설정, 종이 인쇄.
 
 **정정(2026-12-27, code-reviewer R1-2·qa QA-23):** 처음 3장에 `box`가 빠져 다크에서 테두리가 거의 안 보였다(1.04:1). 8장의 미리보기 글에도 `box`·`rect`가 없어 놓쳤다. 3·7장에 더했다. `line-strong` on `canvas` 3.17 / 3.49, 제목 `mute` 5.19 / 6.53(계산). `rect` 색 영역은 글에 적은 색이 다크에서 `fg` 글자를 가릴 수 있어 같은 점선 틀로 그린다. 이 두 요소의 화면은 아직 대조하지 않았다.
+
+**개발 `4e87389` 대조(2026-12-27):** 로컬 사본, Playwright Chromium 1280px 라이트·다크와 360px 다크, `box`·`rect`·참여자 종류·번호 1~13을 넣은 미리보기.
+
+- 받음: `box` 점선 틀, 번호 16px·원 반지름 12px(두 자리도 들어간다), 참여자 종류 도형의 `surface`/`line-strong`. 8장의 1.5px은 2px로 바뀌었다.
+- **고칠 것(중요):** `rect rgb()` 영역이 글에 적은 색 그대로라 다크에서 안의 `fg` 글자가 안 보인다. 7장의 `rect.rect`(속성 선택자 없이)로 덮는다.
+- `box` 제목은 아직 `fg`다. 7장대로 `mute`(제안).
+- 참고: 자기 자신에게 보내는 메시지의 라벨 아래 끝이 번호 원에 살짝 닿는다. 그대로 둔다.
