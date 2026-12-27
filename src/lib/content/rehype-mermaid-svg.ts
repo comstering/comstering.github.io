@@ -55,6 +55,9 @@ const fixAltMarkup = (svg: string) =>
     node.replace(/&amp;(lt|gt|amp|quot|#39);/g, "&$1;"),
   );
 
+// Mermaid가 접두사 없이 붙이는 actor 그림의 id는 같은 값이 위아래 두 번 나온다. 가리키는 곳이 없어 뺀다
+const dropDuplicateIds = (svg: string) => svg.replace(/\sid="actor-man-(torso|arms)\d+"/g, "");
+
 // 크기는 CSS가 정한다(자연 폭만 변수로 넘긴다). 지원 종류는 Mermaid의 <style>을 빼 토큰 CSS만 남긴다
 const prepare = (svg: string, width: number, supported: boolean) =>
   (supported ? svg.replace(/<style>[\s\S]*?<\/style>/g, "") : svg).replace(
@@ -112,7 +115,7 @@ export const rehypeMermaidSvg = () => async (tree: Root, file: VFile) => {
         ariaLabel: unescapeText(title!),
         dataDiagram: supported ? undefined : "other",
       },
-      children: [{ type: "raw", value: prepare(fixAltMarkup(svg), width, supported) } as never],
+      children: [{ type: "raw", value: prepare(dropDuplicateIds(fixAltMarkup(svg)), width, supported) } as never],
     });
   });
 };

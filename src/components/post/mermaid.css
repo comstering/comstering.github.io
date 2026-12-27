@@ -145,13 +145,16 @@
     fill: var(--fg);
     stroke: none;
   }
+  /* Mermaid는 번호를 12px로 둔다. 75%로 줄어도 12px 아래로 가지 않게 다른 글자와 같은 16px로 그린다 */
   & .sequenceNumber {
     fill: var(--canvas);
     font-family: var(--font-sans);
+    font-size: 16px;
+    dominant-baseline: auto;
   }
-  /* 번호 원은 선의 marker라 굵기가 0이면 크기도 0이다 */
+  /* 번호 원은 선의 marker라 굵기가 0이면 크기도 0이다(반지름 = 6 × 굵기, 두 자리 번호가 들어가는 크기) */
   & line[marker-start$="-sequencenumber)"] {
-    stroke-width: 1.5px;
+    stroke-width: 2px;
   }
 }
 

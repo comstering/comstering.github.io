@@ -38,7 +38,9 @@ test.describe("변환", () => {
     );
     expect(convert(plain)).toBe(without);
 
-    const html = convert(fence(`flowchart LR\n${ALT}  A-->B`).repeat(2));
+    // actor 그림(위아래에 그려진다)까지 본다
+    const sequence = fence(`sequenceDiagram\n${ALT}  actor U as 사용자\n  U->>U: 요청`);
+    const html = convert(fence(`flowchart LR\n${ALT}  A-->B`).repeat(2) + "\n" + sequence.repeat(2));
     const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id);
     expect(ids.length).toBeGreaterThan(2);
     expect(new Set(ids).size).toBe(ids.length);
@@ -175,10 +177,6 @@ test("이름·설명이 있고, 넓으면 자기 상자 안에서만 스크롤�
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth),
   ).toBe(0);
-  const scale = await svg.evaluate(
-    (el) => el.getBoundingClientRect().width / (el as SVGSVGElement).viewBox.baseVal.width,
-  );
-  expect(16 * scale).toBeGreaterThanOrEqual(11.9);
 
   if ((page.viewportSize()?.width ?? 0) < 640) {
     expect(await box.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
@@ -190,6 +188,23 @@ test("이름·설명이 있고, 넓으면 자기 상자 안에서만 스크롤�
     await page.keyboard.press("ArrowRight");
     await expect.poll(() => box.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
   }
+});
+
+test("줄어들어도 번호를 포함한 모든 글자가 12px 이상이다", async ({ page }) => {
+  // 참여자가 많아 어느 폭에서나 최소 배율까지 줄어드는 순서도
+  const names = ["가", "나", "다", "라", "마", "바"];
+  const messages = names.slice(1).map((name, i) => `  ${names[i]}->>${name}: 요청`);
+  const steps = [...messages, ...messages].join("\n");
+  await show(page, fence(WIDE) + "\n" + fence(`sequenceDiagram\n${ALT}  autonumber\n${steps}`));
+  const sizes = await page.locator(".mermaid-diagram text").evaluateAll((texts) =>
+    texts.map((text) => {
+      const svg = (text as SVGTextElement).ownerSVGElement!;
+      const scale = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+      return parseFloat(getComputedStyle(text).fontSize) * scale;
+    }),
+  );
+  expect(sizes.length).toBeGreaterThan(20);
+  expect(Math.min(...sizes)).toBeGreaterThanOrEqual(11.9);
 });
 
 test("지원 밖 종류는 Mermaid 스타일을 두고 밝은 배경을 깐다", async ({ page }) => {
