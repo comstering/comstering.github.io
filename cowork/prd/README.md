@@ -20,7 +20,7 @@ comstering.github.io를 발전시키기 위한 기획서를 모아 두는 곳이
 | PRD-005 Phase 3 | **done(2026-12-25).** 개발 PR-29 #85, PR-26 #86, PR-27 #88, PR-28 #94, PR-30 #98, G3-6 라이브 확인(QA 12번, PR #134). 요약 [archive/phase-3_summary.md](./archive/phase-3_summary.md), 원문은 삭제 |
 | PRD-006 AdSense | in-progress. PR-AD1(#108)·PR-AD2(#116) 머지·배포, **광고 노출 중.** PR-AD3은 문서와 라이브 초기 로드 측정(#126, [QA 09번](../qa/09-ad3-live.md))까지 했다. **남은 것:** 광고가 채워진 뒤의 CLS·충원 여부 확인, W18, 정책·안내 원문 재확인(PRD-006 5.1) |
 
-### 작성자 확인 대기 (2026-12-26 갱신)
+### 작성자 확인 대기 (2026-12-27 갱신)
 
 흩어져 있던 작성자 몫을 한곳에 모았다. 끝난 줄은 ✅로 바꾸거나 지운다(기획이 갱신). 개발 STATUS의 "사용자(작성자) 작업"과 같은 항목은 출처를 적었다.
 
@@ -33,14 +33,14 @@ comstering.github.io를 발전시키기 위한 기획서를 모아 두는 곳이
 | W4b | ✅ 2026-12-21 **광고 라벨 `광고` 사용 가능(S3).** 한국어 정책 페이지(`support.google.com/adsense/answer/1346295?hl=ko`)에 "'광고' 또는 '스폰서 링크'만 표시"로 적혀 있다(AI 번역 안내가 있고 영문엔 다른 언어 명시 없음). PR-AD3에서 원문 재확인 | PR-AD3 | PRD-006 3.1 |
 | W5 | ✅ 2026-12-25 **필요 없음(W17 결정).** GoatCounter 체류·두 번째 페이지 지표는 광고 부작용 판단에 쓰지 않는다 | 닫음 | PRD-006 3.4 |
 | W6 | ✅ 2026-12-21 **한글 별칭 초안 확정**(`content/tags.yaml` 현재 내용 그대로) | 닫음 | PRD-005 4.1 |
-| W7 | ⏸ **보류**(2026-12-26, 글 관련 항목은 이번엔 보류). 시리즈 소개 한 줄(`content/series.yaml`의 `description`, 선택). 비어 있으면 시리즈 페이지에 소개 줄이 없다 | 선택 | Phase 3 요약 3장 |
+| W7 | ✅ 2026-12-27 **시리즈 소개 한 줄은 초안대로 넣기로 결정**(작성자). `content/series.yaml`의 `description`은 post-editor가 별도 PR로 넣는다(이 결정 기록 시점에 머지 전) | 닫음(반영은 별도 PR) | Phase 3 요약 3장 |
 | W8 | 시리즈가 3개 이상이 될 때 `// other series` 처리 결정(디자인과 함께) | 시리즈 3번째가 생길 때 | 디자인 38번 |
 | W9 | G2-1 5초 테스트 3명(결과는 저장소 루트 `CONTEXT.md`의 표) | Phase 2 게이트 잔여(미실시) | 개발 STATUS |
 | W10 | ✅ 2026-12-25 **라이브 Rich Results Test**(qa, [QA 11번](../qa/11-chrome-sweep.md)): `/about` 프로필 페이지 유효 1개, `/tags/eks` 탐색경로 유효 1개. `/`는 크롤링 성공이지만 **감지된 항목 없음**(홈 JSON-LD는 `WebSite`뿐이고 이 테스트가 보여 주는 리치 결과 유형이 아니라 qa는 버그로 보지 않음) | 닫음 | 개발 STATUS |
-| W11 | 카카오·LinkedIn OG 미리보기(LinkedIn Post Inspector는 로그인 필요) | 이월 | 개발 STATUS |
+| W11 | **카카오 공유 디버거만 남음**(로그인 필요). LinkedIn OG 미리보기는 2026-12-26 확인 완료([QA 18번](../qa/18-manual-checks.md) 1장) | 이월 | 개발 STATUS |
 | W12 | **일부 완료(2026-12-26 작성자 알림).** 네이버 서치어드바이저 등록 완료. **Google Search Console sitemap은 "가져올 수 없음"으로 미해결**(원인 조사 중) | 검색 색인 | 개발 STATUS |
 | W13 | ✅ 2026-12-26 **`main` 보호 적용.** 작성자가 branch ruleset을 Active로 바꿨다. 규칙 3개(삭제 금지, force push 금지, 필수 상태 검사 `Quality`)를 `gh api`의 `rules/branches/main`으로 확인. PR 머지 시 브랜치 자동 삭제도 켬 | 닫음 | 개발 STATUS |
-| W14 | ⏸ **보류**(2026-12-26, 글 관련). SAA 후기 글(#81, 머지됨) 확인 3건: Terraform 발급처 표기(`IBM Professional Certification`)가 의도인지, Credly 배지 이미지의 이름 노출 허용, 준비 과정의 "IAM, VPC, EKS 등" 표현. **답이 기록돼 있지 않아 아직 열린 것으로 둔다** | 라이브 About·글 | 개발 STATUS 세션 기록(2026-12-06) |
+| W14 | ✅ 2026-12-27 **SAA 후기 글(#81) 확인 3건 모두 현재 내용이 맞음**(작성자, 변경 없음): Terraform 발급처 표기(`IBM Professional Certification`), Credly 배지 이미지의 이름 노출, 준비 과정의 "IAM, VPC, EKS 등" 표현 | 닫음 | 개발 STATUS 세션 기록(2026-12-06) |
 | W15 | ✅ 2026-12-25 **G3-6 통과**(qa, 작성자의 실제 Chrome·GoatCounter 대시보드): `/tags`·`/tags/eks`·`/series`·`/series/eks-from-scratch`가 보인다. 공개 counter API는 확인 시점에 일부 404였으니 앞으로는 대시보드로 확인한다. 다음 분기 KPI 기준치는 2026-12-25 16:10 KST 이후부터 센다 | 닫음(PRD-005 `done`) | QA 12번(PR #134) |
 | W16 | ✅ 2026-12-23 **PRD-006 노출 순서(S4).** 작성자: PR-AD2·노출 스위치·`/privacy` 유럽 문장을 한 PR로 합쳐 바로 내보냄. **PR-AD2 머지 = 광고 노출 시작.** 되돌리기는 `content/site.yaml` `ads.enabled: false` 한 줄 PR. 라이브 CLS는 노출 뒤 AD-3으로만 확인 | 닫음 | PRD-006 3.2·5.1 |
 | W17 | ✅ 2026-12-25 **광고 부작용 판단: Search Console 실사용 CWV + AD-3 측정**(작성자). GoatCounter 전후 4주 비교는 쓰지 않음. 방문이 적으면 실사용 데이터가 안 나올 수 있다 | 닫음 | PRD-006 3.4 |
