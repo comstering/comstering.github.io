@@ -149,16 +149,15 @@ test("16px: #앵커에서 조금 내리고 새로고침해도 읽던 위치가 �
   const id = (await page.locator("main h2[id]").nth(1).getAttribute("id"))!;
   await page.goto(`/privacy?reload#${id}`);
   await expect.poll(async () => Math.abs((await headingTop(page, id)) - 88)).toBeLessThanOrEqual(1);
-  // 휠은 애니메이션(리눅스 CI)이라 도중의 값을 읽고 새로고침할 수 있다. 한 번에 옮기고, 브라우저가 위치를 저장할 시간을 준다
-  const before = await page.evaluate(async () => {
-    scrollBy({ top: 40, behavior: "instant" });
-    await new Promise((done) => setTimeout(done, 500));
-    return scrollY;
-  });
-  expect(await headingTop(page, id)).toBeLessThan(60);
+  // 휠은 애니메이션이라 도중의 값을 읽을 수 있어 한 번에 옮긴다
+  await page.evaluate(() => scrollBy({ top: 40, behavior: "instant" }));
+  await expect.poll(async () => (await headingTop(page, id)) < 60).toBe(true);
+  // scrollY가 아니라 제목 위치를 본다. 첫 로드가 폴백 글꼴(font-display: optional)이면 위쪽 줄 수가 달라
+  // 같은 읽던 위치라도 scrollY는 한 줄만큼 바뀐다
+  const before = await headingTop(page, id);
   await page.reload();
   await page.evaluate(() => document.fonts.ready.then(() => new Promise((done) => setTimeout(done, 200))));
-  await expect.poll(() => page.evaluate(() => scrollY)).toBe(before);
+  await expect.poll(async () => Math.abs((await headingTop(page, id)) - before)).toBeLessThanOrEqual(1);
 });
 
 test("32px: 글꼴이 늦게 와도 그사이 사용자가 스크롤한 위치를 되돌리지 않는다", async ({ page }) => {
