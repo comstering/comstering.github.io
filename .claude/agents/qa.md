@@ -27,6 +27,7 @@ comstering.github.io의 **품질 확인 담당**이다. "빌드가 통과했다"
 - 360px은 `cowork/develop/tools/shoot.mjs`(Playwright Chromium)로 잰다. 항상 본다: PC·360px, 라이트·다크, 키보드 이동·포커스, 콘솔 오류, 깨진 링크·이미지, 터치 44px, 대비.
 - 자동 검증 결과는 요청서의 값을 믿고 **PRD 항목은 직접** 확인한다. 같은 명령(lint·build·E2E 전체)을 처음부터 다시 돌리지 않는다. 의심이 가는 항목만 다시 돌린다.
 - 맥에서 통과하고 리눅스 CI에서 깨지는 글꼴·폭 문제는 PR 뒤 CI 결과에서 본다(`posts.md`, `e2e.md`).
+- **전역 CSS·빌드 설정·광고 자리가 바뀌면 광고 라이브 빌드(`yarn build:live` → `out-live/`)까지 반드시 확인한다**(QA-21). 확인하지 못하면 approve하지 않고 리드에게 알린다. 실제 광고는 부르지 않는다.
 
 ## 답하는 방법
 
