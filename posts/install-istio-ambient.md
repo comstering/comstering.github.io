@@ -66,7 +66,7 @@ policyAuditMode: true      # 정책 위반을 drop하지 않고 AUDIT으로 기�
 | kube-proxy 유지 (권장) | `kubeProxyReplacement: false` (기본값) | ClusterIP 라우팅은 kube-proxy가 맡는다. 방해가 가장 적다 |
 | kube-proxy 제거 | `kubeProxyReplacement: true`, `socketLB.hostNamespaceOnly: true`, `cni.exclusive: false` | kube-proxy를 없앨 수 있지만 세 설정이 모두 필요하다 |
 
-내 클러스터는 kube-proxy를 Cilium으로 대체해 쓰고 있어 두 번째 구성이다. 여기에 더해 Istio 때문에 바꾼 것은 두 가지다.
+내 클러스터는 Istio를 올리기 전부터 Cilium이 kube-proxy를 대체하고 있었다. 굳이 되돌릴 이유가 없어 두 번째 구성을 그대로 썼다. 여기에 더해 Istio 때문에 바꾼 것은 두 가지다.
 
 - `socketLB.hostNamespaceOnly: true`: `kubeProxyReplacement`를 켜면 Pod 안에서도 socket 기반 load balancing이 동작해 Istio의 프록시 처리를 방해할 수 있다. 이 값은 socket LB를 host namespace로 제한한다([Cilium의 Istio 연동 문서](https://docs.cilium.io/en/v1.20/network/servicemesh/istio/))
 - `envoy.enabled: false`: Istio와 통합하려고 껐다
