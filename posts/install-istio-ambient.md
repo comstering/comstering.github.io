@@ -9,7 +9,7 @@ seriesOrder: 2
 draft: false
 ---
 
-[앞 글](/posts/introduce-istio)에서 서비스 Pod를 건드리지 않는 ambient를 골랐다. 내 EKS는 AWS VPC CNI와 Cilium을 chaining해 쓰고 있어서, CNI를 교체하지 않고 그 위에 Istio를 올려야 했다. 이 글은 Cilium에서 맞춘 설정, Istio chart의 values, 외부 트래픽을 받는 Gateway를 순서대로 정리한다.
+[앞 글](/posts/introduce-istio)에서 서비스 Pod를 건드리지 않는 ambient를 골랐다. 내 EKS는 AWS VPC CNI와 Cilium을 chaining해 쓰고 있어서, CNI를 교체하지 않고 그 위에 Istio를 올려야 했다. 이 글은 Istio와 함께 쓰기 위한 Cilium 설정, Istio chart의 values, 외부 트래픽을 받는 Gateway를 순서대로 정리한다.
 
 처음에는 1.23.2로 설치했고, 1.30.0까지는 helmfile을 썼다. 여러 Helm chart를 한 번에 배포하고 순서를 지킬 수 있어서였다. 1.30.0에서 Argo CD ApplicationSet으로 바꿨으며, 이 글의 values와 manifest는 1.32.2 기준이다.
 
@@ -41,16 +41,33 @@ flowchart TB
 
 ## 먼저 Cilium을 맞춘다
 
-CNI를 교체하지 않고 chaining하므로 Istio를 설치하기 전에 Cilium 설정부터 바꿨다.
+CNI를 교체하지 않고 chaining을 유지했다. 아래는 지금 Cilium values에서 관련된 부분이다. 대부분은 원래 쓰던 설정이고, Istio 때문에 바꾼 것은 일부다.
 
 ```yaml title="cilium values.yaml"
 cni:
-  chainingMode: aws-cni
-  exclusive: false          # 다른 CNI 설정(istio-cni 포함)을 지우지 않는다
+  chainingMode: aws-cni    # VPC CNI와 chaining (원래 구성)
+  exclusive: false         # aws-node DaemonSet도 계속 실행되도록
 socketLB:
-  enabled: true
-  hostNamespaceOnly: true   # Pod 안에서 socket LB가 ztunnel 경로를 건너뛰지 않게 한다
+  enabled: true            # eBPF 소켓 LB (원래 기능)
+  hostNamespaceOnly: true  # istio 통합
+  tracing: true            # 디버깅
+envoy:
+  enabled: false           # Istio 통합을 위해 끔
+kubeProxyReplacement: true
+bpf: { masquerade: true }
+ipMasqAgent: { enabled: true, config: { nonMasqueradeCIDRs: ["<VPC CIDR>"] } }
+policyAuditMode: true      # 정책 위반을 drop하지 않고 AUDIT으로 기록만
 ```
+
+Istio 때문에 바꾼 것은 두 가지다.
+
+- `socketLB.hostNamespaceOnly: true`: `kubeProxyReplacement`를 켜면 Pod 안에서도 socket 기반 load balancing이 동작해 Istio의 프록시 처리를 방해할 수 있다. 이 값은 socket LB를 host namespace로 제한한다([Cilium의 Istio 연동 문서](https://docs.cilium.io/en/v1.20/network/servicemesh/istio/))
+- `envoy.enabled: false`: Istio와 통합하려고 껐다
+
+`cni.exclusive: false`는 원래 `aws-node`를 위해 둔 값이다. [같은 문서](https://docs.cilium.io/en/v1.20/network/servicemesh/istio/)는 Cilium이 Istio의 CNI plugin을 방해하지 않도록 하는 데에도 이 값이 필요하다고 안내한다.
+
+> [!WARNING]
+> `policyAuditMode: true`라서 지금은 정책으로 차단되는 트래픽이 없다. 아래의 `CiliumClusterwideNetworkPolicy` 2개도 차단 모드에서 검증한 것이 아니다.
 
 ambient의 kubelet probe는 `169.254.7.127`로 SNAT되어 들어온다. default-deny 정책을 쓴다면 허용해야 한다.
 
@@ -419,8 +436,10 @@ Gateway에서 앱으로 가는 구간이 HBONE(mTLS)인 것은 확인했다. 다
 - `PeerAuthentication`을 `STRICT`로 두지 않아 평문 요청도 받는다
 - `AuthorizationPolicy`가 없어 서비스 간 호출을 제한하지 않는다
 - waypoint를 두지 않아 mesh 내부의 L7 정책은 쓰지 않는다
+- Cilium이 `policyAuditMode: true`라 정책 위반을 기록만 하고 차단하지 않는다
 
 ## 참고
 
 - [Istio Platform Prerequisites](https://istio.io/latest/docs/ambient/install/platform-prerequisites/)
+- [Cilium: Integration with Istio](https://docs.cilium.io/en/v1.20/network/servicemesh/istio/)
 - [Cilium Masquerading](https://docs.cilium.io/en/v1.20/network/concepts/masquerading/)
