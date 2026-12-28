@@ -10,3 +10,6 @@ cilium-on-eks:
   label: cilium
   title: EKS에 Cilium CNI 적용하기
   description: Cilium CNI를 알아보고 EKS에 설치한 뒤 생긴 문제를 해결한 기록
+istio-on-eks:
+  label: istio
+  title: EKS에 Istio Ambient 적용하기
