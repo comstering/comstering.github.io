@@ -267,7 +267,7 @@ metadata:
     service.beta.kubernetes.io/aws-load-balancer-cross-zone-load-balancing-enabled: "true"
     service.beta.kubernetes.io/aws-load-balancer-proxy-protocol: "*"
     # ARN이 아니라 Security Group ID(또는 이름)를 쉼표로 나열한다
-    service.beta.kubernetes.io/aws-load-balancer-security-groups: "<80 포트를 여는 SG ID>,<443 포트를 여는 SG ID>,<15021(상태 확인) 포트를 여는 SG ID>"
+    service.beta.kubernetes.io/aws-load-balancer-security-groups: "<80 포트를 여는 SG ID>,<443 포트를 여는 SG ID>"
     service.beta.kubernetes.io/aws-load-balancer-manage-backend-security-group-rules: "true"
     service.beta.kubernetes.io/aws-load-balancer-ssl-cert: "<ACM 인증서 ARN>"
     service.beta.kubernetes.io/aws-load-balancer-ssl-ports: "443"
