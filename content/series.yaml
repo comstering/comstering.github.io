@@ -13,3 +13,4 @@ cilium-on-eks:
 istio-on-eks:
   label: istio
   title: EKS에 Istio Ambient 적용하기
+  description: Service Mesh부터 EKS에 Istio Ambient를 설치하고 운영하기까지의 기록
