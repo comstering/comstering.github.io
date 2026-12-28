@@ -35,7 +35,8 @@ test("G3-1 ② 홈 사이드바 태그 → 태그 페이지", async ({ page }) =
 test("G3-1 ③ 글 메타 `series …` → 시리즈 페이지 → 다른 편", async ({ page }) => {
   await gotoHome(page);
   // 홈 목록은 하이드레이션 때 교체되므로 요소가 자리 잡을 때까지 다시 시도한다
-  const meta = page.getByRole("link", { name: /^series \S+ \d+\/\d+$/ }).first();
+  // "다른 편"으로 이어 가야 하므로 2편 이상인 시리즈의 링크를 고른다(1편뿐인 시리즈는 `1/1`)
+  const meta = page.getByRole("link", { name: /^series \S+ \d+\/([2-9]|[1-9]\d+)$/ }).first();
   const href = (await meta.getAttribute("href"))!;
   expect(href).toMatch(/^\/series\/[a-z0-9-]+$/);
   await expect(async () => {

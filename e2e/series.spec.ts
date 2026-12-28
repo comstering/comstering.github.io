@@ -1,17 +1,12 @@
 import { expect, test } from "@playwright/test";
 import { loadSeriesRegistry } from "../src/lib/content/registry";
 import { gotoHome } from "./support/home";
+import { publishedSeries } from "./support/series";
 
 // PRD-005 F-SR-05·D1·D2, 디자인 38번: 시리즈 페이지(/series/[slug])와 목록(/series), 들어가는 길.
 const SLUG = "eks-from-scratch";
-// seriesOrder 순서(1편 → 5편)
-const EPISODES = [
-  "create-eks",
-  "karpenter",
-  "install-karpenter",
-  "eks-custom-networking",
-  "custom-networking-karpenter-eni-troubleshooting",
-];
+// seriesOrder 순서(1편 → N편)
+const EPISODES = publishedSeries.find(({ slug }) => slug === SLUG)!.ids;
 
 test("시리즈 페이지: 경로·h1·메타 줄·편 목록(시리즈 순서)·사이드바 없음", async ({ page }) => {
   await page.goto(`/series/${SLUG}`);
@@ -22,7 +17,7 @@ test("시리즈 페이지: 경로·h1·메타 줄·편 목록(시리즈 순서)�
   await expect(page.getByRole("heading", { level: 1 })).toContainText("EKS");
 
   const meta = page.locator(".series-meta");
-  await expect(meta).toContainText("5편");
+  await expect(meta).toContainText(`${EPISODES.length}편`);
   await expect(meta).toContainText("→");
   await expect(page.locator("aside")).toHaveCount(0);
 
@@ -33,7 +28,7 @@ test("시리즈 페이지: 경로·h1·메타 줄·편 목록(시리즈 순서)�
   // 번호는 장식(aria-hidden), 스크린리더용 `N편.` 접두는 제목 링크 안에 있다
   await expect(items.first().locator(".ep__no")).toHaveAttribute("aria-hidden", "true");
   await expect(items.first().locator("h3 a .sr-only")).toHaveText("1편. ");
-  await expect(items.nth(4).locator("h3 a")).toHaveAccessibleName(/^5편\. /);
+  await expect(items.last().locator("h3 a")).toHaveAccessibleName(new RegExp(`^${EPISODES.length}편\\. `));
 });
 
 test("1편부터 읽기는 시리즈 1편으로 가고, 행 전체가 눌린다", async ({ page }) => {
@@ -53,8 +48,12 @@ test("1편부터 읽기는 시리즈 1편으로 가고, 행 전체가 눌린다"
 test("다른 시리즈 블록: 지금 시리즈를 뺀 시리즈가 링크로 나온다", async ({ page }) => {
   await page.goto(`/series/${SLUG}`);
   const other = page.getByRole("region", { name: "other series" });
-  await expect(other.getByRole("link")).toHaveText(["cilium-on-eks"]);
-  await expect(other.getByRole("link", { name: "cilium-on-eks" })).toHaveAttribute("href", "/series/cilium-on-eks");
+  const others = publishedSeries.filter(({ slug }) => slug !== SLUG);
+  expect(others.length).toBeGreaterThan(0);
+  await expect(other.getByRole("link")).toHaveText(others.map(({ slug }) => slug));
+  for (const { slug } of others) {
+    await expect(other.getByRole("link", { name: slug })).toHaveAttribute("href", `/series/${slug}`);
+  }
 });
 
 test("소개(description)는 있을 때만 그린다(없으면 소개 줄도 없다)", async ({ page }) => {
@@ -69,14 +68,16 @@ test("소개(description)는 있을 때만 그린다(없으면 소개 줄도 없
 test("시리즈 목록: 마지막 글이 최신인 시리즈가 위, 편수와 기간, 읽기 폭(사이드바 없음)", async ({ page }) => {
   await page.goto("/series");
   await expect(page.locator("h1")).toHaveText("series");
-  await expect(page.locator("main")).toContainText("2개의 시리즈 · 글 8편");
+  expect(publishedSeries.length).toBeGreaterThan(1);
+  const total = publishedSeries.reduce((sum, { ids }) => sum + ids.length, 0);
+  await expect(page.locator("main")).toContainText(`${publishedSeries.length}개의 시리즈 · 글 ${total}편`);
   const rows = page.locator("ul.series-index > li");
-  await expect(rows).toHaveCount(2);
-  await expect(rows.nth(0)).toContainText("cilium-on-eks");
-  await expect(rows.nth(0)).toContainText("3편");
-  await expect(rows.nth(1)).toContainText(SLUG);
-  await expect(rows.nth(1)).toContainText("5편");
-  await expect(rows.nth(1).locator("h2 a")).toHaveAttribute("href", `/series/${SLUG}`);
+  await expect(rows).toHaveCount(publishedSeries.length);
+  for (const [index, { slug, ids }] of publishedSeries.entries()) {
+    await expect(rows.nth(index)).toContainText(slug);
+    await expect(rows.nth(index)).toContainText(`${ids.length}편`);
+    await expect(rows.nth(index).locator("h2 a")).toHaveAttribute("href", `/series/${slug}`);
+  }
   await expect(page.locator("aside")).toHaveCount(0);
 });
 
@@ -95,10 +96,10 @@ test("들어가는 길: 홈 사이드바 시리즈 이름·all series, 글 상�
   await expect(page).toHaveURL(new RegExp(`/series/${SLUG}$`));
 });
 
-test("글 목록 메타의 `series eks 3/5`는 시리즈 페이지 링크이고 행 클릭보다 우선한다", async ({ page }) => {
+test("글 목록 메타의 `series eks 3/N`은 시리즈 페이지 링크이고 행 클릭보다 우선한다", async ({ page }) => {
   await gotoHome(page);
   // 홈 목록은 하이드레이션 때 교체되므로 요소가 자리 잡을 때까지 다시 시도한다
-  const link = page.getByRole("link", { name: /^series eks 3\/5$/ });
+  const link = page.getByRole("link", { name: new RegExp(`^series eks 3/${EPISODES.length}$`) });
   await expect(link).toHaveAttribute("href", `/series/${SLUG}`);
   await expect(async () => {
     await link.click({ timeout: 2000 });
@@ -128,7 +129,7 @@ test("메타·OG·sitemap: canonical, og:image, 모든 시리즈 페이지를 �
   expect(png.headers()["content-type"]).toContain("image/png");
 
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  for (const loc of ["/series", `/series/${SLUG}`, "/series/cilium-on-eks"]) {
+  for (const loc of ["/series", ...publishedSeries.map(({ slug }) => `/series/${slug}`)]) {
     expect(sitemap, loc).toMatch(new RegExp(`<loc>[^<]*${loc.replace(/\//g, "\\/")}</loc>`));
   }
 });

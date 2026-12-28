@@ -2,8 +2,10 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
+import { loadSeriesRegistry } from "../src/lib/content/registry";
 import { loadPopular } from "../src/lib/popular";
 import { gotoHome } from "./support/home";
+import { publishedSeries } from "./support/series";
 
 // PRD-004 5.2·28번 8장·32번 "홈": 히어로(`$ history`), 사이드바(popular·series·tags), 첫 화면.
 test("히어로: h1 하나(sr-only 사이트 이름), 명령 줄은 aria-hidden, 문구는 한 줄", async ({ page }) => {
@@ -61,8 +63,11 @@ test("사이드바: 인기글 데이터가 없으면 popular를 숨기고 series
   await gotoHome(page);
   const aside = page.getByRole("complementary", { name: "사이드바" });
   await expect(aside.getByRole("heading", { level: 2 })).toHaveText(["// series", "// tags"]);
-  await expect(aside.locator("ul.feat-list > li")).toHaveCount(2);
-  await expect(aside.locator(".feat-row").first()).toContainText("편");
+  // 공개 글이 있는 시리즈가 전부, 편수와 함께 나온다. 순서는 content/series.yaml 등록 순(/series 목록의 최신순과 다르다)
+  const expected = Object.keys(loadSeriesRegistry()).flatMap((slug) => publishedSeries.filter((item) => item.slug === slug));
+  expect(expected.length).toBe(publishedSeries.length);
+  await expect(aside.locator(".feat-row__title a")).toHaveText(expected.map(({ slug }) => slug));
+  await expect(aside.locator(".feat-row__year")).toHaveText(expected.map(({ ids }) => `${ids.length}편`));
   // 카테고리·최근글·About 링크는 없다
   await expect(aside.getByRole("link", { name: /about/i })).toHaveCount(0);
 });
