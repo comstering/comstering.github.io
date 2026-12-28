@@ -34,7 +34,7 @@ Kubernetes에서 `Service`는 요청을 어느 Pod로 보낼지까지만 해결�
 Service Mesh는 이 일을 애플리케이션 밖의 **프록시 계층**으로 옮긴다. 애플리케이션은 평소처럼 `payment`를 호출하고, 중간의 프록시가 트래픽을 가로채 처리한다.
 
 ```mermaid
-flowchart LR
+flowchart TB
   accTitle: 서비스 메시의 control plane과 data plane
   accDescr: control plane이 서비스 목록, 라우팅 규칙, 정책, 인증서를 data plane의 각 프록시에 배포하고, order의 요청은 두 프록시 사이를 mTLS로 지나 payment에 도착한다.
   CP["control plane<br/>서비스 목록, 라우팅 규칙<br/>정책, 인증서"]
