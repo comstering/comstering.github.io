@@ -194,6 +194,9 @@ meshConfig:
 hub: <account>.dkr.ecr.<region>.amazonaws.com/docker-hub/istio
 global:
   hub: <account>.dkr.ecr.<region>.amazonaws.com/docker-hub/istio
+  # 메시 안의 클러스터 이름. 지정하지 않으면 Kubernetes다. ztunnel의 값과 같아야 한다
+  multiCluster:
+    clusterName: my-cluster
 
 resources:
   requests: { cpu: 50m, memory: 192Mi }
@@ -235,9 +238,12 @@ profile: ambient
 resources:
   requests: { cpu: 50m, memory: 256Mi }
   limits: { memory: 256Mi }
+# istiod의 global.multiCluster.clusterName과 같아야 한다
+multiCluster:
+  clusterName: my-cluster
 ```
 
-`hub` 설정은 istiod와 같다.
+`hub` 설정은 istio-cni와 ztunnel 모두 istiod와 같다. 클러스터 이름은 metric의 `source_cluster`, `destination_cluster`와 Kiali에 표시된다. istiod와 ztunnel의 값이 다르면 ztunnel이 workload 인증서를 발급받지 못한다.
 
 ## 외부 트래픽 받기
 
@@ -254,13 +260,14 @@ metadata:
   labels:
     istio-component: gateway
   annotations:
+    service.beta.kubernetes.io/aws-load-balancer-name: external-gateway
     service.beta.kubernetes.io/aws-load-balancer-type: external
     service.beta.kubernetes.io/aws-load-balancer-nlb-target-type: ip
     service.beta.kubernetes.io/aws-load-balancer-scheme: internet-facing
     service.beta.kubernetes.io/aws-load-balancer-cross-zone-load-balancing-enabled: "true"
     service.beta.kubernetes.io/aws-load-balancer-proxy-protocol: "*"
     # ARN이 아니라 Security Group ID(또는 이름)를 쉼표로 나열한다
-    service.beta.kubernetes.io/aws-load-balancer-security-groups: "<80 포트를 여는 SG ID>,<443 포트를 여는 SG ID>"
+    service.beta.kubernetes.io/aws-load-balancer-security-groups: "<80 포트를 여는 SG ID>,<443 포트를 여는 SG ID>,<15021(상태 확인) 포트를 여는 SG ID>"
     service.beta.kubernetes.io/aws-load-balancer-manage-backend-security-group-rules: "true"
     service.beta.kubernetes.io/aws-load-balancer-ssl-cert: "<ACM 인증서 ARN>"
     service.beta.kubernetes.io/aws-load-balancer-ssl-ports: "443"
