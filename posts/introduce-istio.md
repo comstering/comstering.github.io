@@ -39,7 +39,7 @@ flowchart TB
   accDescr: control plane이 서비스 목록, 라우팅 규칙, 정책, 인증서를 data plane의 각 프록시에 배포하고, order의 요청은 두 프록시 사이를 mTLS로 지나 payment에 도착한다.
   CP["control plane<br/>서비스 목록, 라우팅 규칙<br/>정책, 인증서"]
   subgraph DP["data plane"]
-    direction TB
+    direction LR
     O[order] --> P1[프록시]
     P1 <== mTLS ==> P2[프록시]
     P2 --> Pay[payment]
@@ -89,7 +89,7 @@ Pod 안에 Envoy 컨테이너를 하나 더 넣는다. namespace에 `istio-injec
 _출처: [Istio 문서](https://istio.io/latest/docs/ops/deployment/architecture/)_
 
 ```mermaid
-flowchart TB
+flowchart LR
   accTitle: sidecar 모드의 요청 경로
   accDescr: order Pod의 app이 같은 Pod의 Envoy(15001 outbound)로 요청을 보내면, mTLS로 payment Pod의 Envoy(15006 inbound)에 전달되고 app으로 넘어간다.
   subgraph OP["order Pod"]
@@ -181,7 +181,7 @@ _출처: [Istio 문서](https://istio.io/latest/docs/ambient/architecture/contro
 ### waypoint가 없을 때
 
 ```mermaid
-flowchart TB
+flowchart LR
   accTitle: ambient 모드의 L4 요청 경로
   accDescr: order의 요청은 노드 A의 ztunnel에서 HBONE으로 노드 B의 ztunnel에 전달되고, 그곳에서 L4 인가 정책을 적용한 뒤 payment에 도착한다.
   O[order] --> ZA["ztunnel<br/>노드 A"]
@@ -197,7 +197,7 @@ ztunnel은 HTTP 내용을 해석하지 않는다. 같은 노드 안의 통신도
 > 내 클러스터에는 아직 waypoint를 두지 않았고, 외부 트래픽을 받는 Istio ingress gateway만 쓴다. 이 절의 흐름과 manifest는 직접 적용한 것이 아니라 공식 문서를 기준으로 정리한 것이다.
 
 ```mermaid
-flowchart TB
+flowchart LR
   accTitle: waypoint를 거치는 ambient 모드의 요청 경로
   accDescr: order의 요청은 ztunnel에서 HBONE으로 waypoint에 전달되어 L7 정책과 라우팅을 거친 뒤, 다시 HBONE으로 ztunnel을 지나 payment에 도착한다.
   O[order] --> Z1[ztunnel]
