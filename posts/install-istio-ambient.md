@@ -120,12 +120,12 @@ helmfile에 정의한 release는 아래와 같다.
 |---|---|---|
 | istio-base | `istio/base` | - |
 | istiod | `istio/istiod` | istio-base |
-| istio-cni | `istio/cni` | istio-base |
+| istio-cni | `istio/cni` | istio-base, istiod |
 | ztunnel | `istio/ztunnel` | istiod |
 | external-istio-gateway | `./istio-gateway` | istiod |
 | istio-addons | `./addons` | istiod |
 
-아래는 Istio 1.30.0 시점의 `helmfile.yaml`이다. `needs`로 순서를 지킨다. istio-base 다음에 istiod와 istio-cni가 오고, ztunnel, gateway, addons는 istiod 뒤에 설치된다.
+아래는 Istio 1.30.0 시점의 `helmfile.yaml`이다. `needs`로 순서를 지킨다. istio-base 다음에 istiod가 오고, istio-cni, ztunnel, gateway, addons는 istiod 뒤에 설치된다.
 
 ```yaml title="helmfile.yaml"
 repositories:
@@ -151,7 +151,7 @@ releases:
     chart: istio/cni
     version: 1.30.0
     values: [values/cni.yaml]
-    needs: [istio-system/istio-base]
+    needs: [istio-system/istio-base, istio-system/istiod]
   # Istio Data Plane
   - name: ztunnel
     namespace: istio-system
