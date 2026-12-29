@@ -44,6 +44,7 @@
 | [43-font-size-rem.md](./43-font-size-rem.md) | QA-18: px 고정 글자 크기를 rem으로 바꾸는 범위, 예외, 32px 확인 화면(개발에 넘김) |
 | [44-large-text-header.md](./44-large-text-header.md) | 큰 글자에서 고정 헤더가 화면을 가리는 문제. 좁거나 낮은 화면에서 고정 해제(A안, 작성자 확정 12-26). 구현 대조 완료, 차이 없음(7장) |
 | [45-mermaid-diagrams.md](./45-mermaid-diagrams.md) | Mermaid 다이어그램 표시(PRD-008): 상자, 좁은 화면 스크롤, 라이트·다크 토큰 색, 글꼴 |
+| [46-site-design-review.md](./46-site-design-review.md) | **사이트 전체 디자인 검토(2026-12-29, 12-30 skill 재검토).** 디자이너 의견, 상위 5개(3열 표·검색 결과 말줄임·목차 현재 위치·모바일 이미지 확대·헤더 현재 위치), 고칠 곳 V1~V19, 작성자 결정 D1~D5 |
 | [04-design-system.md](./04-design-system.md) | 디자인 시스템 명세 (v1.3 + v1.4 D5) (DESIGN.md 반영 후보) |
 
 ### 보는 방법
@@ -54,4 +55,4 @@
 
 [`.claude/rules/design-docs.md`](../../.claude/rules/design-docs.md)에 있다(번호 문서, 시안, `✅ 반영됨` 표시, 인용 규칙). 커밋·PR 시점은 [commit-and-pr.md](../../.claude/rules/commit-and-pr.md).
 
-_최종 갱신: 2026-12-27 (44·45번 추가. 40번 확정. Phase 3 요약은 `archive/phase3-summary.md`. 현재 상태는 STATUS.md)_
+_최종 갱신: 2026-12-30 (46번 재검토. 40번 확정. Phase 3 요약은 `archive/phase3-summary.md`. 현재 상태는 STATUS.md)_
