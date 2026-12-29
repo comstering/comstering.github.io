@@ -64,7 +64,7 @@ related: [PRD-001, PRD-006, PRD-007, PRD-009]
   - `custom-networking-karpenter-eni-troubleshooting`은 제목이 영문이고, 에러 문구(`Failed to assign an IP address to container`)는 소제목에만 있다. 첫 h2는 "더 많은 Node가"로 적혀 있다(설명과 맞춰 보면 Pod의 오기).
   - `troubleshoot-cilium`은 본문 글자에 에러 메시지가 없다. `troubleshoot-istio-ambient-cni-taint`는 ztunnel 로그 자리가 `TODO` 주석으로 남아 있다(화면에는 안 나온다).
 - **제안:** post-editor가 링크를 더하고, `custom-networking-…`의 한글 제목안과 h2 정정안을 만들어 글 PR에서 작성자가 고른다. 파일명(URL)은 바꾸지 않는다(h2를 고치면 그 절의 앵커는 바뀐다). 에러 메시지·로그는 **작성자가 실제 값을 가진 것만** 넣는다.
-- **확인:** 위 5곳에 링크가 있고 `check:links`가 통과한다.
+- **확인:** 위 5곳에 링크가 있고 `check:output`의 사이트 안 링크·앵커 검사(G3-5)가 통과한다.
 
 ### 5. 목표를 잴 수 있게: 이력서 다운로드·About 이동 집계
 
