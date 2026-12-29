@@ -44,7 +44,7 @@
 | [43-font-size-rem.md](./43-font-size-rem.md) | QA-18: px 고정 글자 크기를 rem으로 바꾸는 범위, 예외, 32px 확인 화면(개발에 넘김) |
 | [44-large-text-header.md](./44-large-text-header.md) | 큰 글자에서 고정 헤더가 화면을 가리는 문제. 좁거나 낮은 화면에서 고정 해제(A안, 작성자 확정 12-26). 구현 대조 완료, 차이 없음(7장) |
 | [45-mermaid-diagrams.md](./45-mermaid-diagrams.md) | Mermaid 다이어그램 표시(PRD-008): 상자, 좁은 화면 스크롤, 라이트·다크 토큰 색, 글꼴 |
-| [46-site-design-review.md](./46-site-design-review.md) | **사이트 전체 디자인 검토(2026-12-29).** 상위 5개(모바일 이미지 확대·표·목차 현재 위치·검색 결과 말줄임·404 경로), 고칠 곳 V1~V14, 작성자 결정 D1~D4(모바일 맨 위로, 홈 시리즈 위계, 시리즈 박스 제목, 모바일 시리즈 링크) |
+| [46-site-design-review.md](./46-site-design-review.md) | **사이트 전체 디자인 검토(2026-12-29).** 상위 5개(표·검색 결과 말줄임·목차 현재 위치·모바일 이미지 확대·404 경로), 고칠 곳 V1~V15, 작성자 결정 D1~D4(모바일 맨 위로, 홈 시리즈 위계, 시리즈 박스 제목, 모바일 시리즈 링크) |
 | [04-design-system.md](./04-design-system.md) | 디자인 시스템 명세 (v1.3 + v1.4 D5) (DESIGN.md 반영 후보) |
 
 ### 보는 방법
