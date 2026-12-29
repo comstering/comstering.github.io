@@ -132,7 +132,7 @@ test("시리즈가 아닌 글: 시리즈 박스가 없다", async ({ page }) => 
 test("홈 목록 메타에 시리즈 위치가 나온다", async ({ page }) => {
   await gotoHome(page);
   const item = page.locator("article", {
-    hasText: "Custom network Karpenter ENI troubleshooting", // 글 제목 그대로
+    hasText: "Custom Networking에서 Karpenter Node의 Pod가 IP를 받지 못하는 문제", // 글 제목 그대로
   });
   await expect(item).toContainText(
     `series eks ${seriesOf("/posts/custom-networking-karpenter-eni-troubleshooting").position}`,
