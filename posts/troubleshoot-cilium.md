@@ -20,7 +20,7 @@ Cilium CNI를 설치하고 나서 문제가 발생했다. 몇몇 Pod들에서 �
 
 이 문제는 내가 위에서 설정한 taint의 설정이 제대로 적용이 안 되고 있다는 부분에 초점을 잡았다.
 
-대표적으로 몇몇 Pod들을 살펴보면 ebs-csi-driver, istio-cni-node(추후 포스팅할 [istio 관련](/posts/install-istio-ambient) pod이다)들에서 발생했다.
+대표적으로 몇몇 Pod들을 살펴보면 ebs-csi-driver, istio-cni-node(추후 포스팅할 istio 관련 pod이다)들에서 발생했다.
 
 이 Pod들에는 공통적인 spec이 있다.
 
