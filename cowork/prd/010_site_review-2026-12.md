@@ -68,12 +68,13 @@ V1~V19는 46번이 "결정 불필요"로 둔 항목이라 "(제안)" 표시(V15�
 
 - **문제:** 다음 편·후속 글을 말로만 예고하고 링크가 없다.
 - **근거:**
-  - 시리즈 글 5곳: `introduce-istio` "다음 글" 절, `create-eks`·`karpenter`·`introduce-cilium-cni`의 "다음 포스팅", `troubleshoot-cilium`의 "추후 포스팅할 istio 관련"(지금은 발행됨). `install-istio-ambient`는 앞뒤 편 링크가 있다.
+  - 시리즈 글 4곳: `introduce-istio` "다음 글" 절, `create-eks`·`karpenter`·`introduce-cilium-cni`의 "다음 포스팅". `install-istio-ambient`는 앞뒤 편 링크가 있다.
+  - `troubleshoot-cilium`의 "추후 포스팅할 istio 관련"은 작성 시점에 맞는 말이라 **문장도 링크도 건드리지 않는다**(작성자 결정 2026-12-30).
   - 트러블슈팅 글 3편은 모두 **제목이나 설명에 이미 증상이 있다.** 그래서 설명 규칙(제목에 덧붙이는 짧은 첨언, 작성자 결정 2026-12-12, `post-style.md`·`posts.md`의 360×640 제약)은 **바꾸지 않는다.** 앞 판의 "설명 규칙을 바꿀까" 질문은 없앴다.
   - `custom-networking-karpenter-eni-troubleshooting`은 제목이 영문이고, 에러 문구(`Failed to assign an IP address to container`)는 소제목에만 있다. 첫 h2는 "더 많은 Node가"로 적혀 있다(설명과 맞춰 보면 Pod의 오기).
   - `troubleshoot-cilium`은 본문 글자에 에러 메시지가 없다. `troubleshoot-istio-ambient-cni-taint`는 ztunnel 로그 자리가 `TODO` 주석으로 남아 있다(화면에는 안 나온다).
 - **제안:** post-editor가 링크를 더하고, `custom-networking-…`의 한글 제목안과 h2 정정안을 만들어 글 PR에서 작성자가 고른다. 파일명(URL)은 바꾸지 않는다(h2를 고치면 그 절의 앵커는 바뀐다). 에러 메시지·로그는 **작성자가 실제 값을 가진 것만** 넣는다.
-- **확인:** 위 5곳에 링크가 있고 `check:output`의 사이트 안 링크·앵커 검사(G3-5)가 통과한다. 구현 기준은 7장 PR-POST1.
+- **확인:** 위 4곳에 링크가 있고 `check:output`의 사이트 안 링크·앵커 검사(G3-5)가 통과한다. 구현 기준은 7장 PR-POST1.
 
 ### 5. 목표를 잴 수 있게: 이력서 다운로드·About 이동 집계
 
@@ -140,7 +141,7 @@ V1~V19는 46번이 "결정 불필요"로 둔 항목이라 "(제안)" 표시(V15�
 | 5 | PR-UX5 | developer | 홈·목록: V9 mono 문장, V11 칩 줄, D2 사이드바 시리즈, D4 `all series →`, D5 커서 | S~M | 홈 시안, `DESIGN.md` 홈 값 |
 | 6 | PR-UX6 | developer | 시리즈 이전/다음(3번), D3 접힌 시리즈 박스 제목, V8 360px 시리즈 바 | M | 이전/다음 칸(시리즈 메타, 시리즈 페이지 링크), 접힌 박스 |
 | 7 | PR-UX7 | developer | D1 모바일 목차로 가는 `↑` 버튼 (V1~V6 다음) | M | 버튼 시안 |
-| 병렬 | PR-POST1 | post-editor | 시리즈 "다음 글" 링크 5곳, `custom-networking-…` 제목·h2 안 | 글 1 PR | 없음 |
+| 병렬 | PR-POST1 | post-editor | 시리즈 "다음 글" 링크 4곳, `custom-networking-…` 제목·h2 안 | 글 1 PR | 없음 |
 
 ## 7. Success Criteria
 
@@ -225,7 +226,7 @@ V1~V19는 46번이 "결정 불필요"로 둔 항목이라 "(제안)" 표시(V15�
 
 | ID | 기준 |
 | --- | --- |
-| P-1 | `introduce-istio`·`create-eks`·`karpenter`·`introduce-cilium-cni`·`troubleshoot-cilium`의 다음 편·후속 글 예고에 링크가 있다 |
+| P-1 | `introduce-istio`·`create-eks`·`karpenter`·`introduce-cilium-cni`의 다음 편 예고에 링크가 있다. `troubleshoot-cilium`의 istio 예고는 문장·링크 모두 바꾸지 않는다 |
 | P-2 | `check:output`의 사이트 안 링크·앵커 검사 통과, 파일명(URL) 불변 |
 | P-3 | `custom-networking-…`의 한글 제목안과 첫 h2 정정안을 PR에 적고 작성자가 고른 것만 반영 |
 | P-4 | 에러 메시지·로그는 작성자가 실제 값을 준 것만 넣는다(없으면 비워 둔다) |
