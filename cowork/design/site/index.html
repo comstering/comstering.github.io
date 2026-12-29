@@ -49,7 +49,7 @@ html:not(.dark) .theme-icon-light{display:inline-flex}html:not(.dark) .theme-ico
       </section>
       <section class="section-block">
         <h2 class="sec-head"><span class="sec-head__label">series</span></h2>
-        <div class="feat-list feat-list--stack"><div class="feat-row"><span class="feat-row__year">5편</span><span class="feat-row__title"><a href="series.html">eks-from-scratch</a></span><span class="feat-row__metric">EKS를 처음부터 구축하고 운영하기</span></div><div class="feat-row"><span class="feat-row__year">3편</span><span class="feat-row__title"><a href="series-cilium.html">cilium-on-eks</a></span><span class="feat-row__metric">EKS에 Cilium CNI 적용하기</span></div></div>
+        <div class="feat-list feat-list--stack"><div class="feat-row feat-row--titled"><span class="feat-row__meta"><span>eks-from-scratch</span><span>5편</span></span><span class="feat-row__title"><a href="series.html">EKS를 처음부터 구축하고 운영하기</a></span></div><div class="feat-row feat-row--titled"><span class="feat-row__meta"><span>cilium-on-eks</span><span>3편</span></span><span class="feat-row__title"><a href="series-cilium.html">EKS에 Cilium CNI 적용하기</a></span></div></div>
         <p class="side-all"><a class="link-arrow link-arrow--mute" href="series-index.html">all series</a></p>
       </section>
       <section class="section-block">
@@ -62,8 +62,8 @@ html:not(.dark) .theme-icon-light{display:inline-flex}html:not(.dark) .theme-ico
 
   <section class="home__list" aria-labelledby="posts-title">
     <h2 class="sr-only" id="posts-title">글 목록</h2>
-    <div class="list-tools">
-      <div class="chip-row" role="group" aria-label="카테고리 필터" data-filter-group="category" data-filter-target=".home__list .post-item"><button class="chip" type="button" data-value="all" aria-pressed="true">all <span class="chip__count">14</span></button><button class="chip" type="button" data-value="infra" aria-pressed="false">infra <span class="chip__count">11</span></button><!-- backend: 글 0편이라 숨김 (칩은 글이 1편 이상인 카테고리만) --><button class="chip" type="button" data-value="frontend" aria-pressed="false">frontend <span class="chip__count">2</span></button><button class="chip" type="button" data-value="oss" aria-pressed="false">oss <span class="chip__count">2</span></button><button class="chip" type="button" data-value="note" aria-pressed="false">note <span class="chip__count">1</span></button></div>
+    <div class="list-tools list-tools--wrap">
+      <div class="chip-row" role="group" aria-label="카테고리 필터" data-filter-group="category" data-filter-target=".home__list .post-item"><button class="chip" type="button" data-value="all" aria-pressed="true">all <span class="chip__count">14</span></button><button class="chip" type="button" data-value="infra" aria-pressed="false">infra <span class="chip__count">11</span></button><!-- backend: 글 0편이라 숨김 (칩은 글이 1편 이상인 카테고리만) --><button class="chip" type="button" data-value="frontend" aria-pressed="false">frontend <span class="chip__count">2</span></button><button class="chip" type="button" data-value="oss" aria-pressed="false">oss <span class="chip__count">2</span></button><button class="chip" type="button" data-value="note" aria-pressed="false">note <span class="chip__count">1</span></button></div><a class="chip-more link-arrow link-arrow--mute" href="series-index.html">all series</a>
     </div>
     <section data-year-group aria-labelledby="y2026"><h2 class="year-head" id="y2026"><b>2026</b><span>2 posts</span></h2><article class="post-item" data-category="infra">
   <div>

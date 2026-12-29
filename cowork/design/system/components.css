@@ -21,7 +21,7 @@
 .mark { --size: 40px; width: var(--size); height: var(--size); border-radius: calc(var(--size) * 0.25); background: #0c0f0e; border: 1px solid #1f2a26; display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-weight: 700; font-size: calc(var(--size) * 0.36); color: #e6ede9; letter-spacing: -0.04em; flex-shrink: 0; }
 .mark span { color: #5bf29b; }
 
-.cursor-blink { display: inline-block; width: 0.55em; height: 0.12em; background: var(--accent); margin-left: 0.08em; vertical-align: baseline; animation: blink 1.1s steps(1) infinite; }
+.cursor-blink { display: inline-block; width: 0.55em; height: 0.12em; background: var(--accent); margin-left: 0.08em; vertical-align: baseline; animation: blink 1.1s steps(1) 4; } /* 47번 D5: 4번(4.4초) 깜빡이고 켜진 채 멈춘다. WCAG 2.2.2 */
 @keyframes blink { 50% { opacity: 0; } }
 
 /* ==========================================================================
@@ -286,6 +286,13 @@ a.tag:hover { color: var(--accent); }
 .toc__list a[aria-current="true"] { color: var(--fg); font-weight: 600; border-left-color: var(--accent); }
 .toc__list .lvl-3 a { padding-left: 26px; font-size: var(--text-cap); }
 .toc__top { margin-top: var(--s-5); }
+/* 47번 F(D1): 1280 미만, 본문을 읽는 동안 오른쪽 아래 한 개. 그림자 없음 */
+.to-top { position: fixed; right: var(--s-4); bottom: calc(var(--s-4) + env(safe-area-inset-bottom)); z-index: var(--z-header); display: grid; place-items: center; width: var(--tap); height: var(--tap); border-radius: var(--r-full); border: 1px solid var(--line-strong); background: var(--surface); color: var(--fg); cursor: pointer; }
+.to-top[hidden] { display: none; }
+.to-top svg { width: 18px; height: 18px; }
+.to-top:hover { border-color: var(--accent); color: var(--accent); }
+@media (min-width: 1280px) { .to-top { display: none; } }
+@media (max-width: 1279px) { html:has(.to-top:not([hidden])) { scroll-padding-bottom: 72px; } } /* 키보드 초점이 버튼 밑에 숨지 않게 */
 
 .toc-inline { margin-block: var(--s-8); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
 .toc-inline > summary { display: flex; align-items: center; justify-content: space-between; min-height: var(--tap); padding-inline: var(--s-4); font-family: var(--font-mono); font-size: var(--text-meta); color: var(--fg); cursor: pointer; list-style: none; }
@@ -323,6 +330,9 @@ a.tag:hover { color: var(--accent); }
 .pager__dir { display: block; font-family: var(--font-mono); font-size: var(--text-cap); color: var(--mute); }
 .pager__title { display: block; margin-top: var(--s-1); font-weight: 600; line-height: 1.45; transition: color var(--dur) var(--ease); }
 .pager a:hover .pager__title { color: var(--accent); }
+/* 47번 A: 시리즈 글은 가는 곳의 편 번호를 방향 라벨 옆에 둔다 */
+.pager__series { margin-left: var(--s-3); }
+.pager__next .pager__series { margin: 0 var(--s-3) 0 0; }
 
 /* ==========================================================================
    OVERLAYS — palette, lightbox, toast
@@ -417,6 +427,19 @@ a.tag:hover { color: var(--accent); }
 @media (max-width: 1023px) { .home__aside { margin-top: var(--s-16); padding-top: var(--s-2); border-top: 1px solid var(--line); } .home__aside .section-block + .section-block { margin-top: var(--s-10); } }
 .list-tools { display: flex; align-items: center; gap: var(--s-3); margin-top: var(--s-12); }
 .list-tools .chip-row { flex: 1; min-width: 0; }
+
+.chip-more { display: none; }
+@media (max-width: 1023px) {
+  /* 47번 E(D4·V11): 칩은 줄바꿈, 마지막 줄 끝에 all series. 묶음은 inline이라 링크가 이어 붙는다(display: contents를 쓰지 않는다) */
+  .list-tools--wrap { display: block; line-height: var(--tap); }
+  .list-tools--wrap .chip-row { display: inline; overflow: visible; padding: 0; margin: 0; -webkit-mask-image: none; mask-image: none; }
+  .list-tools--wrap .chip { margin: 0 var(--s-2) var(--s-3) 0; vertical-align: middle; line-height: 1; }
+  .list-tools--wrap .chip-more { display: inline-flex; min-height: var(--tap); margin: 0 0 var(--s-3) var(--s-1); padding-block: 0; vertical-align: middle; line-height: 1; }
+}
+/* 47번 C(D2): 홈 사이드바 시리즈는 meta(slug·편수) → 제목. /series 목록과 같은 순서 */
+.home__aside .feat-list .feat-row--titled { grid-template-columns: 1fr; gap: 4px; }
+.feat-row__meta { display: flex; flex-wrap: wrap; gap: 0 var(--s-3); font-family: var(--font-mono); font-size: var(--text-cap); color: var(--mute); }
+.home__aside .feat-row--titled .feat-row__title { font-size: var(--text-sm); line-height: 1.45; }
 
 .feat-list--stack .feat-row { grid-template-columns: 44px 1fr; }
 .feat-list--stack .feat-row__metric { grid-column: 2; text-align: left; }
@@ -595,6 +618,21 @@ dialog.lightbox::backdrop { background: var(--overlay); }
 .lightbox__close { position: fixed; top: var(--s-4); right: var(--s-4); display: grid; place-items: center; width: var(--tap); height: var(--tap); border-radius: var(--r-full); border: 1px solid var(--line-strong); background: var(--surface); color: var(--fg); cursor: pointer; }
 .lightbox__close svg { width: 18px; height: 18px; }
 .lightbox__close:hover { border-color: var(--accent); color: var(--accent); }
+/* 47번 B(V1). --nw: 원본 폭(px), --ratio: 원본 가로/세로. 스크립트가 img에 넣는다 */
+dialog.lightbox[open] { overflow: auto; overscroll-behavior: contain; place-items: safe center; }
+.lightbox__fig img { width: min(var(--nw, 1440px), 100vw - 48px, max(720px, (100vh - 120px) * var(--ratio, 1.6))); max-width: none; max-height: none; }
+.lightbox__zoom { display: none; position: fixed; top: var(--s-4); right: calc(var(--s-4) + var(--tap) + var(--s-2)); min-width: var(--tap); height: var(--tap); padding-inline: 14px; border-radius: var(--r-full); border: 1px solid var(--line-strong); background: var(--surface); color: var(--fg); font-family: var(--font-mono); font-size: var(--text-meta); cursor: pointer; }
+.lightbox__zoom:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 639px) {
+  dialog.lightbox[open] { display: block; padding: calc(var(--tap) + var(--s-8)) 0 var(--s-4); cursor: auto; }
+  .lightbox__zoom { display: inline-grid; place-items: center; }
+  .lightbox__fig { width: max-content; min-width: 100%; justify-items: start; }
+  .lightbox__fig img { width: min(var(--nw, 900px), 900px); border-radius: 0; border-inline: 0; cursor: zoom-out; }
+  .lightbox__fig figcaption { position: sticky; left: var(--s-4); max-width: calc(100vw - var(--s-8)); }
+  dialog.lightbox.is-fit[open] { display: grid; place-items: center; padding-inline: var(--s-2); }
+  dialog.lightbox.is-fit .lightbox__fig { width: auto; justify-items: center; }
+  dialog.lightbox.is-fit .lightbox__fig img { width: auto; max-width: 100%; max-height: calc(100vh - 140px); cursor: zoom-in; }
+}
 @media (prefers-reduced-motion: no-preference) {
   dialog.lightbox[open] .lightbox__fig { animation: lb-in var(--dur) var(--ease); }
   @keyframes lb-in { from { opacity: 0; transform: scale(0.98); } }

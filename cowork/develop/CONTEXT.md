@@ -89,7 +89,7 @@ yarn lhci                # Lighthouse CI (결과는 .lighthouseci/)
 node scripts/lighthouse-summary.mjs  # 점수 요약 마크다운
 ```
 
-- PR CI(`.github/workflows/ci.yaml`): lint → tokens → content → build → output → playwright install → build:resume → E2E → Lighthouse(관측 측정, 아래) → 요약 댓글(PR당 1개 갱신) → 리포트 artifact(7일). public 저장소라 무료
+- PR CI(`.github/workflows/ci.yaml`): Build(lint → tokens → content → build → output → build:resume) → E2E(광고 라이브 포함)와 Lighthouse(관측 측정, 아래)를 작업 4개로 나눠 동시에 → 요약 댓글(PR당 1개 갱신)·리포트 artifact(7일) → `Quality`(필수 체크, 앞 작업의 결과를 모음). 문서만 바뀐 PR은 E2E·Lighthouse 생략. public 저장소라 무료
 - 배포: `main` push → `deploy.yaml` → GitHub Pages(약 5분). branch protection은 사이트 1차 완성 후 작성자가 켠다
 - **Lighthouse 게이트(PRD-003 "성능 측정 기준", 기획 Q12 2026-10-30)**: 모바일 프리셋, `throttlingMethod: "devtools"`(느린 4G·CPU 4배를 실제로 걸고 관측), 페이지마다 3회 중앙값(`median-run`), 모범사례는 `is-on-https` 제외(`skipAudits`). `lighthouserc.json`의 `assertMatrix`: [0] **차단선** 성능 ≥ 90·LCP ≤ 2.5s·CLS ≤ 0.1·TBT ≤ 300ms·접근성 100·SEO 100, [1] **목표선**(warn) 성능 ≥ 95·LCP ≤ 2.0s·CLS ≤ 0.05·TBT ≤ 200ms·모범사례 ≥ 95. **차단선은 전부 `error`이고 모든 페이지에 적용된다**(홈·글·About, PR-19에서 About 예외 해제). `lighthouserc.json`의 `assertMatrix`는 세 묶음이다: [0] LCP ≤ 2.5s·접근성 100·SEO 100(error), [1] 성능 ≥ 90·CLS ≤ 0.1·TBT ≤ 300ms(error), [2] 목표선(warn) 성능 ≥ 95·LCP ≤ 2.0s·CLS ≤ 0.05·TBT ≤ 200ms·모범사례 ≥ 95. 모두 `median-run`. 시뮬레이션·데스크톱 측정은 게이트에서 뺐다
 - 차단선을 넘으면 기준을 조용히 낮추지 않고 기획에 묻는다. 관측 측정은 시뮬레이션보다 오래 걸린다(로컬 약 4분 10초, 3페이지×3회)

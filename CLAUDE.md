@@ -119,7 +119,14 @@ cowork/design/        # 디자인 시스템 명세와 시안
 
 ## CI
 
-`pull_request`(대상 `main`)마다 `.github/workflows/ci.yaml`의 **Quality** 잡이 돈다: `yarn install --frozen-lockfile` → `yarn lint` → `yarn check:tokens` → `yarn check:content` → `yarn build`(frontmatter·콘텐츠 검증 포함) → `yarn check:output` → `playwright install` → `yarn build:resume` → `yarn test:e2e` → `yarn build:live` → `yarn check:output:live` → `yarn test:e2e:live`(광고 라이브 빌드, 광고 스크립트는 모의) → `yarn lhci`(Lighthouse) → 요약 댓글. 로컬에서 PR 전에 같은 순서로 확인할 수 있다(단 `yarn lhci`는 로컬에서 돌리지 않는다, pr-workflow.md). 자세한 순서와 기준값은 `cowork/develop/CONTEXT.md` 6장, PR 순서는 [.claude/rules/pr-workflow.md](./.claude/rules/pr-workflow.md).
+`pull_request`(대상 `main`)마다 `.github/workflows/ci.yaml`이 돈다. 필수 체크는 **Quality**이고, 아래 작업이 실패·취소되면 실패한다.
+
+- **Build:** `yarn install --frozen-lockfile` → `yarn lint` → `yarn check:tokens` → `yarn check:content` → `yarn build`(frontmatter·콘텐츠 검증 포함) → `yarn check:output` → `yarn build:resume`. 만든 `out/`을 다음 작업에 넘긴다
+- **E2E**와 **Lighthouse(작업 4개)** 를 동시에: E2E는 `yarn test:e2e` → `yarn build:live` → `yarn check:output:live` → `yarn test:e2e:live`(광고 라이브 빌드, 광고 스크립트는 모의). Lighthouse는 `lighthouserc.json`의 URL을 나눠 `yarn lhci`
+- **Lighthouse report:** 결과를 합쳐 요약 댓글 1개와 artifact `e2e-lighthouse-reports`를 남긴다
+- **문서만 바뀐 PR**(`cowork/`, `.claude/`, 저장소 루트의 `*.md`만)은 E2E·Lighthouse를 건너뛴다. 하나라도 다른 경로가 있으면 전부 돈다
+
+로컬에서 PR 전에 같은 명령으로 확인할 수 있다(단 `yarn lhci`는 로컬에서 돌리지 않는다, pr-workflow.md). 기준값은 `cowork/develop/CONTEXT.md` 6장, PR 순서는 [.claude/rules/pr-workflow.md](./.claude/rules/pr-workflow.md).
 
 - `check:tokens`: `src/`(`globals.css` 제외)에서 Tailwind 기본 팔레트 색 클래스, `dark:`, hex 색상, 시안 표시(`ph`)를 찾으면 실패
 - `check:output`: 모든 글의 og:image 파일 존재, `rss.xml`·`sitemap.xml`·`search-index.json` 유효성과 항목 수, JSON-LD·홈 description 길이, 광고 자리(`section[aria-label="광고"]`)·`<ins class="adsbygoogle">` 개수가 빌드 모드(`NEXT_PUBLIC_ADS_LIVE`: 없음 dev·`0` off·`1` live)와 맞음

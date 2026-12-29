@@ -20,7 +20,7 @@
 - 탐색: 태그 페이지(`/tags`, `/tags/<태그>`)와 시리즈 페이지(`/series`, `/series/<slug>`)가 빌드 때 만들어지고 모두 sitemap에 들어간다(1편 태그도). 검색 팔레트는 글과 태그(`tags` 그룹)를 찾고, 한글 별칭·초성(`ㅋㅍㅌ`)·띄어쓰기/하이픈 차이를 처리한다(별칭은 `content/tags.yaml`, 방법은 README "태그 별칭 추가 방법")
 - SEO: `metadataBase`, canonical, OG/Twitter, JSON-LD(글 `BlogPosting`, 홈 `WebSite`, About `ProfilePage > Person`, 태그·시리즈 `CollectionPage` + `BreadcrumbList`), `/rss.xml`, sitemap
 - 인기글: 배포 워크플로가 GoatCounter 통계(최근 30일)를 하루 한 번 받아 홈 사이드바에 표시
-- 품질: PR CI(`Quality`)가 lint·토큰·콘텐츠·빌드·산출물 검사·E2E·Lighthouse를 돌린다(순서와 기준값은 `cowork/develop/CONTEXT.md` 6장)
+- 품질: PR CI(`Quality`)가 lint·토큰·콘텐츠·빌드·산출물 검사·E2E·Lighthouse를 돌린다(문서만 바뀐 PR은 E2E·Lighthouse 생략. 순서와 기준값은 `cowork/develop/CONTEXT.md` 6장)
 
 ## Phase 2 게이트 기록 (PRD-004 3장, 2026-11-08 로컬·CI·라이브 기준)
 
