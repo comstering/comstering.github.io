@@ -1,6 +1,6 @@
 # 개발 진행 현황
 
-_최종 갱신: 2026-12-28 · 기준 커밋 `d1d4257`(main, #201 머지) · 열린 PR #202(글 발행, 머지 대기)_
+_최종 갱신: 2026-12-29 · 기준 커밋 `b3011d8`(main, #204 머지·Deploy 성공) · 개발이 연 PR 없음(이 문서가 든 PR 제외)_
 
 이 문서는 **지금 진행 중인 Phase의 상태와 다음 작업**만 담는다. 끝난 Phase는 [archive](./archive/README.md)에 요약돼 있다(Phase 0 안정화, Phase 1 읽기 경험, Phase 2 포트폴리오, Phase 3 탐색·확장).
 
@@ -13,7 +13,7 @@ _최종 갱신: 2026-12-28 · 기준 커밋 `d1d4257`(main, #201 머지) · 열�
 | Phase 2 포트폴리오 (PRD-004) | **개발 완료(PR-18~25, #60~#76).** [요약](./archive/phase2-summary.md). 게이트 G2-2~G2-8 통과, **G2-1(5초 테스트)은 작성자 몫으로 대기** |
 | Phase 3 탐색·확장 (PRD-005) | **`done`(2026-12-25).** 개발 PR-26~30(#85~#98), G3-6 라이브 통과(QA 12번, #134). 기획 원문 PRD-005는 삭제, 요약은 [기획 archive](../prd/archive/phase-3_summary.md)와 [개발 요약](./archive/phase3-summary.md). G3-5 링크 검사는 #170 머지, 통과(#174) |
 | PRD-006 AdSense (`approved`) | **PR-AD1(`/privacy`) ✅ #108, PR-AD2(`AdSlot`+노출 스위치+`/privacy` 동의 문장) ✅ #116 머지·배포(광고 노출 중).** 리뷰 4라운드(핵심 교훈: 끄기 스위치 경로, CI에서만 보이는 값)·QA 통과·CI 통과. **PR-AD3:** 문서(DESIGN.md 광고 자리 규칙, 이 PR) 완료, **라이브 측정(#126, [QA 09번](../qa/09-ad3-live.md)):** 작성자가 잰 PageSpeed Insights 6건(글 3편 × 모바일·데스크톱, 각 1회) 차단선 모두 통과. **초기 로드(스크롤 전)만이라 광고가 충원된 뒤의 CLS는 미확인** |
-| PRD-008 Mermaid (`approved`) | **PR-M1(빌드 타임 SVG) ✅ #195 머지·배포.** 첫 다이어그램 글(PR-M2)은 작성자 + `post-editor` 몫. 아래 3-0-6 |
+| PRD-008 Mermaid (`approved`) | **PR-M1(빌드 타임 SVG) ✅ #195 머지·배포.** 첫 다이어그램 글은 #202·#204로 발행(라이브 모양·Lighthouse는 미확인). 아래 3-0-6·3-0-8 |
 | 지금 막힌 것 | 없음. 작성자가 확인할 것: PRD-006 AD-3의 광고 충원 뒤 CLS 확인([QA 09번](../qa/09-ad3-live.md)의 보완 방법), 아래 "사용자(작성자) 작업" |
 
 ## 다음 작업 (새 세션은 여기서 시작)
@@ -36,11 +36,11 @@ _최종 갱신: 2026-12-28 · 기준 커밋 `d1d4257`(main, #201 머지) · 열�
    - **#183** `css.md`에 `source("..")`를 쓰지 않는 이유. #182 머지 전의 첫 CI는 같은 증상으로 실패했고, 머지 뒤에는 #181·#183 모두 통과
    - **다음 작업:** 개발이 지금 맡은 구현은 없다. 아래 3(작성자 확인 대기), 광고 충원 뒤 CLS(2의 ①)가 남았다
 3-0-6. **PRD-008 PR-M1 Mermaid(#195, 2026-12-27 머지, Deploy `d958f88` 성공, 디자인 45번 #194):** `mermaid` 펜스를 빌드 때 SVG로 바꾼다(`src/lib/content/rehype-mermaid-svg.ts`, 새 devDependency `mermaid-isomorphic` 3.1.0). `flowchart`·`sequenceDiagram`은 Mermaid `<style>`을 빼고 `mermaid.css`가 토큰으로 칠한다. 다이어그램이 있는 글을 빌드하려면 Chromium이 필요해 CI·Deploy의 설치를 빌드 앞에 둔다. `code-reviewer`·`qa` approve `ff96f95`(3라운드), 리눅스 CI E2E 496·광고 라이브 16 통과
-   - **남음:** PR-M2 첫 다이어그램 글과 그 글에서의 모양·Lighthouse 확인(지금 공개 글에는 다이어그램이 없어 라이브에서 확인한 것이 없다). 실기기·Safari·스크린 리더는 못 봤다
+   - **남음:** 첫 다이어그램 글은 #202(`introduce-istio`)·#204(`install-istio-ambient`)로 발행됐다(3-0-8). 라이브의 모양·Lighthouse, 실기기·Safari·스크린 리더는 확인하지 못했다
    - **남긴 관찰:** QA-26(`autonumber` 자기 호출 라벨이 번호 원과 2~3px 겹침, 디자이너 유지 결정), `control` 참여자의 같은 화살촉 정의 중복, `mermaid.spec.ts` "토큰 밖 색" 테스트가 검수 첫 실행에서 한 번 11.9초(원인 미확인, CI에서 느리거나 흔들리면 원인을 본다)
 3-0-7. **#196(2026-12-27 머지):** `large-text-header.spec.ts`의 새로고침 테스트가 #194 CI에서 한 번 실패(668 기대, 637). `scrollY` 대신 제목의 화면 위치를 비교하게 고쳤다. 원인은 첫 로드의 폴백 글꼴(`font-display: optional`)로 본문이 한 줄 달랐던 것으로 **추정**(로컬에서 자간으로 재현, 리눅스 재현은 못 함). 다시 실패하면 제목 위치 값으로 본다
-3-0-8. **#202 글 발행 PR(2026-12-28 열림, 머지 대기, `code-reviewer` approve `73ea32a`):** `introduce-istio`(새 시리즈 `istio-on-eks` 1편). 시리즈 수·편수를 고정한 E2E가 깨져 기대값을 글 frontmatter에서 계산한다(`e2e/support/series.ts`). 로컬 `test:e2e` 496 통과·22 건너뜀, 광고 라이브·Lighthouse는 CI 확인 대기
-   - **남음:** ① R1-1: `post-toolbar.spec.ts`의 시리즈 `2/5`·`2/3` 고정값(지금은 안 깨짐, 다음 PR) ② 본문에 SVG를 쓰면 배포에서 404: `optimize-images.mjs`는 png·jpg만 변환하고 `prune-output.mjs`는 `out/images/posts/contents`를 지운다. 본문 `<img>`라면 `check:output`이 "변환본이 아니라 원본"으로 실패시킨다(2026-12-28 `out/` 복사본에 넣어 확인). 그 밖의 참조 방식은 확인 안 함 ③ 로컬 `yarn lint`가 `.claude/worktrees/**`까지 읽어 실패한다(그 폴더를 빼면 통과, CI에는 없음)
+3-0-8. **글 발행 #202·#204(머지·배포, Deploy `b3011d8` 성공, 두 PR 모두 CI 통과):** 새 시리즈 `istio-on-eks`. #203(머지)은 1편 다이어그램을 가로 배치로 바꿨고, PR 기록상 360px에서는 네 도표 모두 상자 안 가로 스크롤이 있다. #202(2026-12-28) 1편 `introduce-istio`와 E2E 시리즈 기대값을 글 frontmatter 계산(`e2e/support/series.ts`)으로 변경. #204(2026-12-29) 2편 `install-istio-ambient` 발행과 1편의 공식 문서 링크. R1-1(`post-toolbar.spec.ts`의 시리즈 위치·편수 고정값)은 이 문서가 든 PR에서 계산값으로 바꿨다
+   - **남음:** ① 본문에 SVG를 쓰면 배포에서 404: `optimize-images.mjs`는 png·jpg만 변환하고 `prune-output.mjs`는 `out/images/posts/contents`를 지운다. 본문 `<img>`라면 `check:output`이 "변환본이 아니라 원본"으로 실패시킨다(2026-12-28 `out/` 복사본에 넣어 확인). 그 밖의 참조 방식은 확인 안 함 ② 로컬 `yarn lint`가 `.claude/worktrees/**`까지 읽어 실패한다(그 폴더를 빼면 통과, CI에는 없음)
 3-1. **급하지 않은 후속(2026-12-27 처리):** ① 팔레트 청크 실패 → 재시도 E2E를 `search.spec.ts`에 넣었다 ② `chrome-review.spec.ts` R1은 `/posts/karpenter` 대신 h2가 있는 공개 글을 골라 잰다. 남은 항목 없음
 3-2. **`/about` CI TBT 조사(2026-12-25, #147에서 289ms, 판정에 쓴 값 291ms, 차단선 300ms):** 값의 높낮이는 CI 러너 속도(`benchmarkIndex` 2370 → 289ms, 3510 → 86ms, 아티팩트 6개 비교), `/about`이 높은 것은 FCP 뒤 긴 작업 3개(React 청크 평가, 직후의 배치·스타일 계산, Pretendard 도착 뒤 재배치) 때문이다. 흔들림은 실행 사이에 있어 3회를 늘려도 효과가 작다. **작성자 결정, 완료(#149):** PR 댓글에 러너 속도를 표시한다. **차단선을 넘을 때는 권장안, 작성자 미결정(제안: 재실행 1회까지, 그래도 넘으면 원인 확인).** **반복되면:** `/about` 경력 구간 `content-visibility: auto`(인쇄·앵커·CLS 확인), 그다음 `/about` 글꼴 `font-display: optional`(디자인·작성자 결정). 둘 다 효과는 미검증이고 차단선은 바꾸지 않는다
 3. **작성자 확인 대기:** ① G2-1 5초 테스트 3명(루트 `CONTEXT.md` "G2-1 5초 테스트 방법과 결과" 표에 기록, 보여 줄 화면은 PR #76 본문 스크린샷) ② 카카오 공유 디버거(로그인 필요, LinkedIn OG 미리보기는 확인 완료, [QA 18번](../qa/18-manual-checks.md) 1장) ③ Search Console sitemap: 작성자가 등록했으나 `가져올 수 없음`이 남아 있다. 사이트 쪽 결함은 찾지 못했다(3-0-3 ①). 한글 별칭 초안은 2026-12-21 확정, PR-24 Rich Results Test는 2026-12-25 완료, 네이버 sitemap 재제출은 작성자 완료, `main`의 branch ruleset은 Active
@@ -78,7 +78,8 @@ _최종 갱신: 2026-12-28 · 기준 커밋 `d1d4257`(main, #201 머지) · 열�
 
 | 날짜 | 한 일 | 남은 일 / 다음 첫 명령 |
 | --- | --- | --- |
-| 2026-12-28 | **글 발행 PR #202와 e2e 시리즈 기대값 수정(3-0-8).** **교훈:** 새 시리즈 하나로도 개수·편수 고정 기대값이 깨진다 | #202 CI·머지 확인, R1-1, SVG·lint 후속 |
+| 2026-12-29 | **#202·#204 머지·배포 기록, `post-toolbar.spec.ts` 시리즈 고정값 제거(3-0-8).** | 이 PR 머지 확인, SVG·lint 후속 |
+| 2026-12-28 | **글 발행 PR #202와 e2e 시리즈 기대값 수정(3-0-8).** **교훈:** 새 시리즈 하나로도 개수·편수 고정 기대값이 깨진다 | 끝남(2026-12-29 행) |
 | 2026-12-28 | **PRD-008 PR-M1 Mermaid(#195)와 reload 테스트 수정(#196) 머지·배포 확인 기록.** **교훈:** Mermaid의 `<style>`을 빼면 흔치 않은 문법(`~~~`, `box`, 참여자 `type`)이 검정·기본색으로 남으니 토큰 밖 색을 훑는 E2E를 둔다. `scrollY` 비교는 글꼴 줄 수에 흔들린다 | PR-M2(작성자 글) 뒤 화면 확인, 작성자 확인 대기(3) |
 | 2026-12-27 | **E2E 포트 분리(#178), skill PR(#179) 열기, 광고 CSS 수정(#182), 문서 #180·#183(3-0-5).** **교훈:** 빌드 설정을 바꾸면 화면이 같아도 `build` 뒤 `build:live`를 여러 번 돌려 링크되는 CSS를 본다. 한 번 통과한 CI로는 비결정적 실패를 못 거른다 | 작성자 확인 대기(3) |
 | 2026-12-26 | **후속 작업 ①~⑦(3-0-3).** **교훈:** `backdrop-filter`가 있는 헤더 안의 `position: fixed` 자식은 헤더 기준이 된다. 헤더 버튼에 `focus()`를 주면 문서가 맨 위로 스크롤한다(`preventScroll`). 홈은 `gotoHome`으로 연다(#169) | #167~#170·#172 머지 확인, R1-1, QA-20 디자인 판단 |

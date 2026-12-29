@@ -3,16 +3,25 @@ import path from "node:path";
 import { expect, test } from "@playwright/test";
 import { hasToc } from "../src/lib/toc";
 import { gotoHome } from "./support/home";
+import { publishedSeries } from "./support/series";
 
 const HEADER = 64;
-const SERIES_POST = "/posts/karpenter"; // eks-from-scratch 2/5
-const SHORT_POST = "/posts/install-cilium-eks"; // 본문 h2가 2개라 목차 없음, 시리즈 2/3
+const SERIES_POST = "/posts/karpenter"; // 시리즈 중간 편
+const SHORT_POST = "/posts/install-cilium-eks"; // 본문 h2가 2개라 목차 없음, 시리즈 글
 const PLAIN_POST = "/posts/bitnami-helm-chart-contribute"; // 시리즈 아님
 
 const slugs = fs
   .readdirSync(path.resolve("out/posts"))
   .filter((name) => name.endsWith(".html"))
   .map((name) => name.replace(/\.html$/, ""));
+
+// 글의 시리즈 위치는 frontmatter에서 계산한다(시리즈에 편이 늘어도 깨지지 않게)
+const seriesOf = (post: string) => {
+  const id = post.replace("/posts/", "");
+  const series = publishedSeries.find(({ ids }) => ids.includes(id))!;
+  const index = series.ids.indexOf(id);
+  return { ...series, index, position: `${index + 1}/${series.ids.length}` };
+};
 
 const isMobile = (width?: number) => (width ?? 1280) < 640;
 
@@ -85,20 +94,22 @@ test("1280 이상: 오른쪽 sticky 목차만, 현재 항목은 굵게", async (
 test("시리즈 박스: 한 줄로 접혀 있고 누르면 전체 목록이 펼쳐진다", async ({
   page,
 }) => {
+  const { ids, index, position } = seriesOf(SERIES_POST);
+  expect(index + 1, "다음 편이 있어야 링크를 검사할 수 있다").toBeLessThan(ids.length);
   await page.goto(SERIES_POST);
   const toggle = page.locator(".series__toggle");
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await expect(page.locator(".series__list")).toBeHidden();
-  await expect(toggle).toContainText("2/5");
+  await expect(toggle).toContainText(position);
 
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
   const items = page.locator(".series__list li");
-  await expect(items).toHaveCount(5);
-  await expect(items.nth(1).locator("[aria-current='page']")).toBeVisible();
-  await expect(items.nth(2).locator("a")).toHaveAttribute(
+  await expect(items).toHaveCount(ids.length);
+  await expect(items.nth(index).locator("[aria-current='page']")).toBeVisible();
+  await expect(items.nth(index + 1).locator("a")).toHaveAttribute(
     "href",
-    "/posts/install-karpenter",
+    `/posts/${ids[index + 1]}`,
   );
 });
 
@@ -109,7 +120,7 @@ test("h2가 3개 미만인 글: 목차는 없고 시리즈 박스가 한 줄 전
   await expect(page.locator(".toc-inline")).toHaveCount(0);
   await expect(page.locator("[data-toc-aside] nav[aria-label='목차']")).toHaveCount(0);
   await expect(page.locator(".post-tools > *")).toHaveCount(1);
-  await expect(page.locator(".series__toggle")).toContainText("2/3");
+  await expect(page.locator(".series__toggle")).toContainText(seriesOf(SHORT_POST).position);
 });
 
 test("시리즈가 아닌 글: 시리즈 박스가 없다", async ({ page }) => {
@@ -123,7 +134,9 @@ test("홈 목록 메타에 시리즈 위치가 나온다", async ({ page }) => {
   const item = page.locator("article", {
     hasText: "Custom network Karpenter ENI troubleshooting", // 글 제목 그대로
   });
-  await expect(item).toContainText("series eks 5/5");
+  await expect(item).toContainText(
+    `series eks ${seriesOf("/posts/custom-networking-karpenter-eni-troubleshooting").position}`,
+  );
 });
 
 test("hasToc: h2가 3개 이상일 때만 목차를 만든다", () => {
