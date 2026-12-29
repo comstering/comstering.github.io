@@ -15,6 +15,7 @@ comstering.github.io를 발전시키기 위한 기획서를 모아 두는 곳이
 | PRD-007 | [007_site_next-candidates.md](./007_site_next-candidates.md) | site | Phase 3 이후 다음 작업 후보(검토용) | draft |
 | PRD-008 | [008_blog_mermaid-diagrams.md](./008_blog_mermaid-diagrams.md) | blog | 글 본문 Mermaid 다이어그램(빌드 타임 SVG) | approved (2026-12-27) |
 | PRD-009 | [009_blog_tested-environment.md](./009_blog_tested-environment.md) | blog | 글의 "검증 환경" 표시 | draft |
+| PRD-010 | [010_site_review-2026-12.md](./010_site_review-2026-12.md) | site | 사이트 전체 검토(기획 관점, 상위 5개 제안) | draft |
 
 ### 진행 요약 (2026-12-26)
 
