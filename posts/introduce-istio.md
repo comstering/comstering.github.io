@@ -75,7 +75,7 @@ flowchart TB
 
 ## Istio
 
-Istio는 Service Mesh 오픈소스 중 하나다. control plane은 `istiod` 하나이고, 서비스 목록과 설정을 프록시에 배포하며 인증서를 발급하는 CA 역할도 한다. 인증서는 수명이 짧고 ServiceAccount 신원(SPIFFE)을 담는다.
+[Istio](https://istio.io/latest/docs/)는 Service Mesh 오픈소스 중 하나다. control plane은 `istiod` 하나이고, 서비스 목록과 설정을 프록시에 배포하며 인증서를 발급하는 CA 역할도 한다. 인증서는 수명이 짧고 ServiceAccount 신원(SPIFFE)을 담는다.
 
 data plane은 **sidecar**와 **ambient** 두 가지 방식이 있다.
 
