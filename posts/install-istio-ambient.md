@@ -326,10 +326,7 @@ HPA(최소 2, 최대 5, CPU 50%)와 PDB(`minAvailable: 1`)를 함께 둔다.
 
 NLB가 뒤로 연결을 새로 맺기 때문에 Gateway에는 NLB의 IP만 보인다. 그래서 proxy protocol v2를 켜고 `EnvoyFilter`로 받는다. `allow_requests_without_proxy_protocol: true`는 header 없이 들어오는 클러스터 안의 직접 호출을 허용한다.
 
-proxy protocol이 알려 주는 것은 **NLB에 직접 접속한 쪽**의 IP다. NLB 앞에 CDN을 두면 CDN edge의 IP가 되므로, 실제 사용자 IP는 CDN이 넣어 주는 `X-Forwarded-For`의 값으로 확인해야 한다. TLS는 NLB에서 끝나 Gateway에는 평문만 들어오므로 `tls_inspector` 필터는 필요 없다.
-
-> [!NOTE]
-> 처음에는 `tls_inspector`도 함께 넣었다가 뺐다. 뺀 뒤에도 외부 응답과 access log의 클라이언트 IP는 같았다. Gateway에서 TLS를 종료하거나 passthrough하는 listener를 추가한다면 `proxy_protocol`이 `tls_inspector`보다 앞에 오도록 이 `EnvoyFilter`를 함께 고쳐야 한다. 그렇지 않으면 `tls_inspector`가 proxy protocol header를 먼저 읽어 SNI를 알아내지 못한다.
+proxy protocol이 알려 주는 것은 **NLB에 직접 접속한 쪽**의 IP다. NLB 앞에 CDN을 두면 CDN edge의 IP가 되므로, 실제 사용자 IP는 CDN이 넣어 주는 `X-Forwarded-For`의 값으로 확인해야 한다.
 
 ```yaml title="proxy-protocol.yaml"
 apiVersion: networking.istio.io/v1alpha3
