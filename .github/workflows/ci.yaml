@@ -11,13 +11,41 @@ concurrency:
 
 permissions:
   contents: read
-  pull-requests: write # Lighthouse 요약 댓글
 
+# 작업: Changes·Build → E2E와 Lighthouse 4개를 동시에 → Lighthouse report → Quality(필수 체크).
+# 실패한 작업만 다시 돌릴 수 있게 artifact는 7일 두고, 같은 이름은 덮어쓴다(overwrite).
+# 워크플로에 paths 필터를 두지 않는다. Quality가 결과를 내지 않으면 PR을 머지할 수 없다.
 jobs:
-  quality:
-    name: Quality
+  # 문서만 바뀐 PR은 E2E와 Lighthouse를 건너뛴다. 여기 적은 경로 밖이 하나라도 있으면 전부 돌린다.
+  # posts/·content/·public/·.github/는 문서가 아니다. 문서는 빌드 입력이 될 수 있어(Tailwind가 cowork/의 글자를 훑는다) Build는 항상 돈다.
+  changes:
+    name: Changes
     runs-on: ubuntu-latest
-    timeout-minutes: 25 # 관측 Lighthouse(페이지당 약 1분 20초 × 8페이지, 실측 약 13분)와 Playwright 의존성 설치(최대 4분), 광고 라이브 빌드·E2E(약 1~2분)가 겹쳐도 넉넉하게
+    timeout-minutes: 5
+    outputs:
+      docs_only: ${{ steps.diff.outputs.docs_only }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 2 # PR의 머지 커밋을 첫 부모(main)와 비교한다
+
+      - name: Detect docs-only change
+        id: diff
+        run: |
+          # 이름 바꾸기는 지운 파일과 새 파일로 모두 본다(--no-renames)
+          files=$(git -c core.quotePath=false diff --name-only --no-renames HEAD^1 HEAD)
+          echo "$files"
+          docs_only=false
+          if [ -n "$files" ] && ! grep -qvE '^(cowork/|\.claude/|[^/]+\.md$)' <<<"$files"; then
+            docs_only=true
+          fi
+          echo "docs_only=$docs_only" | tee -a "$GITHUB_OUTPUT"
+
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15 # Playwright 의존성 설치가 최대 4분 걸린 적이 있다
 
     steps:
       - name: Checkout
@@ -63,11 +91,55 @@ jobs:
       - name: Build resume.pdf
         run: yarn build:resume
 
+      - name: Upload site
+        uses: actions/upload-artifact@v7
+        with:
+          overwrite: true
+          name: site
+          path: out
+          include-hidden-files: true
+          retention-days: 7
+
+  e2e:
+    name: E2E
+    needs: [changes, build]
+    if: needs.changes.outputs.docs_only != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: "yarn"
+
+      - name: Install
+        run: yarn install --frozen-lockfile
+
+      - name: Cache optimized images
+        uses: actions/cache@v6
+        with:
+          path: public/_img
+          key: img-${{ hashFiles('public/images/**', 'scripts/optimize-images.mjs') }}
+
+      - name: Install Playwright browser
+        run: yarn playwright install --with-deps chromium
+
+      - name: Download site
+        uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: out
+
       - name: E2E
         run: yarn test:e2e
 
       # 광고 라이브 빌드(PRD-006 4.1): NEXT_PUBLIC_ADS_LIVE=1로 out-live/에 한 번 더 빌드해 `ins` 개수·광고 스크립트 지연 로드(AD-2)·unfilled를 본다.
-      # 광고 스크립트는 테스트가 모의한다(실제 광고는 불러오지 않는다). Lighthouse는 위 기본 빌드(광고 자리 점선 표시)로 잰다.
+      # 광고 스크립트는 테스트가 모의한다(실제 광고는 불러오지 않는다). Lighthouse는 기본 빌드(광고 자리 점선 표시)로 잰다.
       - name: Build (ads live)
         run: yarn build:live
 
@@ -77,20 +149,119 @@ jobs:
       - name: E2E (ads live)
         run: yarn test:e2e:live
 
-      # PRD-003 "성능 측정 기준"(Q12, 2026-10-30): 실제 Chrome 관측(devtools throttling), 3회 중앙값. 접근성·SEO·성능·LCP·CLS·TBT 차단선은 모두 error(PR-17). 단 About은 성능·CLS·TBT만 warn(기획 Q13 예외, Phase 2 PR-19에서 해제). lighthouserc.json의 assertMatrix 참고
+      - name: Upload E2E reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          overwrite: true
+          name: e2e-reports
+          path: |
+            playwright-report
+            playwright-report-live
+          retention-days: 7
+
+  # PRD-003 "성능 측정 기준"(Q12, 2026-10-30): 실제 Chrome 관측(devtools throttling), 3회 중앙값. 접근성·SEO·성능·LCP·CLS·TBT 차단선은 모두 error(PR-17).
+  # lighthouserc.json의 URL을 작업 4개가 나눠 잰다. 작업마다 러너가 따로라 측정끼리 CPU를 나눠 쓰지 않는다.
+  lighthouse:
+    name: Lighthouse (${{ matrix.shard }}/4)
+    needs: [changes, build]
+    if: needs.changes.outputs.docs_only != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false # 한 작업이 차단선을 넘어도 나머지 페이지 점수는 남긴다
+      matrix:
+        shard: [1, 2, 3, 4]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: "yarn"
+
+      - name: Install
+        run: yarn install --frozen-lockfile
+
+      # lhci는 러너의 Chrome을 쓰지만, --with-deps가 설치하는 시스템 글꼴이 폴백 글꼴과 CLS를 바꿀 수 있어 나누기 전과 같게 둔다
+      - name: Install Playwright browser
+        run: yarn playwright install --with-deps chromium
+
+      - name: Download site
+        uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: out
+
       - name: Lighthouse CI
-        run: yarn lhci
+        run: |
+          node scripts/lighthouse-shard.mjs ${{ matrix.shard }} 4 "$RUNNER_TEMP/lighthouserc.shard.json"
+          yarn lhci --config="$RUNNER_TEMP/lighthouserc.shard.json"
+
+      - name: Upload Lighthouse results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          overwrite: true
+          name: lighthouse-shard-${{ matrix.shard }}
+          include-hidden-files: true # .lighthouseci는 점으로 시작해서 기본으로는 올라가지 않는다
+          path: .lighthouseci
+          retention-days: 7
+
+  # 작업 4개의 결과를 합쳐 요약 댓글 1개와 리포트 artifact 1개를 남긴다
+  report:
+    name: Lighthouse report
+    needs: [changes, build, e2e, lighthouse]
+    if: ${{ !cancelled() && needs.build.result == 'success' && needs.changes.outputs.docs_only != 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write # Lighthouse 요약 댓글
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Download E2E reports
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: e2e-reports
+          path: .
+
+      - name: Download Lighthouse results
+        uses: actions/download-artifact@v8
+        with:
+          pattern: lighthouse-shard-*
+          path: lighthouse-shards
+
+      # 점수 표는 .lighthouseci 바로 아래의 lhr-*.json을 읽는다. 작업별 나머지 파일은 shards/에 둔다
+      - name: Merge Lighthouse results
+        run: |
+          mkdir -p .lighthouseci
+          if [ -d lighthouse-shards ]; then
+            find lighthouse-shards -type f -name 'lhr-*' -exec mv {} .lighthouseci/ \;
+            mv lighthouse-shards .lighthouseci/shards
+          fi
 
       # 점수 요약을 Actions 요약 화면과 PR 댓글(1개를 계속 갱신)에 남긴다.
       - name: Summarize Lighthouse
-        if: always()
         run: |
           node scripts/lighthouse-summary.mjs lighthouse-summary.md
           cat lighthouse-summary.md >> "$GITHUB_STEP_SUMMARY"
 
       # 포크 PR은 토큰이 읽기 전용이라 댓글을 못 단다. 실패해도 CI를 깨뜨리지 않는다.
       - name: Comment Lighthouse summary
-        if: always() && github.event.pull_request.head.repo.full_name == github.repository
+        if: github.event.pull_request.head.repo.full_name == github.repository
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
@@ -106,14 +277,39 @@ jobs:
           fi
 
       - name: Upload reports
-        if: always()
         uses: actions/upload-artifact@v7
         with:
+          overwrite: true
           name: e2e-lighthouse-reports
-          include-hidden-files: true # .lighthouseci는 점으로 시작해서 기본으로는 올라가지 않는다
+          include-hidden-files: true
           path: |
             playwright-report
             playwright-report-live
             .lighthouseci
             lighthouse-summary.md
           retention-days: 7
+
+  # 브랜치 규칙의 필수 체크. 앞 작업이 실패·취소되면 실패한다. 건너뛰기는 문서만 바뀐 PR에서만 통과다.
+  # if: always()가 없으면 앞 작업이 실패했을 때 이 작업이 skipped가 되고, skipped는 필수 체크를 통과한다.
+  quality:
+    name: Quality
+    needs: [changes, build, e2e, lighthouse, report]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Check results
+        env:
+          DOCS_ONLY: ${{ needs.changes.outputs.docs_only }}
+          CHANGES: ${{ needs.changes.result }}
+          BUILD: ${{ needs.build.result }}
+          E2E: ${{ needs.e2e.result }}
+          LIGHTHOUSE: ${{ needs.lighthouse.result }}
+          REPORT: ${{ needs.report.result }}
+        run: |
+          echo "docs_only=$DOCS_ONLY changes=$CHANGES build=$BUILD e2e=$E2E lighthouse=$LIGHTHOUSE report=$REPORT"
+          expected=success
+          if [ "$DOCS_ONLY" = true ]; then expected=skipped; fi
+          [ "$CHANGES" = success ] && [ "$BUILD" = success ] &&
+            [ "$E2E" = "$expected" ] && [ "$LIGHTHOUSE" = "$expected" ] && [ "$REPORT" = "$expected" ]
