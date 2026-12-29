@@ -329,7 +329,7 @@ NLB가 뒤로 연결을 새로 맺기 때문에 Gateway에는 NLB의 IP만 보�
 proxy protocol이 알려 주는 것은 **NLB에 직접 접속한 쪽**의 IP다. NLB 앞에 CDN을 두면 CDN edge의 IP가 되므로, 실제 사용자 IP는 CDN이 넣어 주는 `X-Forwarded-For`의 값으로 확인해야 한다. TLS는 NLB에서 끝나 Gateway에는 평문만 들어오므로 `tls_inspector` 필터는 필요 없다.
 
 > [!NOTE]
-> 내 클러스터 설정에는 `tls_inspector`가 아직 남아 있다. 필요 없어 아래 manifest에서는 뺐는데, 뺀 상태로 적용해 확인한 것은 아니다.
+> 처음에는 `tls_inspector`도 함께 넣었다가 뺐다. 뺀 뒤에도 외부 응답과 access log의 클라이언트 IP는 같았다. Gateway에서 TLS를 종료하거나 passthrough하는 listener를 추가한다면 `proxy_protocol`이 `tls_inspector`보다 앞에 오도록 이 `EnvoyFilter`를 함께 고쳐야 한다. 그렇지 않으면 `tls_inspector`가 proxy protocol header를 먼저 읽어 SNI를 알아내지 못한다.
 
 ```yaml title="proxy-protocol.yaml"
 apiVersion: networking.istio.io/v1alpha3
