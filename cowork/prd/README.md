@@ -14,8 +14,8 @@ comstering.github.io를 발전시키기 위한 기획서를 모아 두는 곳이
 | PRD-006 | [006_platform_adsense.md](./006_platform_adsense.md) | platform | Google AdSense 재도입 (글 상세 하단 광고) | in-progress (approved 2026-12-06) |
 | PRD-007 | [007_site_next-candidates.md](./007_site_next-candidates.md) | site | Phase 3 이후 다음 작업 후보(검토용) | draft |
 | PRD-008 | [008_blog_mermaid-diagrams.md](./008_blog_mermaid-diagrams.md) | blog | 글 본문 Mermaid 다이어그램(빌드 타임 SVG) | approved (2026-12-27) |
-| PRD-009 | [009_blog_tested-environment.md](./009_blog_tested-environment.md) | blog | 글의 "검증 환경" 표시 | draft |
-| PRD-010 | [010_site_review-2026-12.md](./010_site_review-2026-12.md) | site | 사이트 전체 검토(기획 관점, 상위 5개 제안) | draft |
+| PRD-009 | [009_blog_tested-environment.md](./009_blog_tested-environment.md) | blog | 글의 "검증 환경" 표시 | dropped (2026-12-30) |
+| PRD-010 | [010_site_review-2026-12.md](./010_site_review-2026-12.md) | site | 사이트 전체 검토와 후속 작업(PR-UX1~UX7, PR-POST1) | approved (2026-12-30, 5번 보류) |
 
 ### 진행 요약 (2026-12-26)
 
@@ -24,7 +24,7 @@ comstering.github.io를 발전시키기 위한 기획서를 모아 두는 곳이
 | PRD-005 Phase 3 | **done(2026-12-25).** 개발 PR-29 #85, PR-26 #86, PR-27 #88, PR-28 #94, PR-30 #98, G3-6 라이브 확인(QA 12번, PR #134). 요약 [archive/phase-3_summary.md](./archive/phase-3_summary.md), 원문은 삭제 |
 | PRD-006 AdSense | in-progress. PR-AD1(#108)·PR-AD2(#116) 머지·배포, **광고 노출 중.** PR-AD3은 문서와 라이브 초기 로드 측정(#126, [QA 09번](../qa/09-ad3-live.md))까지 했다. **남은 것:** 광고가 채워진 뒤의 CLS·충원 여부 확인, W18, 정책·안내 원문 재확인(PRD-006 5.1) |
 
-### 작성자 확인 대기 (2026-12-27 갱신)
+### 작성자 확인 대기 (2026-12-30 갱신)
 
 흩어져 있던 작성자 몫을 한곳에 모았다. 끝난 줄은 ✅로 바꾸거나 지운다(기획이 갱신). 개발 STATUS의 "사용자(작성자) 작업"과 같은 항목은 출처를 적었다.
 
@@ -49,6 +49,7 @@ comstering.github.io를 발전시키기 위한 기획서를 모아 두는 곳이
 | W16 | ✅ 2026-12-23 **PRD-006 노출 순서(S4).** 작성자: PR-AD2·노출 스위치·`/privacy` 유럽 문장을 한 PR로 합쳐 바로 내보냄. **PR-AD2 머지 = 광고 노출 시작.** 되돌리기는 `content/site.yaml` `ads.enabled: false` 한 줄 PR. 라이브 CLS는 노출 뒤 AD-3으로만 확인 | 닫음 | PRD-006 3.2·5.1 |
 | W17 | ✅ 2026-12-25 **광고 부작용 판단: Search Console 실사용 CWV + AD-3 측정**(작성자). GoatCounter 전후 4주 비교는 쓰지 않음. 방문이 적으면 실사용 데이터가 안 나올 수 있다 | 닫음 | PRD-006 3.4 |
 | W18 | Search Console의 "코어 웹 바이탈" 보고서에 데이터가 있는지 확인. 있으면 노출(2026-12-23) 전 값을 날짜와 함께 남기고, 없으면 "데이터 없음"으로 남긴다. 참고: 2026-12-25 PageSpeed Insights의 실사용(CrUX) 칸은 데이터 없음이었다([QA 09번](../qa/09-ad3-live.md)) | PRD-006 3.4 판단 | PRD-006 3.4 |
+| W19 | 앞으로 6개월 안에 지원·이직 계획이 있는가? 있으면 이력서 다운로드·About 이동 집계를 진행하고, 없으면 미룬다 | PRD-010 5번 | PRD-010 |
 
 ### 조회 집계 변경 (2026-12-25, #131)
 
