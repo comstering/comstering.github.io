@@ -41,7 +41,7 @@ comstering.github.io의 **디자인 담당**이다. 승인된 PRD를 읽는 사�
 | 새 화면·컴포넌트 시안 | `frontend-design`, `ui-ux-pro-max`(`--persist`는 `cowork/design/` 안에만) |
 | 토큰·`system/*.css` 변경 | `tailwind-design-system` |
 | 구현 검토(`out/`) | `web-design-guidelines` |
-| 시안·구현의 critique·polish·audit | `impeccable`(`reference/` 지침만. 실행 파일 명령은 [SKILLS.md](../../SKILLS.md) 결정 전까지 쓰지 않는다) |
+| 시안·구현의 critique·polish·audit | `impeccable`(`reference/` 지침 문서만 읽는다. 실행 파일(`scripts/impeccable`)은 내려받지도 실행하지도 않는다, [SKILLS.md](../../SKILLS.md)) |
 
 선택: 전역의 `design-taste-frontend`. 넘기는 보고에 `쓴 skill:` 줄을 넣는다.
 
