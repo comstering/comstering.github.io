@@ -24,17 +24,29 @@ const useActiveHeading = (headings: PostHeading[]) => {
     const headerHeight = parseFloat(
       getComputedStyle(document.documentElement).getPropertyValue("--header-h"),
     ) || 0;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]) setActiveId(visible[0].target.id);
-      },
-      { rootMargin: `-${headerHeight + 16}px 0px -65% 0px` },
-    );
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    // 띠(헤더 아래 ~ 화면 위 35%)의 맨 위 제목이 현재다. 띠가 비면 지나간 마지막 제목이다(디자인 46번 V3).
+    // 관찰자는 상태가 바뀐 항목만 알려 주므로 두 집합을 들고 있어야 한 번에 건너뛴 뒤에도 맞다
+    const inBand = new Set<Element>();
+    const passed = new Set<Element>();
+    const observe = (set: Set<Element>, top: number) => {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const { target, isIntersecting } of entries) {
+            if (isIntersecting) set.add(target);
+            else set.delete(target);
+          }
+          const current =
+            elements.find((el) => inBand.has(el)) ??
+            elements.findLast((el) => passed.has(el));
+          setActiveId(current?.id ?? null);
+        },
+        { rootMargin: `${top}px 0px -65% 0px` },
+      );
+      elements.forEach((el) => observer.observe(el));
+      return observer;
+    };
+    const observers = [observe(inBand, -(headerHeight + 16)), observe(passed, 100000)];
+    return () => observers.forEach((observer) => observer.disconnect());
   }, [headings]);
 
   return activeId;

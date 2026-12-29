@@ -593,3 +593,12 @@ test("태그 행의 `N편`은 360px에서도 이름 줄 오른쪽에 있다(디�
   expect(meta!.x).toBeGreaterThan(title!.x + 40);
   expect(Math.abs(meta!.y + meta!.height / 2 - (title!.y + title!.height / 2))).toBeLessThan(title!.height);
 });
+
+test("긴 결과 제목은 640px 미만에서 두 줄까지 보이고, 그 이상은 한 줄이다(디자인 46번 V4)", async ({ page }) => {
+  await page.goto("/about");
+  await open(page);
+  const title = page.locator(".palette__item-title").first();
+  await title.evaluate((el) => (el.textContent = "Cilium과 Istio Ambient를 함께 쓸 때 새 노드의 네트워크가 끊기는 문제 ".repeat(3)));
+  const lines = await title.evaluate((el) => Math.round(el.clientHeight / parseFloat(getComputedStyle(el).lineHeight)));
+  expect(lines).toBe((page.viewportSize()?.width ?? 0) < 640 ? 2 : 1);
+});
