@@ -213,6 +213,8 @@ Skill 도구로 부른 것: `web-design-guidelines`(원격 규칙 문서는 규�
 
 ### 6.4 충돌해서 채택하지 않은 것
 
+_2026-12-30: 작성자 지시로 다시 판단했다. 결론은 [49번](./49-skill-advice-decisions.md)이 대체한다(12px 글자는 채택)._
+
 | skill 권고 | 충돌하는 결정 |
 | --- | --- |
 | WDG 제목·버튼 Title Case | `DESIGN.md` 1장 보이스(영어 소문자 mono) |
