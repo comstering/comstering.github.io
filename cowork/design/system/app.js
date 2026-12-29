@@ -100,18 +100,26 @@
     img.setAttribute("aria-label", (img.alt || "이미지") + " 확대");
     var open = function () {
       if (!lb) {
-        lb = document.createElement("dialog"); lb.className = "lightbox"; lb.setAttribute("aria-label", "이미지 확대 보기");
-        lb.innerHTML = "<button class='lightbox__close' type='button' aria-label='닫기'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' aria-hidden='true'><path d='M18 6 6 18M6 6l12 12'/></svg></button><figure class='lightbox__fig'><img alt=''><figcaption></figcaption></figure>";
+        lb = document.createElement("dialog"); lb.className = "lightbox"; lb.setAttribute("aria-label", "이미지 확대 보기"); lb.tabIndex = -1;
+        lb.innerHTML = "<button class='lightbox__zoom' type='button' aria-label='fit 화면에 맞추기'>fit</button><button class='lightbox__close' type='button' aria-label='닫기'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' aria-hidden='true'><path d='M18 6 6 18M6 6l12 12'/></svg></button><figure class='lightbox__fig'><img alt=''><figcaption></figcaption></figure>";
         document.body.appendChild(lb);
-        lb.addEventListener("click", function (e) { if (e.target === lb || e.target.closest(".lightbox__close")) lb.close(); });
+        var setFit = function (on) { lb.classList.toggle("is-fit", on); var z = $(".lightbox__zoom", lb); z.textContent = on ? "zoom" : "fit"; z.setAttribute("aria-label", on ? "zoom 크게 보기" : "fit 화면에 맞추기"); lb.scrollTo(0, 0); };
+        lb._setFit = setFit;
+        lb.addEventListener("click", function (e) {
+          if (e.target.closest(".lightbox__zoom") || (e.target.tagName === "IMG" && window.matchMedia("(max-width: 639px)").matches)) { setFit(!lb.classList.contains("is-fit")); return; }
+          if (e.target === lb || e.target.closest(".lightbox__close")) lb.close();
+        });
         lb.addEventListener("close", function () { if (lb._from) lb._from.focus(); });
       }
       var cap = img.closest("figure").querySelector("figcaption");
       $("img", lb).src = img.currentSrc || img.src; $("img", lb).alt = img.alt;
+      var nw = img.naturalWidth || +img.getAttribute("width"), nh = img.naturalHeight || +img.getAttribute("height");
+      if (nw && nh) { $("img", lb).style.setProperty("--nw", nw + "px"); $("img", lb).style.setProperty("--ratio", nw / nh); }
       var capText = "";
       if (cap) { var c = cap.cloneNode(true); $$(".sr-only", c).forEach(function (n) { n.remove(); }); capText = c.textContent.trim(); }
       $("figcaption", lb).textContent = capText;
-      lb._from = img; lb.showModal();
+      lb._from = img; lb.showModal(); lb._setFit(false);
+      lb.focus(); /* 밀어 보는 영역이 dialog라, 초점이 여기 있어야 화살표 키로 움직인다(고정 버튼에 두면 안 움직인다) */
     };
     img.addEventListener("click", open);
     img.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
@@ -250,6 +258,27 @@
     el.addEventListener("click", function () { var v = el.getAttribute("data-copy-token"); if (navigator.clipboard) navigator.clipboard.writeText(v); toast("copied " + v); });
   });
   $$("[data-toast-demo]").forEach(function (el) { el.addEventListener("click", function () { toast(el.getAttribute("data-toast-demo")); }); });
+})();
+
+/* 47번 F(D1): 위쪽 목차·시리즈 줄이 화면 위로 나갔고, 본문이 보이고, 광고 자리는 안 보일 때만 */
+(function () {
+  var btn = document.querySelector("[data-to-toc]"); if (!btn || !("IntersectionObserver" in window)) return;
+  var tools = document.querySelector(".post-tools"), prose = document.querySelector(".prose"), ad = document.querySelector("[data-ad-slot]");
+  var passed = false, reading = false, adOn = false;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.target === tools) passed = !e.isIntersecting && e.boundingClientRect.top < 0;
+      else if (e.target === prose) reading = e.isIntersecting;
+      else adOn = e.isIntersecting;
+    });
+    btn.hidden = !(passed && reading && !adOn);
+  });
+  [tools, prose, ad].forEach(function (el) { if (el) io.observe(el); });
+  btn.addEventListener("click", function () {
+    var d = tools.querySelector(".toc-inline");
+    tools.scrollIntoView();
+    if (d) { d.open = true; d.querySelector("summary").focus({ preventScroll: true }); }
+  });
 })();
 
 /* series box: collapsed to one line by default, expands on click (F-PO-07, review R6) */

@@ -57,7 +57,7 @@ html:not(.dark) .theme-icon-light{display:inline-flex}html:not(.dark) .theme-ico
     <details class="toc-inline"><summary><span><span class="toc-inline__long">on this page</span><span class="toc-inline__short">contents</span> <span class="num mute">8</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><nav class="toc" aria-label="목차"><ol class="toc__list"><li class="lvl-2"><a href="#problem">Pod가 ContainerCreating에서 멈춘다</a></li><li class="lvl-3"><a href="#failed-to-assign">Failed to assign an IP address</a></li><li class="lvl-2"><a href="#ip-count">Node가 할당 가능한 IP 개수</a></li><li class="lvl-3"><a href="#ec2-spec">EC2 Network Spec</a></li><li class="lvl-3"><a href="#custom-networking-ip">Custom Networking에서 줄어드는 IP</a></li><li class="lvl-2"><a href="#karpenter-unaware">Karpenter는 이 사실을 모른다</a></li><li class="lvl-3"><a href="#reserved-enis">ReservedENIs 설정</a></li><li class="lvl-2"><a href="#fixed">Fixed</a></li></ol></nav></details>
 
     <section class="series" data-series aria-labelledby="series-title">
-      <div class="series__head"><button class="series__toggle" type="button" aria-expanded="false" aria-controls="series-list"><span id="series-title"><span class="series__name">eks-from-scratch</span><span class="series__label">series eks</span> <span class="num">5/5</span></span><span class="series__now">Custom network Karpenter ENI troubleshooting</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="sr-only">시리즈 전체 목록 열기</span></button></div>
+      <div class="series__head"><button class="series__toggle" type="button" aria-expanded="false" aria-controls="series-list"><span id="series-title"><span class="series__name">eks-from-scratch</span><span class="series__label">series eks</span> <span class="num">5/5</span></span><span class="series__now">EKS를 처음부터 구축하고 운영하기</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="sr-only">시리즈 전체 목록 열기</span></button></div>
       <ol class="series__list" id="series-list"><li><a href="post.html">EKS로 Kubernetes Cluster 구축하기</a></li><li><a href="post.html">Karpenter로 유연한 Node Autoscaling 하기</a></li><li><a href="post.html">EKS에 Karpenter 설치</a></li><li><a href="post.html">EKS Custom Networking</a></li><li><span class="is-current" aria-current="page">Custom network Karpenter ENI troubleshooting</span></li></ol>
       <p class="series__all"><a class="link-arrow link-arrow--mute" href="series.html">시리즈 전체 보기</a></p>
     </section>
@@ -131,9 +131,10 @@ html:not(.dark) .theme-icon-light{display:inline-flex}html:not(.dark) .theme-ico
         <div class="author__links"><a class="link-arrow" href="about.html">about</a><a class="link-arrow" href="project.html">관련 프로젝트</a></div>
       </section>
 
-      <nav class="pager" aria-label="이전/다음 글">
-        <a href="post.html"><span class="pager__dir icon-arrow icon-arrow--back">prev</span><span class="pager__title">EKS Custom Networking</span></a>
-        <a class="pager__next" href="post.html"><span class="pager__dir icon-arrow">next</span><span class="pager__title">나의 첫 OpenSource Contribute (feat. 오타수정)</span></a>
+      <!-- 47번 A: 기본은 시리즈 마지막 편. ?pager=first | mid | single(비시리즈, 변화 없음) -->
+      <nav class="pager" aria-label="이전/다음 글" data-pager>
+        <a href="post.html"><span class="pager__dir icon-arrow icon-arrow--back">prev<span class="pager__series">series eks 4/5</span></span><span class="pager__title">EKS Custom Networking</span></a>
+        <a class="pager__next" href="series.html"><span class="pager__dir icon-arrow">series eks 5편</span><span class="pager__title"><span class="sr-only">시리즈 전체 보기: </span>EKS를 처음부터 구축하고 운영하기</span></a>
       </nav>
 
       <section aria-labelledby="related-title">
@@ -198,6 +199,16 @@ var n=a.querySelector('.ad-slot__note');
 if(m==='none'){a.remove();return}
 if(m==='dev'){a.classList.add('ad-slot--dev');a.querySelector('ins').remove();n.textContent='광고 자리 · 개발 환경에서는 광고를 불러오지 않습니다'}
 if(m==='empty'){a.classList.add('ad-slot--empty');a.querySelector('ins').remove();n.textContent='표시할 광고가 없습니다'}})();
+</script>
+<button class="to-top" type="button" data-to-toc aria-label="목차로 이동" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+/* 시안 전용: post.html?pager=first|mid|single */
+(function(){var m=(location.search.match(/[?&]pager=(\w+)/)||[])[1],n=document.querySelector('[data-pager]');if(!n||!m)return;
+var item=function(cls,dir,arrow,meta,title){var m=meta?'<span class="pager__series">'+meta+'</span>':'';return '<a'+cls+' href="post.html"><span class="pager__dir icon-arrow'+arrow+'">'+(arrow?dir+m:m+dir)+'</span><span class="pager__title">'+title+'</span></a>'};
+var prev=function(meta,t){return item('','prev',' icon-arrow--back',meta,t)},next=function(meta,t){return item(' class="pager__next"','next','',meta,t)};
+if(m==='first')n.innerHTML='<span></span>'+next('series eks 2/5','Karpenter로 유연한 Node Autoscaling 하기');
+if(m==='mid')n.innerHTML=prev('series eks 2/5','Karpenter로 유연한 Node Autoscaling 하기')+next('series eks 4/5','EKS Custom Networking');
+if(m==='single')n.innerHTML=prev('','EKS Custom Networking')+next('','나의 첫 OpenSource Contribute (feat. 오타수정)')})();
 </script>
 <script src="../system/app.js" defer></script>
 </body>

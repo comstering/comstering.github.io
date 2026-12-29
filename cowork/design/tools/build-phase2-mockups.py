@@ -246,7 +246,7 @@ def home(posts):
     series_rows = ""
     for key, title in series_titles.items():
         n = sum(1 for p in posts if p["series"] == key)
-        series_rows += f'<div class="feat-row"><span class="feat-row__year">{n}편</span><span class="feat-row__title"><a href="post.html">{esc(key)}</a></span><span class="feat-row__metric">{esc(title)}</span></div>'
+        series_rows += f'<div class="feat-row feat-row--titled"><span class="feat-row__meta"><span>{esc(key)}</span><span>{n}편</span></span><span class="feat-row__title"><a href="post.html">{esc(title)}</a></span></div>'
     counts = {}
     for p in posts:
         for t in p["tags"]:
