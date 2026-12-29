@@ -23,7 +23,7 @@ npx skills update    # 업데이트
 |---|---|---|---|
 | design-taste-frontend (taste-skill) | 웹 디자인 품질/반AI슬롭 | `npx skills add Leonxlnx/taste-skill --skill design-taste-frontend --agent claude-code -y` | 전역 설치됨(anthropic-skills) |
 | ui-ux-pro-max | UI/UX 가이드 DB와 검색 스크립트(Python 3) | `npx skills add nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max --agent claude-code -y` | 프로젝트 `.claude/skills/` — 설치됨 (2026-12-26, 작성자가 직접 실행, 커밋 `05005b8`). 전역 동기화 사본(anthropic-skills)은 `SKILL.md`만 있어 검색이 안 되므로 프로젝트 것을 쓴다. 아래 "ui-ux-pro-max 검토" 참고 |
-| impeccable | 디자인 critique/polish/audit | `npx skills add pbakaus/impeccable --agent claude-code -y` 후 `/impeccable init` | 전역 설치됨(anthropic-skills). **2026-10-31 확인: 전역 사본에는 `SKILL.md`만 있고 `scripts/`·`reference/`가 없어 `audit` 등 하위 명령을 지침대로 실행할 수 없다.** 완전한 사본(63개 파일, v0.1.18)은 위 명령으로 받을 수 있으나 `scripts/impeccable` 런처가 실행할 때 GitHub release에서 **네이티브 바이너리를 내려받아 실행**한다(체크섬은 skill에 포함). **작성자 사용 승인(2026-12-30).** 전체 사본 설치는 아직 승인 전이다(리드가 묻는 중) |
+| impeccable | 디자인 critique/polish/audit | `npx skills add pbakaus/impeccable --agent claude-code -y` | 프로젝트 `.claude/skills/` — 설치됨 (2026-12-30, v4.13.22). 작성자 승인(2026-12-30): 설치와 실행 파일 내려받기. **실행 파일은 아직 받지 않았다.** 전역 사본(anthropic-skills)은 `SKILL.md`만 있다. 아래 "impeccable 검토" 참고 |
 | vercel-react-best-practices, vercel-composition-patterns | React/Next 모범사례 (GSD 웹 팩) | `npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices --skill vercel-composition-patterns --agent claude-code -y` | 프로젝트 `.claude/skills/` — 설치됨 |
 | frontend-design | 프론트엔드 디자인 (GSD 웹 팩) | `npx skills add anthropics/skills --skill frontend-design --agent claude-code -y` | 프로젝트 `.claude/skills/` — 설치됨 |
 | web-design-guidelines | UI·접근성·UX 규칙 검수(`file:line` 형식) | `npx skills add vercel-labs/agent-skills --skill web-design-guidelines --agent claude-code -y` | 프로젝트 `.claude/skills/` — 설치됨 (2026-10-31). 아래 "주의" 참고 |
@@ -41,7 +41,9 @@ npx skills update    # 업데이트
 
 - `webapp-testing`: Python Playwright가 이 PC에 없다.
 - `web-perf`: 측정에 Chrome DevTools MCP(`npx chrome-devtools-mcp@latest`)가 필요하다. 소스만 보는 분석에는 선택해서 쓴다.
-- `impeccable`: 전역 사본에 스크립트·참고 문서가 없다(위 표).
+- `tailwind-design-system`·`vercel-composition-patterns`(위 둘과 함께): 삭제를 검토 중이라 작성자 답을 기다린다.
+
+`impeccable`은 web-designer와 디자인 검수 때의 qa가 `reference/` 지침을 쓴다. 실행 파일 명령은 아래 검토의 결정 전까지 쓰지 않는다.
 
 ## 주의 (검토 결과, 2026-10-31)
 
@@ -99,3 +101,13 @@ skills.sh 보안 평가(Gen Agent Trust Hub / Socket / Snyk, 페이지를 요약
 - `--persist`·`--output-dir`은 파일을 쓴다. `cowork/design/` 밖에는 쓰지 않는다.
 - 조언이 `DESIGN.md`·확정 결정과 충돌하면 `DESIGN.md`를 따른다.
 - 설치 명령은 `skills-lock.json`의 다른 항목 해시를 비우고 `version`을 지웠다(2026-12-26). 새 항목만 남기고 되돌렸으니, 다시 설치할 때도 lock의 diff를 확인한다.
+
+### impeccable 검토 (2026-12-30, 설치 후 `SKILL.md`·런처 전체와 공개 소스 일부를 읽음)
+
+- 68개 파일, 2.3MB. 바이너리는 들어 있지 않고 커밋하지 않는다.
+- 보안 평가: 설치 때 CLI 출력은 Gen Safe / Socket 1 alert(Critical `gptAnomaly`) / Snyk Medium 2건. 같은 날 skills.sh 페이지에는 Socket이 LOW "Anomaly"(`scripts/modern-screenshot.umd.js`, 원격 리소스를 끌어올 수 있는 화면 캡처 라이브러리), Snyk이 W011(임의 URL을 여는 작업 흐름), W013(`pin`·`hooks`·`doctor --fix`가 설정을 바꿈)으로 적혀 있다. **CLI와 페이지의 Socket 등급이 다르다.**
+- 런처(`scripts/impeccable`): `github.com/pbakaus/impeccable/releases`의 `engine-v0.1.57/impeccable-<os>-<arch>`를 `~/.impeccable/bin/0.1.57/`에 받고, skill에 든 `engine-checksums.txt`의 sha256과 다르거나 체크섬이 없으면 실행하지 않는다. darwin-arm64 릴리스 자산의 digest가 그 값과 같은 것을 확인했다. `IMPECCABLE_DOWNLOAD_BASE`는 설정하지 않는다.
+- `engine-probe`(버전 출력)는 소스상 백그라운드 작업이 붙지 않는다. **다른 명령은 밖으로 보낸다:** 새 작업의 방향 뽑기(`concept-seed`)는 `impeccable.style/api/roll`을 부르고, 동의하면 선택 결과를 보낸다. `context` 등은 계정·설정 보고 작업과 업데이트 확인을 띄울 수 있다. `DO_NOT_TRACK=1`·`IMPECCABLE_NO_TELEMETRY=1`은 telemetry를, `IMPECCABLE_OFFLINE=1`은 roll 요청과 업데이트 확인을 막는다(소스 주석 기준, 실행해 확인하지 않았다).
+- `init`·`document`·`pin`·`hooks`·`doctor --fix`는 파일을 만들거나 고친다. 쓰지 않는다.
+- 이 PC의 `~/.impeccable/bin/0.1.14`는 이 작업 전(2026-10-29)부터 있었다.
+

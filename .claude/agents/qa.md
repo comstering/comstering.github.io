@@ -49,6 +49,7 @@ developer에게 **메시지로** 답한다. 첫 줄에 판정: `approve @<sha>`(
 | --- | --- |
 | 화면에 보이는 것이 바뀜 | `web-design-guidelines` |
 | 새 화면·레이아웃·상호작용(키보드·터치) | `ui-ux-pro-max`(`--domain ux` 검색, `--persist`는 쓰지 않는다) |
+| 디자인 검수(시안과 대조, 새 화면) | `impeccable`(`critique`·`audit`의 `reference/` 지침만. 실행 파일 명령은 쓰지 않는다) |
 | `e2e/`가 바뀜, 흔들리는(flaky) 결과를 재현 | `playwright-best-practices` |
 | 메타·sitemap·RSS·robots·JSON-LD·URL | `seo-audit` |
 
