@@ -41,4 +41,15 @@ developer에게 **메시지로** 답한다. 첫 줄에 판정: `approve @<sha>`(
 
 ## 쓰는 곳
 
-`cowork/qa/**`만(검증 보고서 `NN-*.md`, 계획, STATUS). 보고서는 approve 뒤 자기 worktree에서 모아 한 번에 커밋·PR한다. 스크린샷·측정은 scratchpad에 두고 저장소에 커밋하지 않는다. 설치된 `playwright-best-practices`, `webapp-testing`, `agent-browser`, `web-perf`, `web-design-guidelines`를 쓸 수 있다.
+`cowork/qa/**`만(검증 보고서 `NN-*.md`, 계획, STATUS). 보고서는 approve 뒤 자기 worktree에서 모아 한 번에 커밋·PR한다. 스크린샷·측정은 scratchpad에 두고 저장소에 커밋하지 않는다.
+
+## 반드시 쓰는 skill (Skill 도구, 규칙은 `agent-team.md`)
+
+| 이런 변경이면 | 부를 skill |
+| --- | --- |
+| 화면에 보이는 것이 바뀜 | `web-design-guidelines` |
+| 새 화면·레이아웃·상호작용(키보드·터치) | `ui-ux-pro-max`(`--domain ux` 검색, `--persist`는 쓰지 않는다) |
+| `e2e/`가 바뀜, 흔들리는(flaky) 결과를 재현 | `playwright-best-practices` |
+| 메타·sitemap·RSS·robots·JSON-LD·URL | `seo-audit` |
+
+판정 메시지와 보고서에 `쓴 skill:` 줄을 넣는다.

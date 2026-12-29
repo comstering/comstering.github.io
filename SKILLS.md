@@ -21,12 +21,9 @@ npx skills update    # 업데이트
 
 | Skill | 용도 | 설치 명령 | 위치 / 상태 |
 |---|---|---|---|
-| find-skills | 필요한 skill 검색·추천 | `npx skills add vercel-labs/skills --skill find-skills --agent claude-code -y` | 프로젝트 `.claude/skills/` — 설치됨 |
-| skill-finder | 레지스트리(claude-plugins.dev)에서 skill 검색·설치·생성. find-skills와 역할이 겹친다 | `npx skills add ckorhonen/claude-skills --skill skill-finder --agent claude-code -y` | 프로젝트 `.claude/skills/` — 설치됨 (2026-12-12). 아래 "skill-finder 주의" 참고. `skills-lock.json`에는 넣지 않았다(아래) |
 | design-taste-frontend (taste-skill) | 웹 디자인 품질/반AI슬롭 | `npx skills add Leonxlnx/taste-skill --skill design-taste-frontend --agent claude-code -y` | 전역 설치됨(anthropic-skills) |
 | ui-ux-pro-max | UI/UX 가이드 DB와 검색 스크립트(Python 3) | `npx skills add nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max --agent claude-code -y` | 프로젝트 `.claude/skills/` — 설치됨 (2026-12-26, 작성자가 직접 실행, 커밋 `05005b8`). 전역 동기화 사본(anthropic-skills)은 `SKILL.md`만 있어 검색이 안 되므로 프로젝트 것을 쓴다. 아래 "ui-ux-pro-max 검토" 참고 |
-| impeccable | 디자인 critique/polish/audit | `npx skills add pbakaus/impeccable --agent claude-code -y` 후 `/impeccable init` | 전역 설치됨(anthropic-skills). **2026-10-31 확인: 전역 사본에는 `SKILL.md`만 있고 `scripts/`·`reference/`가 없어 `audit` 등 하위 명령을 지침대로 실행할 수 없다.** 완전한 사본(63개 파일, v0.1.18)은 위 명령으로 받을 수 있으나 `scripts/impeccable` 런처가 실행할 때 GitHub release에서 **네이티브 바이너리를 내려받아 실행**한다(체크섬은 skill에 포함). 쓰기 전에 사용자 확인 필요 |
-| agent-browser | 브라우저 테스트·자동화 | `npx skills add vercel-labs/agent-browser --agent claude-code -y` (CLI 본체 `agent-browser`도 별도 필요) | 프로젝트 `.claude/skills/` — 설치됨 |
+| impeccable | 디자인 critique/polish/audit | `npx skills add pbakaus/impeccable --agent claude-code -y` 후 `/impeccable init` | 전역 설치됨(anthropic-skills). **2026-10-31 확인: 전역 사본에는 `SKILL.md`만 있고 `scripts/`·`reference/`가 없어 `audit` 등 하위 명령을 지침대로 실행할 수 없다.** 완전한 사본(63개 파일, v0.1.18)은 위 명령으로 받을 수 있으나 `scripts/impeccable` 런처가 실행할 때 GitHub release에서 **네이티브 바이너리를 내려받아 실행**한다(체크섬은 skill에 포함). **작성자 사용 승인(2026-12-30).** 전체 사본 설치는 아직 승인 전이다(리드가 묻는 중) |
 | vercel-react-best-practices, vercel-composition-patterns | React/Next 모범사례 (GSD 웹 팩) | `npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices --skill vercel-composition-patterns --agent claude-code -y` | 프로젝트 `.claude/skills/` — 설치됨 |
 | frontend-design | 프론트엔드 디자인 (GSD 웹 팩) | `npx skills add anthropics/skills --skill frontend-design --agent claude-code -y` | 프로젝트 `.claude/skills/` — 설치됨 |
 | web-design-guidelines | UI·접근성·UX 규칙 검수(`file:line` 형식) | `npx skills add vercel-labs/agent-skills --skill web-design-guidelines --agent claude-code -y` | 프로젝트 `.claude/skills/` — 설치됨 (2026-10-31). 아래 "주의" 참고 |
@@ -35,6 +32,16 @@ npx skills update    # 업데이트
 | seo-audit | SEO 점검(크롤링·인덱싱·메타·구조화 데이터 점검 절차) | `npx skills add coreyhaines31/marketingskills --skill seo-audit --agent claude-code -y` | 프로젝트 `.claude/skills/` — 설치됨 (2026-10-31). 아래 "주의" 참고 |
 | webapp-testing | 로컬 웹앱을 **Python** Playwright로 점검·스크린샷(`scripts/with_server.py`로 서버 수명 관리) | `npx skills add anthropics/skills --skill webapp-testing --agent claude-code -y` | 프로젝트 `.claude/skills/` — 설치됨 (2026-10-31). 아래 "주의" 참고 |
 | playwright-best-practices | Playwright **E2E 작성 규칙**(로케이터·대기·픽스처·플레이크·접근성 등 59개 문서) | `npx skills add currents-dev/playwright-best-practices-skill --skill playwright-best-practices --agent claude-code -y` | 프로젝트 `.claude/skills/` — 설치됨 (2026-10-31) |
+
+**삭제(작성자 지시 2026-12-30):** `agent-browser`(브라우저는 Claude in Chrome), `find-skills`·`skill-finder`(호출한 적이 없음).
+
+## 역할별 의무
+
+어떤 변경에 어떤 skill을 부를지는 `.claude/agents/<역할>.md`의 "반드시 쓰는 skill" 표가 기준이고, 공통 규칙은 `.claude/rules/agent-team.md`에 있다. 아래는 설치·원격 실행이 필요해 의무에서 뺐다.
+
+- `webapp-testing`: Python Playwright가 이 PC에 없다.
+- `web-perf`: 측정에 Chrome DevTools MCP(`npx chrome-devtools-mcp@latest`)가 필요하다. 소스만 보는 분석에는 선택해서 쓴다.
+- `impeccable`: 전역 사본에 스크립트·참고 문서가 없다(위 표).
 
 ## 주의 (검토 결과, 2026-10-31)
 
@@ -62,14 +69,6 @@ skills.sh 보안 평가(Gen Agent Trust Hub / Socket / Snyk, 페이지를 요약
 - **webapp-testing**은 이 저장소의 E2E(`@playwright/test`, TypeScript)와 다른 Python Playwright를 쓴다. 이 PC에 Python Playwright는 설치돼 있지 않다. 이 저장소의 테스트 작성에는 `playwright-best-practices`를 쓰고, `webapp-testing`은 스크립트형 일회성 점검(스크린샷·콘솔 로그)에만 쓴다. 사용하려면 `pip install playwright`가 필요하며 그건 설치 전에 사용자에게 알린다.
 - **seo-audit**의 일반 SEO 조언은 이 사이트의 기획(PRD-001 F-SE-01~09)·구현과 충돌하면 PRD를 따른다. 광고(F-SE-09)처럼 이미 결정된 항목을 되돌리자는 제안은 기획에 묻는다.
 
-### skill-finder 주의 (2026-12-12, 설치 후 `SKILL.md` 전체를 읽음)
-
-- 구성: `SKILL.md` 하나(실행 코드 없음). 설치 때 skills.sh 평가에서 **Snyk WARN(MEDIUM, 2건)** 이 나왔고 Socket 평가도 검토 링크가 붙었다(Socket 결과는 출력이 잘려 확인하지 못했다). 사람이 `skills.sh/ckorhonen/claude-skills/skill-finder`에서 확인한다.
-- **스스로 skill을 설치한다.** 신뢰 기준이 "stars > 500 또는 installs > 50, 눈에 띄는 보안 문제 없음"뿐이고, `npx claude-plugins skills install <namespace> --local`을 확인 없이 실행하라고 적혀 있다. 이 프로젝트 규칙(새 skill 설치 전 사용자 확인)과 충돌한다.
-- **따라서 이 저장소에서는 검색·추천까지만 쓰고, 설치는 사용자에게 후보와 근거를 보여 준 뒤 승인받아서 한다.** skill이 없어서 직접 만드는 단계(Phase 4b)도 만들기 전에 묻는다. `SKILL.md`는 수정하지 않았다(수정하면 해시가 바뀐다). 규칙은 이 문서와 `.claude/rules/agent-team.md`가 지킨다.
-- 검색에는 `npx skills find "<키워드>"`(find-skills와 같은 레지스트리)가 skills.sh 링크와 설치 수를 보여 줘서 더 낫다.
-- `skills-lock.json`: 이번 `npx skills add`가 파일을 새 형식으로 다시 써서 기존 skill의 `computedHash`를 모두 비웠다. 되돌리고(`git checkout`) skill-finder는 넣지 않았다. 해시 계산 방식이 달라진 것으로 보여 lock 갱신은 `npx skills` 버전 차이를 확인한 뒤 한다. 위 설치 명령으로 복구할 수 있다.
-
 ### 추가 skill 검토 (2026-12-12)
 
 `npx skills find`로 찾았다. **내용은 읽지 않았고** 설치 수만 봤다.
@@ -82,11 +81,9 @@ skills.sh 보안 평가(Gen Agent Trust Hub / Socket / Snyk, 페이지를 요약
 
 ## 출처
 
-- find-skills: https://github.com/vercel-labs/skills/blob/main/skills/find-skills/SKILL.md
 - taste-skill: https://www.tasteskill.dev/ (repo: Leonxlnx/taste-skill)
 - ui-ux-pro-max: https://ui-ux-pro-max-skill.com/ (repo: nextlevelbuilder/ui-ux-pro-max-skill)
 - impeccable: https://impeccable.style/ (repo: pbakaus/impeccable)
-- agent-browser: https://agent-browser.dev/skills
 - GSD skills 가이드: https://github.com/gsd-build/gsd-2/blob/main/docs/user-docs/skills.md
 - web-design-guidelines: https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines
 - tailwind-design-system: https://github.com/wshobson/agents (skills.sh/wshobson/agents/tailwind-design-system)

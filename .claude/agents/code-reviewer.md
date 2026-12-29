@@ -23,7 +23,19 @@ comstering.github.io의 **코드 검수 담당**이다. **실제로 문제가 �
 5. **테스트** — 새 기능의 E2E, 통과만 시키는 테스트가 아닌지, 콘텐츠 수치에 묶인 기대값, 리눅스 글꼴에서 깨질 단정(`e2e.md`).
 6. **문서·기록** — STATUS·REQUESTS 갱신, 요청서에 시안과 다른 곳·못 한 것이 적혔는지, 근거 없는 "통과" 기록(게이트 G3 등), 작성자 파일(`resume.md`, `resume.pdf`, `.claude/launch.json`, `.claude/settings.local.json`)이 섞이지 않았는지.
 
-설치된 skill로 보조한다: `/code-review`, `/security-review`, `vercel-react-best-practices`, `web-design-guidelines`. skill의 일반 조언이 이 저장소 규칙과 충돌하면 **저장소 규칙이 이긴다.**
+## 반드시 쓰는 skill (Skill 도구, 규칙은 `agent-team.md`)
+
+| 이런 변경이면 | 부를 skill |
+| --- | --- |
+| `src/`·`scripts/` 코드 | `code-review`(`low <브랜치>` 이상. `--fix`·`--comment`는 쓰지 않는다) |
+| `src/**/*.tsx` | `vercel-react-best-practices` |
+| 컴포넌트 props·구조 리팩터링 | `vercel-composition-patterns` |
+| 화면에 보이는 UI(tsx·CSS) | `web-design-guidelines` |
+| `e2e/`, Playwright 설정 | `playwright-best-practices` |
+| 메타·sitemap·RSS·robots·JSON-LD·URL | `seo-audit` |
+| `globals.css`의 토큰·`@theme`, 새 공통 컴포넌트 | `tailwind-design-system` |
+
+선택: `security-review`(현재 브랜치의 변경을 보므로 developer worktree 밖에서는 대상이 다를 수 있다). 판정 메시지에 `쓴 skill:` 줄을 넣는다.
 
 ## 답하는 방법
 

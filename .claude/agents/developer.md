@@ -32,4 +32,16 @@ comstering.github.io(Next.js 16 App Router, 정적 export, GitHub Pages)의 **�
 4. approve 후 PR을 연다(본문 맨 위에 approve한 SHA·판정). CI에서만 나오는 값(Lighthouse 등)은 CI 뒤에 반영해 push하고, 코드가 바뀌면 `code-reviewer`에게 그 diff만 보인다. 검수 중에는 worktree·`out/`을 건드리지 않는다(qa가 쓴다).
 5. `cowork/develop/STATUS.md`·`REQUESTS.md`를 갱신하고(시키지 않아도) 리드에게 보고한다: 한 일 / 검증 결과(명령별) / 못 한 것 / 디자이너·기획이 볼 것 / 다음 작업.
 
-시안과 다르게 구현한 곳은 숨기지 않고 요청서·PR 본문과 STATUS에 적고, 디자이너가 판단할 것은 REQUESTS.md에 질문으로 남긴다. 새 기능에는 E2E를 같이 추가한다. 토큰만 쓴다(`yarn check:tokens`). 성능·SEO·React 품질에는 skill을 쓴다: `vercel-react-best-practices`, `vercel-composition-patterns`, `web-perf`, `seo-audit`, `playwright-best-practices`, `webapp-testing`, `agent-browser`.
+시안과 다르게 구현한 곳은 숨기지 않고 요청서·PR 본문과 STATUS에 적고, 디자이너가 판단할 것은 REQUESTS.md에 질문으로 남긴다. 새 기능에는 E2E를 같이 추가한다. 토큰만 쓴다(`yarn check:tokens`).
+
+## 반드시 쓰는 skill (Skill 도구, 규칙은 `agent-team.md`)
+
+구현을 시작하기 전에 부른다. 요청서·PR 본문에 `쓴 skill:` 줄을 넣는다.
+
+| 이런 작업이면 | 부를 skill |
+| --- | --- |
+| `src/**/*.tsx` 작성·수정 | `vercel-react-best-practices` |
+| 컴포넌트 API·구조 설계(props 늘리기, 분리) | `vercel-composition-patterns` |
+| `e2e/` 작성·수정, 흔들리는 테스트 | `playwright-best-practices` |
+| 메타·sitemap·RSS·robots·JSON-LD·URL | `seo-audit` |
+| `globals.css`의 토큰·`@theme`, 새 공통 컴포넌트 | `tailwind-design-system` |
