@@ -1,7 +1,7 @@
 ---
 title: "Cilium과 Istio Ambient를 함께 쓸 때 새 노드의 네트워크가 끊기는 문제"
 description: "data plane보다 먼저 뜨는 서비스 Pod를 startup taint로 막기"
-date: "2026-12-29"
+date: "2026-12-30"
 categories: [infra]
 tags: [kubernetes, eks, istio, cilium, troubleshooting, taint, unmanaged-pod-watcher]
 series: istio-on-eks
