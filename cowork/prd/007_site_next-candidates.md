@@ -5,7 +5,7 @@ title: Phase 3 이후 다음 작업 후보
 status: draft
 owner: comstering
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-30
 related: [PRD-001, PRD-006, PRD-008]
 ---
 
@@ -22,6 +22,7 @@ related: [PRD-001, PRD-006, PRD-008]
 
 > **2026-12-27 작성자 결정:** E(Mermaid)를 진행한다 → [PRD-008](./008_blog_mermaid-diagrams.md). 위 추천(A + B)과 다른 선택이며, **A~D는 미결정**이다.
 > **2026-12-28 작성자 결정:** B(검증 환경 표시)도 진행한다 → [PRD-009](./009_blog_tested-environment.md). **A·C·D는 미결정**.
+> **2026-12-30:** B는 접었다(PRD-009 `dropped`, [PRD-010](./010_site_review-2026-12.md)). D는 PRD-010 5번으로 보류 중.
 
 ## 1. 지금 상태 (저장소에서 확인한 것)
 
