@@ -18,6 +18,7 @@ _최종 갱신: 2026-12-29 · 기준 커밋 `b3011d8`(main, #204 머지·Deploy 
 
 ## 다음 작업 (새 세션은 여기서 시작)
 
+0. **다음 UX PR에서 함께:** `e2e/toc.spec.ts`의 목차 클릭 검사에서, 페이지 끝까지 내려도 화면 위 35%에 못 올라오는 제목은 빼고 남은 항목이 1개 이상인지 단정한다(#215 code-reviewer R1-2).
 1. `git fetch` 후 `origin/main` 기준으로 새 브랜치를 만들고(`git checkout -b <브랜치> origin/main`), `gh pr list`로 열린 PR을 본다. `git stash -u` 금지.
    - **로컬 미커밋 파일을 구분한다.** 커밋하지 않는다: 기획·디자인 세션 파일(`cowork/prd/*`, `cowork/design/*`, 그 세션이 넘기는 시점마다 직접 PR을 올림), `resume.pdf`(저장소 루트의 옛 시험 산출물, 빌드가 `out/resume.pdf`를 만든다), `resume.md`(작성자 파일), `.claude/launch.json`. 커밋할 때는 항상 파일을 지정해 `git add`한다
    - **환경:** Next 16.4.5(Turbopack), React 19.3.1, Tailwind 4.3.5, eslint는 `eslint .` + flat config. `sharp`는 Next가 요구하는 0.35.5와 같게 고정. rtk는 1.1.0 이상(`rtk hook claude`). 보류한 메이저: typescript 7, eslint 10, lucide-react 1.x, @types/node 26, `@lhci/cli` 0.16(Lighthouse 버전이 바뀌어 CI 점수가 달라질 수 있음). `yarn audit` 개발 도구 쪽 잔여 약 18건(`@lhci/cli`·`eslint-config-next` 하위, 상위가 새 버전을 내야 해결)
@@ -78,6 +79,7 @@ _최종 갱신: 2026-12-29 · 기준 커밋 `b3011d8`(main, #204 머지·Deploy 
 
 | 날짜 | 한 일 | 남은 일 / 다음 첫 명령 |
 | --- | --- | --- |
+| 2026-12-30 | **흔들리던 E2E 수정: 새로고침(#214를 막음)·초성 검색. CI 병렬화(#218)·PR-UX1(#215) 머지.** 새로고침 테스트 원인: `/privacy` 본문(`font-display: optional`)은 로드마다 웹·폴백 글꼴이 갈리고, 새로고침은 `scrollY`를 복원해 줄 수가 다르면 한 줄(30.6px) 밀린다. 테스트는 글꼴을 폴백으로 고정. **교훈:** 로드 사이의 위치를 비교하는 E2E는 글꼴을 고정한다 | 첫 문서 PR에서 E2E·Lighthouse를 건너뛰어도 `Quality`가 통과하는지 확인 |
 | 2026-12-30 | **디자인 46번 V2(3열 표 칸 `6em`)·V3(목차 현재 위치)·V4(검색 결과 제목 두 줄), 브랜치 `fix/mobile-table-search-toc`.** V3 규칙은 web-designer 승인(Q28). V2는 640px 미만에만. **교훈:** 관찰자 규칙을 바꾸면 건너뛰기뿐 아니라 목차 클릭도 전부 눌러 재 본다. Firefox·Safari의 표 칸 `min-width`는 확인 못 함 | 검수 게이트 → PR, CI 속도 개선 PR(미착수) |
 | 2026-12-30 | **agent team 규칙 수정(작성자 결정): 팀원 탭 그룹**(`.claude/rules/agent-team.md` "실제 브라우저 검사", 문서 PR이라 검수 게이트 생략). #209 머지 확인. | 머지 확인 |
 | 2026-12-29 | **agent team 규칙 수정(작성자 결정): 검수자는 매번, `post-editor`는 글마다 새로 띄운다**(`.claude/rules/agent-team.md`, #209, 문서 PR이라 검수 게이트 생략). | 머지 확인. `.claude/agents/`·`cowork/TEAM.md`의 옛 흐름 문장은 이 PR에서 고치지 않음 |
