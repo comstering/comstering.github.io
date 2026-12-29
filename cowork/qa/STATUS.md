@@ -1,6 +1,6 @@
 # QA STATUS
 
-최종 갱신: 2026-12-28 (#195 Mermaid 검수 기록, QA-22~26 닫음)
+최종 갱신: 2026-12-30 (PR-UX1 검수 approve, QA-28 열림)
 
 ## 검증 현황
 
@@ -30,6 +30,7 @@
 | PR #177 고정 헤더 높이, #179 CSS 정리 (검수 게이트) | QA-20, 디자인 44번 6장 | **approve** @1147fe3 · @f83d2db. 리눅스 CI 통과, 머지됨, 라이브(`d4fdaaa`) 확인 통과 | [20](./20-live-header-height-css.md) | 2026-12-26 |
 | PR #182 라이브 광고 빌드의 광고 CSS 누락 수정 (`790f7ff`, 검수 게이트) | QA-21, PRD-006 AD-1·AD-2 | **approve @790f7ff**. 리눅스 CI 통과(라이브 광고 E2E 16건), 머지됨, `1c99569`로 배포됨 | [21](./21-ads-css-link.md) | 2026-12-26 |
 | PR #195 글 본문 Mermaid 다이어그램 (`9f6fc5c` → `4e87389` → `ff96f95`, 검수 게이트) | PRD-008 SC-1~SC-7, 디자인 45번 | `9f6fc5c` 수정 필요 → **approve @ff96f95**. 리눅스 CI 통과, 머지·배포됨. 다이어그램이 든 공개 글이 없어 라이브 화면은 안 봄 | [22](./22-mermaid.md) | 2026-12-27 |
+| PR-UX1 모바일 표·목차·검색 제목 (`4b95de2` → `ac9d321`, 검수 게이트) | PRD-010 PR-UX1, 디자인 46번 V2~V4 | `4b95de2` 수정 필요(QA-27) → **approve @ac9d321**. 리눅스 CI 확인 대기 | [23](./23-table-toc-search.md) | 2026-12-30 |
 
 ## 열린 버그
 
@@ -52,6 +53,8 @@
 | QA-24 | 사소 | 순서도 `actor` 그림의 id가 겹침 | [22](./22-mermaid.md) | developer | 닫음: #195(`4e87389`) |
 | QA-25 | 사소(제안) | 순서도 `rect rgb(...)`의 밝은 배경에서 다크 글자가 안 읽힘 | [22](./22-mermaid.md) | developer·web-designer | 닫음: #195(`ff96f95`) |
 | QA-26 | 사소 | 자기 호출 라벨과 번호 원이 2~3px 겹침 | [22](./22-mermaid.md) | web-designer | 닫음: 그대로 둠(디자인 45번 8장) |
+| QA-27 | 주요 | V2 규칙에 폭 조건이 없어 1280px 표 열 폭도 바뀜(`4b95de2`에서만, 배포된 적 없음) | [23](./23-table-toc-search.md) | developer | 닫음: `091fbeb`에서 수정 확인 |
+| QA-28 | 사소(테스트) | `ads-live.spec` "측정이 유효한지"가 간헐 실패(1번, 재실행 36회 통과) | [23](./23-table-toc-search.md) | developer | 열림: CI에서 나오면 고침 |
 | QA-1 | 사소 | 경로(breadcrumb) 링크 높이 43.5px(44px 미달), Phase 1부터 | [01](./01-phase3-tags-series.md) | developer | 닫음: PR #98에서 44px 확인([05](./05-pr30.md)) |
 | QA-2 | 사소 | Lighthouse CI 댓글 범례가 `lighthouserc.json` 차단선과 다름 | [01](./01-phase3-tags-series.md) | developer | 닫음: PR #98([05](./05-pr30.md)) |
 | QA-3 | 사소 | G3-3의 `/series`가 Lighthouse CI 대상에 없음 | [01](./01-phase3-tags-series.md) | developer | 닫음: PR #98([05](./05-pr30.md)) |
@@ -83,11 +86,13 @@
 - PR-AD2: 실제 광고 로드·라이브 광고 CLS(AD-3, 배포 뒤 PSI). 리눅스 CI는 통과, 채우기 전 이동(desktop 0.0197)의 글꼴 원인은 추정.
 - Mermaid(#195): 다이어그램이 든 공개 글이 없어 라이브 화면·Lighthouse·CI 빌드 시간은 첫 글을 낼 때 확인한다([22](./22-mermaid.md) 5장).
 - PR-28: 실제 IME 조합 입력(macOS·iOS 한글 입력기). `fill`로만 넣어 봤다.
+- PR-UX1: 실제 Chrome 좁은 폭, Safari·Firefox의 표 칸 `min-width`, 리눅스 CI([23](./23-table-toc-search.md) 4장).
 
 ## 변경 이력
 
 | 날짜 | 내용 |
 | --- | --- |
+| 2026-12-30 | 23(PR-UX1: `4b95de2` 수정 필요, `ac9d321` approve). QA-27 추가하고 닫음, QA-28 열림. |
 | 2026-12-28 | 22(#195 Mermaid, 3라운드 approve). QA-22~26 추가하고 닫음. 실제 Chrome으로 `out-live/`를 한 번 연 실수와 이후 규칙을 README에 추가. |
 | 2026-12-27 | 21(#182 approve, CI·배포 확인). QA-21 추가하고 닫음. #179 검수에서 `out-live/`를 보지 않은 것과 이후 규칙을 README에 추가. |
 | 2026-12-26 | 20(#177·#179 approve, 라이브 확인 통과). QA-20 닫음. |
