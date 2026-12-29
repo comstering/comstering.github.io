@@ -40,8 +40,11 @@ comstering.github.io(Next.js 16 App Router, 정적 export, GitHub Pages)의 **�
 
 | 이런 작업이면 | 부를 skill |
 | --- | --- |
+| 화면에 보이는 UI 구현(새 화면·컴포넌트, 스타일 변경) | `design-taste-frontend`(전역 `anthropic-skills:design-taste-frontend`, 저장소 밖), `frontend-design` |
 | `src/**/*.tsx` 작성·수정 | `vercel-react-best-practices` |
 | 컴포넌트 API·구조 설계(props 늘리기, 분리) | `vercel-composition-patterns` |
 | `e2e/` 작성·수정, 흔들리는 테스트 | `playwright-best-practices` |
 | 메타·sitemap·RSS·robots·JSON-LD·URL | `seo-audit` |
 | `globals.css`의 토큰·`@theme`, 새 공통 컴포넌트 | `tailwind-design-system` |
+
+`design-taste-frontend`·`frontend-design`의 디자인 조언이 `DESIGN.md`·시안과 다르면 임의로 바꾸지 않고 web-designer에게 근거와 함께 넘긴다(`agent-team.md`). 선택 결과로 `DESIGN.md`가 바뀌면 내가 반영한다.

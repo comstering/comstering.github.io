@@ -53,4 +53,6 @@ developer에게 **메시지로** 답한다. 첫 줄에 판정: `approve @<sha>`(
 | `e2e/`가 바뀜, 흔들리는(flaky) 결과를 재현 | `playwright-best-practices` |
 | 메타·sitemap·RSS·robots·JSON-LD·URL | `seo-audit` |
 
+선택: 새 화면 디자인 검수에는 `design-taste-frontend`(전역 `anthropic-skills:design-taste-frontend`, 저장소 밖), `frontend-design`도 쓴다. 디자인 조언이 `DESIGN.md`와 다르면 버그로 정하지 않고 web-designer에게 넘긴다.
+
 판정 메시지와 보고서에 `쓴 skill:` 줄을 넣는다.

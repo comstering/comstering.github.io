@@ -21,11 +21,11 @@ npx skills update    # 업데이트
 
 | Skill | 용도 | 설치 명령 | 위치 / 상태 |
 |---|---|---|---|
-| design-taste-frontend (taste-skill) | 웹 디자인 품질/반AI슬롭 | `npx skills add Leonxlnx/taste-skill --skill design-taste-frontend --agent claude-code -y` | 전역 설치됨(anthropic-skills) |
+| design-taste-frontend (taste-skill) | 웹 디자인 품질/반AI슬롭 | `npx skills add Leonxlnx/taste-skill --skill design-taste-frontend --agent claude-code -y` | 전역 skill(`anthropic-skills:design-taste-frontend`, 저장소 밖이라 여기에는 설치하지 않는다). web-designer·developer 의무(작성자 결정 2026-12-30), qa 선택 |
 | ui-ux-pro-max | UI/UX 가이드 DB와 검색 스크립트(Python 3) | `npx skills add nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max --agent claude-code -y` | 프로젝트 `.claude/skills/` — 설치됨 (2026-12-26, 작성자가 직접 실행, 커밋 `05005b8`). 전역 동기화 사본(anthropic-skills)은 `SKILL.md`만 있어 검색이 안 되므로 프로젝트 것을 쓴다. 아래 "ui-ux-pro-max 검토" 참고 |
-| impeccable | 디자인 critique/polish/audit | `npx skills add pbakaus/impeccable --agent claude-code -y` | 프로젝트 `.claude/skills/` — 설치됨 (2026-12-30, v4.13.22). 작성자 승인(2026-12-30): 설치와 실행 파일 내려받기. **지금은 지침 문서만 쓴다: 실행 파일 내려받기·실행 금지.** (a)(받아서 제한적으로 실행)는 작성자 답 대기. 전역 사본(anthropic-skills)은 `SKILL.md`만 있다. 아래 "impeccable 검토" 참고 |
+| impeccable | 디자인 critique/polish/audit | `npx skills add pbakaus/impeccable --agent claude-code -y` | 프로젝트 `.claude/skills/` — 설치됨 (2026-12-30, v4.13.22). **작성자 결정(2026-12-30): 지침 문서만 쓴다. 실행 파일은 내려받지도 실행하지도 않는다.** 전역 사본(anthropic-skills)은 `SKILL.md`만 있다. 아래 "impeccable 검토" 참고 |
 | vercel-react-best-practices, vercel-composition-patterns | React/Next 모범사례 (GSD 웹 팩) | `npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices --skill vercel-composition-patterns --agent claude-code -y` | 프로젝트 `.claude/skills/` — 설치됨 |
-| frontend-design | 프론트엔드 디자인 (GSD 웹 팩) | `npx skills add anthropics/skills --skill frontend-design --agent claude-code -y` | 프로젝트 `.claude/skills/` — 설치됨 |
+| frontend-design | 프론트엔드 디자인 (GSD 웹 팩) | `npx skills add anthropics/skills --skill frontend-design --agent claude-code -y` | 프로젝트 `.claude/skills/` — 설치됨. web-designer·developer 의무(작성자 결정 2026-12-30), qa 선택 |
 | web-design-guidelines | UI·접근성·UX 규칙 검수(`file:line` 형식) | `npx skills add vercel-labs/agent-skills --skill web-design-guidelines --agent claude-code -y` | 프로젝트 `.claude/skills/` — 설치됨 (2026-10-31). 아래 "주의" 참고 |
 | tailwind-design-system | Tailwind v4 디자인 토큰·컴포넌트 변형 패턴 | `npx skills add wshobson/agents --skill tailwind-design-system --agent claude-code -y` | 프로젝트 `.claude/skills/` — 설치됨 (2026-10-31) |
 | seo-audit | SEO 점검(크롤링·인덱싱·메타·구조화 데이터 점검 절차) | `npx skills add coreyhaines31/marketingskills --skill seo-audit --agent claude-code -y` | 프로젝트 `.claude/skills/` — 설치됨 (2026-10-31). 아래 "주의" 참고 |
@@ -36,6 +36,8 @@ npx skills update    # 업데이트
 ## 역할별 의무
 
 어떤 변경에 어떤 skill을 부를지는 `.claude/agents/<역할>.md`의 "반드시 쓰는 skill" 표가 기준이고, 공통 규칙은 `.claude/rules/agent-team.md`에 있다. `impeccable`은 web-designer와 디자인 검수 때의 qa가 `reference/` 지침 문서만 쓴다(아래 "impeccable 검토").
+
+`design-taste-frontend`·`frontend-design`의 디자인 조언이 `DESIGN.md`와 다르면 web-designer가 근거·비교·평가로 고른다(`agent-team.md`의 예외). 이 문서의 다른 "`DESIGN.md`를 따른다"는 그대로다.
 
 ## 주의 (검토 결과, 2026-10-31)
 
@@ -96,4 +98,4 @@ skills.sh 보안 평가(Gen Agent Trust Hub / Socket / Snyk, 페이지를 요약
 - `engine-probe`(버전 출력)는 소스상 백그라운드 작업이 붙지 않는다. **다른 명령은 밖으로 보낸다:** 새 작업의 방향 뽑기(`concept-seed`)는 `impeccable.style/api/roll`을 부르고, 동의하면 선택 결과를 보낸다. `context` 등은 계정·설정 보고 작업과 업데이트 확인을 띄울 수 있다. `DO_NOT_TRACK=1`·`IMPECCABLE_NO_TELEMETRY=1`은 telemetry를, `IMPECCABLE_OFFLINE=1`은 roll 요청과 업데이트 확인을 막는다(소스 주석 기준, 실행해 확인하지 않았다).
 - `init`·`document`·`pin`·`hooks`·`doctor --fix`는 파일을 만들거나 고친다. 쓰지 않는다.
 - 이 PC의 `~/.impeccable/bin/0.1.14`는 이 작업 전(2026-10-29)부터 있었다.
-- **지금 정한 범위(2026-12-30): (b) `reference/` 지침 문서만 쓴다. 실행 파일은 내려받지도 실행하지도 않는다.** `SKILL.md` 첫 단계의 `scripts/impeccable context`도 실행하지 않고, `SKILL.md`의 "Launcher unavailable" 절차(PRODUCT.md·DESIGN.md를 직접 읽기)를 따른다. (a)(받아서 전송 차단 환경변수를 걸고 `critique`·`audit`만 실행)는 작성자 답 대기.
+- **작성자 결정(2026-12-30): `reference/` 지침 문서만 쓴다. 실행 파일은 내려받지도 실행하지도 않는다.** `SKILL.md` 첫 단계의 `scripts/impeccable context`도 실행하지 않고, `SKILL.md`의 "Launcher unavailable" 절차(PRODUCT.md·DESIGN.md를 직접 읽기)를 따른다.
