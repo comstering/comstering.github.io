@@ -73,9 +73,9 @@ flowchart TB
 
 공짜는 아니다. 프록시가 CPU와 메모리를 쓰고, 요청 경로에 단계가 늘어난다. control plane과 프록시를 운영하고 업그레이드해야 하며, 장애를 볼 때 확인할 곳도 늘어난다. 그래서 **프록시를 어디에 두느냐**가 중요하다. Istio의 두 가지 방식이 갈리는 지점이다.
 
-## Istio
+## [Istio](https://istio.io/latest/docs/)
 
-[Istio](https://istio.io/latest/docs/)는 Service Mesh 오픈소스 중 하나다. control plane은 `istiod` 하나이고, 서비스 목록과 설정을 프록시에 배포하며 인증서를 발급하는 CA 역할도 한다. 인증서는 수명이 짧고 ServiceAccount 신원(SPIFFE)을 담는다.
+Istio는 Service Mesh 오픈소스 중 하나다. control plane은 `istiod` 하나이고, 서비스 목록과 설정을 프록시에 배포하며 인증서를 발급하는 CA 역할도 한다. 인증서는 수명이 짧고 ServiceAccount 신원(SPIFFE)을 담는다.
 
 data plane은 **sidecar**와 **ambient** 두 가지 방식이 있다.
 
