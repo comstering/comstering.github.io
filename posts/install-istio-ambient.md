@@ -449,6 +449,8 @@ Gateway에서 앱으로 가는 구간이 HBONE(mTLS)인 것은 확인했다. 다
 - waypoint를 두지 않아 mesh 내부의 L7 정책은 쓰지 않는다
 - Cilium이 `policyAuditMode: true`라 정책 위반을 기록만 하고 차단하지 않는다
 
+설치를 마친 뒤에도 새 노드에서는 istio-cni와 ztunnel보다 서비스 Pod가 먼저 뜨는 문제가 있었다. [다음 글](/posts/troubleshoot-istio-ambient-cni-taint)에 버전을 올리고 startup taint를 걸어 해결한 과정을 정리했다.
+
 ## 참고
 
 - [Istio Platform Prerequisites](https://istio.io/latest/docs/ambient/install/platform-prerequisites/)
