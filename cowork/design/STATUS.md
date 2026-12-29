@@ -85,7 +85,7 @@ node cowork/design/tools/measure-about-first.mjs                # About 첫 화�
 | 항목 | 상태 |
 |---|---|
 | Phase 0·1·2 | **종료·보관.** 요약 [phase0](./archive/phase0-summary.md), [phase1](./archive/phase1-summary.md), [phase2](./archive/phase2-summary.md). 삭제한 번호는 [archive/README.md](./archive/README.md) |
-| Phase 3 | **종료·보관.** 요약 [phase3](./archive/phase3-summary.md). D-16~D-19는 38·39번, 구현 검토는 41번(원문은 이 폴더에 둠). PRD-006 광고·`/privacy`는 40번(**확정 12-21**). 다음 번호 **50**(49번 skill 조언 판단, 48번 전체 점검 2차, 47번 다음 PR 시안, 46번 사이트 전체 검토, 42번 실제 Chrome 구현 검토, 43번 QA-18 글자 크기, 44번 큰 글자 헤더) |
+| Phase 3 | **종료·보관.** 요약 [phase3](./archive/phase3-summary.md). D-16~D-19는 38·39번, 구현 검토는 41번(원문은 이 폴더에 둠). PRD-006 광고·`/privacy`는 40번(**확정 12-21**). 다음 번호 **51**(50번 개발 질문 답, 49번 skill 조언 판단, 48번 전체 점검 2차, 47번 다음 PR 시안, 46번 사이트 전체 검토, 42번 실제 Chrome 구현 검토, 43번 QA-18 글자 크기, 44번 큰 글자 헤더) |
 | 열린 질문 | 47번 A~G (작성자 확정, 46번 D1~D5 포함), 48번 D6·D7, 49번 X1~X4 |
 | 지금 막힌 것 | 없음 |
 
@@ -132,6 +132,7 @@ node cowork/design/tools/measure-about-first.mjs                # About 첫 화�
 | 2026-12-26 | 디자인 44번: 큰 글자에서 고정 헤더가 화면을 가리는 문제의 안 A·B·C, 권장 A(작성자 확정 12-26) |
 | 2026-12-26 | 디자인 44번 6장(QA-20): 고정 헤더의 실제 높이를 `--header-h`에 넣는 방법을 개발에 넘김 |
 | 2026-12-26 | 44번 6장 정정: 예시의 앵커 재정렬이 읽던 위치를 되돌리던 것(16px 포함)을 조건 4개와 확인 항목으로 바꿈 |
+| 2026-12-30 | 50번: 개발 질문 답(`text-cap`으로 통일, `Input.tsx` 삭제) |
 | 2026-12-30 | 49번: `DESIGN.md`와 다른 skill 조언 판단(X1~X4 바꿈, K1~K12 유지). 시안 post·components.css 변경(확정 대기) |
 | 2026-12-30 | 48번: 사이트 전체 점검 2차(V20~V25, D6·D7). 시안 변경 없음 |
 | 2026-12-30 | 46번 V3 규칙 정정(개발 질문): 띠 안 맨 위 제목, 띠가 비면 지나간 마지막 제목 |
