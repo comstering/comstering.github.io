@@ -41,5 +41,7 @@ comstering.github.io(Next.js 16 App Router, 정적 export, GitHub Pages)의 **�
 | 이런 작업이면 | 부를 skill |
 | --- | --- |
 | `src/**/*.tsx` 작성·수정 | `vercel-react-best-practices` |
+| 컴포넌트 API·구조 설계(props 늘리기, 분리) | `vercel-composition-patterns` |
 | `e2e/` 작성·수정, 흔들리는 테스트 | `playwright-best-practices` |
 | 메타·sitemap·RSS·robots·JSON-LD·URL | `seo-audit` |
+| `globals.css`의 토큰·`@theme`, 새 공통 컴포넌트 | `tailwind-design-system` |

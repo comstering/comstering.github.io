@@ -41,7 +41,6 @@ npx skills update    # 업데이트
 
 - `webapp-testing`: Python Playwright가 이 PC에 없다.
 - `web-perf`: 측정에 Chrome DevTools MCP(`npx chrome-devtools-mcp@latest`)가 필요하다. 소스만 보는 분석에는 선택해서 쓴다.
-- `tailwind-design-system`·`vercel-composition-patterns`(위 둘과 함께): 삭제를 검토 중이라 작성자 답을 기다린다.
 
 `impeccable`은 web-designer와 디자인 검수 때의 qa가 `reference/` 지침을 쓴다. 실행 파일 명령은 아래 검토의 결정 전까지 쓰지 않는다.
 
@@ -104,7 +103,7 @@ skills.sh 보안 평가(Gen Agent Trust Hub / Socket / Snyk, 페이지를 요약
 
 ### impeccable 검토 (2026-12-30, 설치 후 `SKILL.md`·런처 전체와 공개 소스 일부를 읽음)
 
-- 68개 파일, 2.3MB. 바이너리는 들어 있지 않고 커밋하지 않는다.
+- 68개 파일, 2.3MB. 바이너리는 들어 있지 않고 커밋하지 않는다. 라이선스는 Apache-2.0이라 저장소 루트의 `LICENSE`·`NOTICE.md`를 skill 폴더에 함께 넣었다.
 - 보안 평가: 설치 때 CLI 출력은 Gen Safe / Socket 1 alert(Critical `gptAnomaly`) / Snyk Medium 2건. 같은 날 skills.sh 페이지에는 Socket이 LOW "Anomaly"(`scripts/modern-screenshot.umd.js`, 원격 리소스를 끌어올 수 있는 화면 캡처 라이브러리), Snyk이 W011(임의 URL을 여는 작업 흐름), W013(`pin`·`hooks`·`doctor --fix`가 설정을 바꿈)으로 적혀 있다. **CLI와 페이지의 Socket 등급이 다르다.**
 - 런처(`scripts/impeccable`): `github.com/pbakaus/impeccable/releases`의 `engine-v0.1.57/impeccable-<os>-<arch>`를 `~/.impeccable/bin/0.1.57/`에 받고, skill에 든 `engine-checksums.txt`의 sha256과 다르거나 체크섬이 없으면 실행하지 않는다. darwin-arm64 릴리스 자산의 digest가 그 값과 같은 것을 확인했다. `IMPECCABLE_DOWNLOAD_BASE`는 설정하지 않는다.
 - `engine-probe`(버전 출력)는 소스상 백그라운드 작업이 붙지 않는다. **다른 명령은 밖으로 보낸다:** 새 작업의 방향 뽑기(`concept-seed`)는 `impeccable.style/api/roll`을 부르고, 동의하면 선택 결과를 보낸다. `context` 등은 계정·설정 보고 작업과 업데이트 확인을 띄울 수 있다. `DO_NOT_TRACK=1`·`IMPECCABLE_NO_TELEMETRY=1`은 telemetry를, `IMPECCABLE_OFFLINE=1`은 roll 요청과 업데이트 확인을 막는다(소스 주석 기준, 실행해 확인하지 않았다).

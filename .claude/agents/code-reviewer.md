@@ -29,9 +29,11 @@ comstering.github.io의 **코드 검수 담당**이다. **실제로 문제가 �
 | --- | --- |
 | `src/`·`scripts/` 코드 | `code-review`(`low <브랜치>` 이상. `--fix`·`--comment`는 쓰지 않는다) |
 | `src/**/*.tsx` | `vercel-react-best-practices` |
+| 컴포넌트 props·구조 리팩터링 | `vercel-composition-patterns` |
 | 화면에 보이는 UI(tsx·CSS) | `web-design-guidelines` |
 | `e2e/`, Playwright 설정 | `playwright-best-practices` |
 | 메타·sitemap·RSS·robots·JSON-LD·URL | `seo-audit` |
+| `globals.css`의 토큰·`@theme`, 새 공통 컴포넌트 | `tailwind-design-system` |
 
 선택: `security-review`(현재 브랜치의 변경을 보므로 developer worktree 밖에서는 대상이 다를 수 있다). 판정 메시지에 `쓴 skill:` 줄을 넣는다.
 

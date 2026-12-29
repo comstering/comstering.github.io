@@ -39,6 +39,7 @@ comstering.github.io의 **디자인 담당**이다. 승인된 PRD를 읽는 사�
 | 이런 작업이면 | 부를 skill |
 | --- | --- |
 | 새 화면·컴포넌트 시안 | `frontend-design`, `ui-ux-pro-max`(`--persist`는 `cowork/design/` 안에만) |
+| 토큰·`system/*.css` 변경 | `tailwind-design-system` |
 | 구현 검토(`out/`) | `web-design-guidelines` |
 | 시안·구현의 critique·polish·audit | `impeccable`(`reference/` 지침만. 실행 파일 명령은 [SKILLS.md](../../SKILLS.md) 결정 전까지 쓰지 않는다) |
 
