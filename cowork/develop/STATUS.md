@@ -78,6 +78,7 @@ _최종 갱신: 2026-12-29 · 기준 커밋 `b3011d8`(main, #204 머지·Deploy 
 
 | 날짜 | 한 일 | 남은 일 / 다음 첫 명령 |
 | --- | --- | --- |
+| 2026-12-30 | **디자인 46번 V2(3열 표 칸 `6em`)·V3(목차 현재 위치)·V4(검색 결과 제목 두 줄), 브랜치 `fix/mobile-table-search-toc`.** V3 규칙은 web-designer 승인(Q28). V2는 640px 미만에만. **교훈:** 관찰자 규칙을 바꾸면 건너뛰기뿐 아니라 목차 클릭도 전부 눌러 재 본다. Firefox·Safari의 표 칸 `min-width`는 확인 못 함 | 검수 게이트 → PR, CI 속도 개선 PR(미착수) |
 | 2026-12-30 | **agent team 규칙 수정(작성자 결정): 팀원 탭 그룹**(`.claude/rules/agent-team.md` "실제 브라우저 검사", 문서 PR이라 검수 게이트 생략). #209 머지 확인. | 머지 확인 |
 | 2026-12-29 | **agent team 규칙 수정(작성자 결정): 검수자는 매번, `post-editor`는 글마다 새로 띄운다**(`.claude/rules/agent-team.md`, #209, 문서 PR이라 검수 게이트 생략). | 머지 확인. `.claude/agents/`·`cowork/TEAM.md`의 옛 흐름 문장은 이 PR에서 고치지 않음 |
 | 2026-12-29 | **#202·#204 머지·배포 기록, `post-toolbar.spec.ts` 시리즈 고정값 제거(3-0-8).** | 이 PR 머지 확인, SVG·lint 후속 |

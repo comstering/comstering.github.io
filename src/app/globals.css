@@ -469,6 +469,14 @@ body {
 .table-scroll > table {
   margin-block: 0;
 }
+/* 3열 이하 표는 긴 인라인 코드가 다른 열을 누르지 않게 칸 최소 폭을 둔다. 좁으면 .table-scroll 안에서
+   스크롤한다. 4열 이상은 화면에 들어오던 표에 스크롤이 새로 생겨 뺀다. 넓은 화면에서는 눌리지 않는데
+   최소 폭이 열 배분만 바꾸므로 640px 미만에만 둔다(디자인 46번 V2, PRD-010 PR-UX1) */
+@media (max-width: 639px) {
+  .prose .table-scroll table:not(:has(tr > :nth-child(4))) :is(th, td) {
+    min-width: 6em;
+  }
+}
 
 /* 목록 행(홈 사이드바 시리즈, 시리즈 페이지의 other series 공용) */
 .feat-list {
@@ -1282,6 +1290,14 @@ dialog.palette::backdrop {
   }
   .palette__item-main {
     grid-row: 1;
+  }
+  /* 전체 화면 팔레트는 세로가 남는다. 제목 뒷부분이 잘리지 않게 두 줄까지(디자인 46번 V4) */
+  .palette__item-title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    white-space: normal;
   }
   /* 태그 행(디자인 41번 PR-28 관찰 ③): 모바일에서도 `N편`은 이름 줄 오른쪽에 둔다 */
   .palette__item--tag {
