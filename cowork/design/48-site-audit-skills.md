@@ -29,6 +29,7 @@ V20·V22·V23은 한 PR로 묶을 수 있다.
 ## 1. 새로 찾은 것
 
 ### V20. 대비 테마(강제 색상)에서 내용과 상태가 사라진다 (P1, S)
+- **갱신(12-30):** 49번 X4가 확정돼 아래 CSS의 `.link-ext::after` 규칙은 넣지 않는다.
 - **재현:** Chromium `forcedColors: active`(어두운 배색), 1280·360.
 - **근거:**
   - 검색 팔레트에서 `istio`를 치면 결과 제목이 `EKS에 ▢ Ambient 설치하기`처럼 **일치한 낱말이 비어 보이고**, 태그 행은 `#`만 남는다(`globals.css`의 `.palette__item mark { background: none; color: var(--accent) }`).
@@ -62,6 +63,7 @@ V20·V22·V23은 한 PR로 묶을 수 있다.
 - **권장:** `role="group"`. 이름과 초점은 그대로다. 디자인 21번 P1의 목적(키보드 스크롤)은 `tabindex`가 맡는다.
 
 ### V24. 인쇄 (P3, S)
+- **확정(12-30):** 고친다. 확인한 CSS는 [6.1](#61-d7-인쇄-명세-v24).
 - **재현:** `install-istio-ambient`를 A4 PDF로(배경 인쇄 끔 = 브라우저 기본).
 - **근거:** 코드의 구문 색이 흰 종이에 연하게 찍히고 파일 이름 줄은 거의 안 보인다. 접힌 `on this page`·시리즈 상자가 내용 없이 찍힌다. 코드 14개 중 1개는 긴 줄이 잘린다. `globals.css` 인쇄 규칙에는 코드 색·줄바꿈이 없다(인쇄 대상이 About이었다).
 - **권장:** 인쇄에서 `.prose pre`와 그 안의 색을 `--fg`로, `white-space: pre-wrap`, `.post-tools`는 숨김. 고친 모습은 확인하지 않았다.
@@ -111,8 +113,41 @@ _2026-12-30: 이 표는 [49번](./49-skill-advice-decisions.md)의 판단이 대
 
 ## 6. 작성자 결정 필요
 
-- **D6. 글 이미지의 대체 텍스트를 문장으로 고칠까** (권장: 고친다. post-editor가 글 13편의 초안을 만들고 작성자가 확인)
-- **D7. 글 인쇄(PDF 저장)를 챙길까** (권장: 고친다, 작다. 대안: 인쇄는 About만 지원)
+**확정(작성자 2026-12-30): 둘 다 권장대로 진행한다.**
+
+- **D6. 글 이미지의 대체 텍스트를 문장으로 고친다.** post-editor가 글 13편의 초안을 만들고 작성자가 확인한다.
+- **D7. 글 인쇄(PDF 저장)를 고친다.** 값은 아래 6.1.
+
+### 6.1 D7 인쇄 명세 (V24)
+
+`src/app/globals.css`의 `@media print` 안, 지금 규칙 뒤에 넣는다. 선택자 대신 해당 컴포넌트에 `no-print`를 붙여도 된다.
+
+```css
+.post-tools,
+.code__copy,
+nav[aria-label="이전/다음 글"],
+section[aria-labelledby="related-title"],
+section[aria-labelledby="comments-title"],
+section[aria-label="광고"] { display: none !important; }
+.prose pre,
+.prose pre * { color: var(--fg) !important; }
+.prose .code__bar,
+.prose .code__bar * { color: var(--mute) !important; }
+.prose pre .hljs-comment,
+.prose pre .hljs-comment * { color: var(--mute) !important; }
+.prose .code pre code { min-width: 0; }
+.prose pre,
+.prose pre code,
+.prose .code .ln { white-space: pre-wrap; overflow-wrap: anywhere; }
+.prose .table-scroll { overflow: visible; }
+.prose :is(h2, h3, h4),
+.prose .code__bar { break-after: avoid; }
+```
+
+- **남기는 것:** 경로, 제목, 설명, 메타, 본문(그림·표·콜아웃·다이어그램), 태그, 글쓴이. **빼는 것:** 접힌 목차·시리즈 상자, `copy` 버튼, 이전/다음, 관련 글, 댓글, 광고 자리.
+- **확인(Chromium PDF, A4, 배경 인쇄 끔, `install-istio-ambient`, 광고 없는 빌드):** 코드가 본문 색으로 읽히고, 가로로 잘리는 블록 2개 → 0. 쪽수는 12쪽 그대로. 긴 줄은 다음 줄로 넘어간다.
+- **확인 기준:** 인쇄 미디어에서 `.prose pre`의 `scrollWidth <= clientWidth`, `.post-tools`가 안 보임, `resume.pdf` 쪽수·링크 주소 변화 없음.
+- **못 한 것:** 실제 Chrome 인쇄 대화상자, Safari·Firefox, 광고 라이브 빌드의 인쇄.
 
 ## 7. 확인한 것과 못 한 것
 

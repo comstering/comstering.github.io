@@ -39,8 +39,8 @@ html:not(.dark) .theme-icon-light{display:inline-flex}html:not(.dark) .theme-ico
 <div class="read">
   <section class="page-head" aria-labelledby="nf-title">
     <div class="term" style="margin-top:var(--s-6)">
-      <div><span class="prompt">~ $</span> <span class="cmd">cd /posts/karpenter-setup</span></div>
-      <div><span class="err">cd: no such file or directory: /posts/karpenter-setup</span></div>
+      <div><span class="prompt">~ $</span> <span class="cmd">cd <span data-nf-path>&lt;요청한 주소&gt;</span></span></div>
+      <div><span class="err">cd: no such file or directory: <span data-nf-path>&lt;요청한 주소&gt;</span></span></div>
       <div><span class="prompt">~ $</span> <span class="cursor-blink" aria-hidden="true" style="animation:none"></span></div>
     </div>
     <h1 class="page-head__title" id="nf-title" style="margin-top:var(--s-8)"><span class="mono" style="color:var(--accent)">404</span> 페이지를 찾을 수 없어요</h1>
@@ -99,6 +99,8 @@ html:not(.dark) .theme-icon-light{display:inline-flex}html:not(.dark) .theme-ico
   <div class="palette__results" id="palette-results" role="listbox" aria-label="검색 결과"></div>
   <div class="palette__foot"><span><span class="kbd">↑</span><span class="kbd">↓</span> 이동</span><span><span class="kbd">↵</span> 열기</span><span><span class="kbd">esc</span> 닫기</span></div>
 </div>
+<script>/* 47번 H(V5). 시안은 ?path= 로 흉내 낸다. 구현은 location.pathname */
+(function(){var p=new URLSearchParams(location.search).get('path')||'/posts/karpenter-setup';document.querySelectorAll('[data-nf-path]').forEach(function(n){n.textContent=p})})()</script>
 <script src="../system/app.js" defer></script>
 </body>
 </html>

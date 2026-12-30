@@ -397,6 +397,7 @@ a.tag:hover { color: var(--accent); }
 .term .prompt { color: var(--accent); }
 .term .cmd { color: var(--fg); }
 .term .err { color: var(--warn); }
+.term { overflow-wrap: anywhere; } /* 47번 H(V5): 긴 요청 경로 */
 
 /* diagram (project architecture) */
 .diagram { margin-block: var(--s-6); padding: var(--s-6); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow-x: auto; }
@@ -824,4 +825,11 @@ dialog.lightbox[open] { overflow: auto; overscroll-behavior: contain; place-item
   [aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
   .site-header nav a[aria-current] { text-decoration: underline; text-underline-offset: 6px; }
   .link-arrow::after, .icon-arrow::after, .tl-proj__period::after { forced-color-adjust: none; background-color: LinkText; }
+}
+
+/* 46번 V14: 640px 미만 About 연락 버튼은 2×2 같은 폭, 뒤 두 개에 테두리 */
+@media (max-width: 639px) {
+  .intro__contact.btn-row { display: grid; grid-template-columns: 1fr 1fr; }
+  .intro__contact .btn { justify-content: center; }
+  .intro__contact .btn--ghost { border-color: var(--line); }
 }

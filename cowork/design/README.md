@@ -46,9 +46,9 @@
 | [45-mermaid-diagrams.md](./45-mermaid-diagrams.md) | Mermaid 다이어그램 표시(PRD-008): 상자, 좁은 화면 스크롤, 라이트·다크 토큰 색, 글꼴 |
 | [46-site-design-review.md](./46-site-design-review.md) | **사이트 전체 디자인 검토(2026-12-29, 12-30 skill 재검토).** 디자이너 의견, 상위 5개(3열 표·검색 결과 말줄임·목차 현재 위치·모바일 이미지 확대·헤더 현재 위치), 고칠 곳 V1~V19, 작성자 결정 D1~D5 |
 | [50-dev-question-text-cap-input.md](./50-dev-question-text-cap-input.md) | 개발 질문 답: `text-xs` → `text-cap`, 안 쓰는 `Input.tsx` 삭제 |
-| [49-skill-advice-decisions.md](./49-skill-advice-decisions.md) | skill 조언과 `DESIGN.md`가 다를 때의 판단: 바꾸는 것 X1~X4(확정 대기), 유지 K1~K12, `DESIGN.md` 반영안 |
+| [49-skill-advice-decisions.md](./49-skill-advice-decisions.md) | skill 조언과 `DESIGN.md`가 다를 때의 판단: 바꾸는 것 X1~X4(확정 12-30), 유지 K1~K12, `DESIGN.md` 반영안 |
 | [48-site-audit-skills.md](./48-site-audit-skills.md) | 사이트 전체 점검 2차(tailwind-design-system·impeccable 문서): V20~V25, D6·D7, 토큰 구조, 충돌 목록 |
-| [47-next-pr-screens.md](./47-next-pr-screens.md) | 다음 PR 시안·명세(확정 대기): 시리즈 이전/다음, 모바일 이미지 확대, D1~D5. 고를 것 표와 구현 명세 |
+| [47-next-pr-screens.md](./47-next-pr-screens.md) | 다음 PR 시안·명세(**확정 12-30**, A~G 권장안): 시리즈 이전/다음, 모바일 이미지 확대, D1~D5, 404 경로. 구현 명세 |
 | [04-design-system.md](./04-design-system.md) | 디자인 시스템 명세 (v1.3 + v1.4 D5) (DESIGN.md 반영 후보) |
 
 ### 보는 방법
