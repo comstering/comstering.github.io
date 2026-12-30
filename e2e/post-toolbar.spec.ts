@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
+import matter from "gray-matter";
 import { hasToc } from "../src/lib/toc";
 import { gotoHome } from "./support/home";
 import { publishedSeries } from "./support/series";
@@ -131,12 +132,10 @@ test("시리즈가 아닌 글: 시리즈 박스가 없다", async ({ page }) => 
 
 test("홈 목록 메타에 시리즈 위치가 나온다", async ({ page }) => {
   await gotoHome(page);
-  const item = page.locator("article", {
-    hasText: "Custom network Karpenter ENI troubleshooting", // 글 제목 그대로
-  });
-  await expect(item).toContainText(
-    `series eks ${seriesOf("/posts/custom-networking-karpenter-eni-troubleshooting").position}`,
-  );
+  const post = "/posts/custom-networking-karpenter-eni-troubleshooting";
+  const { title } = matter(fs.readFileSync(path.resolve(`${post.slice(1)}.md`), "utf8")).data;
+  const item = page.locator("article", { hasText: String(title) });
+  await expect(item).toContainText(`series eks ${seriesOf(post).position}`);
 });
 
 test("hasToc: h2가 3개 이상일 때만 목차를 만든다", () => {

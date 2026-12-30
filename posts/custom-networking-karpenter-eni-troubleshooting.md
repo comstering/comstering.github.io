@@ -1,5 +1,5 @@
 ---
-title: "Custom network Karpenter ENI troubleshooting"
+title: "Custom Networking에서 Karpenter Node의 Pod가 ENI IP를 받지 못하는 문제"
 description: "Karpenter Node가 할당 가능한 IP 개수보다 더 많은 Pod를 Scheduling 하는 문제 해결"
 date: "2025-07-10"
 categories: [infra]
@@ -8,7 +8,7 @@ series: eks-from-scratch
 seriesOrder: 5
 ---
 
-## Karpenter Node에 할당가능한 Pod보다 더 많은 Node가 Scheduling 되고 있어요
+## Karpenter Node에 할당가능한 Pod보다 더 많은 Pod가 Scheduling 되고 있어요
 
 열심히 Custom Networking을 설정하고 Pod를 모니터링하고 있었는데 이상한 현상이 발생했다.
 

@@ -269,7 +269,7 @@ Istio는 `Gateway`, `HTTPRoute` 같은 Kubernetes Gateway API를 지원한다. �
 
 ## 다음 글
 
-다음 글에서는 EKS에 Istio ambient를 Helm으로 설치하는 과정과 values를 정리한다.
+[다음 글](/posts/install-istio-ambient)에서는 EKS에 Istio ambient를 Helm으로 설치하는 과정과 values를 정리한다.
 
 ## 참고
 
