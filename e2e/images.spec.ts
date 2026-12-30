@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 
 const BIG = "/posts/custom-networking-karpenter-eni-troubleshooting"; // 확대 가능한 이미지가 많은 글
 const SMALL = "/posts/introduce-cilium-cni"; // 본문 폭(720px) 이하 이미지 1개(compare-latency-service)
@@ -57,7 +57,7 @@ test("확대: 닫기 버튼은 44px 이상이고 배경 클릭으로도 닫힌�
 
   await img.click();
   await expect(dialog).toBeVisible();
-  await page.mouse.click(5, 300); // 이미지 바깥(배경)
+  await page.mouse.click(5, 40); // 그림 바깥(배경). 모바일은 버튼 줄 왼쪽이 배경이다
   await expect(dialog).toBeHidden();
 });
 
@@ -105,4 +105,142 @@ test("O-8: 확대 창이 열린 동안 배경 스크롤이 잠기고 닫으면 �
     )
     .not.toBe("hidden");
   expect(await page.evaluate(() => window.scrollY)).toBe(before);
+});
+
+const openFirst = async (page: Page) => {
+  await page.goto(BIG);
+  const img = page.locator(".prose img.zoomable").first();
+  await img.scrollIntoViewIfNeeded();
+  const natural = Number(await img.getAttribute("width"));
+  await img.click();
+  const dialog = page.locator("dialog.lightbox");
+  await expect(dialog).toBeVisible();
+  return { img, natural, dialog, view: dialog.locator("img") };
+};
+// 여는 애니메이션(scale)에 흔들리지 않게 레이아웃 폭을 잰다
+const layoutWidth = (target: Locator) =>
+  target.evaluate((el) => (el as HTMLElement).offsetWidth);
+const scrollOf = (dialog: Locator) =>
+  dialog.evaluate((el) => ({
+    left: el.scrollLeft,
+    top: el.scrollTop,
+    moreX: el.scrollWidth - el.clientWidth,
+    moreY: el.scrollHeight - el.clientHeight,
+  }));
+
+test("X3: 확대 창 버튼은 44px 이상이고 모서리가 radius-md다", async ({ page }) => {
+  const { dialog } = await openFirst(page);
+  const radius = await page.evaluate(() =>
+    getComputedStyle(document.documentElement).getPropertyValue("--radius-md").trim(),
+  );
+  const buttons = dialog.locator("button:visible");
+  for (const button of await buttons.all()) {
+    await expect(button).toHaveCSS("border-radius", radius);
+    const box = await button.boundingBox();
+    expect(box!.width).toBeGreaterThanOrEqual(44);
+    expect(box!.height).toBeGreaterThanOrEqual(44);
+  }
+});
+
+test.describe("V1 확대: 640px 미만", () => {
+  test.beforeEach(({}, info) => test.skip(info.project.name !== "mobile", "모바일 폭에서만"));
+
+  test("크게 열리고 화살표로 밀어 보며, 문서는 넘치지 않는다", async ({ page }) => {
+    const { natural, dialog, view } = await openFirst(page);
+    expect(await layoutWidth(view)).toBe(Math.min(natural, 900));
+    await expect(dialog).toBeFocused();
+    expect((await scrollOf(dialog)).moreX).toBeGreaterThan(0);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+    ).toBeLessThanOrEqual(0);
+
+    await page.keyboard.press("ArrowRight");
+    await expect.poll(async () => (await scrollOf(dialog)).left).toBeGreaterThan(0);
+  });
+
+  test("버튼과 그림 누르기로 화면 맞춤을 바꾸고, 다시 열면 크게 본다", async ({ page }) => {
+    const { img, natural, dialog, view } = await openFirst(page);
+    const big = Math.min(natural, 900);
+    const viewport = page.viewportSize()!.width;
+
+    await dialog.getByRole("button", { name: "fit 화면에 맞추기" }).click();
+    expect(await layoutWidth(view)).toBeLessThanOrEqual(viewport);
+    await expect(dialog.getByRole("button", { name: "zoom 크게 보기" })).toHaveText("zoom");
+
+    await view.click();
+    expect(await layoutWidth(view)).toBe(big);
+    await view.click();
+    expect(await layoutWidth(view)).toBeLessThanOrEqual(viewport);
+
+    await dialog.getByRole("button", { name: "닫기" }).click();
+    await expect(dialog).toBeHidden();
+    await expect(img).toBeFocused();
+    await img.click();
+    expect(await layoutWidth(view)).toBe(big);
+    expect((await scrollOf(dialog)).left).toBe(0);
+  });
+
+  test("키보드로 다시 크게 보면 초점이 창으로 돌아와 화살표가 듣는다", async ({ page }) => {
+    const { dialog } = await openFirst(page);
+    await page.keyboard.press("Tab");
+    await expect(dialog.getByRole("button", { name: "fit 화면에 맞추기" })).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(dialog.getByRole("button", { name: "zoom 크게 보기" })).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(dialog).toBeFocused();
+    await page.keyboard.press("ArrowRight");
+    await expect.poll(async () => (await scrollOf(dialog)).left).toBeGreaterThan(0);
+  });
+});
+
+test.describe("V1 확대: 640px 이상", () => {
+  test.beforeEach(({}, info) => test.skip(info.project.name !== "desktop", "PC 폭에서만"));
+
+  test("폭은 원본·창·비율로 정해지고 본문보다 작지 않으며 버튼이 없다", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(BIG);
+    const images = page.locator(".prose img.zoomable");
+    const dialog = page.locator("dialog.lightbox");
+    for (const img of await images.all()) {
+      await img.scrollIntoViewIfNeeded();
+      const width = Number(await img.getAttribute("width"));
+      const height = Number(await img.getAttribute("height"));
+      const inline = await layoutWidth(img);
+      await img.click();
+      const view = dialog.locator("img");
+      const expected = Math.min(width, 1280 - 48, Math.max(720, (800 - 120) * (width / height)));
+      expect(Math.abs((await layoutWidth(view)) - expected)).toBeLessThanOrEqual(1);
+      expect(await layoutWidth(view)).toBeGreaterThanOrEqual(inline);
+      await expect(dialog.locator(".lightbox__zoom")).toBeHidden();
+
+      await view.click(); // PC에서는 그림을 눌러도 바뀌거나 닫히지 않는다
+      await expect(dialog).toBeVisible();
+      await expect(dialog).not.toHaveClass(/is-fit/);
+      await page.keyboard.press("Escape");
+      await expect(dialog).toBeHidden();
+    }
+  });
+
+  test("창보다 긴 그림은 위가 잘리지 않고 화살표로 내려 본다", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 300 });
+    await page.goto(BIG);
+    // 가로/세로가 가장 작은(가장 긴) 그림을 고른다. 첫 그림이 납작하면 넘치지 않는다
+    const images = page.locator(".prose img.zoomable");
+    const ratios = await images.evaluateAll((els) =>
+      els.map((el) => Number(el.getAttribute("width")) / Number(el.getAttribute("height"))),
+    );
+    const img = images.nth(ratios.indexOf(Math.min(...ratios)));
+    await img.scrollIntoViewIfNeeded();
+    await img.click();
+    const dialog = page.locator("dialog.lightbox");
+    await expect(dialog).toBeVisible();
+    const view = dialog.locator("img");
+    const before = await scrollOf(dialog);
+    expect(before.moreY).toBeGreaterThan(0);
+    expect(before.top).toBe(0);
+    expect((await view.boundingBox())!.y).toBeGreaterThanOrEqual(0);
+
+    await page.keyboard.press("ArrowDown");
+    await expect.poll(async () => (await scrollOf(dialog)).top).toBeGreaterThan(0);
+  });
 });
