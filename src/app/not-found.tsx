@@ -1,5 +1,6 @@
 import { PostListItem } from "@/components/PostListItem";
 import { RequestedPath } from "@/components/RequestedPath";
+import { RequestedPathScript } from "@/components/RequestedPathScript";
 import { SearchOpenButton } from "@/components/search/SearchOpenButton";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { buttonClass } from "@/components/ui/Button";
@@ -36,6 +37,7 @@ const NotFound = () => {
             />
           </p>
         </div>
+        <RequestedPathScript />
 
         <h1
           id="not-found-title"

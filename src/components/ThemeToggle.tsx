@@ -17,7 +17,7 @@ const ThemeToggle = () => {
   const { resolvedTheme, setTheme } = useTheme();
 
   if (!mounted) {
-    return <div className="h-11 w-11" aria-hidden />;
+    return <div className="h-(--tap) w-(--tap)" aria-hidden />;
   }
 
   const isDark = resolvedTheme === "dark";

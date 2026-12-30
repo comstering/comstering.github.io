@@ -74,6 +74,16 @@
   flex-wrap: wrap;
   gap: 12px;
 }
+/* 640px 미만: 2×2 같은 폭, 뒤 두 개(github·linkedin)에도 테두리(디자인 46번 V14).
+   grid의 1fr은 글자를 키워도 안 줄어 넘치므로 flex로 두고, 글자가 반 칸보다 크면 한 줄을 다 쓴다 */
+@media (max-width: 639px) {
+  .about-intro__contact > a {
+    flex: 1 1 calc(50% - 6px);
+  }
+  .about-intro__contact > a:nth-child(n + 3) {
+    border-color: var(--line);
+  }
+}
 .about-intro__headline {
   grid-column: 1 / -1;
   margin-top: 16px;
@@ -81,6 +91,7 @@
   font-weight: 600;
   line-height: 1.45;
   letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 .about-intro__headline strong {
   font-weight: 700;

@@ -65,3 +65,15 @@ test("경로의 ~ 링크는 누르는 폭이 24px 이상이다(V17)", async ({ p
   });
   expect(width).toBeGreaterThanOrEqual(24);
 });
+
+test("V15: 본문 제목의 # 링크는 누르는 영역이 44px이고 문서는 넘치지 않는다", async ({ page }) => {
+  await page.goto(`/posts/${post.id}`);
+  const anchors = page.locator(".prose :is(h2, h3) .heading-anchor");
+  expect(await anchors.count()).toBeGreaterThan(0);
+  const size = await touchSize(anchors.first());
+  expect(size.width).toBeGreaterThanOrEqual(44);
+  expect(size.height).toBeGreaterThanOrEqual(44);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+  ).toBeLessThanOrEqual(0);
+});
