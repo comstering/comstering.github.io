@@ -173,7 +173,7 @@ Issue에 달린 답변은 너무 명확했다.
 
 ![maintainer의 댓글: Chart.yaml의 chart 버전을 올려 달라는 요청](/images/posts/contents/bitnami-helm-chart-contribute/chart-bump-comment.png)
 
-그래서 내가 직접 minor version을 올렸다.
+그래서 내가 직접 patch version을 올렸다.
 
 ![Chart.yaml의 diff: chart version을 26.0.4에서 26.0.5로 올렸다](/images/posts/contents/bitnami-helm-chart-contribute/chart-bump.png)
 
