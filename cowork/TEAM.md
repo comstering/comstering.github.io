@@ -10,8 +10,8 @@
 | `web-designer` | 시안·디자인 명세·구현 검토 | [web-designer.md](../.claude/agents/web-designer.md) | `cowork/design/` |
 | `developer` | 구현·검증·PR | [developer.md](../.claude/agents/developer.md) | `src/`, `scripts/`, `e2e/`, `DESIGN.md`, `cowork/develop/` |
 | `post-editor` | 글 검수·정리 | [post-editor.md](../.claude/agents/post-editor.md) | `posts/`, `content/tags.yaml`·`series.yaml` |
-| `code-reviewer` | PR 코드 리뷰 | [code-reviewer.md](../.claude/agents/code-reviewer.md) | `cowork/code-reviewer/` |
-| `qa` | 실제 화면 검증·버그 보고 | [qa.md](../.claude/agents/qa.md) | `cowork/qa/` |
+| `code-reviewer`(sub agent) | PR 코드 리뷰 | [code-reviewer.md](../.claude/agents/code-reviewer.md) | `cowork/code-reviewer/` |
+| `qa`(sub agent) | 실제 화면 검증·버그 보고 | [qa.md](../.claude/agents/qa.md) | `cowork/qa/` |
 
 글 검수 기준은 [.claude/rules/post-style.md](../.claude/rules/post-style.md)(`posts/`를 다룰 때 자동으로 읽힌다).
 
@@ -40,7 +40,7 @@
 - **이미 approved된 PRD 구현:**
   > web-designer와 developer agent type으로 팀을 만들어줘. PRD-005 PR-27을 web-designer가 시안으로 확정하고, developer는 확정 뒤에 cowork/develop/STATUS.md의 다음 작업부터 구현해.
 - **구현·검수 한 번에:**
-  > developer, code-reviewer, qa agent type으로 팀을 만들어줘(모델은 정하지 마). developer가 <PR-N / 작업>을 구현해 로컬 검증까지 끝내면 push·PR 하지 말고 요청서를 써서 code-reviewer와 qa에게 동시에 검수를 요청해. 둘이 같은 SHA에 approve하면 그때 push하고 PR을 열어. 결과는 나한테 보고해. 머지는 내가 해.
+  > developer agent type으로 팀원을 만들어줘(모델은 정하지 마). developer가 <PR-N / 작업>을 구현해 로컬 검증까지 끝내면 push·PR 하지 말고 code-reviewer와 qa를 sub agent로 불러 검수를 받아. 최종 SHA에 approve가 나면 push하고 PR을 열어. 결과는 나한테 보고해. 머지는 내가 해.
 - **글 검수:**
   > post-editor agent type 팀원 하나로 posts/<slug>.md를 검수해줘. 사실 확인 질문부터 보고하고, 오탈자·서식은 바로 고쳐도 돼.
 
@@ -48,36 +48,36 @@ spawn 프롬프트에는 대상 파일·PRD 번호·완료 조건을 적는다. 
 
 ## 검수 게이트 (push·PR 전에 리뷰·QA)
 
-작성자 결정(2026-12-21): PR을 연 뒤가 아니라 **열기 전에** `code-reviewer`와 `qa`가 검수하고, 둘 다 approve해야 push·PR을 한다. PR 뒤에 돌리면 오래 걸리고 복잡했다. 규칙은 [agent-team.md](../.claude/rules/agent-team.md) "검수 게이트".
+작성자 결정(2026-12-21): PR을 연 뒤가 아니라 **열기 전에** `code-reviewer`와 `qa`가 검수한다. 작성자 결정(2026-12-30): 둘은 팀원이 아니라 **sub agent**로 부른다. 규칙 원문은 [agent-team.md](../.claude/rules/agent-team.md) "검수 게이트".
 
 ```
-developer: 구현 → 로컬 검증 → 요청서(PR 본문 초안) 작성
-   ├──▶ code-reviewer: worktree의 git diff origin/main...<sha> 검수 ─┐ (동시에)
-   └──▶ qa:           worktree의 out/(<sha>)으로 화면 검수           ─┤
-   중요 지적 있음 → developer 수정(새 SHA) → 영향받는 쪽만 재검수 (최대 3라운드)
-   둘 다 "approve @<같은 sha>" → developer가 push + PR(본문 맨 위에 approve한 SHA)
-PR 뒤: CI(리눅스 Lighthouse 등) 결과 반영 → 코드가 바뀌면 reviewer가 그 diff만
+developer: 구현 → 로컬 검증 → 요청서(고정 양식)
+   ├──▶ code-reviewer(sub agent): worktree의 git diff origin/main...<sha> ─┐ (한 응답에서 동시에)
+   └──▶ qa(sub agent):           worktree의 out/(<sha>)으로 화면 검수    ─┤
+   결과는 부른 쪽(developer)에게 돌아온다
+   중요 지적 있음 → developer 수정(새 SHA) → 새로 띄워 직전 지적 목록과 함께 재검수 (최대 3라운드)
+   approve @<최종 sha> → developer가 push + PR(본문에 판정 원문과 통과 커밋 해시)
+PR 뒤: CI(리눅스 Lighthouse 등) 결과 반영 → 커밋이 바뀌면 검수를 다시 받는다
 ```
 
-- **요청서(공통 맥락 파일):** developer가 `<scratchpad>/dev/review-request.md`에 한 번만 쓰고 두 검수자가 같이 읽는다. PR 본문 초안과 같은 파일이라 PR을 열 때 그대로 쓴다. 템플릿은 아래.
-- **동시 진행:** 둘은 읽기만 하므로 병렬로 돈다. 단 둘 다 **같은 SHA**를 본다. 수정이 생기면 새 SHA로 다시 요청한다(코드 변경이면 둘 다, 문서·테스트만이면 reviewer만).
+- **통합 검증:** 여러 작업에 걸친 `qa`는 리드가 부른다. 팀원이 sub agent를 띄우지 못하면 리드에게 알리고 리드가 띄운다(팀원이 띄우는 것은 PR-UX2에서 처음 시험한다).
 - **`out/` 재사용:** developer가 마지막 검증 빌드를 요청한 SHA로 했고 작업 트리가 깨끗하면 qa는 다시 빌드하지 않는다.
 - **중요 / 제안:** 중요만 approve를 막는다. 제안은 developer가 고르고 안 한 이유를 적는다. 이 구분이 루프를 끝낸다.
 - **CI에서만 나오는 것**(리눅스 Lighthouse, 폰트·폭 차이)은 PR 뒤에 확인한다. 검수 단계에서 통과로 적지 않고 "CI 확인 대기"로 적는다.
-- **PR 댓글:** 검수 중에는 쓰지 않는다. 판정과 지적은 팀원 메시지로 오가고, PR 본문에 approve한 SHA와 판정 요약만 남는다.
+- **PR 댓글:** 검수 중에는 쓰지 않는다. PR 본문에는 판정 원문과 통과 커밋 해시를 그대로 붙인다.
 - **강제 수단은 지침뿐이다.** `git push`·`gh pr create`를 막는 훅은 두지 않았다. 어기는 일이 생기면 `PreToolUse` 훅(승인 기록 파일이 없으면 차단)을 검토한다.
 
-### 요청서 템플릿 (`<scratchpad>/dev/review-request.md`)
+### 요청서 템플릿 (`<scratchpad>/developer/review-request.md`)
+
+양식은 고정이다. 아래 항목만 적고, "이건 괜찮으니 넘어가라" 같은 유도는 적지 않는다. 변경 설명과 스크린샷은 PR 본문에 쓴다.
 
 ```md
-<!-- approve 전에는 PR 본문 초안이다. 검수자는 이 파일과 diff만 읽는다 -->
-브랜치: feat/…  SHA: <sha>  worktree: <경로>  out/은 이 SHA로 빌드됨: 예/아니오
-기준: PRD-… PR-… (절), 디자인 NN번
-변경 요약: 3~5줄
-봐 줄 곳: 가장 위험한 파일:줄, 시안과 다르게 한 곳과 이유
-검증(명령별 통과/실패, E2E 개수): …
-스크린샷: <경로> (PC/Mobile)
-못 한 것: 실제 Chrome, CI, …
+작업 트리: <경로> (브랜치 <이름>)
+커밋: <sha> (out/은 이 커밋으로 빌드됨: 예/아니오)
+근거 문서: PRD-… PR-… (절), 디자인 NN번
+한 검증: <명령별 통과/실패, E2E 개수, 확인한 브라우저·폭>
+못 한 검증: <실제 Chrome, Safari, 리눅스 CI, …>
+직전 지적(재검수 때만): <번호, 파일:줄, 지적 / 반박이면 근거>
 ```
 
 ### spawn 프롬프트 템플릿 (공통 규칙은 agent-team.md에 있으니 반복하지 않는다)
@@ -106,13 +106,14 @@ worktree: <경로> (브랜치 <브랜치>, origin/main 기준 <sha>). 임시 파
 
 1. PRD `draft → approved` — 작성자 확인 뒤에만 시안·구현을 시작한다.
 2. 시안 확정 — 작성자 확인 뒤에만 구현을 시작한다.
-3. 코드 리뷰·QA approve — 두 agent가 같은 SHA에 approve해야 push·PR을 한다. 머지 결정은 작성자가 한다.
+3. 코드 리뷰·QA approve — 최종 SHA에 approve를 받아야 push·PR을 한다. 머지 결정은 작성자가 한다.
 4. PR 머지 — 작성자가 한다.
 5. 글 발행(`draft` 해제) — 작성자가 한다.
 
 ## 한계 (공식 문서 기준)
 
 - 팀은 세션 하나에 하나, 중첩 불가. 리드는 바꿀 수 없다.
+- 팀원(화면 분할)이 sub agent를 띄울 수 있는지는 확인하지 못했다(2026-12-30). PR-UX2에서 처음 시험한다.
 - in-process 팀원은 `/resume`·`/rewind`로 복원되지 않는다.
 - 팀원은 리드의 권한 모드로 시작한다(팀원별 모드 지정 불가).
 - agent 정의의 `skills` 항목은 팀원에게 적용되지 않는다. 팀원은 프로젝트·사용자 설정의 skill을 읽는다(그래서 정의 본문에 쓸 skill 이름을 적어 뒀다).
