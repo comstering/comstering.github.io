@@ -22,7 +22,7 @@ comstering.github.io 디자인 시스템 (v1.4, Phase 2·3 반영). UI를 만들
 2. **path** `~/posts/slug`: 모든 페이지 상단. breadcrumb 역할을 겸한다. 링크(`~`·구간 이름)의 높이는 44px 이상.
 3. **comment label** `// popular ────`: 섹션 제목 형식.
 4. **mono meta** `2025-07-10 · infra`: 날짜, 분류, 수치는 모노 소문자.
-5. **arrow**: 내부 이동은 오른쪽 화살표, 외부 링크는 대각선 화살표. 글리프가 아닌 SVG 아이콘(mask)으로 그린다. 외부 링크(`target="_blank"`)에는 스크린리더용 `(새 창에서 열림)`을 붙인다.
+5. **arrow**: 내부 이동은 오른쪽 화살표, 외부 링크는 대각선 화살표. 글리프가 아닌 라이브러리 SVG 아이콘(lucide)으로 그린다. 배경색 mask는 쓰지 않는다(대비 테마에서 사라진다). 외부 링크(`target="_blank"`)에는 스크린리더용 `(새 창에서 열림)`을 붙인다.
 
 ## 2. 원칙
 
@@ -96,7 +96,7 @@ comstering.github.io 디자인 시스템 (v1.4, Phase 2·3 반영). UI를 만들
 - 브레이크포인트: 480(로고 축약) · 640(모바일) · 768(2단) · 1024(홈 사이드) · 1280(TOC).
 - 그림자는 쓰지 않는다. 층은 `line-strong` 테두리와 `overlay` 딤으로 구분한다.
 - z-index는 40 header · 41 progress · 50 overlay · 60 modal · 70 toast.
-- 터치 영역은 44px 이상. 태그는 32px + 간격 12px로 WCAG 2.5.8 예외를 적용한다.
+- 터치 영역은 44px 이상.
 
 ## 6. 모션
 
@@ -112,6 +112,7 @@ comstering.github.io 디자인 시스템 (v1.4, Phase 2·3 반영). UI를 만들
 - 장식용 점과 em dash를 쓰지 않는다. 기간은 `2025.12 ~ 2026.02`.
 - 행 링크는 앵커 자체가 44px 이상. 링크인 행에는 끝에 `→`(`mute`, hover `accent`)를 붙인다.
 - 포커스 링은 전역 `:focus-visible`(accent)을 쓴다. 제거하지 않는다.
+- `forced-colors`(Windows 대비 테마)에서 선택·현재 상태와 일치 표시가 남아야 한다. 배경색·글자색만으로 알리면 사라진다(값은 `globals.css` 끝, 디자인 48번 V20).
 - 아이콘은 `lucide-react`로 통일한다.
 
 ### 글 상세

@@ -1,4 +1,5 @@
 import "./about.css";
+import { ArrowUpRight } from "lucide-react";
 import { PostPath } from "@/components/post/PostPath";
 import { AboutIntro } from "@/components/about/AboutIntro";
 import { ExperienceSection } from "@/components/about/ExperienceSection";
@@ -46,6 +47,7 @@ const About = () => {
                     rel="noopener noreferrer"
                   >
                     pull request
+                    <ArrowUpRight aria-hidden />
                     <span className="sr-only"> (새 창에서 열림)</span>
                   </a>
                 )}
@@ -66,6 +68,7 @@ const About = () => {
                     rel="noopener noreferrer"
                   >
                     github
+                    <ArrowUpRight aria-hidden />
                     <span className="sr-only"> (새 창에서 열림)</span>
                   </a>
                 )}
@@ -110,6 +113,7 @@ const About = () => {
                     rel="noopener noreferrer"
                   >
                     verify
+                    <ArrowUpRight aria-hidden />
                     <span className="sr-only"> (새 창에서 열림)</span>
                   </a>
                 </span>

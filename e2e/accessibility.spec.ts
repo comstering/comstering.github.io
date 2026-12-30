@@ -224,3 +224,12 @@ test("강제 색상(대비 테마)에서도 선택·현재 상태와 일치 표�
   expect(await style(".palette__item mark", "background-color")).not.toBe("rgba(0, 0, 0, 0)");
   expect(await style('.palette__item[aria-selected="true"]', "outline-style")).toBe("solid");
 });
+
+test("강제 색상에서도 About 외부 링크 화살표가 보인다", async ({ page }) => {
+  await page.emulateMedia({ forcedColors: "active" });
+  await page.goto("/about");
+  const links = page.locator(".about .link-ext");
+  await expect(links.first()).toBeVisible();
+  await expect(page.locator(".about .link-ext > svg")).toHaveCount(await links.count());
+  for (const arrow of await page.locator(".about .link-ext > svg").all()) await expect(arrow).toBeVisible();
+});
