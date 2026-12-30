@@ -1,5 +1,5 @@
 ---
-title: "Custom Networking에서 Karpenter Node의 Pod가 IP를 받지 못하는 문제"
+title: "Custom Networking에서 Karpenter Node의 Pod가 ENI IP를 받지 못하는 문제"
 description: "Karpenter Node가 할당 가능한 IP 개수보다 더 많은 Pod를 Scheduling 하는 문제 해결"
 date: "2025-07-10"
 categories: [infra]
