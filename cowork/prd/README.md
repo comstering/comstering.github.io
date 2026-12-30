@@ -24,7 +24,7 @@ comstering.github.io를 발전시키기 위한 기획서를 모아 두는 곳이
 | --- | --- |
 | PRD-005 Phase 3 | **done(2026-12-25).** 개발 PR-29 #85, PR-26 #86, PR-27 #88, PR-28 #94, PR-30 #98, G3-6 라이브 확인(QA 12번, PR #134). 요약 [archive/phase-3_summary.md](./archive/phase-3_summary.md), 원문은 삭제 |
 | PRD-006 AdSense | in-progress. PR-AD1(#108)·PR-AD2(#116) 머지·배포, **광고 노출 중.** PR-AD3은 문서와 라이브 초기 로드 측정(#126, [QA 09번](../qa/09-ad3-live.md))까지 했다. **남은 것:** 광고가 채워진 뒤의 CLS·충원 여부 확인, W18, 정책·안내 원문 재확인(PRD-006 5.1) |
-| PRD-010 사이트 검토 후속 | in-progress(2026-12-30). 머지·배포: PR-UX1 #215, PR-UX2 #230, PR-AUD1 #227, PR-POST1 #211, PR-ALT #225. **남은 것:** PR-UX3~UX7([PRD-010](./010_site_review-2026-12.md) 6장) |
+| PRD-010 사이트 검토 후속 | in-progress(2026-12-30). 머지·배포: PR-UX1 #215, PR-UX2 #230, PR-UX3 #236, PR-AUD1 #227, PR-POST1 #211, PR-ALT #225. **남은 것:** PR-UX4~UX7([PRD-010](./010_site_review-2026-12.md) 6장) |
 
 ### 작성자 확인 대기 (2026-12-30 갱신)
 
@@ -54,7 +54,7 @@ comstering.github.io를 발전시키기 위한 기획서를 모아 두는 곳이
 | W19 | 앞으로 6개월 안에 지원·이직 계획이 있는가? 있으면 이력서 다운로드·About 이동 집계를 진행하고, 없으면 미룬다 | PRD-010 5번 | PRD-010 |
 | W20 | **Google 검색에 글이 보이지 않는다**(2026-12-30 `site:` 검색). **보류(2026-12-30).** Search Console의 URL 검사·sitemap·페이지 색인 보고서를 확인한다(수치·화면 내용은 저장소에 쓰지 않는다) | 검색 유입(G2) | PRD-011 1·3장 |
 | W21 | GitHub 프로필 website 칸과 예전 Naver Blog에 사이트 링크 | 검색 발견 | PRD-011 2번 |
-| W22 | #225의 글·이미지 어긋남 5곳. **작성자 답(2026-12-30):** ① `terraform-associate-004-review` 시험 일정 화면은 스케줄 설정을 설명하는 용도라 유지 ② `bitnami-helm-chart-contribute`의 `chart-fix-notes`는 `NOTES.txt`에서 쓰는 helpers 부분이라 유지 ③ 같은 글의 `chart-bump`는 화면대로 patch 버전이 맞다(post-editor가 글을 고치는 PR). **남은 것:** ④ `custom-networking-…`의 `ec2-network-spec` 값 순서 ⑤ `introduce-cilium-cni`의 `networking-structure` 그림 안 오타 | 글 정확성 | PR #225 |
+| W22 | #225의 글·이미지 어긋남 5곳. **작성자 답(2026-12-30):** ① `terraform-associate-004-review` 시험 일정 화면은 스케줄 설정을 설명하는 용도라 유지 ② `bitnami-helm-chart-contribute`의 `chart-fix-notes`는 `NOTES.txt`에서 쓰는 helpers 부분이라 유지 ③ 같은 글의 `chart-bump`는 화면대로 patch 버전이 맞다 → #234로 본문 수정(머지·배포). **남은 것:** ④ `custom-networking-…`의 `ec2-network-spec` 값 순서 ⑤ `introduce-cilium-cni`의 `networking-structure` 그림 안 오타 | 글 정확성 | PR #225 |
 
 ### 조회 집계 변경 (2026-12-25, #131)
 
