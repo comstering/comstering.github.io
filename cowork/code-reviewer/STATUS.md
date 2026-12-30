@@ -1,11 +1,12 @@
 # 코드 리뷰 STATUS
 
-최종 갱신: 2026-12-30 (PR-UX2 리뷰 기록)
+최종 갱신: 2026-12-30 (PR-UX3 리뷰 기록)
 
 ## 리뷰 기록
 
 | PR | 판정 | 지적 수(중요 / 기타) | 요약 | 날짜 |
 | --- | --- | --- | --- | --- |
+| PR-UX3 404 요청 경로·현재 위치·단수형·`~` 누르는 폭·`theme-color`·검색창 마감·확대 창 3건(PRD-010 V5·V6·V7·V17·V18·V19, 디자인 47번 H·51번, 브랜치 `fix/ux3-small-mobile`, PR 전) | approve @a7fcffd | 0 / 0 | 바뀐 E2E 9개 파일을 직접 돌려 185 passed, 23 skipped, 새 검사 위주로 5번 반복해 125 passed, 15 skipped(developer의 `out/`, 로컬 Playwright Chromium). 360px에서 404 경로에 HTML 문자열을 넣어도 글자로만 나오고, 연 화면 모두 `theme-color` 1개, 가로 넘침 0. 잘못 인코딩된 주소는 로컬 `serve`가 400을 돌려줘 원문으로 두는 분기를 화면으로 못 봄(코드만 읽음). 전체 E2E·빌드·라이브 빌드는 요청서 값만 봄. 실제 Chrome·Safari·실기기·스크린 리더 못 봄. 리눅스 CI는 확인 대기 | 2026-12-30 |
 | PR-UX2 모바일 이미지 확대·확대 창 버튼 모서리(PRD-010 V1·X3, 디자인 47번 B, 브랜치 `feat/image-zoom-mobile`, PR 전) | approve @1a8c32b | 0 / 1 | 확대되는 이미지 73개를 모두 열어 360×640·639×360·640×360·844×390·1280×800에서 문서 가로 넘침 0, 왼쪽·위 잘림 0, 초점 `dialog`, 본문보다 작아지는 그림 0, `fit`에서 가로 스크롤 0을 확인(developer의 `out/`, 로컬 Playwright Chromium). `images.spec.ts`를 직접 돌려 19 passed, 5 skipped. 제안 R1-1 `fit` 상태에서 그림이 화면보다 좁으면(568×320) 그림 옆 어두운 곳을 눌러도 안 닫힘(main은 닫힘, 시안 CSS도 같은 값). 기록 시점에 답 없음. 전체 E2E·라이브 빌드는 요청서 값만 봄. 실제 Chrome·Safari·실기기·스크린 리더 못 봄. 리눅스 CI는 확인 대기 | 2026-12-30 |
 | PR-AUD1 점검 정리·대비 테마·표 키보드·About 화살표(PRD-010, 디자인 48번 V20·V22·V23, 49번 X4, 브랜치 `fix/audit-cleanup`, PR 전) | approve @a95bcb0 → approve @9ec7695 | R1: 0 / 2, R2: 0 / 0 | 1280·360px의 7개 경로에서 가로 넘침 0, 표 3개 초점 링, 코드 `region` 0·`group` 14, About 화살표 7개 14px, 인쇄 미디어에서 화살표 숨김과 URL, 강제 색상 라이트·다크에서 칩 구분을 확인(developer의 `out/`, 로컬 Playwright Chromium). 새 산출물 검사가 찾는 `ZodError`는 수정 전 빌드에 있고 수정 후에는 없음. 제안 R1-1(추정) 새 E2E가 글 하나와 `istio` 검색에 고정됨 → 9ec7695에서 산출물의 글과 검색 색인의 태그를 읽게 고침(diff만 봄, 반복 실행은 developer 결과). R1-2 `cowork/develop/STATUS.md` 갱신이 diff에 없음 → #219와 충돌해 그 뒤에 갱신한다는 반박을 받아들여 철회. lint·빌드·E2E는 직접 안 돌렸고 실제 Chrome·Safari·실기기·스크린 리더·실제 Windows 대비 테마 못 봄. 리눅스 CI는 확인 대기 | 2026-12-30 |
 | PR-UX1 모바일 3열 표·목차 현재 위치·검색 제목 두 줄(PRD-010, 디자인 46번 V2~V4, 브랜치 `fix/mobile-table-search-toc`, PR 전) | approve @4b95de2 → approve @ac9d321 | R1: 0 / 2, R2: 0 / 0 | R1은 diff만 읽고 판정했고 테스트를 돌리지 않았다. R2에서 `table`·`toc`·`search` E2E를 직접 돌려 92 passed, 2 skipped(로컬 Playwright Chromium). R2의 새 변경은 V2를 640px 미만으로 묶은 것. 제안 R1-1(Q28 닫기) 해결, R1-2(목차 클릭 E2E가 제목이 가장 많은 글의 끝 절 길이에 기댐, 추정)는 기록 시점에 답 없음. 전체 E2E·라이브 빌드는 요청서 값만 봄. 실제 Chrome·Safari·Firefox·CI 못 봄 | 2026-12-30 |
