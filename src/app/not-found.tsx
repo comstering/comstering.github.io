@@ -1,4 +1,5 @@
 import { PostListItem } from "@/components/PostListItem";
+import { RequestedPath } from "@/components/RequestedPath";
 import { SearchOpenButton } from "@/components/search/SearchOpenButton";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { buttonClass } from "@/components/ui/Button";
@@ -17,13 +18,15 @@ const NotFound = () => {
   return (
     <div className="mx-auto max-w-(--w-read)">
       <section aria-labelledby="not-found-title" className="pt-4 sm:pt-8">
-        <div className="font-mono text-small leading-loose text-mute">
+        <div className="wrap-anywhere font-mono text-small leading-loose text-mute">
           <p>
             <span className="text-accent">~ $</span>{" "}
-            <span className="text-fg">cd /posts/missing-page</span>
+            <span className="text-fg">
+              cd <RequestedPath />
+            </span>
           </p>
           <p className="text-warn">
-            cd: no such file or directory: /posts/missing-page
+            cd: no such file or directory: <RequestedPath />
           </p>
           <p>
             <span className="text-accent">~ $</span>{" "}

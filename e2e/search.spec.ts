@@ -604,3 +604,23 @@ test("긴 결과 제목은 640px 미만에서 두 줄까지 보이고, 그 이�
   const lines = await title.evaluate((el) => Math.round(el.clientHeight / parseFloat(getComputedStyle(el).lineHeight)));
   expect(lines).toBe((page.viewportSize()?.width ?? 0) < 640 ? 2 : 1);
 });
+
+test("팔레트 결과 목록은 스크롤을 넘기지 않고, 안내 문구는 …로 끝난다(V19)", async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route("**/search-index.json", async (route) => {
+    await held;
+    await route.continue();
+  });
+  await gotoHome(page);
+  const dialog = page.locator("dialog.palette");
+  await expect(async () => {
+    await page.keyboard.press("ControlOrMeta+k");
+    await expect(dialog).toBeVisible({ timeout: 1000 });
+  }).toPass();
+
+  await expect(dialog.getByText("검색 목록을 불러오는 중…")).toBeAttached();
+  await expect(dialog.getByRole("combobox", { name: "글 검색" })).toHaveAttribute("placeholder", /…$/);
+  await expect(dialog.locator(".palette__results")).toHaveCSS("overscroll-behavior-y", "contain");
+  release();
+});

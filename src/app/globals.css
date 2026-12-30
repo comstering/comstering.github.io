@@ -895,6 +895,11 @@ dialog.lightbox::backdrop {
   gap: 0.75rem;
   margin: 0;
   cursor: default;
+  /* 그림·캡션 밖의 빈 곳은 figure가 아니라 dialog가 받아 닫힌다(디자인 51번) */
+  pointer-events: none;
+}
+.lightbox__fig > * {
+  pointer-events: auto;
 }
 /* --nw: 원본 폭, --ratio: 가로/세로(스크립트가 넣는다). 세로로 긴 그림도 본문(720px)보다 작아지지 않는다(디자인 47번 B) */
 .lightbox__fig img {
@@ -938,9 +943,12 @@ dialog.lightbox::backdrop {
   width: 18px;
   height: 18px;
 }
-.lightbox__close:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+/* 터치 뒤에 hover 색이 남지 않게(디자인 51번) */
+@media (hover: hover) {
+  .lightbox__close:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
 }
 .lightbox__zoom {
   position: fixed;
@@ -959,9 +967,15 @@ dialog.lightbox::backdrop {
   font-size: var(--text-meta);
   cursor: pointer;
 }
-.lightbox__zoom:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+@media (hover: hover) {
+  .lightbox__zoom:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+}
+/* 화면 전체인 dialog의 초점 표시는 안쪽에 그린다. 바깥은 화면 밖이라 안 보인다(디자인 51번) */
+dialog.lightbox:focus-visible {
+  outline-offset: -2px;
 }
 /* 640px 미만: 크게(최대 900px) 열고 양방향으로 밀어 본다. .is-fit은 화면 맞춤(디자인 47번 B) */
 @media (max-width: 639px) {
@@ -977,6 +991,10 @@ dialog.lightbox::backdrop {
     justify-items: start;
     width: max-content;
     min-width: 100%;
+  }
+  /* 크게 볼 때는 밀어 보는 중에 빈 곳을 눌러 닫히지 않게 한다 */
+  dialog.lightbox:not(.is-fit) .lightbox__fig {
+    pointer-events: auto;
   }
   .lightbox__fig img {
     width: min(var(--nw, 900px), 900px);
@@ -1252,6 +1270,7 @@ dialog.palette::backdrop {
 .palette__results {
   max-height: min(56vh, 440px);
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 8px;
 }
 .palette__group {

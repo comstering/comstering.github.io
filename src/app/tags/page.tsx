@@ -58,7 +58,9 @@ const TagsPage = () => {
           >
             <h2 className="tag-group__head" id={`tags-${group.count}`}>
               <span>{group.count}편</span>
-              <span className="tag-group__n">{group.tags.length} tags</span>
+              <span className="tag-group__n">
+                {group.tags.length} {group.tags.length === 1 ? "tag" : "tags"}
+              </span>
             </h2>
             <ul className="tag-links">
               {group.tags.map((tag) => (

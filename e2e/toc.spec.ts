@@ -55,7 +55,17 @@ test("긴 절 한가운데로 한 번에 건너뛰어도 그 절이 현재다", 
 
 test("목차를 누르면 바로 아래에 다음 제목이 있어도 누른 항목이 현재다", async ({ page }) => {
   const links = page.locator(LINKS);
-  for (let i = 0; i < (await links.count()); i++) {
+  // 페이지 끝까지 내려도 화면 위 35%에 못 올라오는 제목은 뺀다(글의 끝 절 길이에 기대지 않게)
+  const reachable = await links.evaluateAll((els) => {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    return els.flatMap((a, i) => {
+      const heading = document.getElementById(a.getAttribute("href")!.slice(1))!;
+      const top = heading.getBoundingClientRect().top + window.scrollY;
+      return top - maxScroll <= window.innerHeight * 0.35 ? [i] : [];
+    });
+  });
+  expect(reachable.length).toBeGreaterThan(0);
+  for (const i of reachable) {
     await scrollToY(page, 0);
     await nextFrames(page);
     await links.nth(i).click();

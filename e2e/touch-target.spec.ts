@@ -50,3 +50,18 @@ test("터치 영역: 홈 카테고리 칩이 44px이다", async ({ page }) => {
   // 하이드레이션 때 칩이 교체되므로 매번 다시 찾는다
   await expectTouchTarget(page.getByRole("group", { name: "카테고리 필터" }).getByRole("button").first());
 });
+
+test("경로의 ~ 링크는 누르는 폭이 24px 이상이다(V17)", async ({ page }) => {
+  await page.goto("/tags");
+  const home = page.getByRole("navigation", { name: "현재 위치" }).getByRole("link", { name: "~" });
+  // 뒤의 / 구분자가 위에 그려지면 ::after로 넓힌 자리가 눌리지 않는다. 가운데 높이를 1px씩 훑는다
+  const width = await home.evaluate((link) => {
+    const { left, right, top, height } = link.getBoundingClientRect();
+    let hits = 0;
+    for (let x = Math.floor(left) - 16; x <= right + 16; x += 1) {
+      if (document.elementFromPoint(x + 0.5, top + height / 2) === link) hits += 1;
+    }
+    return hits;
+  });
+  expect(width).toBeGreaterThanOrEqual(24);
+});
