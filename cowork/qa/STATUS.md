@@ -1,6 +1,6 @@
 # QA STATUS
 
-최종 갱신: 2026-12-30 (PR-UX1 검수 approve, QA-28 열림)
+최종 갱신: 2026-12-30 (PR-AUD1 검수 approve)
 
 ## 검증 현황
 
@@ -31,6 +31,7 @@
 | PR #182 라이브 광고 빌드의 광고 CSS 누락 수정 (`790f7ff`, 검수 게이트) | QA-21, PRD-006 AD-1·AD-2 | **approve @790f7ff**. 리눅스 CI 통과(라이브 광고 E2E 16건), 머지됨, `1c99569`로 배포됨 | [21](./21-ads-css-link.md) | 2026-12-26 |
 | PR #195 글 본문 Mermaid 다이어그램 (`9f6fc5c` → `4e87389` → `ff96f95`, 검수 게이트) | PRD-008 SC-1~SC-7, 디자인 45번 | `9f6fc5c` 수정 필요 → **approve @ff96f95**. 리눅스 CI 통과, 머지·배포됨. 다이어그램이 든 공개 글이 없어 라이브 화면은 안 봄 | [22](./22-mermaid.md) | 2026-12-27 |
 | PR-UX1 모바일 표·목차·검색 제목 (`4b95de2` → `ac9d321`, 검수 게이트) | PRD-010 PR-UX1, 디자인 46번 V2~V4 | `4b95de2` 수정 필요(QA-27) → **approve @ac9d321**. 리눅스 CI 확인 대기 | [23](./23-table-toc-search.md) | 2026-12-30 |
+| PR-AUD1 점검 정리(번들·토큰·대비 테마·표 키보드) (`a95bcb0` → `9ec7695`, 검수 게이트) | PRD-010 PR-AUD1, 디자인 48번 V20·V22·V23, 49번 X4, 50번 | **approve @9ec7695**. 리눅스 CI 확인 대기 | [24](./24-audit-cleanup.md) | 2026-12-30 |
 
 ## 열린 버그
 
@@ -87,11 +88,13 @@
 - Mermaid(#195): 다이어그램이 든 공개 글이 없어 라이브 화면·Lighthouse·CI 빌드 시간은 첫 글을 낼 때 확인한다([22](./22-mermaid.md) 5장).
 - PR-28: 실제 IME 조합 입력(macOS·iOS 한글 입력기). `fill`로만 넣어 봤다.
 - PR-UX1: 실제 Chrome 좁은 폭, Safari·Firefox의 표 칸 `min-width`, 리눅스 CI([23](./23-table-toc-search.md) 4장).
+- PR-AUD1: 실제 Windows 대비 테마, Safari 표 키보드 스크롤, 실제 Chrome 라이트·좁은 폭, 리눅스 CI([24](./24-audit-cleanup.md) 3장).
 
 ## 변경 이력
 
 | 날짜 | 내용 |
 | --- | --- |
+| 2026-12-30 | 24(PR-AUD1: `a95bcb0`·`9ec7695` approve, 버그 0). |
 | 2026-12-30 | 23(PR-UX1: `4b95de2` 수정 필요, `ac9d321` approve). QA-27 추가하고 닫음, QA-28 열림. |
 | 2026-12-28 | 22(#195 Mermaid, 3라운드 approve). QA-22~26 추가하고 닫음. 실제 Chrome으로 `out-live/`를 한 번 연 실수와 이후 규칙을 README에 추가. |
 | 2026-12-27 | 21(#182 approve, CI·배포 확인). QA-21 추가하고 닫음. #179 검수에서 `out-live/`를 보지 않은 것과 이후 규칙을 README에 추가. |
