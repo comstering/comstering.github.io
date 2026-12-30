@@ -15,7 +15,7 @@ const NotFound = () => {
   const latest = getSortedPostsData().slice(0, 3);
 
   return (
-    <div className="mx-auto max-w-[720px]">
+    <div className="mx-auto max-w-(--w-read)">
       <section aria-labelledby="not-found-title" className="pt-4 sm:pt-8">
         <div className="font-mono text-small leading-loose text-mute">
           <p>

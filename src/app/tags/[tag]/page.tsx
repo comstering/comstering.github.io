@@ -65,7 +65,7 @@ const TagPage = async ({ params }: { params: Promise<{ tag: string }> }) => {
   const withYears = page.count >= YEAR_HEAD_MIN && years.length > 1;
 
   return (
-    <div className="mx-auto max-w-[720px]">
+    <div className="mx-auto max-w-(--w-read)">
       <JsonLd
         data={buildCollectionJsonLd({
           name: `#${tag}`,
@@ -96,7 +96,7 @@ const TagPage = async ({ params }: { params: Promise<{ tag: string }> }) => {
             <section key={year} aria-labelledby={`year-${year}`} className="mt-10 first:mt-0">
               <h3
                 id={`year-${year}`}
-                className="border-b border-line pb-3 font-mono text-xs tracking-wide text-mute"
+                className="border-b border-line pb-3 font-mono text-cap tracking-wide text-mute"
               >
                 {year}
               </h3>

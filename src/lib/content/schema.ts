@@ -1,7 +1,7 @@
 import { z } from "zod";
+import { CATEGORIES, type Category } from "./categories";
 
-export const CATEGORIES = ["infra", "backend", "frontend", "oss", "note"] as const;
-export type Category = (typeof CATEGORIES)[number];
+export { CATEGORIES, type Category };
 
 const dateString = z
   .string()

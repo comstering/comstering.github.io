@@ -51,7 +51,7 @@ export const PostListItem = ({
         compact ? "py-4" : "py-7",
       )}
     >
-      <p className="flex flex-wrap gap-x-3 font-mono text-xs text-mute">
+      <p className="flex flex-wrap gap-x-3 font-mono text-cap text-mute">
         <time dateTime={date}>{date}</time>
         <span className="text-fg">{categories.join(", ")}</span>
         {seriesLabel &&
@@ -89,7 +89,7 @@ export const PostListItem = ({
         {description}
       </p>
       {!compact && tags?.length > 0 && (
-        <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs text-mute">
+        <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1 font-mono text-cap text-mute">
           {(allTags ? tags : tags.slice(0, 4)).map((tag) => (
             <li key={tag}>#{tag}</li>
           ))}

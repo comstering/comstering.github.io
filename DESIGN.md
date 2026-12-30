@@ -243,8 +243,8 @@ comstering.github.io 디자인 시스템 (v1.4, Phase 2·3 반영). UI를 만들
 
 공통 UI는 `src/components/ui/`에 두고, variant는 boolean prop 대신 명시적 variant(`variant="primary" | "ghost"`)로 만든다.
 
-- 만든 것: `Container`, `IconButton`, `Chip`, `Input`, `SectionHead`, `Button`(`buttonClass`) (+ `components/PostListItem`, `Header`, `Footer`, `ThemeToggle`, `PostToc`, `PostContent`, `post/PostPath`, `post/PostHeader`, `post/AuthorBox`, `post/PostPager`, `post/PostToolbar`(목차·시리즈 한 줄 바), `post/SeriesBox`, `post/RelatedPosts`, `post/PostProgress`(읽기 진행률), `about/AboutIntro`(첫 화면)·`about/ExperienceSection`(회사 바로가기 + 전부 펼친 경력), 이미지 확대 `<dialog>`·코드 블록·콜아웃·표 래퍼는 `rehype-*`가 만든다)
-- 처음 쓰는 PR에서 추가할 것: `Tag`, `Button`, `Badge`, `Field`
+- 만든 것: `Container`, `IconButton`, `Chip`, `SectionHead`, `Button`(`buttonClass`) (+ `components/PostListItem`, `Header`, `Footer`, `ThemeToggle`, `PostToc`, `PostContent`, `post/PostPath`, `post/PostHeader`, `post/AuthorBox`, `post/PostPager`, `post/PostToolbar`(목차·시리즈 한 줄 바), `post/SeriesBox`, `post/RelatedPosts`, `post/PostProgress`(읽기 진행률), `about/AboutIntro`(첫 화면)·`about/ExperienceSection`(회사 바로가기 + 전부 펼친 경력), 이미지 확대 `<dialog>`·코드 블록·콜아웃·표 래퍼는 `rehype-*`가 만든다)
+- 처음 쓰는 PR에서 추가할 것: `Tag`, `Badge`, `Field`
 - 전체 목록과 상태 표현(`aria-pressed`, `aria-current`, `aria-selected`, `[hidden]`, `data-copied`)은 `cowork/design/04-design-system.md` 4장 참고.
 
 ## 10. 진행 상황

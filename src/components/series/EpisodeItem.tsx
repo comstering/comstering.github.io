@@ -14,7 +14,7 @@ export const EpisodeItem = ({ post, no }: { post: EpisodePost; no: number }) => 
       {String(no).padStart(2, "0")}
     </span>
     <div className="min-w-0">
-      <p className="flex flex-wrap gap-x-3 font-mono text-xs text-mute">
+      <p className="flex flex-wrap gap-x-3 font-mono text-cap text-mute">
         <time dateTime={post.date}>{post.date}</time>
         <span className="text-fg">{post.categories.join(", ")}</span>
         {post.draft && <span className="text-warn">draft</span>}

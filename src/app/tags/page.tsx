@@ -30,7 +30,7 @@ const TagsPage = () => {
   const postTotal = getSortedPostsData().filter((post) => !post.draft).length;
 
   return (
-    <div className="mx-auto max-w-[720px]">
+    <div className="mx-auto max-w-(--w-read)">
       <JsonLd
         data={buildCollectionJsonLd({
           name: "tags",

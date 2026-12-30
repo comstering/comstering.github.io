@@ -131,9 +131,6 @@
 .about-section {
   margin-top: 64px;
 }
-.about-section > .sec-gap {
-  margin-bottom: 8px;
-}
 
 /* experience: 회사 바로가기 + 전부 펼친 타임라인 */
 .jump {

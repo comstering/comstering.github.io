@@ -7,7 +7,7 @@ const linkClass =
 
 export const Footer: React.FC = () => (
   <footer className="site-footer mt-24 border-t border-line">
-    <Container className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-6 font-mono text-xs text-mute">
+    <Container className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-6 font-mono text-cap text-mute">
       <p>&copy; {new Date().getFullYear()} comstering</p>
       <nav aria-label="사이트 링크" className="flex flex-wrap">
         <a

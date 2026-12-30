@@ -21,7 +21,12 @@ export const rehypeArticleBlocks = () => (tree: Root) => {
     if (!parent || index === undefined) return;
 
     if (node.tagName === "table") {
-      parent.children[index] = el("div", { className: ["table-scroll"] }, [node]);
+      // 좌우로 밀리는 표를 키보드로 볼 수 있게 감싼 영역이 초점을 받는다(WCAG 2.1.1, 디자인 48번 V22)
+      parent.children[index] = el(
+        "div",
+        { className: ["table-scroll"], tabIndex: 0, role: "group", ariaLabel: "표" },
+        [node],
+      );
       return "skip";
     }
 

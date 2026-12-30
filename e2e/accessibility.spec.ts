@@ -54,7 +54,7 @@ test("코드 블록 <pre>는 키보드로 닿고 이름이 있다 (WCAG 2.1.1)",
   expect(count).toBeGreaterThan(0);
   for (let i = 0; i < count; i += 1) {
     await expect(pres.nth(i)).toHaveAttribute("tabindex", "0");
-    await expect(pres.nth(i)).toHaveAttribute("role", "region");
+    await expect(pres.nth(i)).toHaveAttribute("role", "group");
     await expect(pres.nth(i)).toHaveAttribute("aria-label", /\S+ 코드$/);
   }
   // 복사 버튼 다음 Tab이 코드 블록으로 간다
@@ -190,4 +190,37 @@ test("본문 외부 링크는 noopener noreferrer를 명시한다", async ({ pag
     expect(rel).toContain("noopener");
     expect(rel).toContain("noreferrer");
   }
+});
+
+test("표와 코드 블록은 키보드로 닿는 group이고 랜드마크를 늘리지 않는다", async ({ page }) => {
+  await page.goto("/posts/install-istio-ambient");
+  const tables = page.locator(".prose .table-scroll");
+  await expect(tables.first()).toBeVisible();
+  await expect(page.locator('.prose .table-scroll[tabindex="0"][role="group"][aria-label="표"]')).toHaveCount(
+    await tables.count(),
+  );
+  await expect(page.getByRole("group", { name: / 코드$/ }).first()).toBeVisible();
+  await expect(page.getByRole("region", { name: / 코드$/ })).toHaveCount(0);
+});
+
+test("강제 색상(대비 테마)에서도 선택·현재 상태와 일치 표시가 남는다", async ({ page }) => {
+  await page.emulateMedia({ forcedColors: "active" });
+  await gotoHome(page);
+  const style = (selector: string, property: string) =>
+    page.locator(selector).first().evaluate((el, name) => getComputedStyle(el).getPropertyValue(name), property);
+
+  const chips = '[aria-label="카테고리 필터"] button';
+  expect(await style(`${chips}[aria-pressed="true"]`, "background-color")).not.toBe(
+    await style(`${chips}[aria-pressed="false"]`, "background-color"),
+  );
+  expect(await style("header nav a[aria-current]", "text-decoration-line")).toBe("underline");
+
+  await expect(async () => {
+    await page.keyboard.press("ControlOrMeta+k");
+    await expect(page.getByRole("dialog", { name: "사이트 검색" })).toBeVisible({ timeout: 1000 });
+  }).toPass({ timeout: 10000 });
+  await page.keyboard.type("istio");
+  await expect(page.locator(".palette__item mark").first()).toBeVisible();
+  expect(await style(".palette__item mark", "background-color")).not.toBe("rgba(0, 0, 0, 0)");
+  expect(await style('.palette__item[aria-selected="true"]', "outline-style")).toBe("solid");
 });

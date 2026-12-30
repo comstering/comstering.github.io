@@ -51,7 +51,7 @@ const SeriesPage = async ({ params }: { params: Promise<{ slug: string }> }) => 
   const others = getSeriesList().filter((item) => item.slug !== slug);
 
   return (
-    <div className="mx-auto max-w-[720px]">
+    <div className="mx-auto max-w-(--w-read)">
       <JsonLd
         data={buildCollectionJsonLd({
           name: series.title,
