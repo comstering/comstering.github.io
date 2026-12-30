@@ -621,12 +621,18 @@ dialog.lightbox::backdrop { background: var(--overlay); }
 .lightbox__fig figcaption:empty { display: none; }
 .lightbox__close { position: fixed; top: var(--s-4); right: var(--s-4); display: grid; place-items: center; width: var(--tap); height: var(--tap); border-radius: var(--r-md); border: 1px solid var(--line-strong); background: var(--surface); color: var(--fg); cursor: pointer; }
 .lightbox__close svg { width: 18px; height: 18px; }
-.lightbox__close:hover { border-color: var(--accent); color: var(--accent); }
+@media (hover: hover) { .lightbox__close:hover { border-color: var(--accent); color: var(--accent); } }
 /* 47번 B(V1). --nw: 원본 폭(px), --ratio: 원본 가로/세로. 스크립트가 img에 넣는다 */
 dialog.lightbox[open] { overflow: auto; overscroll-behavior: contain; place-items: safe center; }
 .lightbox__fig img { width: min(var(--nw, 1440px), 100vw - 48px, max(720px, (100vh - 120px) * var(--ratio, 1.6))); max-width: none; max-height: none; }
 .lightbox__zoom { display: none; position: fixed; top: var(--s-4); right: calc(var(--s-4) + var(--tap) + var(--s-2)); min-width: var(--tap); height: var(--tap); padding-inline: 14px; border-radius: var(--r-md); border: 1px solid var(--line-strong); background: var(--surface); color: var(--fg); font-family: var(--font-mono); font-size: var(--text-meta); cursor: pointer; }
-.lightbox__zoom:hover { border-color: var(--accent); color: var(--accent); }
+@media (hover: hover) { .lightbox__zoom:hover { border-color: var(--accent); color: var(--accent); } }
+/* 51번: 그림·캡션 밖의 빈 곳은 figure가 아니라 dialog가 받아 닫힌다. 640px 미만 크게 보기(밀어 보는 중)만 예외 */
+.lightbox__fig { pointer-events: none; }
+.lightbox__fig > * { pointer-events: auto; }
+@media (max-width: 639px) { dialog.lightbox:not(.is-fit) .lightbox__fig { pointer-events: auto; } }
+/* 51번: 화면 전체인 dialog의 포커스 표시는 안쪽에 그린다(바깥은 화면 밖이라 안 보인다) */
+dialog.lightbox:focus-visible { outline-offset: -2px; }
 @media (max-width: 639px) {
   dialog.lightbox[open] { display: block; padding: calc(var(--tap) + var(--s-8)) 0 var(--s-4); cursor: auto; }
   .lightbox__zoom { display: inline-grid; place-items: center; }
