@@ -106,7 +106,7 @@
         var setFit = function (on) { lb.classList.toggle("is-fit", on); var z = $(".lightbox__zoom", lb); z.textContent = on ? "zoom" : "fit"; z.setAttribute("aria-label", on ? "zoom 크게 보기" : "fit 화면에 맞추기"); lb.scrollTo(0, 0); };
         lb._setFit = setFit;
         lb.addEventListener("click", function (e) {
-          if (e.target.closest(".lightbox__zoom") || (e.target.tagName === "IMG" && window.matchMedia("(max-width: 639px)").matches)) { setFit(!lb.classList.contains("is-fit")); return; }
+          if (e.target.closest(".lightbox__zoom") || (e.target.tagName === "IMG" && window.matchMedia("(max-width: 639px)").matches)) { setFit(!lb.classList.contains("is-fit")); if (!lb.classList.contains("is-fit")) lb.focus(); return; }
           if (e.target === lb || e.target.closest(".lightbox__close")) lb.close();
         });
         lb.addEventListener("close", function () { if (lb._from) lb._from.focus(); });
