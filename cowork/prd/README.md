@@ -54,7 +54,7 @@ comstering.github.io를 발전시키기 위한 기획서를 모아 두는 곳이
 | W19 | 앞으로 6개월 안에 지원·이직 계획이 있는가? 있으면 이력서 다운로드·About 이동 집계를 진행하고, 없으면 미룬다 | PRD-010 5번 | PRD-010 |
 | W20 | **Google 검색에 글이 보이지 않는다**(2026-12-30 `site:` 검색). **보류(2026-12-30).** Search Console의 URL 검사·sitemap·페이지 색인 보고서를 확인한다(수치·화면 내용은 저장소에 쓰지 않는다) | 검색 유입(G2) | PRD-011 1·3장 |
 | W21 | GitHub 프로필 website 칸과 예전 Naver Blog에 사이트 링크 | 검색 발견 | PRD-011 2번 |
-| W22 | #225 본문의 "확인이 필요한 항목" 5개: 글 서술과 이미지가 어긋나 보이는 곳(예: `terraform-associate-004-review`의 시험 일정 화면). alt만 바꿨고 본문·이미지는 고치지 않았다. 그 뒤 처리한 기록은 찾지 못했다 | 글 정확성 | PR #225 |
+| W22 | #225의 글·이미지 어긋남 5곳. **작성자 답(2026-12-30):** ① `terraform-associate-004-review` 시험 일정 화면은 스케줄 설정을 설명하는 용도라 유지 ② `bitnami-helm-chart-contribute`의 `chart-fix-notes`는 `NOTES.txt`에서 쓰는 helpers 부분이라 유지 ③ 같은 글의 `chart-bump`는 화면대로 patch 버전이 맞다(post-editor가 글을 고치는 PR). **남은 것:** ④ `custom-networking-…`의 `ec2-network-spec` 값 순서 ⑤ `introduce-cilium-cni`의 `networking-structure` 그림 안 오타 | 글 정확성 | PR #225 |
 
 ### 조회 집계 변경 (2026-12-25, #131)
 
