@@ -24,16 +24,39 @@ const rawCode = (block: HTMLElement): string => {
 const CLOSE_ICON =
   "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' aria-hidden='true'><path d='M18 6 6 18M6 6l12 12'/></svg>";
 
+// 크게 보기(기본)와 화면 맞춤을 바꾼다. 버튼 글자는 누르면 할 일이다. 버튼은 640px 미만에서만 보인다(CSS).
+const setFit = (dialog: HTMLDialogElement, fit: boolean) => {
+  dialog.classList.toggle("is-fit", fit);
+  const zoom = dialog.querySelector(".lightbox__zoom");
+  if (zoom) {
+    zoom.textContent = fit ? "zoom" : "fit";
+    zoom.setAttribute("aria-label", fit ? "zoom 크게 보기" : "fit 화면에 맞추기");
+  }
+  dialog.scrollTo(0, 0);
+};
+
 // 이미지 확대용 <dialog>를 처음 쓸 때 만든다. showModal()이 포커스 가두기와 Esc 닫기를 해 준다.
 const createLightbox = (): HTMLDialogElement => {
   const dialog = document.createElement("dialog");
   dialog.className = "lightbox";
   dialog.setAttribute("aria-label", "이미지 확대 보기");
-  dialog.innerHTML = `<button class="lightbox__close" type="button" aria-label="닫기">${CLOSE_ICON}</button><figure class="lightbox__fig"><img alt=""><figcaption></figcaption></figure>`;
+  // 큰 그림은 dialog가 스크롤 영역이라, 초점이 여기 있어야 화살표 키로 움직인다
+  dialog.tabIndex = -1;
+  dialog.innerHTML = `<button class="lightbox__zoom" type="button"></button><button class="lightbox__close" type="button" aria-label="닫기">${CLOSE_ICON}</button><figure class="lightbox__fig"><img alt=""><figcaption></figcaption></figure>`;
   document.body.appendChild(dialog);
-  // 바깥(배경) 클릭이나 닫기 버튼으로 닫는다
+  // 바깥(배경) 클릭이나 닫기 버튼으로 닫는다. 확대 버튼이 보이는 폭에서는 그림을 눌러도 크기가 바뀐다
   dialog.addEventListener("click", (event) => {
     const target = event.target as HTMLElement;
+    const zoom = dialog.querySelector(".lightbox__zoom")!;
+    if (
+      target.closest(".lightbox__zoom") ||
+      (target.tagName === "IMG" && getComputedStyle(zoom).display !== "none")
+    ) {
+      const fit = !dialog.classList.contains("is-fit");
+      setFit(dialog, fit);
+      if (!fit) dialog.focus(); // 크게 볼 때는 화살표 키로 밀 수 있게
+      return;
+    }
     if (target === dialog || target.closest(".lightbox__close")) dialog.close();
   });
   return dialog;
@@ -92,10 +115,17 @@ export const PostContent = ({ html }: PostContentProps) => {
       if (!view || !caption) return;
       view.src = img.currentSrc || img.src;
       view.alt = img.alt;
+      // 표시 폭은 CSS가 원본 폭·비율로 정한다. 값은 빌드가 넣은 width·height
+      const width = Number(img.getAttribute("width"));
+      const height = Number(img.getAttribute("height"));
+      view.style.setProperty("--nw", `${width}px`);
+      view.style.setProperty("--ratio", String(width / height));
       caption.textContent =
         img.closest("figure")?.querySelector("figcaption")?.textContent ?? "";
       from = img;
       lightbox.showModal();
+      setFit(lightbox, false); // 열 때마다 크게 본 상태
+      lightbox.focus();
       lockScroll();
     };
     const onImageClick = (event: MouseEvent) => {
