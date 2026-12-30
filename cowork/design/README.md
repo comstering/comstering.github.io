@@ -45,6 +45,7 @@
 | [44-large-text-header.md](./44-large-text-header.md) | 큰 글자에서 고정 헤더가 화면을 가리는 문제. 좁거나 낮은 화면에서 고정 해제(A안, 작성자 확정 12-26). 구현 대조 완료, 차이 없음(7장) |
 | [45-mermaid-diagrams.md](./45-mermaid-diagrams.md) | Mermaid 다이어그램 표시(PRD-008): 상자, 좁은 화면 스크롤, 라이트·다크 토큰 색, 글꼴 |
 | [46-site-design-review.md](./46-site-design-review.md) | **사이트 전체 디자인 검토(2026-12-29, 12-30 skill 재검토).** 디자이너 의견, 상위 5개(3열 표·검색 결과 말줄임·목차 현재 위치·모바일 이미지 확대·헤더 현재 위치), 고칠 곳 V1~V19, 작성자 결정 D1~D5 |
+| [56-font-swap-cls.md](./56-font-swap-cls.md) | PR #242의 CLS 증가: 코드 변경 없음, preload·balance 제거 안 함 |
 | [55-heading-anchor-exception.md](./55-heading-anchor-exception.md) | 제목 `#`의 누르는 폭 35~40px 예외 수용 |
 | [54-print-tokens-page-margin.md](./54-print-tokens-page-margin.md) | 인쇄 토큰 누락(R1-1), `resume.pdf`·글 인쇄의 검은 쪽 여백(V26) |
 | [53-ux4-deviations.md](./53-ux4-deviations.md) | PR-UX4에서 시안과 다른 두 곳(About 버튼 flex, 분류 간격) 수용 |
@@ -64,4 +65,4 @@
 
 [`.claude/rules/design-docs.md`](../../.claude/rules/design-docs.md)에 있다(번호 문서, 시안, `✅ 반영됨` 표시, 인용 규칙). 커밋·PR 시점은 [commit-and-pr.md](../../.claude/rules/commit-and-pr.md).
 
-_최종 갱신: 2026-12-30 (55~47번 추가, 46번 재검토. 40번 확정. Phase 3 요약은 `archive/phase3-summary.md`. 현재 상태는 STATUS.md)_
+_최종 갱신: 2026-12-30 (56~47번 추가, 46번 재검토. 40번 확정. Phase 3 요약은 `archive/phase3-summary.md`. 현재 상태는 STATUS.md)_
