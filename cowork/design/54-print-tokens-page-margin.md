@@ -23,3 +23,5 @@ _디자인 → 개발·작성자. PR-UX4 검수 R1-1에 대한 답. [48번](./48
 - **못 한 것:** 라이브의 `resume.pdf`는 내려받지 않아 확인하지 않았다. 실제 Chrome 인쇄 창, Safari·Firefox.
 
 **확인 환경:** `main` 빌드에 CSS를 주입, Playwright Chromium PDF(A4).
+
+**반영(12-30):** 1·2장 모두 PR #242에 들어갔다(머지 전). 개발 빌드의 `resume.pdf`는 5쪽, 여백 흰색을 확인했다.
