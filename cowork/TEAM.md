@@ -55,11 +55,13 @@ developer: 구현 → 로컬 검증 → 요청서(고정 양식)
    ├──▶ code-reviewer(sub agent): worktree의 git diff origin/main...<sha> ─┐ (한 응답에서 동시에)
    └──▶ qa(sub agent):           worktree의 out/(<sha>)으로 화면 검수    ─┤
    결과는 부른 쪽(developer)에게 돌아온다
-   중요 지적 있음 → developer 수정(새 SHA) → 새로 띄워 직전 지적 목록과 함께 재검수 (최대 3라운드)
+   중요 지적 있음 → developer 수정(새 SHA) → SendMessage로 같은 sub agent를 이어 부른다
+   approve가 나면 그 sub agent는 끝. 그 뒤 커밋이 바뀌면 새로 띄운다
    approve @<최종 sha> → developer가 push + PR(본문에 판정 원문과 통과 커밋 해시)
-PR 뒤: CI(리눅스 Lighthouse 등) 결과 반영 → 커밋이 바뀌면 검수를 다시 받는다
+PR 뒤: CI(리눅스 Lighthouse 등) 결과 반영 → 커밋이 바뀌면 새로 띄워 검수를 다시 받는다
 ```
 
+- **이어 부르기:** 팀원이 끝난 sub agent를 이어 부를 수 있는지는 확인하지 못했다. 안 되면 직전 지적 목록을 넘겨 새로 띄우고 리드에게 알린다.
 - **통합 검증:** 여러 작업에 걸친 `qa`는 리드가 부른다. 팀원이 sub agent를 띄우지 못하면 리드에게 알리고 리드가 띄운다(팀원이 띄우는 것은 PR-UX2에서 처음 시험한다).
 - **`out/` 재사용:** developer가 마지막 검증 빌드를 요청한 SHA로 했고 작업 트리가 깨끗하면 qa는 다시 빌드하지 않는다.
 - **중요 / 제안:** 중요만 approve를 막는다. 제안은 developer가 고르고 안 한 이유를 적는다. 이 구분이 루프를 끝낸다.
@@ -77,7 +79,7 @@ PR 뒤: CI(리눅스 Lighthouse 등) 결과 반영 → 커밋이 바뀌면 검�
 근거 문서: PRD-… PR-… (절), 디자인 NN번
 한 검증: <명령별 통과/실패, E2E 개수, 확인한 브라우저·폭>
 못 한 검증: <실제 Chrome, Safari, 리눅스 CI, …>
-직전 지적(재검수 때만): <번호, 파일:줄, 지적 / 반박이면 근거>
+직전 지적(새로 띄워 다시 받을 때만): <번호, 파일:줄, 지적 / 반박이면 근거>
 ```
 
 ### spawn 프롬프트 템플릿 (공통 규칙은 agent-team.md에 있으니 반복하지 않는다)
