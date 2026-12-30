@@ -38,7 +38,7 @@ EKS는 이런 Control Plane을 AWS가 직접 Managed로 관리해주고 AWS를 �
 
 EKS의 큰 Architecture는 아래와 같다.
 
-![eks-architecture](/images/posts/contents/create-eks/eks-architecture.png)
+![EKS 아키텍처 구성도: Amazon EKS VPC의 Control Plane이 X-ENI를 통해 Customer VPC의 Node와 연결된다](/images/posts/contents/create-eks/eks-architecture.png)
 
 우리가 관리하는 VPC가 있고 AWS 자체의 VPC가 있다. EKS Control Plane은 AWS 자체 VPC에서 동작한다. 우리가 관리하는 VPC에 교차 계정 ENI를 통해서 AWS 자체 VPC에 있는 EKS Control Plane과 네트워크로 연결되게 된다.
 
@@ -291,7 +291,7 @@ aws eks update-kubeconfig --region ap-northeast-2 --name $EKS_NAME
 
 k9s는 k8s를 Terminal에서 관리하고 모니터링할 수 있게 해주는 도구다.
 
-![k9s](/images/posts/contents/create-eks/k9s.png)
+![k9s의 Pod 목록 화면: 한 Node의 Pod별 상태, 재시작 횟수, CPU·메모리 사용량](/images/posts/contents/create-eks/k9s.png)
 
 ### Lens & Open Lens
 
@@ -299,7 +299,7 @@ Lens는 GUI로 k8s를 관리하고 모니터링할 수 있게 해주는 프로�
 
 Lens는 상용버전이고 오픈소스로 비상용버전인 Open Lens가 있다.
 
-![lens](/images/posts/contents/create-eks/lens.png)
+![Lens 화면: 왼쪽에 Kubernetes 리소스 메뉴, 오른쪽에 모든 namespace의 Pod 목록](/images/posts/contents/create-eks/lens.png)
 
 ## Finished
 

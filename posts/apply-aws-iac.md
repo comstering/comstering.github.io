@@ -66,7 +66,7 @@ Terraform을 사용할 때 고민했던 것이 권한관리 및 CI/CD이다.
 
 | Terraform Cloud login                                                                    | HashiCorp Login                                                               |
 | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| ![terraform-cloud-login](/images/posts/contents/apply-aws-iac/terraform-cloud-login.png) | ![hashicorp-login](/images/posts/contents/apply-aws-iac/hashicorp-login.png) |
+| ![HCP Terraform 로그인 화면: HCP 계정으로 계속하기 버튼과 사용자 이름·비밀번호 입력란](/images/posts/contents/apply-aws-iac/terraform-cloud-login.png) | ![HashiCorp Cloud Platform 로그인 화면: 이메일 입력란과 Sign in with GitHub 버튼](/images/posts/contents/apply-aws-iac/hashicorp-login.png) |
 
 #### AWS IAM Role 생성 및 Terraform Cloud 연동
 
@@ -75,11 +75,11 @@ AWS의 리소스 생성과 사용에 대한 모든 관리는 AWS IAM을 통해 �
 Terraform Cloud 역시 AWS의 리소스 생성을 하려면 AWS IAM을 사용해야 된다.
 
 - AWS IAM OpenID Connect 생성
-  ![aws-iam-terraform-openid-connect](/images/posts/contents/apply-aws-iac/aws-iam-terrafom-openid-connect.png)
+  ![AWS IAM의 Add Identity provider 화면: OpenID Connect를 선택하고 Provider URL과 Audience를 입력한 상태](/images/posts/contents/apply-aws-iac/aws-iam-terrafom-openid-connect.png)
 - IAM Role 생성 및 Trust Relationship
-  ![aws-iam-role-terraform-tr](/images/posts/contents/apply-aws-iac/aws-iam-role-terraform-tr.png)
+  ![IAM Role의 Trust relationships 탭: Terraform Cloud의 OIDC provider를 신뢰하는 정책 JSON](/images/posts/contents/apply-aws-iac/aws-iam-role-terraform-tr.png)
 - Terraform Cloud Workspace Variable 추가
-  ![terraform-cloud-variables](/images/posts/contents/apply-aws-iac/terraform-cloud-variables.png)
+  ![Terraform Cloud workspace의 Variables 화면: 환경 변수 TFC_AWS_PROVIDER_AUTH와 TFC_AWS_RUN_ROLE_ARN](/images/posts/contents/apply-aws-iac/terraform-cloud-variables.png)
 
 #### Terraform Cloud VCS GitHub Repository 연결
 
@@ -89,7 +89,7 @@ Terraform Cloud 역시 AWS의 리소스 생성을 하려면 AWS IAM을 사용해
 
 Terraform은 GitHub를 사용해서 VCS를 진행할 수 있으며 IaC 코드가 관리되는 Repository를 연결해서 Code를 가져와서 provisioning 할 수 있다.
 
-![terraform-cloud-vcs](/images/posts/contents/apply-aws-iac/terraform-cloud-vcs.png)
+![Terraform Cloud의 Version Control 설정 화면: GitHub repository가 연결돼 있고 VCS trigger는 Branch-based](/images/posts/contents/apply-aws-iac/terraform-cloud-vcs.png)
 
 #### Infra 구축
 
@@ -162,17 +162,17 @@ Terraform은 GitHub를 사용해서 VCS를 진행할 수 있으며 IaC 코드가
 
 ### Planned
 
-![terraform-plan](/images/posts/contents/apply-aws-iac/terraform-plan.png)
+![Terraform Cloud의 Plan finished 화면: 새로 생성할 AWS 리소스 목록](/images/posts/contents/apply-aws-iac/terraform-plan.png)
 
 ### Applied
 
-![terraform-apply](/images/posts/contents/apply-aws-iac/terraform-apply.png)
+![Terraform Cloud의 Plan finished와 Apply finished 화면: IAM role policy attachment를 생성한 결과](/images/posts/contents/apply-aws-iac/terraform-apply.png)
 
 ### AWS Console Result
 
 이제 정상적으로 AWS에 VPC가 생성되었는지 확인해보면 아래처럼 내가 설정한 형태로 Provisioning 되어 있는 것을 볼 수 있다.
 
-![aws-provision-result](/images/posts/contents/apply-aws-iac/aws-provision-result.png)
+![AWS VPC 콘솔의 Resource map: VPC의 Subnet, Route table, Network connection이 선으로 이어진 구조](/images/posts/contents/apply-aws-iac/aws-provision-result.png)
 
 ## Finished
 

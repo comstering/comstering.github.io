@@ -396,7 +396,7 @@ helm upgrade --install karpenter oci://public.ecr.aws/karpenter/karpenter --vers
 
 정상적으로 설치가 끝나면 이렇게 Karpenter pod를 확인할 수 있다.
 
-![karpenter-controller-pod](/images/posts/contents/install-karpenter/karpenter-controller-pod.png)
+![k9s에서 karpenter로 거른 결과: karpenter Pod 1개가 Running 상태](/images/posts/contents/install-karpenter/karpenter-controller-pod.png)
 
 ### Set Node
 
@@ -483,7 +483,7 @@ Node Class와 Node Pool 설정까지 끝나면 Node에 컴퓨팅 자원이 부�
 
 Karpenter가 새로 추가한 Node에는 아래처럼 **karpenter.k8s.aws/** 로 시작하는 label 들이 붙어있다.
 
-![karpenter-node](/images/posts/contents/install-karpenter/karpenter-node.png)
+![Node 상세 화면의 Labels 목록: karpenter.k8s.aws/로 시작하는 label들이 붙어 있다](/images/posts/contents/install-karpenter/karpenter-node.png)
 
 ## Finished
 

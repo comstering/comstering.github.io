@@ -12,7 +12,7 @@ seriesOrder: 5
 
 열심히 Custom Networking을 설정하고 Pod를 모니터링하고 있었는데 이상한 현상이 발생했다.
 
-![pod-not-scheduled](/images/posts/contents/custom-networking-karpenter-eni-troubleshooting/pod-not-scheduled.png)
+![k9s의 Pod 목록: 한 Node의 Pod 일부가 ContainerCreating 상태에 머물러 있다](/images/posts/contents/custom-networking-karpenter-eni-troubleshooting/pod-not-scheduled.png)
 
 Pod가 ContainerCreating 상태에서 더 이상 다음 단계로 진행이 되지 않고 멈춰서 실행이 안 되고 있던 것이다.
 
@@ -20,7 +20,7 @@ Pod가 ContainerCreating 상태에서 더 이상 다음 단계로 진행이 되�
 
 ### Failed to assign an IP address to container
 
-![pod-schedule-failed-event](/images/posts/contents/custom-networking-karpenter-eni-troubleshooting/pod-schedule-failed-event.png)
+![Pod 이벤트의 FailedCreatePodSandBox 경고: aws-cni가 컨테이너에 IP 주소를 할당하지 못했다](/images/posts/contents/custom-networking-karpenter-eni-troubleshooting/pod-schedule-failed-event.png)
 
 Event를 보면 Pod에 aws-cni에서 IP를 더 이상 할당할 수 없다는 오류가 나오고 있었다.
 
@@ -32,13 +32,13 @@ Event를 보면 Pod에 aws-cni에서 IP를 더 이상 할당할 수 없다는 �
 
 Karpenter로 뜬 Node 하나의 스펙을 확인해봤다.
 
-![node-spec](/images/posts/contents/custom-networking-karpenter-eni-troubleshooting/node-spec.png)
+![Node 상세 화면: Labels에 arm64 아키텍처와 t4g.medium instance type이 표시돼 있다](/images/posts/contents/custom-networking-karpenter-eni-troubleshooting/node-spec.png)
 
 현재 Node는 t4g.medium type의 instance가 띄워진 상태였고 EC2 스펙에서 EC2의 할당 가능한 ENI 개수를 확인해봤다.
 
 ### EC2 Network Spec
 
-![ec2-network-spec](/images/posts/contents/custom-networking-karpenter-eni-troubleshooting/ec2-network-spec.png)
+![t4g.medium과 t4g.large의 네트워크 사양 비교표: network interface는 둘 다 3개, interface당 IPv4 주소는 12개와 6개](/images/posts/contents/custom-networking-karpenter-eni-troubleshooting/ec2-network-spec.png)
 
 t4g.large와 t4g.medium의 network interface를 확인해본 결과 각각 3개의 network interface가 존재하지만 network interface당 할당 가능한 IP가 12개, 6개로 되어 있었다.
 
@@ -50,7 +50,7 @@ t4g.large와 t4g.medium의 network interface를 확인해본 결과 각각 3개�
 
 그런데 EKS console 상에서 custom networking이 설정된 default node group의 EC2인 t4g.large에 35개의 Pod 할당이 아닌 24개의 Pod가 할당 가능하다고 표시되어 있었다.
 
-![t4g.large-pod-cound](/images/posts/contents/custom-networking-karpenter-eni-troubleshooting/t4g.large-pod-cound.png)
+![EKS 콘솔의 Capacity allocation: t4g.large Node의 Pod 24개가 모두 사용 중](/images/posts/contents/custom-networking-karpenter-eni-troubleshooting/t4g.large-pod-cound.png)
 
 #### Custom Networking의 할당 가능한 Pod 개수
 
@@ -76,7 +76,7 @@ custom network: (3-1) * 6 = 12
 
 이렇게 사용가능한 IP가 줄어드는 이유는 EC2 Node의 IP와 Pod의 IP가 완전히 서로 다른 대역을 사용하기 때문이다.
 
-![custom-networking](/images/posts/contents/custom-networking-karpenter-eni-troubleshooting/custom-networking.png)
+![Custom Networking 구성도: Primary ENI는 Node의 subnet에, Secondary ENI와 Pod는 다른 subnet에 있다](/images/posts/contents/custom-networking-karpenter-eni-troubleshooting/custom-networking.png)
 
 _출처: [AWS Documentation](https://docs.aws.amazon.com/ko_kr/eks/latest/userguide/cni-custom-network.html)_
 
@@ -104,7 +104,7 @@ eks의 node group node는 vpc-cni addon과 eks 자체 managed를 통해서 자�
 
 Karpenter 공식문서에서 이미 이 내용에 대해서 명시해주고 있다.
 
-![karpenter-docs-note](/images/posts/contents/custom-networking-karpenter-eni-troubleshooting/karpenter-docs-note.png)
+![Karpenter 공식 문서의 Note: Custom Networking을 쓰면 RESERVED_ENIS를 1로 설정하라는 안내](/images/posts/contents/custom-networking-karpenter-eni-troubleshooting/karpenter-docs-note.png)
 
 내용은 간단하다. Karpenter Node에 ENI 1개를 예약된 ENI로 등록하여 사용하지 않게 설정하면 된다. 기존 Karpenter values에서 아래의 값만 추가하면 된다.
 

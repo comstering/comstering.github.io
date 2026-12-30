@@ -192,11 +192,11 @@ resource "aws_eks_addon" "kube_proxy" {
 
 ### Result
 
-![installed-cilium](/images/posts/contents/install-cilium-eks/installed-cilium.png)
+![Pod 목록 화면: 빨간 상자 안에 aws-node, cilium, cilium-operator Pod가 함께 있다](/images/posts/contents/install-cilium-eks/installed-cilium.png)
 
 AWS VPC CNI의 DaemonSet이 aws-node pod와 Cilium CNI의 DaemonSet이 Cilium pod가 동시에 실행돼서 정상적으로 동작 중인 것을 볼 수 있다.
 
-![cilium-status](/images/posts/contents/install-cilium-eks/cilium-status.png)
+![cilium status 출력: CNI Chaining은 aws-cni, Routing의 Network는 Native](/images/posts/contents/install-cilium-eks/cilium-status.png)
 
 Cilium pod에 접속해서 cilium status 명령어를 실행해보면 AWS CNI와 chaining이 정상적으로 되어 있고 라우팅이 Native routing을 사용하는 것을 볼 수 있다.
 
@@ -204,6 +204,6 @@ Cilium pod에 접속해서 cilium status 명령어를 실행해보면 AWS CNI와
 
 Hubble UI를 통해서 k8s의 namespace별 network를 볼 수 있다.
 
-![hubble-ui](/images/posts/contents/install-cilium-eks/hubble-ui.png)
+![Hubble UI의 kube-system 화면: 서비스 간 연결 그림과 forwarded로 판정된 flow 목록](/images/posts/contents/install-cilium-eks/hubble-ui.png)
 
 Hubble UI를 보면 어떤 components들 간에 네트워크 통신을 하고 있는지 ingress, egress, ip, port, identity까지 확인할 수 있다.

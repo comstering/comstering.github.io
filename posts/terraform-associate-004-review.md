@@ -34,13 +34,13 @@ Terraform Associate 시험은 계속 고민하고 있었다. Terraform을 사용
 
 먼저 [HashiCorp Developer Certification](https://developer.hashicorp.com/certifications/infrastructure-automation) 페이지에서 Terraform Associate (004) 시험에 `Register for the exam`을 한다.
 
-![hashicorp-certificate-page](/images/posts/contents/terraform-associate-004-review/hashicorp-certificate-page.png)
+![HashiCorp Developer의 인증 페이지: Terraform Associate (004)의 Register for the exam에 빨간 테두리](/images/posts/contents/terraform-associate-004-review/hashicorp-certificate-page.png)
 
 ![HashiCorp Certification Portal의 Dashboard 화면](/images/posts/contents/terraform-associate-004-review/exam-main-page.png)
 
 그다음 SCHEDULE/TAKE EXAM에 접속해서 시험 스케줄을 잡는다.
 
-![exam-schedule-page](/images/posts/contents/terraform-associate-004-review/exam-schedule-page.png)
+![HashiCorp Certification Portal의 Exam Platform 화면: 예약 방법 안내와 GO TO CERTIVERSE EXAM PLATFORM 버튼](/images/posts/contents/terraform-associate-004-review/exam-schedule-page.png)
 
 `GO TO CERTIVERSE EXAM PLATFORM`을 하면 CERTIVERSE 페이지로 넘어가게 된다.
 
@@ -48,17 +48,17 @@ Terraform Associate 시험은 계속 고민하고 있었다. Terraform을 사용
 
 여기서 응시할 시험을 고르고 Get Started를 클릭하면 시험 스케줄을 잡을 수 있다.
 
-![get-started](/images/posts/contents/terraform-associate-004-review/get-started.png)
+![CERTIVERSE의 Terraform Associate (004) 상세 화면: 시험 시간, 언어, 감독 방식, 비용과 GET STARTED 버튼](/images/posts/contents/terraform-associate-004-review/get-started.png)
 
 시스템 체크를 진행하여 현재 기기가 시험을 치를 수 있는 기기인지 확인하고
 
-![verify-system](/images/posts/contents/terraform-associate-004-review/verify-system.png)
+![CERTIVERSE의 Verify System Compatibility 단계: 시스템 검사 버튼과 확인 체크박스](/images/posts/contents/terraform-associate-004-review/verify-system.png)
 
 시험 일정을 선택한다. 시험 일정은 현재 당일 기준 이틀 뒤부터 진행 가능하다.
 
-![exam-schedule-1](/images/posts/contents/terraform-associate-004-review/exam-schedule-1.png)
+![CERTIVERSE의 Scheduling 단계: 시험 요약과 응시 국가·시간대 선택란](/images/posts/contents/terraform-associate-004-review/exam-schedule-1.png)
 
-![exam-schedule-2](/images/posts/contents/terraform-associate-004-review/exam-schedule-2.png)
+![CERTIVERSE의 날짜 선택 화면: 달력과 30분 간격의 시험 시작 시각 목록](/images/posts/contents/terraform-associate-004-review/exam-schedule-2.png)
 
 ### 시험 당일 준비물
 
@@ -86,7 +86,7 @@ Terraform Associate 시험은 계속 고민하고 있었다. Terraform을 사용
 
 결과는...!
 
-![exam-pass](/images/posts/contents/terraform-associate-004-review/exam-pass.png)
+![CERTIVERSE Exam Dashboard의 History 탭: HashiCorp 시험이 Complete, 결과는 Pass](/images/posts/contents/terraform-associate-004-review/exam-pass.png)
 
 당연한 결과인지는 모르겠지만, 합격이었다!
 

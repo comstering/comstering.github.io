@@ -8,7 +8,7 @@ tags: [kafka, open-source, contribution, helm, schema-registry, kubernetes]
 
 ## Schema Registry Helm Chart 배포 에러
 
-![helm-install-error](/images/posts/contents/bitnami-helm-chart-contribute/helm-install-error.png)
+![helm upgrade --install 실행 결과: auth.kafka.jksSecret이 필요하다는 VALUES VALIDATION 에러](/images/posts/contents/bitnami-helm-chart-contribute/helm-install-error.png)
 
 Bitnami의 helm chart를 사용해서 schema-registry를 배포하려고 했더니 위와 같은 에러가 났다. 로그에서 보인 문제는 JKS secret이 설정되어 있지 않다는 것!
 
@@ -128,7 +128,7 @@ kafka: auth.kafka.jksSecret
 
 [Issue #35731](https://github.com/bitnami/charts/issues/35731)
 
-![create-issue](/images/posts/contents/bitnami-helm-chart-contribute/create-issue.png)
+![bitnami/charts의 Issue #35731: SCRAM 인증과 외부 MSK를 쓰는데도 jksSecret이 필수라 배포가 실패한다는 버그 보고](/images/posts/contents/bitnami-helm-chart-contribute/create-issue.png)
 
 ### Issue 답변
 
@@ -136,7 +136,7 @@ Issue에 달린 답변은 너무 명확했다.
 
 > Issue를 올려주고 참여해줘서 고맙다. 만약 해결책을 제시하고 싶으면 가이드라인을 읽고 PR을 올려라.
 
-![issue-comment](/images/posts/contents/bitnami-helm-chart-contribute/issue-comment.png)
+![Issue에 달린 maintainer의 답변: pull request를 올리면 검토하겠다는 내용](/images/posts/contents/bitnami-helm-chart-contribute/issue-comment.png)
 
 나는 내가 해결책을 바라고 어떻게 해결할 수 있는지에 대해서 얻고 싶었는데 오히려 내가 해결하라는 답변을 받은 것 같아 조금 당황스러웠다.
 
@@ -159,23 +159,23 @@ Issue에 달린 답변은 너무 명확했다.
 
 일단 validate error가 발생했던 NOTES.txt 부분의 검증 부분에서 더 이상 이 문제로 검증되지 않도록 검증 로직을 제거했다.
 
-![chart-fix-notes](/images/posts/contents/bitnami-helm-chart-contribute/chart-fix-notes.png)
+![_helpers.tpl의 diff: TLS 인증 검증 블록과 이를 호출하는 줄을 삭제했다](/images/posts/contents/bitnami-helm-chart-contribute/chart-fix-notes.png)
 
 그리고 statefulset.yaml의 모든 JKS 파일 사용 부분에 조건을 추가시켰다. security.protocol에 SSL이 포함되었을 때만이 아니라 jksSecret이 명시되었을 때의 조건도 추가했다.
 
 즉, security.protocol이 SSL을 포함하면서 jksSecret도 값이 있어야 JKS 파일에 관련된 resource 정의가 되도록 설정했다.
 
-![chart-fix-statefulset](/images/posts/contents/bitnami-helm-chart-contribute/chart-fix-statefulset.png)
+![statefulset.yaml의 diff: SSL 조건마다 jksSecret 값이 있을 때라는 조건을 더했다](/images/posts/contents/bitnami-helm-chart-contribute/chart-fix-statefulset.png)
 
 ### [Pull Request #35772](https://github.com/bitnami/charts/pull/35772)
 
 위 변경사항으로 Pull Request를 만들었다. Bitnami chart에서 조금 독특했던 부분은 Chart의 버전을 contributor가 직접 올리는 것이었다.
 
-![chart-bump-comment](/images/posts/contents/bitnami-helm-chart-contribute/chart-bump-comment.png)
+![maintainer의 댓글: Chart.yaml의 chart 버전을 올려 달라는 요청](/images/posts/contents/bitnami-helm-chart-contribute/chart-bump-comment.png)
 
 그래서 내가 직접 minor version을 올렸다.
 
-![chart-bump](/images/posts/contents/bitnami-helm-chart-contribute/chart-bump.png)
+![Chart.yaml의 diff: chart version을 26.0.4에서 26.0.5로 올렸다](/images/posts/contents/bitnami-helm-chart-contribute/chart-bump.png)
 
 ## Contribute
 
@@ -183,7 +183,7 @@ Issue에 달린 답변은 너무 명확했다.
 
 PR이 생성되고 1시간 정도 만에 Chart.yaml의 버전업에 대한 코멘트가 달렸고 오늘 저녁 10시 경에 바로 maintainer로부터 approve를 받고 머지가 되었다.
 
-![pr-approve](/images/posts/contents/bitnami-helm-chart-contribute/pr-approve.png)
+![maintainer가 pull request를 approve하고 LGTM 댓글을 남긴 화면](/images/posts/contents/bitnami-helm-chart-contribute/pr-approve.png)
 
 ### 후기
 
