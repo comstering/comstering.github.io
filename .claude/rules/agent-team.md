@@ -2,7 +2,7 @@
 
 > Claude Code agent teams(실험 기능)로 팀을 꾸릴 때의 규칙이다. **모든 팀원이 자동으로 읽는 공통 규칙은 여기 한 곳에만 둔다**(정의 파일 `.claude/agents/*.md`에 반복하지 않는다). 시작 프롬프트·템플릿·한계는 [cowork/TEAM.md](../../cowork/TEAM.md).
 
-팀원은 `.claude/agents/`의 정의를 agent type으로 쓴다. 팀원은 CLAUDE.md·이 규칙·project skill을 일반 세션처럼 읽고, 리드의 대화 기록은 받지 않는다.
+팀원은 `.claude/agents/`의 정의를 agent type으로 쓴다. 팀원은 CLAUDE.md·이 규칙·project skill을 일반 세션처럼 읽고, 리드의 대화 기록은 받지 않는다. **`code-reviewer`·`qa`는 팀원이 아니라 sub agent로 부른다**(작성자 결정 2026-12-30, 아래 "검수 게이트").
 
 | agent type | 역할 | 쓰는 파일(소유) | 읽기만 |
 | --- | --- | --- | --- |
@@ -10,8 +10,8 @@
 | `web-designer` | 시안·디자인 명세·구현 검토 | `cowork/design/**` | `src/`, `DESIGN.md`, PRD |
 | `developer` | 구현·검증·PR | `src/`, `scripts/`, `e2e/`, `public/`(글 이미지 제외), `DESIGN.md`, `cowork/develop/**`, 설정·CI | PRD, 시안 |
 | `post-editor` | 글 검수·정리 | `posts/**`, `content/tags.yaml`·`series.yaml`, `public/images/posts/contents/**` | 전부 |
-| `code-reviewer` | 코드 검수(정확성·규칙·보안·성능·테스트) | `cowork/code-reviewer/**` | 전부(코드는 고치지 않음) |
-| `qa` | PRD·시안 기준으로 실제 화면 검증, 버그 보고 | `cowork/qa/**` | 전부(코드는 고치지 않음) |
+| `code-reviewer`(sub agent) | 코드 검수(정확성·규칙·보안·성능·테스트) | `cowork/code-reviewer/**` | 전부(코드는 고치지 않음) |
+| `qa`(sub agent) | PRD·시안 기준으로 실제 화면 검증, 버그 보고 | `cowork/qa/**` | 전부(코드는 고치지 않음) |
 
 모델: `planner`·`web-designer`·`developer`·`post-editor`는 `inherit`(리드를 따름, 전역 설정 `opusplan`), `qa`·`code-reviewer`는 `opus`. 정의의 `model`에 `opusplan`은 쓸 수 없고, spawn 프롬프트에 모델을 적으면 정의를 덮어쓰니 적지 않는다.
 
@@ -21,33 +21,43 @@
 
 ### 검수 게이트 (작성자 결정 2026-12-21: PR을 열기 전에 검수한다)
 
-**검수자는 매번 새로 띄운다(작성자 결정 2026-12-29):** `code-reviewer`·`qa`는 상시로 두지 않는다. developer는 로컬 검증 뒤 SHA와 요청서를 리드에게 알리고, 리드가 두 검수자를 새로 띄운다. 지적이 있으면 approve까지 같은 검수자가 이어 본다. approve하고 자기 기록(`cowork/`)을 남기면 종료한다. 다른 팀원은 문맥을 이어 가도록 유휴로 둔다.
+**검수자는 sub agent로 부르고, PR 하나의 검수는 같은 sub agent가 맡는다(작성자 결정 2026-12-30):**
 
-1. developer가 로컬 검증을 끝내면 **push·PR 없이** **같은 커밋(SHA)** 과 요청서를 리드에게 알리고, 리드가 `code-reviewer`와 `qa`를 동시에 띄운다. 요청서는 PR 본문 초안 파일 하나다(템플릿은 TEAM.md). 둘이 같은 파일을 읽으니 설명을 두 번 쓰지 않는다.
-2. `code-reviewer`는 developer worktree의 `git diff origin/main...<sha>`를 읽기만 한다. `qa`는 그 worktree의 `out/`을 쓴다(`out/`이 이 SHA로 빌드됐고 작업 트리가 깨끗하면 다시 빌드하지 않는다). 둘 다 코드·git 상태를 바꾸지 않는다.
-3. 판정은 `approve @<sha>` 또는 지적이다. 지적은 번호(`R1-1`, `QA-1`)와 등급(**중요** = 고쳐야 approve, **제안** = 고르거나 근거를 적고 넘어감)을 붙인다. 중요가 0개일 때만 approve. 라운드 2부터는 새 커밋과 이전 지적만 본다.
-4. developer는 지적마다 `수정` / `반박(근거)` / `작성자 판단 필요`로 답하고, 고치면 새 SHA로 다시 요청한다. 코드가 바뀌면 둘 다, 문서·테스트만 바뀌면 `code-reviewer`만 다시 본다. 최대 3라운드, 넘으면 리드가 쟁점을 사용자에게 올린다.
-5. **둘이 같은 최종 SHA에 approve하기 전에는 `git push`와 `gh pr create`를 하지 않는다.** PR 본문 맨 위에 approve한 SHA와 판정을 적는다. 검수 중에는 PR 댓글을 쓰지 않는다.
-6. **리눅스 CI·Lighthouse 값은 PR이 열려야 나온다.** CI가 실패하거나 문서에 CI 값을 채워야 하면 developer가 PR 뒤에 고쳐 push하고, 코드 변경이면 `code-reviewer`가 그 diff만 본다. CI에서만 나오는 값은 "CI 확인 대기"로 적고 근거 없이 통과로 쓰지 않는다.
+- **부르는 방법:** Agent 도구의 `subagent_type`을 `code-reviewer`·`qa`로 지정하고 foreground로 부른다. 둘 다 필요하면 한 응답에서 동시에 부른다. `fork`는 쓰지 않는다(부른 쪽의 대화를 물려받는다).
+- **누가 부르나:** `code-reviewer`와, 자기 작업 범위를 검증하는 `qa`는 developer가 부른다. 여러 작업에 걸친 통합 검증의 `qa`는 리드가 부른다(이 저장소는 백엔드가 없다). **팀원이 sub agent를 띄우지 못하면 리드에게 알리고 리드가 띄운다.** 팀원이 띄우는 것은 아직 확인하지 못했고 PR-UX2에서 처음 시험한다.
+- **넘기는 것(양식 고정, [TEAM.md](../../cowork/TEAM.md)):** 작업 트리, 커밋, 근거 문서, 한 검증, 못 한 검증. "이건 괜찮으니 넘어가라" 같은 유도는 적지 않는다.
+- **지적이 있을 때:** developer가 고친 뒤 `SendMessage`(띄울 때 받은 agent ID)로 **같은 sub agent를 이어 불러** 새 커밋과 처리 내용을 보낸다. 반박한 항목에는 근거(파일:줄·문서)를 붙인다. 팀원이 끝난 sub agent를 이어 부를 수 있는지는 확인하지 못했다. **이어 부르기가 안 되면** 직전 지적 목록을 넘겨 새로 띄우고 리드에게 알린다.
+- **approve가 나면 그 sub agent의 일은 끝이다**(다시 부르지 않는다). 다음 PR이나, **approve 뒤에 커밋이 바뀐 경우**(문서·테스트만이어도)는 새로 띄워 다시 받는다.
+- **결과:** 검수자는 판정과 지적을 자기를 부른 쪽에 돌려준다. `qa`는 결함을 다른 팀원에게 직접 보내지 않는다(시안·요구사항 건은 부른 쪽이 web-designer·planner에게 전달한다).
+- **기록:** approve 뒤 검수자가 자기 기록(`cowork/`)을 커밋·PR한다. developer는 판정을 받은 뒤 그 PR 번호를 리드에게 알린다.
 
-`code-reviewer`는 코드가 바뀐 변경에, `qa`는 화면이 바뀐 변경에 쓴다. 글·문서만 바뀌면 생략하고, 글은 `post-editor`가 본다. `qa`는 구현하는 동안 PRD 항목에서 검증 계획만 미리 쓸 수 있다.
+1. developer가 로컬 검증을 끝내면 **push·PR 없이** 요청서를 써서 `code-reviewer`(화면이 바뀌면 `qa`도)를 부른다. 둘 다 **같은 커밋(SHA)** 을 본다.
+2. `code-reviewer`는 developer worktree의 `git diff origin/main...<sha>`를 읽기만 한다. `qa`는 그 worktree의 `out/`을 쓴다(`out/`이 이 SHA로 빌드됐고 작업 트리가 깨끗하면 다시 빌드하지 않는다). 둘 다 그 worktree의 코드·git 상태를 바꾸지 않는다.
+3. 판정은 `approve @<sha>` 또는 지적이다. 지적은 번호(`R1-1`, `QA-1`)와 등급(**중요** = 고쳐야 approve, **제안** = 고르거나 근거를 적고 넘어감)을 붙인다. 중요가 0개일 때만 approve. 고친 커밋은 직전 지적의 해결 여부와 바뀐 부분을 본다.
+4. developer는 지적마다 `수정` / `반박(근거)` / `작성자 판단 필요`를 정하고, 고치면 새 SHA를 같은 검수자에게 보낸다. 세 번 고쳐도 approve가 나지 않으면 리드가 쟁점을 사용자에게 올린다.
+5. **최종 SHA에 approve를 받기 전에는 `git push`와 `gh pr create`를 하지 않는다.** PR 본문에 검수자의 **판정 원문과 통과 커밋 해시를 그대로** 붙인다(요약하지 않는다). 검수 중에는 PR 댓글을 쓰지 않는다.
+6. **리눅스 CI·Lighthouse 값은 PR이 열려야 나온다.** CI가 실패하거나 문서에 CI 값을 채워야 하면 developer가 PR 뒤에 고쳐 push하되, 커밋이 바뀌었으니 검수를 다시 받는다. CI에서만 나오는 값은 "CI 확인 대기"로 적고 근거 없이 통과로 쓰지 않는다.
+
+`code-reviewer`는 코드가 바뀐 변경에, `qa`는 화면이 바뀐 변경에 쓴다. 글·문서만 바뀌면 생략하고, 글은 `post-editor`가 본다.
 
 **`post-editor`도 상시로 두지 않는다(작성자 결정 2026-12-29):** 글 하나마다 리드가 새로 띄우고, 질문과 수정이 오가는 동안에는 같은 담당이 이어 간다. **종료 조건은 글 1개를 정리해 올린 PR이 머지되는 것**이다. 그때 그 `post-editor`의 역할이 끝난다. 여러 글의 말투·표기를 한 번에 맞추는 작업은 그 작업의 PR이 머지될 때까지 하나를 유지한다.
 
 ## 공통 규칙 (모든 팀원)
 
-- **소유:** 한 파일은 한 역할만 쓴다. 소유 밖 파일을 고쳐야 하면 소유자에게 메시지로 요청한다. `code-reviewer`·`qa`는 코드를 고치지 않고 지적·버그를 developer에게(시안 차이는 web-designer, 요구사항 모호함은 planner에게) 보낸다.
+- **소유:** 한 파일은 한 역할만 쓴다. 소유 밖 파일을 고쳐야 하면 소유자에게 메시지로 요청한다. `code-reviewer`·`qa`는 코드를 고치지 않고 지적·버그를 자기를 부른 쪽에 돌려준다(시안 차이·요구사항 모호함은 부른 쪽이 web-designer·planner에게 전달한다).
 - **기록:** 소통은 메시지, **기록은 문서**(`cowork/` 각 폴더의 STATUS·REQUESTS·번호 문서)다. 합의 전 내용은 구현 기준이 아니고 "결정 대기"로 적는다. 결정 근거는 문서 번호(PRD-005 D-16, 디자인 39번)로 인용한다.
 - **정직:** 확인하지 못한 것은 "못 했다"고 적는다. 측정값에는 환경(로컬·CI·브라우저)을 적는다.
 - **실제 브라우저 검사(작성자 결정 2026-12-25):** 화면을 실제로 확인해야 하는 일(developer의 화면 확인, qa 검수, web-designer의 구현 검토, 라이브 확인)은 **Claude in Chrome**으로 직접 한다.
-  - 시작할 때 ToolSearch로 `mcp__claude-in-chrome__*`를 한 번에 불러온다. 도구가 없거나 연결이 안 되면 **검수를 시작하기 전에 리드에게 알린다**(작성자가 `/chrome`으로 켠다). 리드가 진행하라고 하면 Playwright Chromium으로 대신하고 "실제 Chrome 확인은 못 했다"고 적는다.
+  - 시작할 때 ToolSearch로 `mcp__claude-in-chrome__*`를 한 번에 불러온다. 도구가 없거나 연결이 안 되면 **검수를 시작하기 전에 리드에게 알린다**(sub agent는 부른 쪽에 돌려주고 부른 쪽이 알린다)(작성자가 `/chrome`으로 켠다). 리드가 진행하라고 하면 Playwright Chromium으로 대신하고 "실제 Chrome 확인은 못 했다"고 적는다.
   - 작성자의 실제 브라우저다. `tabs_context_mcp` 뒤 **새 탭**에서만 일하고 그 새 탭만 닫는다(기준 탭과 종료 때는 아래 "팀원 탭 그룹"). 다른 탭은 읽지 않는다. 확인 창을 띄우는 동작은 피한다. 로그인이 필요한 곳에서 제출·변경(sitemap 제출, 설정 저장)은 작성자에게 묻고 한다.
-  - **팀원 탭 그룹(작성자 결정 2026-12-30):** 상시 팀원(`developer`·`web-designer`·`planner`)은 각자 탭 그룹에 `https://comstering.github.io/` 기준 탭 하나를 열어 두고 닫지 않으며 다른 주소로 옮기지 않는다. 테스트·검수·시안 캡처는 자기 그룹에 새 탭을 열어 하고, 끝나면 그 새 탭만 닫는다. 광고가 붙는 라이브 `/posts/*`는 아래 광고 규칙대로 열지 않는다. `code-reviewer`·`qa`·`post-editor`는 종료하기 전에 자기 탭을 모두 닫는다.
+  - **팀원 탭 그룹(작성자 결정 2026-12-30):** 상시 팀원(`developer`·`web-designer`·`planner`)은 각자 탭 그룹에 `https://comstering.github.io/` 기준 탭 하나를 열어 두고 닫지 않으며 다른 주소로 옮기지 않는다. 테스트·검수·시안 캡처는 자기 그룹에 새 탭을 열어 하고, 끝나면 그 새 탭만 닫는다. 광고가 붙는 라이브 `/posts/*`는 아래 광고 규칙대로 열지 않는다. `post-editor`는 종료하기 전에, `code-reviewer`·`qa`는 결과를 돌려주기 전에 자기가 만든 탭을 모두 닫는다(sub agent는 부른 쪽과 탭 그룹을 같이 쓰므로 부른 쪽의 탭은 건드리지 않는다).
   - **광고:** 라이브 글 상세(`/posts/*`)는 작성자 승인 없이 열지 않고, 광고는 누르지 않는다(무효 트래픽 위험). 화면 검사는 로컬 `out/`(기본 빌드, 광고 없음)으로 한다.
   - Chrome 창은 약 406px 아래로 줄지 않는다. **360px은 Playwright Chromium**으로 재고 그렇게 적는다. Safari·실기기·스크린 리더·실제 IME 조합 입력은 Chrome으로 대신할 수 없으니 "못 했다"고 적는다.
 - **공개 저장소:** 비밀·연락처·내부 수치를 문서·코드·PR 댓글에 쓰지 않는다.
-- **설치:** 새 의존성·전역 도구·skill은 설치하지 않고 사용자에게 제안한다(`skill-finder`가 찾은 것도 마찬가지, [SKILLS.md](../../SKILLS.md)).
+- **설치:** 새 의존성·전역 도구·skill은 설치하지 않고 사용자에게 제안한다([SKILLS.md](../../SKILLS.md)).
+- **skill(작성자 결정 2026-12-30):** 자기 정의 파일의 "반드시 쓰는 skill" 표에서 조건이 맞으면 **Skill 도구로 부른다**(이름만 적거나 기억으로 대신하지 않는다). 판정·보고에 `쓴 skill:` 한 줄을 적고, 조건인데 안 썼으면 이유를 적는다. skill의 일반 조언이 저장소 규칙·PRD·`DESIGN.md`와 충돌하면 **저장소 규칙이 이긴다**(아래 예외).
+- **예외: 디자인 조언(작성자 결정 2026-12-30):** `design-taste-frontend`·`frontend-design`의 디자인 조언이 `DESIGN.md`와 다르면 `DESIGN.md`가 자동으로 이기지 않는다. **web-designer**가 조언의 근거, 지금 디자인과의 비교, UI/UX 평가를 적고 더 나은 쪽을 고른다(확정 결정을 뒤집으면 근거 문서 번호도 적는다). developer는 임의로 바꾸지 않고 web-designer에게 넘기고, qa는 부른 쪽에 돌려준다. 선택 결과로 `DESIGN.md`가 바뀌면 developer가 반영한다. 다른 skill, 코드 규칙, 접근성·보안 규칙, 새 의존성·글꼴을 설치하지 않는 것은 그대로다.
 - **git:** 한 작업 폴더에는 한 브랜치. 리드가 역할마다 `origin/main` 기준 worktree를 만들어 주고(경로·브랜치는 spawn 프롬프트), 팀원은 브랜치를 바꾸지 않는다. 커밋은 파일을 지정해 `git add`하고 `git commit -F <파일>`, `gh pr create --body-file <파일>`을 쓴다([git-shell.md](./git-shell.md)). 커밋 끝줄(`Co-Authored-By`)은 **팀원 자신의 실제 모델**로 쓴다(작성자 결정 2026-12-24). 자기 시스템 프롬프트가 알려 주는 모델 이름(예: `Claude Opus 5.5`, `Claude Sonnet 5.5`)을 그대로 쓰고, 모르면 추측하지 말고 `Claude`로만 쓴다. PR 본문 끝줄은 `🤖 Generated with [Claude Code](https://claude.com/claude-code)` 그대로다. 머지는 작성자.
 - **임시 파일·서버:** 임시 파일은 리드가 알려 준 scratchpad 아래 **자기 역할 폴더**(`<scratchpad>/<역할>/`)에만 쓴다(공용 파일명을 쓰면 서로 덮어쓴다). 서버 포트는 developer 4000, qa 4100, designer 4200이고 자기가 띄운 프로세스만 끈다. 저장소 폴더에 실험 산출물을 남기지 않는다.
 - **읽기 절약(토큰):** 정의 파일의 "시작할 때 읽는 것"은 **해당 작업에 필요한 절만** 읽는다. PRD는 0장 요약과 해당 PR 절, `DESIGN.md`·PRD-006(30KB 이상) 같은 큰 문서는 `grep -n`으로 절을 찾아 그 부분만, `STATUS.md`는 "한눈에 보기"·"다음 작업"까지만(세션 기록은 필요할 때). 요청서·메시지에 이미 요약된 내용은 원문을 다시 읽지 않는다. 같은 문서를 팀원마다 통째로 읽게 시키지 않는다. 보고에는 파일을 통째로 붙이지 않고 경로·핵심만 쓴다.
-- **팀 크기:** 팀원은 6종이지만 **동시에 3~5명 이하**로 띄우고, 검수자(`code-reviewer`·`qa`)와 `post-editor`는 일이 있을 때만 띄운다. 같은 파일을 만지거나 순서가 있는 일은 팀보다 단독 세션이 낫다. 토큰은 팀원 수만큼 늘어난다.
+- **팀 크기:** 팀원(`planner`·`web-designer`·`developer`·`post-editor`)은 **동시에 3~5명 이하**로 띄우고 `post-editor`는 일이 있을 때만 띄운다. `code-reviewer`·`qa`는 sub agent라 팀원이 아니다. 같은 파일을 만지거나 순서가 있는 일은 팀보다 단독 세션이 낫다. 토큰은 팀원 수만큼 늘어난다.

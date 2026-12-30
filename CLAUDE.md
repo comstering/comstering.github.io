@@ -111,7 +111,7 @@ cowork/design/        # 디자인 시스템 명세와 시안
 
 ## Agent team
 
-기획(`planner`)·디자인(`web-designer`)·개발(`developer`)·글 검수(`post-editor`)·코드 리뷰(`code-reviewer`)·QA(`qa`)를 Claude Code agent teams로 운영할 수 있다. agent 정의는 `.claude/agents/`, 운영 규칙은 [.claude/rules/agent-team.md](./.claude/rules/agent-team.md), 시작 프롬프트와 한계는 [cowork/TEAM.md](./cowork/TEAM.md). 팀원은 자기 소유 파일만 쓰고, 승인·확정·머지·발행은 작성자가 정한다.
+기획(`planner`)·디자인(`web-designer`)·개발(`developer`)·글 검수(`post-editor`)·코드 리뷰(`code-reviewer`)·QA(`qa`)를 Claude Code agent teams로 운영할 수 있다(`code-reviewer`·`qa`는 팀원이 아니라 sub agent로 부른다). agent 정의는 `.claude/agents/`, 운영 규칙은 [.claude/rules/agent-team.md](./.claude/rules/agent-team.md), 시작 프롬프트와 한계는 [cowork/TEAM.md](./cowork/TEAM.md). 팀원은 자기 소유 파일만 쓰고, 승인·확정·머지·발행은 작성자가 정한다.
 
 ## Rules
 
