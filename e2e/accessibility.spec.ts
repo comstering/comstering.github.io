@@ -192,8 +192,19 @@ test("본문 외부 링크는 noopener noreferrer를 명시한다", async ({ pag
   }
 });
 
+// 지금 콘텐츠에 고정하지 않는다: 표와 코드 블록이 같이 있는 글을 산출물에서 고른다
+const postWithTableAndCode = () => {
+  const file = fs.readdirSync(path.resolve("out/posts")).find((name) => {
+    if (!name.endsWith(".html")) return false;
+    const html = fs.readFileSync(path.resolve("out/posts", name), "utf8");
+    return html.includes('class="table-scroll"') && html.includes('class="code"');
+  });
+  if (!file) throw new Error("표와 코드 블록이 같이 있는 글이 out/posts에 없습니다");
+  return `/posts/${file.replace(/\.html$/, "")}`;
+};
+
 test("표와 코드 블록은 키보드로 닿는 group이고 랜드마크를 늘리지 않는다", async ({ page }) => {
-  await page.goto("/posts/install-istio-ambient");
+  await page.goto(postWithTableAndCode());
   const tables = page.locator(".prose .table-scroll");
   await expect(tables.first()).toBeVisible();
   await expect(page.locator('.prose .table-scroll[tabindex="0"][role="group"][aria-label="표"]')).toHaveCount(
@@ -219,7 +230,9 @@ test("강제 색상(대비 테마)에서도 선택·현재 상태와 일치 표�
     await page.keyboard.press("ControlOrMeta+k");
     await expect(page.getByRole("dialog", { name: "사이트 검색" })).toBeVisible({ timeout: 1000 });
   }).toPass({ timeout: 10000 });
-  await page.keyboard.type("istio");
+  // 검색어는 지금 색인의 첫 태그. 태그 행에 일치 표시가 생긴다
+  const { tags } = (await (await page.request.get("/search-index.json")).json()) as { tags: { n: string }[] };
+  await page.keyboard.type(tags[0].n);
   await expect(page.locator(".palette__item mark").first()).toBeVisible();
   expect(await style(".palette__item mark", "background-color")).not.toBe("rgba(0, 0, 0, 0)");
   expect(await style('.palette__item[aria-selected="true"]', "outline-style")).toBe("solid");
