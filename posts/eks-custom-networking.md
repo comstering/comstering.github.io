@@ -12,7 +12,7 @@ seriesOrder: 4
 
 ### VPC CNI의 Pod IP 할당
 
-![not-custom-network](/images/posts/contents/eks-custom-networking/not-custom-network.png)
+![k9s의 Pod 목록: Pod의 IP가 Node와 같은 대역이다](/images/posts/contents/eks-custom-networking/not-custom-network.png)
 
 Pod의 IP를 보면 VPC의 Subnet IP를 그대로 할당받는 것을 볼 수 있다. 이건 VPC CNI의 Pod CNI 할당 방식인데 바로 Node의 Secondary ENI를 그대로 Pod에 할당해서 VPC의 IP 대역을 그대로 Pod가 사용한다.
 
@@ -38,7 +38,7 @@ VPC CNI의 이런 ENI IP 할당하는 방식에는 큰 장점이 있다.
 
 우리는 VPC를 하나만 쓰는 게 아니라 여러 팀에서 각자 VPC를 생성해서 서비스를 운영하고 있다. 여기서 여러 팀들이 서로의 서비스와 통신해야 되기 때문에 Transit Gateway를 통해서 서로 간의 VPC가 통신한다.
 
-![tgw-networking](/images/posts/contents/eks-custom-networking/tgw-networking.png)
+![vpc-A, vpc-B, vpc-C의 EC2가 Transit Gateway 하나로 연결된 그림](/images/posts/contents/eks-custom-networking/tgw-networking.png)
 
 ### VPC CIDR 대역을 자유롭게 설정하지 못하는 제한이 있어요
 
@@ -79,7 +79,7 @@ EKS에서 pod는 기본적으로 Node와 동일한 subnet에서 ip를 할당 받
 
 Custom Networking은 Node의 Secondary ENI를 Node와 다른 Subnet에 할당하여 Pod의 CNI를 Node와 다른 Subnet으로 할당하는 방법이다.
 
-![custom-networking](/images/posts/contents/eks-custom-networking/custom-networking.png)
+![Custom Networking 구성도: Primary ENI는 Node의 subnet에, Secondary ENI와 Pod는 다른 subnet에 있다](/images/posts/contents/eks-custom-networking/custom-networking.png)
 
 _출처: [AWS Documentation](https://docs.aws.amazon.com/ko_kr/eks/latest/userguide/cni-custom-network.html)_
 
@@ -200,7 +200,7 @@ resource "kubernetes_manifest" "eni_config" {
 
 node ip는 10.x.x.x 대역인 것에 대비해서 Pod의 IP는 100.64.x.x 대역인 것을 확인할 수 있다.
 
-![custom-networking-result](/images/posts/contents/eks-custom-networking/custom-networking-result.png)
+![k9s의 전체 Pod 목록: 여러 Pod의 IP가 Node와 다른 대역이다](/images/posts/contents/eks-custom-networking/custom-networking-result.png)
 
 나는 대역을 netmask /19 대역으로 3개 설정했다. 대충 24,000개의 IP를 사용할 수 있게 된 것이다. 기존 760개 정도 할당 가능했던 IP개수와 비교하면 약 31배 정도 더 많아진 양이다. 계속 Pod 수가 늘고 서비스가 많아지면 해당 대역의 IP가 부족해질 수도 있겠지만 그러면 다시 또 새로운 CIDR Block을 추가해서 100.64.x.x 대역을 추가하면 된다.
 

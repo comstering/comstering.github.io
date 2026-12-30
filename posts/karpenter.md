@@ -32,7 +32,7 @@ EKS를 생성할 때 Worker Node를 위해서 node group를 생성했다. [이�
 
 AWS EKS에서 CA는 EC2 Node AG를 통해서 CA 기능을 구현한다.
 
-![eks-node-group-autoscale](/images/posts/contents/karpenter/eks-node-group-autoscale.png)
+![Cluster Autoscaler 흐름도: Pod가 pending이면 CA가 Auto Scaling Group의 desired capacity를 늘려 Node를 추가한다](/images/posts/contents/karpenter/eks-node-group-autoscale.png)
 
 _출처: [kakao style 기술 블로그](https://devblog.kakaostyle.com/ko/2022-10-13-1-karpenter-on-eks/)_
 
@@ -42,7 +42,7 @@ _출처: [kakao style 기술 블로그](https://devblog.kakaostyle.com/ko/2022-1
 
 **[Karpenter](https://karpenter.sh)** 는 AWS에서 만든 Kubernetes의 Worker Node를 위한 오픈소스 Node lifecycle 관리 프로젝트이다. 기존 EC2 AG와 달리 AWS 리소스에 대한 의존성이 없어서 더 빠른 Node 추가가 가능하다.
 
-![karpenter-autoscale](/images/posts/contents/karpenter/karpenter-autoscale.png)
+![Karpenter 흐름도: Pod가 pending이면 Karpenter가 Node를 직접 추가하고 Pod를 binding한다](/images/posts/contents/karpenter/karpenter-autoscale.png)
 
 _출처: [kakao style 기술 블로그](https://devblog.kakaostyle.com/ko/2022-10-13-1-karpenter-on-eks/)_
 

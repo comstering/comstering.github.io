@@ -52,7 +52,7 @@ Cilium Operator에는 unmanagedPodWatcher라는 옵션이 있다. 이름에서 �
 
 Cilium은 자신이 Network로 관리하고 있는 Pod들에 대한 정보를 Cilium Endpoint라는 Resource를 통해서 관리한다.
 
-![cilium-endpoint-resources](/images/posts/contents/troubleshoot-cilium/cilium-endpoint-resources.png)
+![kube-system namespace의 Cilium Endpoints 목록: Pod마다 endpoint 상태가 ready](/images/posts/contents/troubleshoot-cilium/cilium-endpoint-resources.png)
 
 이렇게 Cilium Endpoint로 등록되어 있지 않는 Pod들은 Cilium이 관리하고 있지 않는 Pod로 판단한다.
 

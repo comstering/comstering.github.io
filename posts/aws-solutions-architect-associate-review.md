@@ -14,7 +14,7 @@ AWS를 사용한 지 5년이 넘었고 DevOps로 일한 지도 2년 반이 넘�
 
 [AWS Certification](https://aws.amazon.com/ko/certification/)을 보면 자격증 종류가 정말 많다.
 
-![aws-certification-list](/images/posts/contents/aws-solutions-architect-associate-review/aws-certification-list.png)
+![AWS 자격증 페이지의 Associate 자격증 목록: Solutions Architect 등의 자격증 배지](/images/posts/contents/aws-solutions-architect-associate-review/aws-certification-list.png)
 
 그중 Solutions Architect Associate(SAA)는 회사의 요구사항에 맞춰 적절한 아키텍처와 AWS 서비스를 고를 수 있는지를 검증한다. 특정 서비스 하나가 아니라 AWS 전반을 묻기 때문에, 지식 점검이라는 목적에 가장 잘 맞았다.
 
@@ -49,7 +49,7 @@ AWS를 사용한 지 5년이 넘었고 DevOps로 일한 지도 2년 반이 넘�
 
 [AWS Certification SAA](https://aws.amazon.com/ko/certification/certified-solutions-architect-associate) 페이지에서 시험 예약을 시작한다.
 
-![aws-saa-certificate-page](/images/posts/contents/aws-solutions-architect-associate-review/aws-saa-certificate-page.png)
+![AWS Certified Solutions Architect - Associate 소개 페이지와 시험 일정 예약 버튼](/images/posts/contents/aws-solutions-architect-associate-review/aws-saa-certificate-page.png)
 
 AWS Training Center 로그인 화면이 나오고, 로그인한 뒤 검색창에 solutions를 입력하면 SAA 시험을 찾을 수 있다.
 
@@ -61,13 +61,13 @@ AWS Training Center 로그인 화면이 나오고, 로그인한 뒤 검색창에
 - 응시자 컴퓨터로 보는 온라인 시험
 - 추가 private access
 
-![exam-schedule-2](/images/posts/contents/aws-solutions-architect-associate-review/exam-schedule-2.png)
+![SAA-C03 응시 방식 선택 화면: 시험 센터 방문, OnVUE 온라인, Private Access Code](/images/posts/contents/aws-solutions-architect-associate-review/exam-schedule-2.png)
 
 온라인은 간편하지만 독립된 공간이 필요하고 노트북 원격 제어를 허용하는 등 챙길 것이 많아서, 센터에 가서 보기로 했다. 응시 가능한 센터는 많았다. 강남에서만 6곳이 넘게 보였다.
 
 시험 언어는 한국어로 선택할 수 있었다.
 
-![exam-schedule-3](/images/posts/contents/aws-solutions-architect-associate-review/exam-schedule-3.png)
+![SAA-C03 시험 언어 선택 화면: Korean이 선택돼 있다](/images/posts/contents/aws-solutions-architect-associate-review/exam-schedule-3.png)
 
 ### 준비물
 
@@ -83,7 +83,7 @@ AWS Training Center 로그인 화면이 나오고, 로그인한 뒤 검색창에
 
 오전에 시험을 마치자마자 응시 완료 메일이 왔고, 결과는 24시간 안에 나온다고 해서 회사에 출근해 일했다. 퇴근 후 저녁 9시 30분쯤 메일이 왔고 합격이었다.
 
-![credly](/images/posts/contents/aws-solutions-architect-associate-review/credly.png)
+![Credly의 AWS Certified Solutions Architect - Associate 배지 화면: 발급일과 만료일이 함께 표시돼 있다](/images/posts/contents/aws-solutions-architect-associate-review/credly.png)
 
 푸는 동안은 간당간당하다는 느낌이었는데 한 번에 합격해서 기분이 좋았다. 5년 넘게 AWS를 쓰고 DevOps로 관리해 왔는데 떨어지면 곤란하겠다는 생각도 있었다.
 

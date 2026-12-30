@@ -38,7 +38,7 @@ Network policy는 Container Networking에서 각 컨테이너별 네트워크 �
 
 #### iptables vs. eBPF
 
-![compare-networking](/images/posts/contents/introduce-cilium-cni/compare-networking.png)
+![네트워킹 비교 구성도: 표준 컨테이너 네트워킹은 여러 iptables 단계를 거치고 Cilium은 eBPF로 건너뛴다](/images/posts/contents/introduce-cilium-cni/compare-networking.png)
 
 이 그림은 VPC CNI에서 사용하는 iptables 방식과 Cilium CNI의 eBPF의 차이를 잘 보여준다.
 
@@ -46,7 +46,7 @@ iptables의 networking을 보면 검사하는 단계가 매우 많다. 특히, i
 
 kube-proxy 역시 이런 iptables의 규칙을 업데이트하는 형태로 Service, Pod의 Routing 및 Load Balancing을 진행한다.
 
-![eBPF-linux-kernel](/images/posts/contents/introduce-cilium-cni/eBPF-linux-kernal.png)
+![Linux Kernel 안의 eBPF 구성도: Syscall과 TCP/IP 단계의 eBPF 프로그램이 eBPF Maps를 함께 쓴다](/images/posts/contents/introduce-cilium-cni/eBPF-linux-kernal.png)
 
 eBPF는 완전히 Linux Kernel에 내장되어 있으며 eBPF Maps를 사용한다. 이 Maps는 말 그대로 Map 자료형을 생각하면 된다. Map 자료형은 Key, Value 형태로 구성되어 있으며 O(1)의 시간복잡도를 가진다. O(N)의 시간복잡도를 가지는 iptables와 비교해서 Service, Pod의 개수, NetworkPolicy 개수가 늘어나도 Network 속도가 기하급수적으로 늘어나지는 않는다.
 
@@ -54,7 +54,7 @@ eBPF는 완전히 Linux Kernel에 내장되어 있으며 eBPF Maps를 사용한�
 
 #### Network Latency
 
-![compare-latency-service](/images/posts/contents/introduce-cilium-cni/compare-latency-service.png)
+![Kubernetes Service 수에 따른 HTTP 요청 지연 막대그래프: eBPF는 거의 일정하고 kube-proxy(iptables)는 Service가 많아질수록 늘어난다](/images/posts/contents/introduce-cilium-cni/compare-latency-service.png)
 
 eBPF와 kube-proxy의 Service 개수에 따른 Network Latency이다. 개수가 적을 때는 큰 차이를 보이지 않고 오히려 kube-proxy가 더 빠를 수도 있지만 서비스의 개수가 늘어나면 늘어날수록 kube-proxy의 latency는 증가하는 반면 eBPF는 거의 동일한 결과를 보여주고 있다.
 
@@ -73,7 +73,7 @@ Cilium CNI를 적용하겠다라고 의사결정을 한 이후 가장 큰 문제
 
 ### Support Cilium
 
-![eks-alternate-cni](/images/posts/contents/introduce-cilium-cni/eks-alternate-cni.png)
+![AWS EKS 문서의 대체 CNI 파트너 표: Calico, Cilium, CN2, Antrea](/images/posts/contents/introduce-cilium-cni/eks-alternate-cni.png)
 
 AWS [EKS 문서](https://docs.aws.amazon.com/ko_kr/eks/latest/userguide/alternate-cni-plugins.html)에서 VPC CNI 외에 사용할 수 있는 CNI가 명시되어 있다. 여기에는 Cilium이 포함되어 있다.
 
@@ -85,14 +85,14 @@ Cilium CNI와 VPC CNI의 차이가 있고 당연히 VPC CNI가 가지고 있는 
 
 그러던 중 Cilium CNI 문서에서 [CNI Chaining](https://docs.cilium.io/en/stable/installation/cni-chaining/)이라는 문서를 확인했다. [AWS VPC CNI plugin 문서](https://docs.cilium.io/en/stable/installation/cni-chaining-aws-cni/)에서 VPC CNI와 Cilium CNI가 함께 사용하는 내용을 보여주었다.
 
-![aws-cni-chaining-1](/images/posts/contents/introduce-cilium-cni/aws-cni-chaining-1.png)
-![aws-cni-chaining-2](/images/posts/contents/introduce-cilium-cni/aws-cni-chaining-2.png)
+![EKS Node의 Cilium 구성도: CNI로 연결된 Cilium이 eBPF를 통해 Network Policy, Load Balancing, 로깅 등을 처리한다](/images/posts/contents/introduce-cilium-cni/aws-cni-chaining-1.png)
+![CNI Chaining 역할 분담 구성도: AWS-CNI는 IPAM과 라우팅을, Cilium은 Load balancing과 Network policy 등을 맡는다](/images/posts/contents/introduce-cilium-cni/aws-cni-chaining-2.png)
 
 두 이미지는 AWS VPC CNI와 Cilium을 Chaining 했을 때 각 CNI가 어떤 역할을 담당하는지 설명해주고 있다.
 
 이것을 토대로 내 VPC에서 EKS Custom Networking을 적용한 Networking을 도식화하면 아래와 같은 결과가 나온다.
 
-![networking-structure](/images/posts/contents/introduce-cilium-cni/networking-structure.png)
+![VPC 네트워크 구성도: CNI가 Pod IP를 할당하고 Cilium이 eBPF로 처리하며, NAT Gateway·Transit Gateway로 나갈 때는 Node IP로 SNAT한다](/images/posts/contents/introduce-cilium-cni/networking-structure.png)
 
 VPC CNI는 IPAM을 담당하여 Pod의 IP를 EKS Custom Networking 대역으로 할당한다.
 
