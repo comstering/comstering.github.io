@@ -216,7 +216,7 @@ const SearchPalette = ({
           <div className="palette__empty">
             ‘{query}’에 대한 글이나 태그가 없습니다.
             <br />
-            <span className="font-mono text-xs">
+            <span className="font-sans text-meta">
               {/^[ㄱ-ㅎ]$/.test(normalize(q))
                 ? "초성은 두 글자 이상 입력해 주세요(예: ㅋㅍㅌ)."
                 : "제목, 태그, 소제목으로 찾습니다. 한글 이름(카펜터)이나 초성(ㅋㅍㅌ)으로도 찾을 수 있습니다."}

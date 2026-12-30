@@ -137,11 +137,12 @@ export const rehypeCodeMeta = () => (tree: Root) => {
       ]),
     ]);
 
-    // 가로 스크롤되는 <pre>가 키보드로 닿도록 포커스 가능한 region으로 만든다(WCAG 2.1.1, 디자인 21번 P1)
+    // 가로 스크롤되는 <pre>가 키보드로 닿도록 초점을 받는 group으로 만든다(WCAG 2.1.1, 디자인 21번 P1).
+    // region이면 블록마다 랜드마크가 생긴다(디자인 48번 V23)
     node.properties = {
       ...node.properties,
       tabIndex: 0,
-      role: "region",
+      role: "group",
       ariaLabel: `${meta.title ?? lang} 코드`,
     };
 

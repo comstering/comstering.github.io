@@ -6,7 +6,7 @@ export const Container = ({
   ...props
 }: ComponentPropsWithoutRef<"div">) => (
   <div
-    className={cn("mx-auto w-full max-w-[1120px] px-5 sm:px-6", className)}
+    className={cn("mx-auto w-full max-w-(--w-container) px-5 sm:px-6", className)}
     {...props}
   />
 );

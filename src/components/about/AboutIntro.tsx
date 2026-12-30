@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Download, Mail } from "lucide-react";
+import { ArrowUpRight, Download, Mail } from "lucide-react";
 import { buttonClass } from "@/components/ui/Button";
 import { careerYears, type Profile } from "@/lib/content/profile-schema";
 
@@ -58,7 +58,10 @@ export const AboutIntro = ({ profile }: { profile: Profile }) => (
         target="_blank"
         rel="noopener noreferrer"
       >
-        <span className="link-ext">github</span>
+        <span className="link-ext">
+          github
+          <ArrowUpRight aria-hidden />
+        </span>
         <span className="sr-only"> (새 창에서 열림)</span>
       </a>
       <a
@@ -67,7 +70,10 @@ export const AboutIntro = ({ profile }: { profile: Profile }) => (
         target="_blank"
         rel="noopener noreferrer"
       >
-        <span className="link-ext">linkedin</span>
+        <span className="link-ext">
+          linkedin
+          <ArrowUpRight aria-hidden />
+        </span>
         <span className="sr-only"> (새 창에서 열림)</span>
       </a>
     </div>

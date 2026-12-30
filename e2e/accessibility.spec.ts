@@ -54,7 +54,7 @@ test("코드 블록 <pre>는 키보드로 닿고 이름이 있다 (WCAG 2.1.1)",
   expect(count).toBeGreaterThan(0);
   for (let i = 0; i < count; i += 1) {
     await expect(pres.nth(i)).toHaveAttribute("tabindex", "0");
-    await expect(pres.nth(i)).toHaveAttribute("role", "region");
+    await expect(pres.nth(i)).toHaveAttribute("role", "group");
     await expect(pres.nth(i)).toHaveAttribute("aria-label", /\S+ 코드$/);
   }
   // 복사 버튼 다음 Tab이 코드 블록으로 간다
@@ -190,4 +190,59 @@ test("본문 외부 링크는 noopener noreferrer를 명시한다", async ({ pag
     expect(rel).toContain("noopener");
     expect(rel).toContain("noreferrer");
   }
+});
+
+// 지금 콘텐츠에 고정하지 않는다: 표와 코드 블록이 같이 있는 글을 산출물에서 고른다
+const postWithTableAndCode = () => {
+  const file = fs.readdirSync(path.resolve("out/posts")).find((name) => {
+    if (!name.endsWith(".html")) return false;
+    const html = fs.readFileSync(path.resolve("out/posts", name), "utf8");
+    return html.includes('class="table-scroll"') && html.includes('class="code"');
+  });
+  if (!file) throw new Error("표와 코드 블록이 같이 있는 글이 out/posts에 없습니다");
+  return `/posts/${file.replace(/\.html$/, "")}`;
+};
+
+test("표와 코드 블록은 키보드로 닿는 group이고 랜드마크를 늘리지 않는다", async ({ page }) => {
+  await page.goto(postWithTableAndCode());
+  const tables = page.locator(".prose .table-scroll");
+  await expect(tables.first()).toBeVisible();
+  await expect(page.locator('.prose .table-scroll[tabindex="0"][role="group"][aria-label="표"]')).toHaveCount(
+    await tables.count(),
+  );
+  await expect(page.getByRole("group", { name: / 코드$/ }).first()).toBeVisible();
+  await expect(page.getByRole("region", { name: / 코드$/ })).toHaveCount(0);
+});
+
+test("강제 색상(대비 테마)에서도 선택·현재 상태와 일치 표시가 남는다", async ({ page }) => {
+  await page.emulateMedia({ forcedColors: "active" });
+  await gotoHome(page);
+  const style = (selector: string, property: string) =>
+    page.locator(selector).first().evaluate((el, name) => getComputedStyle(el).getPropertyValue(name), property);
+
+  const chips = '[aria-label="카테고리 필터"] button';
+  expect(await style(`${chips}[aria-pressed="true"]`, "background-color")).not.toBe(
+    await style(`${chips}[aria-pressed="false"]`, "background-color"),
+  );
+  expect(await style("header nav a[aria-current]", "text-decoration-line")).toBe("underline");
+
+  await expect(async () => {
+    await page.keyboard.press("ControlOrMeta+k");
+    await expect(page.getByRole("dialog", { name: "사이트 검색" })).toBeVisible({ timeout: 1000 });
+  }).toPass({ timeout: 10000 });
+  // 검색어는 지금 색인의 첫 태그. 태그 행에 일치 표시가 생긴다
+  const { tags } = (await (await page.request.get("/search-index.json")).json()) as { tags: { n: string }[] };
+  await page.keyboard.type(tags[0].n);
+  await expect(page.locator(".palette__item mark").first()).toBeVisible();
+  expect(await style(".palette__item mark", "background-color")).not.toBe("rgba(0, 0, 0, 0)");
+  expect(await style('.palette__item[aria-selected="true"]', "outline-style")).toBe("solid");
+});
+
+test("강제 색상에서도 About 외부 링크 화살표가 보인다", async ({ page }) => {
+  await page.emulateMedia({ forcedColors: "active" });
+  await page.goto("/about");
+  const links = page.locator(".about .link-ext");
+  await expect(links.first()).toBeVisible();
+  await expect(page.locator(".about .link-ext > svg")).toHaveCount(await links.count());
+  for (const arrow of await page.locator(".about .link-ext > svg").all()) await expect(arrow).toBeVisible();
 });

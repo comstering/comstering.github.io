@@ -28,7 +28,7 @@ const External = ({ href, children }: { href: string; children: string }) => (
 // 문안은 PRD-006 9.2 최종본(2026-12-21, 작성자 결정 반영)이다. 1번 끝의 "유럽 경제 지역·영국·스위스 … Google 동의 메시지" 문장은
 // 작성자가 AdSense 콘솔에서 유럽 규정 메시지를 게시한 뒤(W4, 2026-12-23 확인)에만 사실이다. 시행일 위치는 디자인 40번. 이 페이지에는 사이드바·목차·광고·댓글이 없다.
 const PrivacyPage = () => (
-  <div className="mx-auto max-w-[720px]">
+  <div className="mx-auto max-w-(--w-read)">
     <PostPath slug="privacy" section={null} />
     <header className="pt-6 sm:pt-8">
       <h1 className="text-title font-bold leading-heading tracking-title text-fg">

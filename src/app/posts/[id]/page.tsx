@@ -76,7 +76,7 @@ const PostPage = async ({ params }: { params: Promise<{ id: string }> }) => {
   const related = getRelatedPosts(id);
 
   return (
-    <article className="relative mx-auto max-w-[720px]">
+    <article className="relative mx-auto max-w-(--w-read)">
       <JsonLd
         data={{
           "@context": "https://schema.org",

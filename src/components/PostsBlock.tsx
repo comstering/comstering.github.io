@@ -3,7 +3,7 @@
 import React, { Suspense, useMemo } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import type { PostMetadata } from "@/lib/posts";
-import { CATEGORIES } from "@/lib/content/schema";
+import { CATEGORIES } from "@/lib/content/categories";
 import { Chip } from "@/components/ui/Chip";
 import { PostListItem } from "./PostListItem";
 
@@ -108,7 +108,7 @@ const PostsView: React.FC<PostsViewProps> = ({ posts, selected, onSelect }) => {
         <section key={year} aria-labelledby={`year-${year}`} className="mt-10">
           <h2
             id={`year-${year}`}
-            className="border-b border-line pb-3 font-mono text-xs tracking-wide text-mute"
+            className="border-b border-line pb-3 font-mono text-cap tracking-wide text-mute"
           >
             {year}
           </h2>

@@ -6,6 +6,7 @@
 //   5) 글 본문 이미지가 모두 변환본(/_img)이고 파일이 있으며 200KB 이하, width·height 지정 (G1-5)
 //   6) 홈 WebSite·About Person JSON-LD(worksFor 없음)와 홈 description 길이 80~160자 (PRD-004 5.6)
 //   7) 사이트 안 링크·앵커가 깨지지 않음 (G3-5, check-links.mjs)
+//   8) 클라이언트 JS에 zod가 없음 (검증은 빌드에서만 한다)
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -366,6 +367,14 @@ if (person?.["@type"] !== "Person") {
 // 7) 사이트 안 링크(G3-5)
 const links = findBrokenLinks(OUT, SITE_URL);
 for (const message of links.broken) fail(message);
+
+// 8) 클라이언트 번들. 클라이언트 컴포넌트가 스키마 파일의 상수를 import하면 zod가 통째로 따라온다(홈 gzip 약 30KB)
+const staticDir = path.join(OUT, "_next/static");
+for (const file of fs.readdirSync(staticDir, { recursive: true })) {
+  if (file.endsWith(".js") && fs.readFileSync(path.join(staticDir, file), "utf8").includes("ZodError")) {
+    fail(`_next/static/${file}: 클라이언트 번들에 zod가 들어 있습니다`);
+  }
+}
 
 if (errors.length > 0) {
   console.error(`산출물 검사 실패 (${errors.length}건):`);

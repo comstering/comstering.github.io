@@ -27,7 +27,7 @@ const SeriesIndexPage = () => {
   const total = list.reduce((sum, series) => sum + series.count, 0);
 
   return (
-    <div className="mx-auto max-w-[720px]">
+    <div className="mx-auto max-w-(--w-read)">
       <JsonLd
         data={buildCollectionJsonLd({
           name: "series",
@@ -52,7 +52,7 @@ const SeriesIndexPage = () => {
             key={series.slug}
             className="group relative min-w-0 border-b border-line py-7 has-[a:focus-visible]:rounded-sm has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-accent"
           >
-            <p className="flex flex-wrap gap-x-3 font-mono text-xs text-mute">
+            <p className="flex flex-wrap gap-x-3 font-mono text-cap text-mute">
               <span className="text-fg">{series.slug}</span>
               <span>{series.count}편</span>
               <span>

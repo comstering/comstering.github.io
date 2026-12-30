@@ -27,10 +27,10 @@ test("인쇄: 외부 링크 뒤에 URL이 글자로 붙는다(화살표 아이�
   const link = page.locator('.about a[href^="https://github.com/bitnami"]').first();
   const after = await link.evaluate((el) => {
     const style = getComputedStyle(el, "::after");
-    return { content: style.content, mask: style.webkitMaskImage || style.maskImage };
+    return style.content;
   });
-  expect(after.content).toContain("https://github.com/bitnami");
-  expect(after.mask).toBe("none");
+  expect(after).toContain("https://github.com/bitnami");
+  await expect(link.locator("svg")).toBeHidden();
 });
 
 test("인쇄: 프로젝트와 오픈소스·자격증 행은 쪽 경계에서 갈라지지 않는다", async ({ page }) => {
