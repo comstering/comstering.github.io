@@ -330,6 +330,11 @@ h1,
   height: var(--tap);
   transform: translate(-50%, -50%);
 }
+/* 제목 안의 다른 링크는 # 의 누르는 영역보다 위에 둔다 */
+.prose :where(h2, h3, h4) a:not(.heading-anchor) {
+  position: relative;
+  z-index: 1;
+}
 .prose :where(h2, h3, h4):hover .heading-anchor,
 .prose .heading-anchor:focus-visible {
   opacity: 1;
@@ -1121,6 +1126,10 @@ dialog.lightbox:focus-visible {
     --line-strong: #8a8a8a;
     --accent: #111;
     --accent-soft: transparent;
+    /* 배경 그래픽을 켜고 인쇄해도 코드가 읽히게(디자인 54번) */
+    --code-bg: #fff;
+    --code-bar: #f3f3f3;
+    --code-line: #cfcfcf;
   }
   html,
   body {

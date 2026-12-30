@@ -13,7 +13,10 @@ test("X1: 글 머리는 제목 → 설명 → 메타 한 줄(분류·날짜·읽
   expect(parts[0]).toBe("H1");
   expect(parts.filter((tag) => tag === "H1" || tag === "P")).toEqual(parts);
   const meta = head.locator(":scope > p").last();
-  await expect(meta.getByRole("link")).toHaveAttribute("href", /^\/\?category=/);
+  // 분류는 글마다 하나 이상이다
+  const links = await meta.getByRole("link").all();
+  expect(links.length).toBeGreaterThan(0);
+  for (const link of links) await expect(link).toHaveAttribute("href", /^\/\?category=/);
   await expect(meta).toContainText(/\d{4}-\d{2}-\d{2}.*\d+ min read.*views/);
   await expect(page.locator("h1")).toHaveCSS("text-wrap-style", "balance");
 });
@@ -50,3 +53,34 @@ test("V24: 글을 인쇄하면 코드가 본문 색이고 잘리지 않으며 �
   }
   await expect(page.locator("h1")).toBeVisible();
 });
+
+// 디자인 54번: 배경 그래픽을 켠 인쇄. 라이트·다크 모두 코드 바탕과 글자의 대비가 4.5 이상이다
+for (const theme of ["light", "dark"]) {
+  test(`V24: 배경을 켠 인쇄에서도 코드가 읽힌다(${theme})`, async ({ page }) => {
+    await page.addInitScript((value) => localStorage.setItem("theme", value), theme);
+    await page.goto("/posts/custom-networking-karpenter-eni-troubleshooting");
+    await expect(page.locator("html")).toHaveClass(new RegExp(theme));
+    await page.emulateMedia({ media: "print" });
+    const lowest = await page.locator(".prose .code").evaluateAll((blocks) => {
+      const luminance = (color: string) => {
+        const [r, g, b] = color.match(/[\d.]+/g)!.map((n) => {
+          const c = Number(n) / 255;
+          return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const contrast = (text: Element, box: Element) => {
+        const a = luminance(getComputedStyle(text).color);
+        const b = luminance(getComputedStyle(box).backgroundColor);
+        return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+      };
+      return Math.min(
+        ...blocks.flatMap((block) => [
+          ...[...block.querySelectorAll(".ln, .ln span")].map((el) => contrast(el, block)),
+          ...[...block.querySelectorAll(".code__bar span:not(:empty)")].map((el) => contrast(el, el.closest(".code__bar")!)),
+        ]),
+      );
+    });
+    expect(lowest).toBeGreaterThanOrEqual(4.5);
+  });
+}

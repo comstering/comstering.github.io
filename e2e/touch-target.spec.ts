@@ -68,7 +68,8 @@ test("경로의 ~ 링크는 누르는 폭이 24px 이상이다(V17)", async ({ p
 
 test("V15: 본문 제목의 # 링크는 누르는 영역이 44px이고 문서는 넘치지 않는다", async ({ page }) => {
   await page.goto(`/posts/${post.id}`);
-  const anchors = page.locator(".prose :is(h2, h3) .heading-anchor");
+  // 다른 링크가 든 제목은 그 링크가 영역 일부를 가져간다(다음 테스트)
+  const anchors = page.locator(".prose :is(h2, h3):not(:has(a:not(.heading-anchor))) .heading-anchor");
   expect(await anchors.count()).toBeGreaterThan(0);
   const size = await touchSize(anchors.first());
   expect(size.width).toBeGreaterThanOrEqual(44);
@@ -76,4 +77,19 @@ test("V15: 본문 제목의 # 링크는 누르는 영역이 44px이고 문서는
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
   ).toBeLessThanOrEqual(0);
+});
+
+test("V15: 제목 안 링크의 오른쪽 끝은 # 가 아니라 그 링크가 눌린다", async ({ page }) => {
+  const linked = posts.find((p) => /^#{2,4} .*\]\(http/m.test(p.content));
+  test.skip(!linked, "링크가 든 제목이 있는 글이 없다");
+  await page.goto(`/posts/${linked!.id}`);
+  for (const link of await page.locator(".prose :is(h2, h3, h4) a:not(.heading-anchor)").all()) {
+    const hit = await link.evaluate((el) => {
+      el.scrollIntoView({ block: "center", behavior: "instant" });
+      const boxes = el.getClientRects();
+      const last = boxes[boxes.length - 1];
+      return el.contains(document.elementFromPoint(last.right - 1, last.top + last.height / 2));
+    });
+    expect(hit).toBe(true);
+  }
 });
