@@ -1116,7 +1116,8 @@ dialog.lightbox:focus-visible {
   }
   :root,
   .dark {
-    color-scheme: light;
+    /* next-themes가 <html style="color-scheme: dark">를 넣는다. 지면 배경 여백까지 밝게(디자인 54번) */
+    color-scheme: light !important;
     --canvas: #fff;
     --surface: #fff;
     --surface-2: #f3f3f3;
