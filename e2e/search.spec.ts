@@ -521,8 +521,10 @@ test("G3-2 초성 `ㅎㄱ` → 제목에 `후기`가 든 글 모두, `ㅋㅍㅌ`
   expect(expected.length).toBeGreaterThan(0);
 
   await typeQuery(page, "ㅎㄱ");
-  const hrefs = await page.locator(".palette__item:not(.palette__item--tag)").evaluateAll((els) => els.map((el) => el.getAttribute("href")));
-  for (const url of expected) expect(hrefs).toContain(url);
+  // evaluateAll은 결과가 그려지길 기다리지 않으므로, 인덱스가 늦게 오면 빈 배열이 된다. 다 나올 때까지 다시 읽는다
+  await expect
+    .poll(() => page.locator(".palette__item:not(.palette__item--tag)").evaluateAll((els) => els.map((el) => el.getAttribute("href"))))
+    .toEqual(expect.arrayContaining(expected));
 
   await page.getByRole("combobox").fill("ㅋㅍㅌ");
   await expect(tagRows(page).first().locator(".palette__item-title")).toHaveText("#karpenter");

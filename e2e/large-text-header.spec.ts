@@ -145,6 +145,9 @@ test("32px: 글에 바로 들어와도 목차는 실제 헤더 높이를 기준�
 });
 
 test("16px: #앵커에서 조금 내리고 새로고침해도 읽던 위치가 그대로다", async ({ page }) => {
+  // /privacy 본문은 font-display: optional이라 로드마다 웹 글꼴일 수도 폴백일 수도 있다. 브라우저는 새로고침에서 scrollY를
+  // 복원하므로 두 글꼴의 줄 수가 다르면 제목이 한 줄(30.6px) 밀린다(리눅스 CI). 모든 로드를 폴백으로 고정해 글꼴 차이를 뺀다
+  await page.route("**/*.woff2", (route) => route.abort());
   await page.goto("/privacy");
   const id = (await page.locator("main h2[id]").nth(1).getAttribute("id"))!;
   await page.goto(`/privacy?reload#${id}`);
@@ -152,8 +155,6 @@ test("16px: #앵커에서 조금 내리고 새로고침해도 읽던 위치가 �
   // 휠은 애니메이션이라 도중의 값을 읽을 수 있어 한 번에 옮긴다
   await page.evaluate(() => scrollBy({ top: 40, behavior: "instant" }));
   await expect.poll(async () => (await headingTop(page, id)) < 60).toBe(true);
-  // scrollY가 아니라 제목 위치를 본다. 첫 로드가 폴백 글꼴(font-display: optional)이면 위쪽 줄 수가 달라
-  // 같은 읽던 위치라도 scrollY는 한 줄만큼 바뀐다
   const before = await headingTop(page, id);
   await page.reload();
   await page.evaluate(() => document.fonts.ready.then(() => new Promise((done) => setTimeout(done, 200))));
