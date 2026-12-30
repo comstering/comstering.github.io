@@ -123,6 +123,10 @@ _2026-12-30: 이 표는 [49번](./49-skill-advice-decisions.md)의 판단이 대
 `src/app/globals.css`의 `@media print` 안, 지금 규칙 뒤에 넣는다. 선택자 대신 해당 컴포넌트에 `no-print`를 붙여도 된다.
 
 ```css
+/* 지금 있는 :root, .dark 토큰 덮어쓰기에 더하고, 거기의 color-scheme: light에 !important를 붙인다(54번) */
+:root,
+.dark { color-scheme: light !important; --code-bg: #fff; --code-bar: #f3f3f3; --code-line: #cfcfcf; }
+
 .post-tools,
 .code__copy,
 nav[aria-label="이전/다음 글"],
@@ -147,6 +151,7 @@ section[aria-label="광고"] { display: none !important; }
 - **남기는 것:** 경로, 제목, 설명, 메타, 본문(그림·표·콜아웃·다이어그램), 태그, 글쓴이. **빼는 것:** 접힌 목차·시리즈 상자, `copy` 버튼, 이전/다음, 관련 글, 댓글, 광고 자리.
 - **확인(Chromium PDF, A4, 배경 인쇄 끔, `install-istio-ambient`, 광고 없는 빌드):** 코드가 본문 색으로 읽히고, 가로로 잘리는 블록 2개 → 0. 쪽수는 12쪽 그대로. 긴 줄은 다음 줄로 넘어간다.
 - **확인 기준:** 인쇄 미디어에서 `.prose pre`의 `scrollWidth <= clientWidth`, `.post-tools`가 안 보임, `resume.pdf` 쪽수·링크 주소 변화 없음.
+- **배경 그래픽을 켠 인쇄([54번](./54-print-tokens-page-margin.md)):** 처음 명세는 이 상태를 확인하지 않아 코드 토큰이 빠졌고, 쪽 여백이 검은 기존 문제도 놓쳤다. 위 CSS 첫 묶음이 그 고침이다.
 - **못 한 것:** 실제 Chrome 인쇄 대화상자, Safari·Firefox, 광고 라이브 빌드의 인쇄.
 
 ## 7. 확인한 것과 못 한 것
