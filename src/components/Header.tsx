@@ -8,9 +8,21 @@ import { cn } from "@/lib/cn";
 import { SearchButton } from "./search/SearchButton";
 import ThemeToggle from "./ThemeToggle";
 
+// aria-current 값: 그 쪽이면 "page", 하위 구역(시리즈·태그는 글의 구역)이면 "true"
 const NAV_ITEMS = [
-  { href: "/", label: "posts", match: (path: string) => path === "/" || path.startsWith("/posts") },
-  { href: "/about", label: "about", match: (path: string) => path.startsWith("/about") },
+  {
+    href: "/",
+    label: "posts",
+    current: (path: string) => {
+      if (path === "/" || path.startsWith("/posts")) return "page" as const;
+      if (/^\/(series|tags)(\/|$)/.test(path)) return "true" as const;
+    },
+  },
+  {
+    href: "/about",
+    label: "about",
+    current: (path: string) => (path.startsWith("/about") ? ("page" as const) : undefined),
+  },
 ];
 
 const hashTarget = () => {
@@ -84,13 +96,13 @@ export const Header: React.FC = () => {
           <span className="text-accent">_</span>
         </Link>
         <nav aria-label="주요 메뉴" className="flex flex-wrap items-center gap-x-5 gap-y-1 text-meta">
-          {NAV_ITEMS.map(({ href, label, match }) => {
-            const active = match(pathname);
+          {NAV_ITEMS.map(({ href, label, current }) => {
+            const active = current(pathname);
             return (
               <Link
                 key={href}
                 href={href}
-                aria-current={active ? "page" : undefined}
+                aria-current={active}
                 className={cn(
                   "relative transition-colors after:absolute after:-inset-x-2 after:-inset-y-3 after:content-[''] hover:text-fg",
                   // 현재 위치 밑줄은 ::before (::after는 터치 영역)

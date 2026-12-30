@@ -146,7 +146,7 @@ const SearchPalette = ({
 
   let status = "";
   if (failed) status = "검색 목록을 불러오지 못했습니다";
-  else if (!index) status = "검색 목록을 불러오는 중";
+  else if (!index) status = "검색 목록을 불러오는 중…";
   else if (!rowCount) status = "검색 결과 없음";
   else if (!searching) status = `최근 글 ${hits.length}편`;
   else status = `${tagTotal ? `태그 ${tagTotal}개, ` : ""}글 ${hits.length}개`;
@@ -176,7 +176,7 @@ const SearchPalette = ({
             rowCount ? `${listId}-${active}` : undefined
           }
           aria-label="글 검색"
-          placeholder="제목, 태그, 소제목으로 글 검색"
+          placeholder="제목, 태그, 소제목으로 글 검색…"
           autoComplete="off"
           spellCheck={false}
           value={query}

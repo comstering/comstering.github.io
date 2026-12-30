@@ -86,3 +86,43 @@ test("조회 집계: <title>이 늦게 채워지면 기다렸다가 보낸다", 
   await expect.poll(async () => (await hits(page)).length).toBe(2);
   expect((await hits(page))[1].title).not.toBe("");
 });
+
+test.describe("글 머리 조회수", () => {
+  const COUNTER = /comstering\.goatcounter\.com\/counter\//;
+  // 읽는 시간 옆 칸
+  const views = (page: Page) => page.locator("article header p").last().locator("span").nth(1);
+  const firstPost = async (page: Page) => {
+    await gotoHome(page);
+    return (await page.locator('main article a[href^="/posts/"]').first().getAttribute("href"))!;
+  };
+
+  for (const { count, text } of [
+    { count: "1", text: "1 view" },
+    { count: "1 234", text: "1,234 views" },
+  ]) {
+    test(`받은 값이 ${count}이면 ${text}`, async ({ page }) => {
+      await page.route(COUNTER, (route) => route.fulfill({ json: { count } }));
+      await page.goto(await firstPost(page));
+      await expect(views(page)).toHaveText(text);
+    });
+  }
+
+  for (const failure of ["404", "차단"]) {
+    test(`받지 못하면(${failure}) 숨기고 폭은 그대로다`, async ({ page }) => {
+      let release = () => {};
+      const held = new Promise<void>((resolve) => (release = resolve));
+      await page.route(COUNTER, async (route) => {
+        await held;
+        await (failure === "404" ? route.fulfill({ status: 404, body: "" }) : route.abort());
+      });
+      await page.goto(await firstPost(page));
+      await expect(views(page)).toHaveText("- views");
+      await expect(views(page)).toBeVisible();
+      const loading = (await views(page).boundingBox())!.width;
+
+      release();
+      await expect(views(page)).toBeHidden();
+      expect((await views(page).boundingBox())!.width).toBe(loading);
+    });
+  }
+});

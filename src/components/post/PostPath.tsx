@@ -17,7 +17,7 @@ export const PostPath = ({
   >
     <Link
       href="/"
-      className="relative min-h-[var(--tap)] shrink-0 py-3 transition-colors hover:text-accent after:absolute after:inset-y-0 after:-inset-x-2 after:content-['']"
+      className="relative z-[1] min-h-[var(--tap)] shrink-0 py-3 transition-colors hover:text-accent after:absolute after:inset-y-0 after:-inset-x-2 after:content-['']"
     >
       ~
     </Link>

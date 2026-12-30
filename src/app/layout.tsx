@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { Analytics } from "@/components/Analytics";
+import { ThemeColor } from "@/components/ThemeColor";
 import { JetBrains_Mono } from "next/font/google";
 import {
   AUTHOR,
@@ -50,6 +51,7 @@ const RootLayout: React.FC<{ children: ReactNode }> = ({ children }) => (
         </main>
         <Footer />
       </ThemeProvider>
+      <ThemeColor />
       <Analytics />
     </body>
   </html>

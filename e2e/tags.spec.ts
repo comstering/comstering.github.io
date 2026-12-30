@@ -27,7 +27,7 @@ test("/tags: 글 수 묶음(많은 순), 묶음 안은 이름순, 묶음의 태�
     );
     expect(names, `${posts}편 묶음 이름순`).toEqual([...names].sort());
     const label = await group.locator(".tag-group__n").textContent();
-    expect(label).toBe(`${names.length} tags`);
+    expect(label).toBe(`${names.length} ${names.length === 1 ? "tag" : "tags"}`);
     totalTags += names.length;
   }
   // 리드의 태그 수와 모든 묶음의 태그 수 합이 같다

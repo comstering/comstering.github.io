@@ -188,6 +188,9 @@ test.describe("V1 확대: 640px 미만", () => {
     await expect(dialog.getByRole("button", { name: "zoom 크게 보기" })).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(dialog).toBeFocused();
+    // 화면 전체인 창의 초점 표시는 안쪽에 그린다(디자인 51번)
+    await expect(dialog).toHaveCSS("outline-style", "solid");
+    await expect(dialog).toHaveCSS("outline-offset", "-2px");
     await page.keyboard.press("ArrowRight");
     await expect.poll(async () => (await scrollOf(dialog)).left).toBeGreaterThan(0);
   });
@@ -242,5 +245,66 @@ test.describe("V1 확대: 640px 이상", () => {
 
     await page.keyboard.press("ArrowDown");
     await expect.poll(async () => (await scrollOf(dialog)).top).toBeGreaterThan(0);
+  });
+});
+
+// 디자인 51번: 그림·캡션 밖의 빈 곳을 누르면 닫힌다
+const settled = (dialog: Locator) =>
+  dialog.evaluate((el) => Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)));
+
+test("51번: 캡션이 그림보다 넓어도 그림 옆을 누르면 닫히고, 캡션을 누르면 남는다", async ({ page }, info) => {
+  // 640px 미만은 화면 맞춤(fit)에서, 이상은 그대로. 낮은 창이라 그림 옆이 빈다
+  const small = info.project.name === "mobile";
+  await page.setViewportSize(small ? { width: 568, height: 320 } : { width: 1280, height: 600 });
+  await page.goto(BIG);
+  const images = page.locator(".prose img.zoomable");
+  // 옆이 비는 그림: 가로/세로 비가 가장 작은 것
+  const ratios = await images.evaluateAll((els) =>
+    els.map((el) => Number(el.getAttribute("width")) / Number(el.getAttribute("height"))),
+  );
+  const narrowest = images.nth(ratios.indexOf(Math.min(...ratios)));
+  await narrowest.scrollIntoViewIfNeeded();
+  await narrowest.click();
+  const dialog = page.locator("dialog.lightbox");
+  const view = dialog.locator("img");
+  if (small) await dialog.getByRole("button", { name: "fit 화면에 맞추기" }).click();
+  const caption = dialog.locator("figcaption");
+  await caption.evaluate((el) => (el.textContent = "긴 설명 ".repeat(40)));
+  await settled(dialog);
+
+  await caption.click();
+  await expect(dialog).toBeVisible();
+
+  // figure 상자 안이면서 그림 왼쪽인 빈 곳
+  const figure = (await dialog.locator("figure").boundingBox())!;
+  const image = (await view.boundingBox())!;
+  expect(image.x - figure.x).toBeGreaterThan(20);
+  await page.mouse.click((figure.x + image.x) / 2, image.y + image.height / 2);
+  await expect(dialog).toBeHidden();
+});
+
+test("51번: 640px 미만 크게 보기에서는 figure의 빈 곳이 닫지 않는다", async ({ page }, info) => {
+  test.skip(info.project.name !== "mobile", "모바일 폭에서만");
+  const { dialog } = await openFirst(page);
+  await expect(dialog.locator("figure")).toHaveCSS("pointer-events", "auto");
+  await dialog.getByRole("button", { name: "fit 화면에 맞추기" }).click();
+  await expect(dialog.locator("figure")).toHaveCSS("pointer-events", "none");
+});
+
+test.describe("51번: 터치 기기", () => {
+  test.use({ hasTouch: true, isMobile: true });
+
+  test("fit·zoom을 누른 뒤 hover 색이 남지 않는다", async ({ page }, info) => {
+    test.skip(info.project.name !== "mobile", "모바일 폭에서만");
+    const { dialog } = await openFirst(page);
+    const plain = await dialog
+      .getByRole("button", { name: "닫기" })
+      .evaluate((el) => getComputedStyle(el).color);
+    await dialog.getByRole("button", { name: "fit 화면에 맞추기" }).tap();
+    const zoom = dialog.getByRole("button", { name: "zoom 크게 보기" });
+    // 터치 뒤에도 브라우저는 :hover를 남긴다. 그 상태에서 재야 뜻이 있다
+    await expect.poll(() => zoom.evaluate((el) => el.matches(":hover"))).toBe(true);
+    // 다시 시도하는 단정은 나중에 풀린 값으로도 통과하므로 그 자리의 값을 한 번만 읽는다
+    expect(await zoom.evaluate((el) => getComputedStyle(el).color)).toBe(plain);
   });
 });

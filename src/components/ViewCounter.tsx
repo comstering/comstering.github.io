@@ -7,7 +7,8 @@ interface ViewCounterProps {
 }
 
 export const ViewCounter = ({ path }: ViewCounterProps) => {
-  const [views, setViews] = useState<number | null>(null);
+  // null은 받는 중, "unavailable"은 차단·404 등으로 받지 못함
+  const [views, setViews] = useState<number | "unavailable" | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -23,10 +24,10 @@ export const ViewCounter = ({ path }: ViewCounterProps) => {
           const data = await response.json();
           setViews(Number(String(data.count).replace(/\s/g, "")) || 0);
         } else {
-          setViews(0);
+          setViews("unavailable");
         }
       } catch {
-        if (!controller.signal.aborted) setViews(0);
+        if (!controller.signal.aborted) setViews("unavailable");
       }
     };
 
@@ -34,10 +35,18 @@ export const ViewCounter = ({ path }: ViewCounterProps) => {
     return () => controller.abort();
   }, [path]);
 
-  // 로딩 중에도 같은 폭을 차지해 레이아웃이 흔들리지 않게 한다
+  // 받는 중과 받지 못한 때 모두 같은 폭을 차지해 레이아웃이 흔들리지 않게 한다. 받지 못하면 숨긴다
+  if (typeof views !== "number") {
+    return (
+      <span className={views === "unavailable" ? "invisible tabular-nums" : "tabular-nums"}>
+        - views
+      </span>
+    );
+  }
+
   return (
     <span className="tabular-nums">
-      {views === null ? "- views" : `${views.toLocaleString()} views`}
+      {views.toLocaleString()} {views === 1 ? "view" : "views"}
     </span>
   );
 };
