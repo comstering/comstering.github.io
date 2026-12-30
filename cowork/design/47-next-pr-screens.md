@@ -69,7 +69,7 @@ PC·360px 캡처는 이 문서를 올린 PR 본문에 있다(라이트는 360px�
 
 ### H. 404의 요청 경로 (V5)
 - 두 줄 모두 방문자가 연 경로를 넣는다: `cd <경로>` / `cd: no such file or directory: <경로>`.
-- 값은 마운트 뒤 `location.pathname`(쿼리·해시 제외). 정적 `404.html`은 빌드 때 경로를 모른다. `decodeURIComponent`로 한글을 풀고, 실패하면 원문을 그대로 쓴다. 텍스트로만 넣는다(HTML 해석 금지).
+- 값은 `location.pathname`(쿼리·해시 제외). 정적 `404.html`은 빌드 때 경로를 모른다. **첫 그리기 전에 넣는다**([52번](./52-404-path-shift.md), 마운트 뒤에 넣으면 긴 경로가 화면을 민다). `decodeURIComponent`로 한글을 풀고, 실패하면 원문을 그대로 쓴다. 텍스트로만 넣는다(HTML 해석 금지).
 - 서버 렌더와 JS를 끈 화면의 문구: `cd <요청한 주소>` / `cd: no such file or directory: <요청한 주소>`. `missing-page`는 남기지 않는다.
 - 긴 경로는 자르지 않고 `overflow-wrap: anywhere`.
 - **확인(시안 `404.html?path=…`, Chromium):** 긴 한글·영문 경로에서 360·1280px 가로 넘침 0.
