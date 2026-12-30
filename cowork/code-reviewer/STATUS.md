@@ -6,7 +6,7 @@
 
 | PR | 판정 | 지적 수(중요 / 기타) | 요약 | 날짜 |
 | --- | --- | --- | --- | --- |
-| PR-AUD1 점검 정리·대비 테마·표 키보드·About 화살표(PRD-010, 디자인 48번 V20·V22·V23, 49번 X4, 브랜치 `fix/audit-cleanup`, PR 전) | approve @a95bcb0 | 0 / 2 | 1280·360px의 7개 경로에서 가로 넘침 0, 표 3개 초점 링, 코드 `region` 0·`group` 14, About 화살표 7개 14px, 인쇄 미디어에서 화살표 숨김과 URL, 강제 색상 라이트·다크에서 칩 구분을 확인(developer의 `out/`, 로컬 Playwright Chromium). 새 산출물 검사가 찾는 `ZodError`는 수정 전 빌드에 있고 수정 후에는 없음. 제안 R1-1(추정) 새 E2E가 글 하나와 `istio` 검색에 고정됨, R1-2 `cowork/develop/STATUS.md` 갱신이 diff에 없음 → 기록 시점에 답 대기. lint·빌드·E2E는 직접 안 돌렸고 실제 Chrome·Safari·실기기·스크린 리더·실제 Windows 대비 테마 못 봄. 리눅스 CI는 확인 대기 | 2026-12-30 |
+| PR-AUD1 점검 정리·대비 테마·표 키보드·About 화살표(PRD-010, 디자인 48번 V20·V22·V23, 49번 X4, 브랜치 `fix/audit-cleanup`, PR 전) | approve @a95bcb0 → approve @9ec7695 | R1: 0 / 2, R2: 0 / 0 | 1280·360px의 7개 경로에서 가로 넘침 0, 표 3개 초점 링, 코드 `region` 0·`group` 14, About 화살표 7개 14px, 인쇄 미디어에서 화살표 숨김과 URL, 강제 색상 라이트·다크에서 칩 구분을 확인(developer의 `out/`, 로컬 Playwright Chromium). 새 산출물 검사가 찾는 `ZodError`는 수정 전 빌드에 있고 수정 후에는 없음. 제안 R1-1(추정) 새 E2E가 글 하나와 `istio` 검색에 고정됨 → 9ec7695에서 산출물의 글과 검색 색인의 태그를 읽게 고침(diff만 봄, 반복 실행은 developer 결과). R1-2 `cowork/develop/STATUS.md` 갱신이 diff에 없음 → #219와 충돌해 그 뒤에 갱신한다는 반박을 받아들여 철회. lint·빌드·E2E는 직접 안 돌렸고 실제 Chrome·Safari·실기기·스크린 리더·실제 Windows 대비 테마 못 봄. 리눅스 CI는 확인 대기 | 2026-12-30 |
 | PR-UX1 모바일 3열 표·목차 현재 위치·검색 제목 두 줄(PRD-010, 디자인 46번 V2~V4, 브랜치 `fix/mobile-table-search-toc`, PR 전) | approve @4b95de2 → approve @ac9d321 | R1: 0 / 2, R2: 0 / 0 | R1은 diff만 읽고 판정했고 테스트를 돌리지 않았다. R2에서 `table`·`toc`·`search` E2E를 직접 돌려 92 passed, 2 skipped(로컬 Playwright Chromium). R2의 새 변경은 V2를 640px 미만으로 묶은 것. 제안 R1-1(Q28 닫기) 해결, R1-2(목차 클릭 E2E가 제목이 가장 많은 글의 끝 절 길이에 기댐, 추정)는 기록 시점에 답 없음. 전체 E2E·라이브 빌드는 요청서 값만 봄. 실제 Chrome·Safari·Firefox·CI 못 봄 | 2026-12-30 |
 | #196 새로고침 위치 E2E(테스트만) | 수정 필요 @fb314b5 → approve @13e8099 | R1: 1 / 0, R2: 0 / 0 | #194의 CI에서 "읽던 위치" 테스트가 두 번 모두 668 기대, 637로 실패. R1-1(중요) 요청서는 휠 애니메이션 도중 값이라고 추정했지만 차이 31px이 `/privacy` 본문 한 줄(30.6px)과 같다. 첫 로드에만 자간을 줘 한 줄을 줄이니 고친 테스트의 방식으로도 `scrollY`가 607 → 637로 달라지고 제목 위치는 48px 그대로였다(로컬 Playwright Chromium) → `scrollY` 대신 제목의 화면 위치를 비교. 줄 수가 바뀌는 이유(`font-display: optional`)는 추정이고 리눅스에서 재현 못 함. PR CI(Quality) 통과. 간헐 실패라 앞으로의 CI를 더 봐야 한다 | 2026-12-27 |
 | CI 병렬화·문서 PR 건너뛰기(브랜치 `chore/faster-ci`, PR 전) | approve @e194f1a → approve @a9de223 | R1: 0 / 1, R2: 0 / 0 | `Quality` 판정식을 작업 결과의 모든 조합으로 실행해 전부 success, 또는 문서만 바뀌고 E2E·Lighthouse·report가 skipped일 때만 통과함을 확인(로컬). 샤드 4개의 합은 URL 8개이고 나머지 설정은 `lighthouserc.json`과 같음. 제안 R1-1(추정) `site` artifact 보관이 1일이라 하루 뒤 "Re-run failed jobs"가 실패함 → a9de223에서 7일로 늘리고 같은 이름은 덮어쓰게(`overwrite`) 고침(diff와 action.yml을 읽고 확인, 재실행은 못 봄). 실제 Actions 실행·소요 시간은 못 봄(CI 확인 대기). 문서만 바뀐 PR의 경로는 머지 뒤 첫 문서 PR에서 확인해야 함 | 2026-12-30 |
@@ -73,7 +73,7 @@
 
 | 날짜 | 내용 |
 | --- | --- |
-| 2026-12-30 | PR-AUD1 리뷰 기록. E2E 콘텐츠 고정은 9회로 갱신(추정 2건 포함). |
+| 2026-12-30 | PR-AUD1 리뷰 기록(라운드 2까지). E2E 콘텐츠 고정은 9회로 갱신(추정 2건 포함). |
 | 2026-12-30 | PR-UX1 리뷰 기록. E2E 콘텐츠 고정은 8회로 갱신(추정 1건 포함). "CI 실패 원인 추정"은 `.claude/rules/e2e.md`에 들어가 표에서 뺌. |
 | 2026-12-28 | #188·#192·#195·#196 리뷰 기록. E2E 콘텐츠 고정은 7회로 갱신, 반복 지적 1건 추가(CI 실패 원인 추정). |
 | 2026-12-30 | CI 병렬화(`chore/faster-ci`) 리뷰 기록(라운드 2까지). |
