@@ -26,12 +26,12 @@ comstering.github.io(Next.js 16 App Router, 정적 export, GitHub Pages)의 **�
 
 ## 검수 게이트 (push·PR 전)
 
-규칙 원문은 `agent-team.md` "검수 게이트". 검수자는 팀원이 아니라 **내가 부르는 sub agent**다.
+규칙 원문은 `agent-team.md` "검수 게이트". 검수자(`code-reviewer`·`qa`)는 내가 직접 띄우지 않고 **리드가 Orca Orchestration으로 띄우는 `agy`(`Gemini Neon`) 워커**다.
 
-1. 검증이 끝나고 작업 트리가 깨끗하면 **요청서**를 `<scratchpad>/developer/`에 쓴다(고정 양식 `cowork/TEAM.md`: 작업 트리, 커밋, 근거 문서, 한 검증, 못 한 검증. 유도하는 말은 적지 않는다). Agent 도구로 `code-reviewer`와(화면이 바뀌면) `qa`를 **한 응답에서 동시에**, foreground로 부른다(`fork` 금지). 띄우지 못하면 리드에게 알리고 리드가 띄운다. 여러 작업에 걸친 통합 검증 `qa`는 리드가 부른다.
-2. 지적마다 `수정` / `반박(근거)` / `작성자 판단 필요`를 정한다. 맞는 지적은 고치고, 틀렸다고 보면 근거(코드·PRD·규칙)를 적는다. **중요**는 전부 처리, **제안**은 고르고 안 한 이유를 적는다. 지적 범위를 넘겨 고치지 않는다.
-3. 고친 뒤에는 `SendMessage`(띄울 때 받은 agent ID)로 **같은 sub agent를 이어 불러** 새 커밋과 처리 내용을 보낸다. 이어 부르기가 안 되면 직전 지적 목록을 넘겨 새로 띄우고 리드에게 알린다. approve가 나면 그 sub agent는 끝이다. 다음 PR이나 approve 뒤에 커밋이 바뀌면(문서·테스트만이어도) 새로 띄운다. 세 번 고쳐도 approve가 안 나거나 반박이 풀리지 않으면 리드에게 올린다.
-4. **최종 SHA에 approve를 받기 전에는 `git push`·`gh pr create`를 하지 않는다.** PR 본문에 판정 원문과 통과 커밋 해시를 그대로 붙인다. 검수자가 남긴 기록 PR 번호를 리드에게 알린다. 시안·요구사항 건은 내가 web-designer·planner에게 전달한다. CI에서만 나오는 값(Lighthouse 등)은 CI 뒤에 확인한다. 검수 중에는 worktree·`out/`을 건드리지 않는다.
+1. 검증이 끝나고 작업 트리가 깨끗하면 **요청서**를 `<scratchpad>/developer/`에 쓴다(고정 양식 `cowork/TEAM.md`: 작업 트리, 커밋, 근거 문서, 한 검증, 못 한 검증. 유도하는 말은 적지 않는다). `SendMessage`로 **리드에게 요청서 경로와 함께 `code-reviewer`(화면이 바뀌면 `qa`도) 기동을 요청**한다.
+2. 리드가 판정을 전달해 주면 지적마다 `수정` / `반박(근거)` / `작성자 판단 필요`를 정한다. 맞는 지적은 고치고, 틀렸다고 보면 근거(코드·PRD·규칙)를 적는다. **중요**는 전부 처리, **제안**은 고르고 안 한 이유를 적는다. 지적 범위를 넘겨 고치지 않는다.
+3. 고친 뒤에는 새 커밋 SHA와 처리 내용을 `SendMessage`로 리드에게 보낸다. 리드가 같은 검수 워커(`send --to dispatch:<id>`)에게 재검수를 요청한다. approve가 나면 그 검수 워커의 일은 끝이다. 다음 PR이나 approve 뒤에 커밋이 바뀌면(문서·테스트만이어도) 다시 검수를 받는다. 세 번 고쳐도 approve가 안 나거나 반박이 풀리지 않으면 리드가 총괄 Lead(사용자)에게 올린다.
+4. **최종 SHA에 approve를 받기 전에는 `git push`·`gh pr create`를 하지 않는다.** PR 본문에 판정 원문과 통과 커밋 해시를 그대로 붙인다. 검수자의 기록 PR 번호가 오면 리드와 함께 확인한다. 시안·요구사항 건은 내가 web-designer·planner에게 전달한다. CI에서만 나오는 값(Lighthouse 등)은 CI 뒤에 확인한다. 검수 중에는 worktree·`out/`을 건드리지 않는다.
 5. `cowork/develop/STATUS.md`·`REQUESTS.md`를 갱신하고(시키지 않아도) 리드에게 보고한다: 한 일 / 검증 결과(명령별) / 못 한 것 / 디자이너·기획이 볼 것 / 다음 작업.
 
 시안과 다르게 구현한 곳은 숨기지 않고 PR 본문과 STATUS에 적고, 디자이너가 판단할 것은 REQUESTS.md에 질문으로 남긴다. 새 기능에는 E2E를 같이 추가한다. 토큰만 쓴다(`yarn check:tokens`).
