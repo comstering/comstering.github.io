@@ -549,6 +549,7 @@ a.tag:hover { color: var(--accent); }
 .post-head__meta a { display: inline-flex; align-items: center; min-height: var(--tap); margin-block: -12px; }
 /* 49번: 글 상세의 분류·날짜는 제목 아래 읽는 시간 줄에 함께 둔다(목록은 그대로 meta → title) */
 .post-head__stats .cat { color: var(--accent); }
+.post-head__stats .cats { column-gap: 10px; } /* 53번: 누르는 영역(44px)이 겹치지 않게 */
 .post-head__stats a { display: inline-flex; align-items: center; min-height: var(--tap); margin-block: -12px; }
 .toc-inline .toc__list a { padding-block: 12px; min-height: var(--tap); }
 @media (hover: none) { .prose .anchor { display: none; } }
@@ -833,9 +834,9 @@ dialog.lightbox:focus-visible { outline-offset: -2px; }
   .link-arrow::after, .icon-arrow::after, .tl-proj__period::after { forced-color-adjust: none; background-color: LinkText; }
 }
 
-/* 46번 V14: 640px 미만 About 연락 버튼은 2×2 같은 폭, 뒤 두 개에 테두리 */
+/* 46번 V14: 640px 미만 About 연락 버튼은 2×2 같은 폭, 뒤 두 개에 테두리.
+   grid의 1fr은 글자를 키워도 안 줄어 넘치므로 flex로 둔다(53번) */
 @media (max-width: 639px) {
-  .intro__contact.btn-row { display: grid; grid-template-columns: 1fr 1fr; }
-  .intro__contact .btn { justify-content: center; }
+  .intro__contact .btn { flex: 1 1 calc(50% - 6px); justify-content: center; }
   .intro__contact .btn--ghost { border-color: var(--line); }
 }
