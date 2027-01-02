@@ -56,3 +56,14 @@ test("셸 블록은 복사할 때 줄 맨 앞 '$ '를 뺀다", async ({ page }) 
     "NAME   STATUS",
   ]);
 });
+
+test("V10: 640px 미만 코드는 13px이고 주석은 기울이지 않는다", async ({ page }) => {
+  await page.goto(POST);
+  const small = (page.viewportSize()?.width ?? 1280) < 640;
+  const line = page.locator(".prose .code .ln").first();
+  const size = await line.evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+  if (small) expect(size).toBe(13);
+  else expect(size).not.toBe(13);
+  const comment = page.locator(".prose pre .hljs-comment").first();
+  await expect(comment).toHaveCSS("font-style", "normal");
+});

@@ -75,3 +75,13 @@ test("인쇄: 시안의 인쇄 값이 화면 규칙에 덮이지 않고 계산�
   expect(computed.stackToken).toBe("inline"); // 칩 테두리 대신 쉼표 글자
   expect(computed.skillColumns).not.toContain("160px");
 });
+
+// 디자인 54번 V26: next-themes가 <html>에 넣는 color-scheme: dark가 인쇄 CSS를 이기면, 배경을 켠 인쇄의 쪽 여백이 검다
+test("인쇄: 다크 테마여도 color-scheme은 light다(resume.pdf 여백)", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("theme", "dark"));
+  await page.goto("/about");
+  await expect(page.locator("html")).toHaveClass(/dark/);
+  await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator("html")).toHaveCSS("color-scheme", "light");
+});

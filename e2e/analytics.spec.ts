@@ -89,8 +89,8 @@ test("조회 집계: <title>이 늦게 채워지면 기다렸다가 보낸다", 
 
 test.describe("글 머리 조회수", () => {
   const COUNTER = /comstering\.goatcounter\.com\/counter\//;
-  // 읽는 시간 옆 칸
-  const views = (page: Page) => page.locator("article header p").last().locator("span").nth(1);
+  // 메타 줄의 마지막 칸
+  const views = (page: Page) => page.locator("article header p").last().locator(":scope > span").last();
   const firstPost = async (page: Page) => {
     await gotoHome(page);
     return (await page.locator('main article a[href^="/posts/"]').first().getAttribute("href"))!;

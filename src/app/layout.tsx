@@ -46,7 +46,7 @@ const RootLayout: React.FC<{ children: ReactNode }> = ({ children }) => (
           본문으로 건너뛰기
         </a>
         <Header />
-        <main id="main" className="relative z-10 mx-auto w-full max-w-(--w-container) flex-grow px-5 py-12 sm:px-6">
+        <main id="main" className="relative z-10 mx-auto w-full max-w-(--w-container) flex-grow px-5 pt-6 pb-12 sm:px-6 sm:pt-12">
           {children}
         </main>
         <Footer />

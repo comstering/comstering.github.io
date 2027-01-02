@@ -140,3 +140,30 @@ test("직함 줄은 360px에서도 아바타 행 아래 전폭으로 한 줄이�
     expect(lines).toBe(1);
   }
 });
+
+test("V14: 640px 미만은 연락 버튼 4개가 2×2 같은 폭이고 뒤 두 개에 테두리가 있다", async ({ page }) => {
+  await page.goto("/about");
+  const buttons = page.locator(".about-intro__contact > a");
+  await expect(buttons).toHaveCount(4);
+  const boxes = await buttons.evaluateAll((els) =>
+    els.map((el) => {
+      const { x, y, width } = el.getBoundingClientRect();
+      return { x: Math.round(x), y: Math.round(y), width: Math.round(width), border: getComputedStyle(el).borderTopColor };
+    }),
+  );
+  if ((page.viewportSize()?.width ?? 1280) < 640) {
+    expect(new Set(boxes.map((box) => box.width)).size).toBe(1);
+    expect(new Set(boxes.map((box) => box.x)).size).toBe(2);
+    expect(new Set(boxes.map((box) => box.y)).size).toBe(2);
+    for (const box of boxes.slice(2)) expect(box.border).not.toBe("rgba(0, 0, 0, 0)");
+  } else {
+    expect(new Set(boxes.map((box) => box.y)).size).toBe(1);
+    for (const box of boxes.slice(2)) expect(box.border).toBe("rgba(0, 0, 0, 0)");
+  }
+});
+
+test("V13: About 소개 문장과 h1은 줄을 고르게 나눈다", async ({ page }) => {
+  await page.goto("/about");
+  await expect(page.locator(".about-intro__headline")).toHaveCSS("text-wrap-style", "balance");
+  await expect(page.locator("h1")).toHaveCSS("text-wrap-style", "balance");
+});

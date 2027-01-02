@@ -34,3 +34,43 @@ test.describe("404: JS를 끈 화면", () => {
     await expect(page.getByText("cd: no such file or directory: <요청한 주소>")).toBeVisible();
   });
 });
+
+// 디자인 52번: 경로는 첫 그리기 전에 들어간다
+test("404: 긴 경로가 본문을 밀지 않고, 앱 코드 없이도 경로가 보인다", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("console", (message) => {
+    // 404 응답 자체의 메시지는 뺀다
+    if (message.type() === "error" && !message.text().includes("404")) errors.push(message.text());
+  });
+  await page.addInitScript(() => {
+    const w = window as unknown as { __cls: number };
+    w.__cls = 0;
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries() as unknown as { value: number; hadRecentInput: boolean }[])
+        if (!entry.hadRecentInput) w.__cls += entry.value;
+    }).observe({ type: "layout-shift", buffered: true });
+  });
+  // 앱 코드를 늦춰, 첫 그리기와 하이드레이션 사이를 벌린다
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route("**/_next/static/**/*.js", async (route) => {
+    await held;
+    await route.continue();
+  });
+  const path = `/posts/${"없는-글-아주-긴-주소-".repeat(4)}`;
+  await page.goto(encodeURI(path), { waitUntil: "commit" });
+  const lines = page.locator("[data-requested-path]");
+  await expect(lines).toHaveText([path, path]);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const before = (await page.getByRole("heading", { level: 1 }).boundingBox())!.y;
+
+  release();
+  await page.waitForLoadState("networkidle");
+  // 하이드레이션 뒤에도 남는다
+  await expect(lines).toHaveText([path, path]);
+  expect((await page.getByRole("heading", { level: 1 }).boundingBox())!.y).toBe(before);
+  expect(await page.evaluate(() => (window as unknown as { __cls: number }).__cls)).toBeLessThanOrEqual(0.1);
+  expect(errors).toEqual([]);
+});

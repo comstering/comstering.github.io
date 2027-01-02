@@ -26,7 +26,32 @@ test("QA-18: 글자 크기 32px에서 홈 목록의 제목·요약과 키 표시
     await expect(palette).toBeVisible({ timeout: 1000 });
   }).toPass({ timeout: 10000 });
   const key = palette.locator(".palette__close");
-  await expect(key).toHaveCSS("font-size", "22px");
-  // height가 20px로 고정이면 22px 글자가 상자를 넘는다(min-height라 상자도 큰다)
-  expect((await key.boundingBox())!.height).toBeGreaterThanOrEqual(22);
+  await expect(key).toHaveCSS("font-size", "24px");
+  // height가 20px로 고정이면 24px 글자가 상자를 넘는다(min-height라 상자도 큰다)
+  expect((await key.boundingBox())!.height).toBeGreaterThanOrEqual(24);
+});
+
+test("V12: 글자 크기 32px에서도 테마 버튼은 44×44px이다", async ({ page }) => {
+  await setBrowserFontSize(page, 32);
+  await gotoHome(page);
+  const box = (await page.getByRole("button", { name: /모드로 전환/ }).boundingBox())!;
+  expect([box.width, box.height]).toEqual([44, 44]);
+});
+
+test("X2: 11px 글자가 없다(홈과 검색 팔레트)", async ({ page }) => {
+  await gotoHome(page);
+  await page.waitForLoadState("networkidle");
+  const palette = page.getByRole("dialog", { name: "사이트 검색" });
+  await expect(async () => {
+    if (!(await palette.isVisible())) await page.keyboard.press("ControlOrMeta+k");
+    await expect(palette).toBeVisible({ timeout: 1000 });
+  }).toPass({ timeout: 10000 });
+  await expect(palette.getByRole("option").first()).toBeVisible();
+  const small = await page.evaluate(() =>
+    [...document.querySelectorAll("body *")]
+      .filter((el) => el.checkVisibility() && [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim()))
+      .filter((el) => parseFloat(getComputedStyle(el).fontSize) < 12)
+      .map((el) => `${el.tagName}.${el.className}`),
+  );
+  expect(small).toEqual([]);
 });

@@ -79,7 +79,7 @@ comstering.github.io 디자인 시스템 (v1.4, Phase 2·3 반영). UI를 만들
 | small | Pretendard 400 | 15 | `text-small` |
 | meta, nav | JetBrains Mono 400 | 13 | `text-meta` |
 | caption, tag | JetBrains Mono 400 | 12 | `text-cap` |
-| micro(키 표시·팔레트 보조·배지) | JetBrains Mono | 11 | `text-micro` |
+| micro(키 표시·팔레트 보조·배지) | JetBrains Mono | 12 | `text-micro` |
 | metric | JetBrains Mono 600, tabular-nums | 32 | |
 
 - 글자 크기는 rem 또는 rem 토큰으로 쓴다(px 금지, 인쇄 pt와 OG 이미지는 예외). 글자를 담는 상자는 `height` 대신 `min-height`.
@@ -87,6 +87,8 @@ comstering.github.io 디자인 시스템 (v1.4, Phase 2·3 반영). UI를 만들
 - 한글 폴백 글꼴의 폭을 보정한다. Pretendard 바로 뒤에 `Pretendard Fallback`을 둔다(7장 "글꼴 폴백").
 - 시안의 `--text-sm`, `--leading-tight`는 Tailwind 기본 `text-sm`, `leading-tight`와 이름이 겹쳐 기존 화면이 바뀌므로 `--text-small`, `--leading-heading`으로 바꿔 구현했다. 그 외 `--leading-body`, `--tracking-title`, `--tracking-display`도 제공한다.
 - `word-break: keep-all`을 한글 텍스트에 적용한다(`break-keep`).
+- 코드 블록 글자는 640px 미만에서 13px(`text-meta`). 주석에 기울임을 쓰지 않는다(한글이 합성 기울임이 된다).
+- 글·페이지 h1, 본문 h2·h3, About 소개 문장은 `text-wrap: balance`. 말줄임이 걸린 목록 제목에는 넣지 않는다.
 
 ## 5. 간격, 모양, 레이아웃
 
@@ -116,6 +118,7 @@ comstering.github.io 디자인 시스템 (v1.4, Phase 2·3 반영). UI를 만들
 - 아이콘은 `lucide-react`로 통일한다.
 
 ### 글 상세
+- 머리: 경로 → 제목 → 설명 → 메타 한 줄(분류·날짜·읽는 시간·조회). 글 목록 항목은 meta → title.
 - 본문 강조에 accent를 쓰지 않는다. 강조는 굵기로만 한다. accent는 링크, 활성, 포커스, 주 CTA 전용.
 - 관련 글은 같은 시리즈 글과 이전/다음 글을 제외한다. 점수 0인 글로 채우지 않고, 0편이면 섹션을 숨긴다.
 - 시리즈 표기: 글 목록 메타는 레지스트리의 `label`(`series eks 5/5`), 시리즈 박스와 홈 사이드는 `slug`.
@@ -140,7 +143,7 @@ comstering.github.io 디자인 시스템 (v1.4, Phase 2·3 반영). UI를 만들
 - **사이드바:** `popular · series · tags` 3블록. 카테고리·최근글·About 링크는 없다.
   - `popular`: 최근 30일 조회수 상위 5편, 순위 번호(mono, `mute`) + 제목, 한 행 44px 이상. **데이터가 없으면 블록을 숨기고** 시리즈가 맨 위로 올라온다.
   - `series`: `N편 · slug · 시리즈 제목`(`content/series.yaml` 전체).
-  - `tags`: 글 수 상위 10개, `#tag` + 글 수(11px).
+  - `tags`: 글 수 상위 10개, `#tag` + 글 수(`text-micro`).
   - 배치: **1024px 이상** 오른쪽 열(`sticky`, 헤더 아래 32px, 블록 사이 48px, 열 위쪽 여백 56px). **1024px 미만**은 **글 목록 아래**에 위쪽 `line` 구분선과 함께 두고 블록 사이 40px. 모바일 첫 화면을 글로 채우려는 의도된 결정이다.
   - **2열 그리드 함정(구현):** 1024px 이상에서 사이드바가 hero·list 두 행에 걸치므로 `grid-template-rows: auto 1fr`로 남는 높이를 list 행이 받게 한다(필터로 글이 적어져도 칩 줄이 내려가지 않게). 없으면 사이드바가 더 클 때 걸친 높이가 두 auto 행에 나뉘어 hero 행이 늘어난다(디자인 시안 `components.css`에도 같은 한 줄이 들어갔다).
 
@@ -209,6 +212,8 @@ comstering.github.io 디자인 시스템 (v1.4, Phase 2·3 반영). UI를 만들
 | 쪽 경계 | 프로젝트 하나, 오픈소스·자격증 행은 쪽을 넘어 갈라지지 않게(`break-inside: avoid`), 섹션 제목은 다음 내용과 붙게(`break-after: avoid`) |
 | 기술 스택 | 칩 모양을 쉼표로 이은 글자로(테두리가 종이에서는 잡음) |
 | 글자 크기 | 이름 20pt, 직함 줄 10.5pt, 소개 문구 12pt, 섹션 제목 8.5pt |
+
+**글 인쇄**(디자인 48번 6.1, `globals.css`의 `@media print`): 코드 글자는 `fg`(파일명 줄·주석은 `mute`), 긴 줄은 줄바꿈. 접힌 목차·시리즈 상자, `copy` 버튼, 이전/다음, 관련 글, 댓글, 광고 자리는 빼고 경로·제목·설명·메타·본문·태그·글쓴이는 남긴다.
 
 ### 글꼴 폴백
 풀폭 CJK 폴백(한글 1.0em)이 Pretendard(0.864em)보다 넓어 About 소개 문단의 줄 수가 글꼴 도착 뒤 바뀌는 것이 CLS 원인이다. 폴백 폭을 보정한다.
