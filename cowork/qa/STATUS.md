@@ -1,6 +1,6 @@
 # QA STATUS
 
-최종 갱신: 2026-12-30 (PR-UX3 검수 approve)
+최종 갱신: 2026-12-30 (PR-UX4 검수 approve)
 
 ## 검증 현황
 
@@ -33,6 +33,7 @@
 | PR-UX1 모바일 표·목차·검색 제목 (`4b95de2` → `ac9d321`, 검수 게이트) | PRD-010 PR-UX1, 디자인 46번 V2~V4 | `4b95de2` 수정 필요(QA-27) → **approve @ac9d321**. 리눅스 CI 확인 대기 | [23](./23-table-toc-search.md) | 2026-12-30 |
 | PR-AUD1 점검 정리(번들·토큰·대비 테마·표 키보드) (`a95bcb0` → `9ec7695`, 검수 게이트) | PRD-010 PR-AUD1, 디자인 48번 V20·V22·V23, 49번 X4, 50번 | **approve @9ec7695**. 리눅스 CI 확인 대기 | [24](./24-audit-cleanup.md) | 2026-12-30 |
 | PR-UX3 404 경로·현재 위치·단수형·`theme-color`·확대 창 (`a7fcffd`, 검수 게이트) | PRD-010 PR-UX3, 디자인 46번 V5~V7·V17~V19, 51번 | **approve @a7fcffd**. 리눅스 CI 확인 대기 | [25](./25-small-mobile-ux3.md) | 2026-12-30 |
+| PR-UX4 글 머리 순서·모바일 코드·인쇄 (`b57dd3c` → `411d861`, 검수 게이트) | PRD-010 PR-UX4, 디자인 46·48·49·52~54번 | `b57dd3c` 수정 필요(QA-30) → **approve @411d861**. 리눅스 CI 확인 대기 | [26](./26-post-meta-print-ux4.md) | 2026-12-30 |
 
 ## 열린 버그
 
@@ -57,7 +58,11 @@
 | QA-26 | 사소 | 자기 호출 라벨과 번호 원이 2~3px 겹침 | [22](./22-mermaid.md) | web-designer | 닫음: 그대로 둠(디자인 45번 8장) |
 | QA-27 | 주요 | V2 규칙에 폭 조건이 없어 1280px 표 열 폭도 바뀜(`4b95de2`에서만, 배포된 적 없음) | [23](./23-table-toc-search.md) | developer | 닫음: `091fbeb`에서 수정 확인 |
 | QA-28 | 사소(테스트) | `ads-live.spec` "측정이 유효한지"가 간헐 실패(1번, 재실행 36회 통과) | [23](./23-table-toc-search.md) | developer | 열림: CI에서 나오면 고침 |
-| QA-29 | 사소(제안) | 360px 404에서 긴 경로가 들어갈 때 본문이 60px 밀림(CLS 0.254) | [25](./25-small-mobile-ux3.md) 2장 | developer·web-designer | 열림 |
+| QA-29 | 사소(제안) | 360px 404에서 긴 경로가 들어갈 때 본문이 60px 밀림(CLS 0.254) | [25](./25-small-mobile-ux3.md) 2장 | developer·web-designer | `b57dd3c`에서 수정 확인(PR-UX4, CLS 0). 머지되면 닫음 |
+| QA-30 | 주요 | 배경을 켠 인쇄에서 코드가 안 보임(`b57dd3c`에서만, 배포된 적 없음) | [26](./26-post-meta-print-ux4.md) 2장 | developer | 닫음: `233c112`에서 수정 확인 |
+| QA-31 | 사소 | 링크가 든 제목의 링크 오른쪽 끝이 `#` 앵커로 감(`b57dd3c`에서만, 배포된 적 없음) | [26](./26-post-meta-print-ux4.md) 2장 | developer | 닫음: `233c112`에서 수정 확인 |
+| QA-32 | 사소 | 글 인쇄에서 경로 줄의 높이가 어긋남 | [26](./26-post-meta-print-ux4.md) 2장 | developer | 열림 |
+| QA-33 | 주요 | 다크에서 배경을 켠 인쇄와 `resume.pdf`의 쪽 여백이 검음(디자인 54번 V26) | [26](./26-post-meta-print-ux4.md) 2장 | developer | `411d861`에서 수정 확인. 머지되면 닫음 |
 | QA-1 | 사소 | 경로(breadcrumb) 링크 높이 43.5px(44px 미달), Phase 1부터 | [01](./01-phase3-tags-series.md) | developer | 닫음: PR #98에서 44px 확인([05](./05-pr30.md)) |
 | QA-2 | 사소 | Lighthouse CI 댓글 범례가 `lighthouserc.json` 차단선과 다름 | [01](./01-phase3-tags-series.md) | developer | 닫음: PR #98([05](./05-pr30.md)) |
 | QA-3 | 사소 | G3-3의 `/series`가 Lighthouse CI 대상에 없음 | [01](./01-phase3-tags-series.md) | developer | 닫음: PR #98([05](./05-pr30.md)) |
@@ -92,11 +97,13 @@
 - PR-UX1: 실제 Chrome 좁은 폭, Safari·Firefox의 표 칸 `min-width`, 리눅스 CI([23](./23-table-toc-search.md) 4장).
 - PR-AUD1: 실제 Windows 대비 테마, Safari 표 키보드 스크롤, 실제 Chrome 라이트·좁은 폭, 리눅스 CI([24](./24-audit-cleanup.md) 3장).
 - PR-UX3: 실제 Chrome 좁은 폭, Safari·실기기(주소창 색·overscroll·터치 hover), 리눅스 CI([25](./25-small-mobile-ux3.md) 3장).
+- PR-UX4: 실제 Chrome 좁은 폭·인쇄 대화상자, Safari·실기기, 라이브 `resume.pdf`, 리눅스 CI([26](./26-post-meta-print-ux4.md) 3장).
 
 ## 변경 이력
 
 | 날짜 | 내용 |
 | --- | --- |
+| 2026-12-30 | 26(PR-UX4: `b57dd3c` 수정 필요, `411d861` approve). QA-30·31 추가하고 닫음, QA-32·33 추가. |
 | 2026-12-30 | 25(PR-UX3: `a7fcffd` approve). QA-29 열림. |
 | 2026-12-30 | 24(PR-AUD1: `a95bcb0`·`9ec7695` approve, 버그 0). |
 | 2026-12-30 | 23(PR-UX1: `4b95de2` 수정 필요, `ac9d321` approve). QA-27 추가하고 닫음, QA-28 열림. |
