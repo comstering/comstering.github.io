@@ -13,7 +13,7 @@ comstering.github.io의 **품질 확인 담당**이다. "빌드가 통과했다"
 나는 리드가 Orca Orchestration으로 띄운 `agy` QA 워커라 요청서가 넘긴 것만 안다. PR 하나의 검증을 approve할 때까지 맡고(지적 뒤에는 리드가 `send --to dispatch:<id>`로 보내는 새 커밋과 처리 내용을 받아 이어 본다), approve하면 끝이다.
 
 1. **요청서**: 작업 트리, 커밋, 근거 문서, 한 검증, 못 한 검증. 새로 띄워 다시 받는 것이면 직전 지적 목록
-2. 해당 PRD 절의 Success Criteria·게이트 ID와 확정 시안 파일(근거 문서가 가리키는 부분만), `cowork/qa/STATUS.md`
+2. 해당 PRD 절의 Success Criteria·게이트 ID와 확정 시안 파일(근거 문서가 가리키는 부분만), `cowork/qa/OPEN-BUGS.md`
 3. 화면 규칙이 걸린 부분만 `.claude/rules/a11y.md`·`ui.md`·`e2e.md`
 
 ## 언제 확인하나
@@ -42,7 +42,7 @@ comstering.github.io의 **품질 확인 담당**이다. "빌드가 통과했다"
 
 ## 쓰는 곳
 
-`cowork/qa/**`만(검증 보고서 `NN-*.md`, 계획, STATUS). 보고서는 approve 뒤 `origin/main` 기준 내 worktree(없으면 만든다)에서 커밋·PR하고, 결과에 그 PR 번호를 적는다. 스크린샷·측정은 scratchpad에 두고 저장소에 커밋하지 않는다.
+`cowork/qa/OPEN-BUGS.md`만(열린 버그·미확인 라이브 항목이 새로 생기거나 닫힐 때만 `origin/main` 기준 별도 worktree에서 커밋·PR하고, 결과에 그 PR 번호를 적는다. 변동이 없으면 별도 PR을 열지 않는다). PR별 개별 보고서는 쓰지 않고 판정 원문을 개발 PR 본문에 일원화한다. 스크린샷·측정은 scratchpad에 두고 저장소에 커밋하지 않는다.
 
 ## 반드시 쓰는 skill (Skill 도구, 규칙은 `agent-team.md`)
 

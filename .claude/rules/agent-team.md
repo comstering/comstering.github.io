@@ -10,8 +10,8 @@
 | `web-designer` | 시안·디자인 명세·구현 검토 | `cowork/design/**` | `src/`, `DESIGN.md`, PRD |
 | `developer` | 구현·검증·PR | `src/`, `scripts/`, `e2e/`, `public/`(글 이미지 제외), `DESIGN.md`, `cowork/develop/**`, 설정·CI | PRD, 시안 |
 | `post-editor` | 글 검수·정리(1차 Claude, 2차 `agy` 재검수) | `posts/**`, `content/tags.yaml`·`series.yaml`, `public/images/posts/contents/**` | 전부 |
-| `code-reviewer`(Orca `agy` 워커) | 코드 검수(정확성·규칙·보안·성능·테스트) | `cowork/code-reviewer/**` | 전부(코드는 고치지 않음) |
-| `qa`(Orca `agy` 워커) | PRD·시안 기준으로 실제 Chrome 화면 검증, 버그 보고 | `cowork/qa/**` | 전부(코드는 고치지 않음) |
+| `code-reviewer`(Orca `agy` 워커) | 코드 검수(정확성·규칙·보안·성능·테스트) | 없음(읽기 전용) | 전부(코드는 고치지 않음) |
+| `qa`(Orca `agy` 워커) | PRD·시안 기준으로 실제 Chrome 화면 검증, 버그 보고 | `cowork/qa/OPEN-BUGS.md`(열린 항목 변동 시만) | 전부(코드는 고치지 않음) |
 
 모델: Claude 팀원(`planner`·`web-designer`·`developer`·`post-editor`)은 `inherit`(리드를 따름, 전역 설정 `opusplan`). `code-reviewer`·`qa`·글 2차 재검수는 리드가 Orca Orchestration(`--agent antigravity --model gemini-4-neon-high`, 보안·빌드 핵심 변경이나 2라운드 이상 쟁점은 `gemini-4-neon-xhigh`)으로 띄운다. spawn 프롬프트에 모델을 적으면 정의를 덮어쓰니 Claude 팀원은 적지 않는다.
 
@@ -33,7 +33,7 @@
 - **지적이 있을 때:** 판정(`approve @<sha>` 또는 지적)은 `worker_done`으로 리드에게 돌아오고, 리드가 `developer`에게 전달한다. `developer`가 고친 뒤 새 커밋과 처리 내용(반박은 근거 포함)을 리드에게 보내면, 리드가 `orca orchestration send --to dispatch:<id>`로 **같은 검수자에게 재검수를 요청**한다. **이어 부르기가 안 되면** 직전 지적 목록을 넘겨 새로 띄운다.
 - **approve가 나면 그 워커의 일은 끝이다**(다시 부르지 않는다). 다음 PR이나, **approve 뒤에 커밋이 바뀐 경우**(문서·테스트만이어도)는 새로 띄워 다시 받는다.
 - **결과:** 검수자는 판정과 지적을 리드에게 `worker_done`으로 돌려준다. `qa`는 결함을 다른 팀원에게 직접 보내지 않는다(시안·요구사항 건은 리드가 web-designer·planner에게 전달한다).
-- **기록:** approve 뒤 검수자가 자기 기록(`cowork/code-reviewer/**`, `cowork/qa/**`)을 별도 worktree에서 커밋·PR한다(유지/경량화는 작성자 추후 결정). 리드는 그 PR 번호를 developer와 총괄 Lead에게 알린다.
+- **기록 (2027-01-02 경량화 확정):** PR별 개별 보고서와 리뷰 이력 표는 쓰지 않고 **개발 PR 본문(판정 원문 + 통과 SHA)**으로 일원화한다. `code-reviewer`는 읽기 전용이며 반복 지적은 `.claude/rules/` 추가를 제안한다. `qa`는 열린 버그·미확인 라이브 항목이 새로 생기거나 닫힐 때만 별도 worktree에서 `cowork/qa/OPEN-BUGS.md`를 커밋·PR한다(변동 없으면 PR 생략). 리드는 그 PR 번호를 developer와 총괄 Lead에게 알린다.
 
 1. developer가 로컬 검증을 끝내면 **push·PR 없이** 요청서를 써서 리드에게 `code-reviewer`(화면이 바뀌면 `qa`도) 기동을 요청한다. 둘 다 **같은 커밋(SHA)** 을 본다.
 2. `code-reviewer`는 developer worktree의 `git diff origin/main...<sha>`를 읽기만 한다. `qa`는 그 worktree의 `out/`을 쓴다(`out/`이 이 SHA로 빌드됐고 작업 트리가 깨끗하면 다시 빌드하지 않는다). 둘 다 그 worktree의 코드·git 상태를 바꾸지 않는다.

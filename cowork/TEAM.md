@@ -10,8 +10,8 @@
 | `web-designer` | 시안·디자인 명세·구현 검토 | [web-designer.md](../.claude/agents/web-designer.md) | `cowork/design/` |
 | `developer` | 구현·검증·PR | [developer.md](../.claude/agents/developer.md) | `src/`, `scripts/`, `e2e/`, `DESIGN.md`, `cowork/develop/` |
 | `post-editor` | 글 검수·정리 | [post-editor.md](../.claude/agents/post-editor.md) | `posts/`, `content/tags.yaml`·`series.yaml` |
-| `code-reviewer`(sub agent) | PR 코드 리뷰 | [code-reviewer.md](../.claude/agents/code-reviewer.md) | `cowork/code-reviewer/` |
-| `qa`(sub agent) | 실제 화면 검증·버그 보고 | [qa.md](../.claude/agents/qa.md) | `cowork/qa/` |
+| `code-reviewer`(Orca `agy` 워커) | PR 코드 리뷰 | [code-reviewer.md](../.claude/agents/code-reviewer.md) | 없음(읽기 전용) |
+| `qa`(Orca `agy` 워커) | 실제 Chrome 화면 검증·버그 보고 | [qa.md](../.claude/agents/qa.md) | `cowork/qa/OPEN-BUGS.md` (열린 항목만) |
 
 글 검수 기준은 [.claude/rules/post-style.md](../.claude/rules/post-style.md)(`posts/`를 다룰 때 자동으로 읽힌다).
 
